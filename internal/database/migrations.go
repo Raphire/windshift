@@ -4403,7 +4403,23 @@ END $$;
 			      WHERE rtf.request_type_id = rt.id AND rtf.field_identifier = 'title'
 			  );
 		`,
-	}}
+	},
+	{
+		Version:       "20261214_general_chat_drafts",
+		Name:          "Persist General chat drafts and allow one active General session per owner",
+		CheckSQLite:   sqliteColumnCheck("agent_sessions", "draft_text"),
+		CheckPostgres: pgColumnCheck("agent_sessions", "draft_text"),
+		SQLite:        generalChatDraftsMigration,
+		Postgres:      generalChatDraftsMigration,
+	},
+}
+
+const generalChatDraftsMigration = `
+	ALTER TABLE agent_sessions ADD COLUMN draft_text TEXT NOT NULL DEFAULT '';
+	DROP INDEX IF EXISTS idx_agent_sessions_general_owner;
+	CREATE UNIQUE INDEX idx_agent_sessions_general_owner
+		ON agent_sessions(owner_user_id) WHERE session_type = 'general' AND archived_at IS NULL;
+`
 
 // actionTriggerMarkKeyRow is one pre-migration inactivity mark with the
 // action's original trigger identity, used to backfill the canonical key.
