@@ -769,7 +769,10 @@ func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 		if tools.has(aitooladapter.DiscoverToolName) {
 			hint := fmt.Sprintf("\n\n%s For totals matching this report, call search_tools with query %q to load get_worklog_totals, then call get_worklog_totals with %s and pass only the filters shown. A zero project or customer ID matches no bookings.",
 				report, "worklog totals", filterList)
-			if tools.has("list_worklogs") {
+			// list_worklogs filters by user, dates, and project only. On a
+			// customer-filtered report it would mix in other customers'
+			// bookings, so recommend it only when the report has no customer.
+			if tools.has("list_worklogs") && ctx.TimeCustomerID == 0 {
 				entries := fmt.Sprintf(" For the entries behind them, use list_worklogs with date_from=%q and date_to=%q", fromDate, toDate)
 				if ctx.TimeProjectID > 0 {
 					entries += fmt.Sprintf(" and project_id=%d", ctx.TimeProjectID)
@@ -778,7 +781,7 @@ func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 			}
 			return hint
 		}
-		if tools.has("list_worklogs") {
+		if tools.has("list_worklogs") && ctx.TimeCustomerID == 0 {
 			entries := fmt.Sprintf("For the current user's entries in this range, use list_worklogs with date_from=%q and date_to=%q", fromDate, toDate)
 			if ctx.TimeProjectID > 0 {
 				entries += fmt.Sprintf(" and project_id=%d", ctx.TimeProjectID)

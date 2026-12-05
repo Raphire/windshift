@@ -176,33 +176,49 @@ func (e *DiscoveringExecutor) search(query string, limit int) (matches []aitools
 		return nil, 0
 	}
 
+	// Rank by how many distinct query terms a tool covers before counting raw
+	// hits. "booked time by person for a sprint" must reach the sprint effort
+	// report even though tools whose names contain "time" or "worklog" produce
+	// more literal matches.
 	type scored struct {
-		entry aitools.Entry
-		score int
+		entry        aitools.Entry
+		matchedTerms int
+		nameHits     int
+		description  int
 	}
 	candidates := make([]scored, 0, len(e.deferred))
 	for _, entry := range e.deferred {
 		name := strings.ToLower(entry.Name)
 		description := strings.ToLower(entry.Description)
-		score := 0
+		match := scored{entry: entry}
 		for _, term := range terms {
-			best := 0
+			bestName, bestDescription := 0, 0
 			for _, variant := range append([]string{term}, discoverSynonyms[term]...) {
-				nameHits := strings.Count(name, variant)
-				descriptionHits := strings.Count(description, variant)
-				best = max(best, nameHits*10+min(descriptionHits, 3))
+				bestName = max(bestName, strings.Count(name, variant))
+				bestDescription = max(bestDescription, strings.Count(description, variant))
 			}
-			score += best
+			if bestName > 0 || bestDescription > 0 {
+				match.matchedTerms++
+				match.nameHits += bestName
+				match.description += min(bestDescription, 3)
+			}
 		}
-		if score > 0 {
-			candidates = append(candidates, scored{entry: entry, score: score})
+		if match.matchedTerms > 0 {
+			candidates = append(candidates, match)
 		}
 	}
 	sort.SliceStable(candidates, func(i, j int) bool {
-		if candidates[i].score != candidates[j].score {
-			return candidates[i].score > candidates[j].score
+		a, b := candidates[i], candidates[j]
+		if a.matchedTerms != b.matchedTerms {
+			return a.matchedTerms > b.matchedTerms
 		}
-		return candidates[i].entry.Name < candidates[j].entry.Name
+		if a.nameHits != b.nameHits {
+			return a.nameHits > b.nameHits
+		}
+		if a.description != b.description {
+			return a.description > b.description
+		}
+		return a.entry.Name < b.entry.Name
 	})
 	total = len(candidates)
 	if len(candidates) > limit {
