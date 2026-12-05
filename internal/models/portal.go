@@ -178,7 +178,6 @@ type ChannelConfig struct {
 	PortalTitle         string   `json:"portal_title,omitempty"`       // Display title for portal
 	PortalDescription   string   `json:"portal_description,omitempty"` // Description shown on portal page
 	PortalPresentation  string   `json:"portal_presentation,omitempty"`
-	PortalModules       []string `json:"portal_modules"`
 	PortalNavigation    []string `json:"portal_navigation,omitempty"`
 	PortalDefaultModule string   `json:"portal_default_module,omitempty"`
 

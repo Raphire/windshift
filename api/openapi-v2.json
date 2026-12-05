@@ -7355,13 +7355,6 @@
                 "description": "The default module value.",
                 "type": "string"
               },
-              "modules": {
-                "description": "The modules value.",
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
               "navigation": {
                 "description": "The navigation value.",
                 "items": {
@@ -7380,7 +7373,6 @@
             },
             "required": [
               "default_module",
-              "modules",
               "navigation",
               "presentation",
               "revision"
@@ -103327,13 +103319,6 @@
             "description": "The default module value.",
             "type": "string"
           },
-          "modules": {
-            "description": "The modules value.",
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
           "navigation": {
             "description": "The navigation value.",
             "items": {
@@ -103352,7 +103337,6 @@
         },
         "required": [
           "default_module",
-          "modules",
           "navigation",
           "presentation",
           "revision"
@@ -103369,13 +103353,6 @@
               "default_module": {
                 "description": "The default module value.",
                 "type": "string"
-              },
-              "modules": {
-                "description": "The modules value.",
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
               },
               "navigation": {
                 "description": "The navigation value.",
@@ -103395,7 +103372,6 @@
             },
             "required": [
               "default_module",
-              "modules",
               "navigation",
               "presentation",
               "revision"
@@ -112345,7 +112321,7 @@
     },
     "/channels/{channel_id}/experience": {
       "get": {
-        "description": "Read portal presentation and capability settings. Management is scoped to the collection owner or portal manager; system administrators retain cross-owner sharing governance. Sharing does not grant source editing or requester privileges. Revision conflicts return 409 without changing stored state.",
+        "description": "Read portal presentation and navigation settings. Management is scoped to the collection owner or portal manager; system administrators retain cross-owner sharing governance. Sharing does not grant source editing or requester privileges. Revision conflicts return 409 without changing stored state.",
         "operationId": "getChannelsChannelIdExperience",
         "parameters": [
           {
@@ -112368,7 +112344,7 @@
                 }
               }
             },
-            "description": "Read portal presentation and capability settings response."
+            "description": "Read portal presentation and navigation settings response."
           },
           "400": {
             "$ref": "#/components/responses/InvalidRequestError"
@@ -112394,7 +112370,7 @@
             "BearerAuth": []
           }
         ],
-        "summary": "Read portal presentation and capability settings",
+        "summary": "Read portal presentation and navigation settings",
         "tags": [
           "Administration"
         ],

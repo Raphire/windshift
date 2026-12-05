@@ -35,10 +35,6 @@ func (h *CustomerAccessHandler) portalBoard(w http.ResponseWriter, r *http.Reque
 		respondInternalError(w, r, err)
 		return nil, false
 	}
-	if !config.PortalModuleEnabled("boards") {
-		respondNotFound(w, r, "board")
-		return nil, false
-	}
 	placement, err := repository.NewBoardPlacementRepository(h.boardViewer.db).Get(r.Context(), portal.ID, r.PathValue("placement_id"))
 	if err != nil || !placement.Enabled {
 		respondNotFound(w, r, "board")
@@ -177,16 +173,13 @@ func (h *CustomerAccessHandler) GetPortalExperience(w http.ResponseWriter, r *ht
 		return
 	}
 	result := models.CustomerExperience{Presentation: config.PortalPresentation, Title: config.PortalTitle, LogoURL: config.PortalLogoURL,
-		Slug: surface.Slug, Modules: config.PortalModules, Navigation: config.PortalNavigation, DefaultModule: config.PortalDefaultModule,
+		Slug: surface.Slug, Modules: slices.Clone(models.PortalModuleKinds), Navigation: config.PortalNavigation, DefaultModule: config.PortalDefaultModule,
 		Boards: []models.CustomerExperienceBoard{}, Authenticated: access.CustomerID > 0 || access.InternalID > 0, IdentityKey: access.CustomerID}
 	if access.InternalID > 0 {
 		result.IsInternal, result.IdentityKey = true, -access.InternalID
 	}
 	if result.Presentation == "" {
 		result.Presentation = "classic"
-	}
-	if result.Modules == nil {
-		result.Modules = slices.Clone(models.PortalModuleKinds)
 	}
 	if result.Presentation == "compact" {
 		result.Modules = slices.DeleteFunc(slices.Clone(result.Modules), func(module string) bool {
@@ -202,7 +195,7 @@ func (h *CustomerAccessHandler) GetPortalExperience(w http.ResponseWriter, r *ht
 			return false
 		})
 	}
-	if h.boardViewer != nil && config.PortalModuleEnabled("boards") && (h.publicBoards == nil || h.publicBoards.PublicBoardsEnabled()) {
+	if h.boardViewer != nil && (h.publicBoards == nil || h.publicBoards.PublicBoardsEnabled()) {
 		placements, err := repository.NewBoardPlacementRepository(h.boardViewer.db).List(r.Context(), surface.ID)
 		if err != nil {
 			respondInternalError(w, r, err)

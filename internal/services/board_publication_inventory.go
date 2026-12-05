@@ -123,7 +123,7 @@ func (s *CollectionApplicationService) boardSharingRows(ids []int, admin, instan
 		item := &items[index]
 		item.Locations = append(item.Locations, BoardPublicationLocation{Kind: "portal", Label: name + " / " + label, ChannelID: &channelID,
 			URL:             "/portal/" + url.PathEscape(config.PortalSlug) + "/boards/" + url.PathEscape(id),
-			Enabled:         instanceEnabled && item.Enabled && item.RevokedAt == nil && enabled && status == "enabled" && config.PortalModuleEnabled("boards"),
+			Enabled:         instanceEnabled && item.Enabled && item.RevokedAt == nil && enabled && status == "enabled",
 			EffectivePolicy: intersectBoardPolicies(item.Policy, portalPolicy, placementPolicy)})
 	}
 	err = placements.Err()

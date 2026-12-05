@@ -19,7 +19,7 @@ func applyBoardContractMetadata(route *Route) {
 		"POST /channels/{channel_id}/board-placements":                       "Link a board publication to a portal",
 		"PUT /channels/{channel_id}/board-placements/{placement_id}":         "Update a portal board placement",
 		"DELETE /channels/{channel_id}/board-placements/{placement_id}":      "Unlink a portal board without deleting its source",
-		"GET /channels/{channel_id}/experience":                              "Read portal presentation and capability settings",
+		"GET /channels/{channel_id}/experience":                              "Read portal presentation and navigation settings",
 		"PUT /channels/{channel_id}/experience":                              "Save revisioned portal experience settings",
 		"GET /portal/{slug}/experience":                                      "Read the policy-filtered customer experience",
 		"GET /portal/{slug}/boards/{placement_id}":                           "Read a board in its linked portal context",

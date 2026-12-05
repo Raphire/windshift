@@ -107,9 +107,6 @@ func (h *PortalHandler) GetBootstrap(w http.ResponseWriter, r *http.Request) {
 	wait.Add(2)
 	go func() {
 		defer wait.Done()
-		if !config.PortalModuleEnabled("forms") {
-			return
-		}
 		requestTypes, err := h.loadPortalRequestTypes(ctx, channel.ID, vc)
 		if err != nil {
 			slog.Warn("portal bootstrap: request types unavailable", "channel_id", channel.ID, "error", err)
@@ -119,9 +116,6 @@ func (h *PortalHandler) GetBootstrap(w http.ResponseWriter, r *http.Request) {
 	}()
 	go func() {
 		defer wait.Done()
-		if !config.PortalModuleEnabled("asset-reports") {
-			return
-		}
 		assetReports, err := h.loadPortalAssetReports(ctx, channel, config, vc)
 		if err != nil {
 			slog.Warn("portal bootstrap: asset reports unavailable", "channel_id", channel.ID, "error", err)
@@ -172,9 +166,6 @@ func (h *PortalHandler) GetUserBootstrap(w http.ResponseWriter, r *http.Request)
 	wait.Add(2)
 	go func() {
 		defer wait.Done()
-		if !config.PortalModuleEnabled("requests") {
-			return
-		}
 		requests, err := h.loadMyPortalRequests(ctx, r, channel.ID, config)
 		if err != nil {
 			slog.Warn("portal user bootstrap: requests unavailable", "channel_id", channel.ID, "error", err)
@@ -184,7 +175,7 @@ func (h *PortalHandler) GetUserBootstrap(w http.ResponseWriter, r *http.Request)
 	}()
 	go func() {
 		defer wait.Done()
-		if h.approvalService == nil || !config.PortalModuleEnabled("approvals") {
+		if h.approvalService == nil {
 			return
 		}
 		actor, err := h.portalApprovalActorFromRequest(r)

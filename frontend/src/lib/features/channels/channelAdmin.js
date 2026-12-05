@@ -32,10 +32,6 @@ export function tryParseChannelConfig(config) {
   }
 }
 
-// portalChannelFormData maps a stored portal channel config to the editable
-// portal fields. Shared by the channel modal and the portal settings page so
-// both editors read the same stored shape (including null modules and joined
-// domain strings).
 export function portalChannelFormData(config, channel) {
   return {
     slug: config.portal_slug || '',
@@ -45,7 +41,6 @@ export function portalChannelFormData(config, channel) {
     description: config.portal_description || '',
     registration_mode: config.portal_registration_mode === 'manual' ? 'manual' : 'open',
     presentation: config.portal_presentation || 'classic',
-    modules: config.portal_modules ?? null,
     navigation: config.portal_navigation || [],
     default_module: config.portal_default_module || '',
     allowed_domains: Array.isArray(config.portal_allowed_domains)
