@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
+	"golang.org/x/text/cases"
 
 	"windshift/internal/database"
 	"windshift/internal/logger"
@@ -144,10 +145,12 @@ type BoardPlacementCandidatePage struct {
 	InstanceEnabled bool
 }
 
+var boardSearchFold = cases.Fold()
+
 // ListBoardPlacementCandidates returns boards the actor may add to this portal.
 // It shares the save-time eligibility predicate, so the picker cannot offer a
-// board that would be rejected on save. Name search folds in Go because SQL
-// lower/LIKE only covers ASCII on SQLite.
+// board that would be rejected on save. Name and slug search fold in Go so the
+// documented case-insensitive match is not limited to ASCII on SQLite.
 func (s *CollectionApplicationService) ListBoardPlacementCandidates(ctx context.Context, userID, channelID int, query string, limit, offset int) (BoardPlacementCandidatePage, error) {
 	page := BoardPlacementCandidatePage{Items: []BoardPlacementCandidate{}}
 	if err := s.requirePortalManager(ctx, userID, channelID); err != nil {
@@ -178,8 +181,8 @@ func (s *CollectionApplicationService) ListBoardPlacementCandidates(ctx context.
 	if !admin {
 		args = append(args, userID)
 	}
-	selectCandidates := `SELECT c.id, c.name, COALESCE(w.name, ''), COALESCE(NULLIF(TRIM(u.first_name || ' ' || u.last_name), ''), u.username, '')` + from
-	if q := strings.ToLower(strings.TrimSpace(query)); q != "" {
+	selectCandidates := `SELECT c.id, c.name, COALESCE(w.name, ''), COALESCE(NULLIF(TRIM(u.first_name || ' ' || u.last_name), ''), u.username, ''), COALESCE(c.public_slug, '')` + from
+	if q := boardSearchFold.String(strings.TrimSpace(query)); q != "" {
 		rows, err := s.db.QueryContext(ctx, selectCandidates+` ORDER BY LOWER(c.name), c.id`, args...)
 		if err != nil {
 			return page, err
@@ -188,10 +191,11 @@ func (s *CollectionApplicationService) ListBoardPlacementCandidates(ctx context.
 		matched := []BoardPlacementCandidate{}
 		for rows.Next() {
 			var item BoardPlacementCandidate
-			if err := rows.Scan(&item.CollectionID, &item.Name, &item.WorkspaceName, &item.OwnerName); err != nil {
+			var slug string
+			if err := rows.Scan(&item.CollectionID, &item.Name, &item.WorkspaceName, &item.OwnerName, &slug); err != nil {
 				return page, err
 			}
-			if strings.Contains(strings.ToLower(item.Name), q) {
+			if strings.Contains(boardSearchFold.String(item.Name), q) || strings.Contains(boardSearchFold.String(slug), q) {
 				matched = append(matched, item)
 			}
 		}
@@ -215,7 +219,8 @@ func (s *CollectionApplicationService) ListBoardPlacementCandidates(ctx context.
 	defer func() { _ = rows.Close() }()
 	for rows.Next() {
 		var item BoardPlacementCandidate
-		if err := rows.Scan(&item.CollectionID, &item.Name, &item.WorkspaceName, &item.OwnerName); err != nil {
+		var slug string
+		if err := rows.Scan(&item.CollectionID, &item.Name, &item.WorkspaceName, &item.OwnerName, &slug); err != nil {
 			return page, err
 		}
 		page.Items = append(page.Items, item)

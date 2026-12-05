@@ -41,13 +41,14 @@
   }
 
   function choose(candidate) {
+    const autoLabel = !draft || !draft.label?.trim() || draft.label === selected?.name;
     selected = candidate;
     pickerOpen = false;
     if (draft) {
       draft = {
         ...draft,
         collection_id: candidate.collection_id,
-        label: draft.label?.trim() ? draft.label : candidate.name,
+        label: autoLabel ? candidate.name : draft.label,
       };
       return;
     }
