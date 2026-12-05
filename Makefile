@@ -191,7 +191,11 @@ openapi-v2-client-smoke:
 		go test ./...
 
 # Run static analysis
-lint:
+.PHONY: lint-comments
+lint-comments:
+	@node scripts/check-source-policy.mjs $(if $(BASE),--base "$(BASE)")
+
+lint: lint-comments
 	@echo "Running static analysis..."
 	@command -v golangci-lint >/dev/null 2>&1 || { echo "golangci-lint not installed; run 'make dev-tools' first"; exit 1; }
 	@scripts/run-golangci-lint.sh run --timeout=5m

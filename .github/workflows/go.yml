@@ -60,7 +60,11 @@ jobs:
         run: make install-golangci-lint
 
       - name: Run Go lint and architecture guards
-        run: make lint
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]]; then BASE=HEAD^; fi
+          make lint
 
       # Unit tests live in the private core-tests repository and run there
       # against this checkout; this repository ships no test sources.

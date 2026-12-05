@@ -93,6 +93,19 @@ make dev-build
 
 ## Code Style
 
+### Implementation comments
+
+If a comment explains why a workaround is necessary, fix the dependency or
+capture the constraint in a test. `make lint-comments` reports new prose in
+Go function bodies (`main.go`, `cmd`, `internal`, and `windshift-runner`) and
+JS, TS, and Svelte scripts/markup under `frontend/src`. Go declaration docs,
+typed JSDoc, and compiler/linter directives are allowed.
+
+Run `make lint-comments` for local edits. To check a branch, run
+`make lint-comments BASE="$(git merge-base origin/main HEAD)"`. The pre-commit
+hook checks the staged snapshot, and CI checks added lines against the PR or
+push base.
+
 ### Go
 
 The project uses `gofmt`, `goimports`, and `staticcheck`. Lint configuration lives in `.golangci.yml`.

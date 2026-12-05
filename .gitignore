@@ -164,6 +164,8 @@ RELEASE_NOTES.md
 scripts/*
 !scripts/pre-commit
 !scripts/check-browser-smoke.sh
+!scripts/check-source-policy.mjs
+!scripts/go-comment-policy/
 !scripts/run-golangci-lint.sh
 !scripts/check-layering.sh
 !scripts/check-handler-db-access.sh
