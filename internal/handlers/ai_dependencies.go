@@ -597,6 +597,27 @@ func (set chatToolSet) has(names ...string) bool {
 	return true
 }
 
+// timeEntriesHint suggests the narrowest reader for the bookings behind a time
+// report: the caller's own entries on a personal report, otherwise project
+// worklogs through discovery. list_worklogs cannot honor a customer filter, so
+// it is never suggested for a customer-scoped report.
+func timeEntriesHint(ctx *ChatContext, tools chatToolSet, fromDate, toDate string) string {
+	if ctx.TimeMineOnly {
+		if !tools.has("list_worklogs") || ctx.TimeCustomerID > 0 {
+			return ""
+		}
+		entries := fmt.Sprintf(" For the entries behind them, use list_worklogs with date_from=%q and date_to=%q", fromDate, toDate)
+		if ctx.TimeProjectID > 0 {
+			entries += fmt.Sprintf(" and project_id=%d", ctx.TimeProjectID)
+		}
+		return entries + "; it returns only their own bookings."
+	}
+	if ctx.TimeProjectID > 0 && tools.has(aitooladapter.DiscoverToolName) {
+		return fmt.Sprintf(" For the entries behind them, call search_tools with query %q to load list_project_worklogs, then use project_id=%d with the same dates.", "project worklogs", ctx.TimeProjectID)
+	}
+	return ""
+}
+
 // buildChatContextHint returns the extra system-prompt text for the caller's
 // current location, or "" when no surface-specific nudge applies. Hints keep
 // describing the page even when the tool that would answer it is not loaded;
@@ -728,14 +749,17 @@ func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 		from, fromErr := time.Parse(time.DateOnly, ctx.DateFrom)
 		to, toErr := time.Parse(time.DateOnly, ctx.DateTo)
 		if fromErr != nil || toErr != nil || from.After(to) {
-			if tools.has("get_active_timer") {
-				hint := "\n\nThe user is in time tracking. Use get_active_timer for the current timer."
-				if tools.has("get_worklog_totals") {
-					hint += " Resolve the date range before running get_worklog_totals."
-				}
-				return hint
+			hint := "\n\nThe user is in time tracking."
+			switch {
+			case tools.has("get_active_timer"):
+				hint += " Use get_active_timer for the current timer."
+			case tools.has(aitooladapter.DiscoverToolName):
+				hint += ` Use search_tools with query "active timer" to load get_active_timer for the current timer.`
 			}
-			return ""
+			if tools.has("get_worklog_totals") {
+				hint += " Resolve the date range before running get_worklog_totals."
+			}
+			return hint
 		}
 		fromDate, toDate := from.Format(time.DateOnly), to.Format(time.DateOnly)
 		report := fmt.Sprintf("The user is in time tracking with from=%q and to=%q", fromDate, toDate)
@@ -762,26 +786,15 @@ func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 		filters = append(filters, fmt.Sprintf("from=%q", fromDate), fmt.Sprintf("to=%q", toDate))
 		filterList := strings.Join(filters, ", ")
 		if tools.has("get_worklog_totals") {
-			return fmt.Sprintf("\n\n%s For totals matching this report, use get_worklog_totals with %s, and pass only the filters shown. A zero project or customer ID matches no bookings.", report, filterList)
+			return fmt.Sprintf("\n\n%s For totals matching this report, use get_worklog_totals with %s, and pass only the filters shown.", report, filterList)
 		}
 		if tools.has(aitooladapter.DiscoverToolName) {
-			hint := fmt.Sprintf("\n\n%s For totals matching this report, call search_tools with query %q to load get_worklog_totals, then call get_worklog_totals with %s and pass only the filters shown. A zero project or customer ID matches no bookings.",
+			hint := fmt.Sprintf("\n\n%s For totals matching this report, call search_tools with query %q to load get_worklog_totals, then call get_worklog_totals with %s and pass only the filters shown.",
 				report, "worklog totals", filterList)
-			if tools.has("list_worklogs") && ctx.TimeCustomerID == 0 {
-				entries := fmt.Sprintf(" For the entries behind them, use list_worklogs with date_from=%q and date_to=%q", fromDate, toDate)
-				if ctx.TimeProjectID > 0 {
-					entries += fmt.Sprintf(" and project_id=%d", ctx.TimeProjectID)
-				}
-				hint += entries + "; it returns only their own bookings."
-			}
-			return hint
+			return hint + timeEntriesHint(ctx, tools, fromDate, toDate)
 		}
-		if tools.has("list_worklogs") && ctx.TimeCustomerID == 0 {
-			entries := fmt.Sprintf("For the current user's entries in this range, use list_worklogs with date_from=%q and date_to=%q", fromDate, toDate)
-			if ctx.TimeProjectID > 0 {
-				entries += fmt.Sprintf(" and project_id=%d", ctx.TimeProjectID)
-			}
-			return "\n\n" + report + " " + entries + "; it returns only their own bookings."
+		if ctx.TimeMineOnly && tools.has("list_worklogs") {
+			return "\n\n" + report + timeEntriesHint(ctx, tools, fromDate, toDate)
 		}
 		return "\n\n" + report
 	}
