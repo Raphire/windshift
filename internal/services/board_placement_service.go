@@ -116,11 +116,6 @@ func boardPlacementEligibilityFrom(admin bool) string {
 	return query
 }
 
-// escapeBoardSearch keeps literal wildcard characters out of a LIKE pattern.
-func escapeBoardSearch(value string) string {
-	return strings.NewReplacer("!", "!!", "%", "!%", "_", "!_").Replace(value)
-}
-
 func boardPlacementUnavailableReason(board BoardSharing, instanceEnabled bool) string {
 	switch {
 	case !instanceEnabled:
@@ -151,7 +146,8 @@ type BoardPlacementCandidatePage struct {
 
 // ListBoardPlacementCandidates returns boards the actor may add to this portal.
 // It shares the save-time eligibility predicate, so the picker cannot offer a
-// board that would be rejected on save.
+// board that would be rejected on save. Name search folds in Go because SQL
+// lower/LIKE only covers ASCII on SQLite.
 func (s *CollectionApplicationService) ListBoardPlacementCandidates(ctx context.Context, userID, channelID int, query string, limit, offset int) (BoardPlacementCandidatePage, error) {
 	page := BoardPlacementCandidatePage{Items: []BoardPlacementCandidate{}}
 	if err := s.requirePortalManager(ctx, userID, channelID); err != nil {
@@ -182,16 +178,37 @@ func (s *CollectionApplicationService) ListBoardPlacementCandidates(ctx context.
 	if !admin {
 		args = append(args, userID)
 	}
-	search := ""
+	selectCandidates := `SELECT c.id, c.name, COALESCE(w.name, ''), COALESCE(NULLIF(TRIM(u.first_name || ' ' || u.last_name), ''), u.username, '')` + from
 	if q := strings.ToLower(strings.TrimSpace(query)); q != "" {
-		search = ` AND LOWER(c.name) LIKE ? ESCAPE '!'`
-		args = append(args, "%"+escapeBoardSearch(q)+"%")
+		rows, err := s.db.QueryContext(ctx, selectCandidates+` ORDER BY LOWER(c.name), c.id`, args...)
+		if err != nil {
+			return page, err
+		}
+		defer func() { _ = rows.Close() }()
+		matched := []BoardPlacementCandidate{}
+		for rows.Next() {
+			var item BoardPlacementCandidate
+			if err := rows.Scan(&item.CollectionID, &item.Name, &item.WorkspaceName, &item.OwnerName); err != nil {
+				return page, err
+			}
+			if strings.Contains(strings.ToLower(item.Name), q) {
+				matched = append(matched, item)
+			}
+		}
+		if err := rows.Err(); err != nil {
+			return page, err
+		}
+		page.Total = len(matched)
+		start := min(max(0, offset), page.Total)
+		end := min(start+max(1, limit), page.Total)
+		page.Items = matched[start:end]
+		return page, nil
 	}
-	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*)`+from+search, args...).Scan(&page.Total); err != nil {
+	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*)`+from, args...).Scan(&page.Total); err != nil {
 		return page, err
 	}
 	args = append(args, max(1, limit), max(0, offset))
-	rows, err := s.db.QueryContext(ctx, `SELECT c.id, c.name, COALESCE(w.name, ''), COALESCE(NULLIF(TRIM(u.first_name || ' ' || u.last_name), ''), u.username, '')`+from+search+` ORDER BY LOWER(c.name), c.id LIMIT ? OFFSET ?`, args...)
+	rows, err := s.db.QueryContext(ctx, selectCandidates+` ORDER BY LOWER(c.name), c.id LIMIT ? OFFSET ?`, args...)
 	if err != nil {
 		return page, err
 	}

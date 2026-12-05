@@ -37,14 +37,20 @@
   });
 
   function openPicker() {
-    draft = null;
-    selected = null;
     pickerOpen = true;
   }
 
   function choose(candidate) {
     selected = candidate;
     pickerOpen = false;
+    if (draft) {
+      draft = {
+        ...draft,
+        collection_id: candidate.collection_id,
+        label: draft.label?.trim() ? draft.label : candidate.name,
+      };
+      return;
+    }
     draft = {
       collection_id: candidate.collection_id,
       label: candidate.name,
@@ -65,7 +71,11 @@
     draft = structuredClone($state.snapshot(placement));
   }
 
-  function cancel() {
+  function closePicker() {
+    pickerOpen = false;
+  }
+
+  function cancelDraft() {
     draft = null;
     selected = null;
     pickerOpen = false;
@@ -177,7 +187,7 @@
     </div>
   {/each}
   {#if pickerOpen}
-    <PortalBoardPicker {channelId} onselect={choose} oncancel={cancel} />
+    <PortalBoardPicker {channelId} onselect={choose} oncancel={closePicker} />
   {:else if !draft}
     <!-- shortcut-guard-exempt: Opens a local unsaved placement draft within channel configuration, not a global create flow; accessible with normal button keyboard activation. -->
     <Button dataTestid="portal-board-add" onclick={openPicker}>Add board</Button>
@@ -216,7 +226,7 @@
       />
       <CustomerPolicyFields bind:policy={draft.policy} disabled={busy} />
       <div class="flex justify-end gap-2">
-        <Button disabled={busy} dataTestid="portal-board-cancel" onclick={cancel}>Cancel</Button>
+        <Button disabled={busy} dataTestid="portal-board-cancel" onclick={cancelDraft}>Cancel</Button>
         <Button
           variant="primary"
           loading={busy}
