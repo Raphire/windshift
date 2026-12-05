@@ -76,6 +76,7 @@
     error = '';
     try {
       await portalBoards.save(channelId, {
+        id: draft.id,
         collection_id: Number(draft.collection_id),
         label: draft.label,
         display_order: Number(draft.display_order),

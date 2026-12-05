@@ -116,6 +116,11 @@ func boardPlacementEligibilityFrom(admin bool) string {
 	return query
 }
 
+// escapeBoardSearch keeps literal wildcard characters out of a LIKE pattern.
+func escapeBoardSearch(value string) string {
+	return strings.NewReplacer("!", "!!", "%", "!%", "_", "!_").Replace(value)
+}
+
 func boardPlacementUnavailableReason(board BoardSharing, instanceEnabled bool) string {
 	switch {
 	case !instanceEnabled:
@@ -179,8 +184,8 @@ func (s *CollectionApplicationService) ListBoardPlacementCandidates(ctx context.
 	}
 	search := ""
 	if q := strings.ToLower(strings.TrimSpace(query)); q != "" {
-		search = ` AND LOWER(c.name) LIKE ?`
-		args = append(args, "%"+q+"%")
+		search = ` AND LOWER(c.name) LIKE ? ESCAPE '!'`
+		args = append(args, "%"+escapeBoardSearch(q)+"%")
 	}
 	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*)`+from+search, args...).Scan(&page.Total); err != nil {
 		return page, err
