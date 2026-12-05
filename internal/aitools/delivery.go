@@ -15,7 +15,7 @@ import (
 )
 
 func registerRead[A any](name, description string, group CapabilityGroup, scopes []string, run func(context.Context, *Env, A) (any, error)) {
-	Register(Default, Tool[A]{Name: name, Description: description, Group: group, Scopes: scopes,
+	Register(Default, Tool[A]{Name: name, Description: description, Group: group, Scopes: scopes, OptIn: true,
 		Access: AccessRead, Risk: RiskLow, Run: run, Sources: []string{SourceAIChat, SourceMCP}})
 }
 
@@ -138,6 +138,10 @@ type deliveryReportArgs struct {
 	CollectionID int    `json:"collection_id,omitempty"`
 	IterationID  int    `json:"iteration_id,omitempty"`
 	View         string `json:"view,omitempty" jsonschema:"Use effort (default), variance (estimated tasks), or coverage (completed tasks with no visible bookings)"`
+	// IncludeEvidence adds per-task comments, SCM links, and QA results. Off by
+	// default because three comment excerpts per task can dwarf the totals the
+	// caller asked for.
+	IncludeEvidence bool `json:"include_evidence,omitempty" jsonschema:"Include per-task comments, SCM links, and QA results. Defaults to false; set true only when the user asks for the evidence behind a task."`
 	reportDates
 	toolPage
 }
@@ -225,11 +229,7 @@ func linkedTestEvidence(ctx context.Context, env *Env, item *models.Item) (map[s
 	return map[string]any{"results": out, "has_more": len(records) > 5}, nil
 }
 
-func taskDelivery(ctx context.Context, env *Env, item *models.Item, effort *itemEffort, completion repository.ItemCompletionFact) (map[string]any, error) {
-	links, err := repository.NewItemRepository(env.DB).ListSCMLinkSummaries(ctx, item.ID, 7, 0)
-	if err != nil {
-		return nil, err
-	}
+func taskDelivery(ctx context.Context, env *Env, item *models.Item, effort *itemEffort, completion repository.ItemCompletionFact, includeEvidence bool) (map[string]any, error) {
 	elapsed, err := env.itemApplication().StatusDurations(ctx, env.UserID, item.ID)
 	if err != nil {
 		return nil, err
@@ -239,11 +239,22 @@ func taskDelivery(ctx context.Context, env *Env, item *models.Item, effort *item
 		"item": itemToSummary(item), "url": itemURL(item), "created_at": item.CreatedAt, "completion": completion,
 		"estimate_minutes": item.EstimateMinutes, "visible_booked_minutes": effort.Minutes,
 		"contributor_count": len(contributors), "contributors": contributors[:min(len(contributors), 20)],
-		"recorded_scm_links": links[:min(len(links), 6)], "more_scm_links": len(links) > 6, "status_durations": elapsed,
+		"status_durations": elapsed,
 	}
 	if len(contributors) == 0 {
 		result["worklog_evidence"] = "no visible worklogs"
 	}
+	// Evidence is the expensive half of a task row: three comment excerpts per
+	// task can add tens of thousands of characters. Totals and contributor
+	// attribution answer most effort questions, so callers opt in to evidence.
+	if !includeEvidence {
+		return result, nil
+	}
+	links, err := repository.NewItemRepository(env.DB).ListSCMLinkSummaries(ctx, item.ID, 7, 0)
+	if err != nil {
+		return nil, err
+	}
+	result["recorded_scm_links"], result["more_scm_links"] = links[:min(len(links), 6)], len(links) > 6
 	tests, err := linkedTestEvidence(ctx, env, item)
 	if err != nil {
 		return nil, err
@@ -309,7 +320,7 @@ func deliverySummary(ctx context.Context, env *Env, args deliverySummaryArgs) (a
 	}
 	result := make([]map[string]any, 0, len(items))
 	for _, item := range items {
-		row, err := taskDelivery(ctx, env, &item, totals[item.ID], completed[item.ID])
+		row, err := taskDelivery(ctx, env, &item, totals[item.ID], completed[item.ID], true)
 		if err != nil {
 			return nil, err
 		}
@@ -468,7 +479,7 @@ func deliveryReport(ctx context.Context, env *Env, args deliveryReportArgs) (any
 	}
 	rows := make([]map[string]any, 0, len(selected))
 	for _, item := range selected {
-		row, err := taskDelivery(ctx, env, &item, totals[item.ID], completion[item.ID])
+		row, err := taskDelivery(ctx, env, &item, totals[item.ID], completion[item.ID], args.IncludeEvidence)
 		if err != nil {
 			return nil, err
 		}
@@ -483,6 +494,10 @@ func deliveryReport(ctx context.Context, env *Env, args deliveryReportArgs) (any
 	result["contributors"], result["contributor_count"] = contributors[:min(len(contributors), 50)], len(contributors)
 	result["visible_booked_minutes"], result["without_estimate"] = booked, unestimated
 	result["completed_in_period"], result["completed_without_visible_time"] = completed, completedWithoutTime
+	result["evidence_included"] = args.IncludeEvidence
+	if !args.IncludeEvidence {
+		result["evidence_hint"] = "Task rows omit comments, SCM links, and QA results. Set include_evidence=true, or call get_task_delivery_summary for one task's evidence."
+	}
 	result["from"], result["to"], result["timezone"] = args.From, args.To, zone
 	return result, nil
 }
@@ -610,7 +625,7 @@ func init() {
 	registerRead("get_task_delivery_summary", "Start here for what happened on specific tickets and who logged how much time. Returns visible booked minutes, workflow durations, recorded completion, discussion and linked SCM evidence.", CapabilityPlanningActivity, effortScopes, deliverySummary)
 	registerRead("list_item_worklogs", "List visible booked entries behind a task's effort, including logger, project, dates, and notes.", CapabilityTime, effortScopes, itemWorklogs)
 	registerRead("list_project_worklogs", "Drill into individual bookings behind a time project's totals, including unlinked entries. Optionally filter by logger and local dates. Project managers can read other loggers' entries.", CapabilityTime, []string{auth.ScopeTimeRead}, projectWorklogs)
-	registerRead("get_delivery_effort_report", "Summarize booked effort and outcomes for one workspace, collection, or iteration over a local date range. Includes task and contributor totals and estimate and coverage signals.", CapabilityPlanningActivity, effortScopes, deliveryReport)
+	registerRead("get_delivery_effort_report", "Summarize booked effort and outcomes for one workspace, collection, or iteration over a local date range. Returns task and contributor totals plus estimate and coverage signals. Per-task evidence is omitted unless include_evidence=true.", CapabilityPlanningActivity, effortScopes, deliveryReport)
 	registerRead("get_item_time_rollup", "Compare direct estimate and visible booked minutes with totals on visible descendants.", CapabilityTime, effortScopes, itemTimeRollup)
 	registerRead("list_item_history", "See changes to an item, including actor, timestamp and old and new field values.", CapabilityPlanningActivity, itemScope, func(ctx context.Context, env *Env, args itemPageArgs) (any, error) {
 		item, err := args.read(ctx, env)

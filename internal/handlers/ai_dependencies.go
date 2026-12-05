@@ -573,22 +573,52 @@ type ChatRequest struct {
 var chatItemKeyPattern = regexp.MustCompile(`^[A-Za-z0-9]{2,10}-\d{1,19}$`)
 var chatQueueKeyPattern = regexp.MustCompile(`^[a-z][a-z0-9_-]{0,49}$`)
 
+// chatToolSet is the catalog a session offers, keyed by tool name. Page hints
+// name only tools the model can actually call, so disabling the opt-in bundle
+// also removes the guidance that points at it.
+type chatToolSet map[string]bool
+
+// chatToolSetFor indexes the catalog the executor will admit for this session.
+func chatToolSetFor(entries []aitools.Entry) chatToolSet {
+	set := make(chatToolSet, len(entries))
+	for _, entry := range entries {
+		set[entry.Name] = true
+	}
+	return set
+}
+
+// has reports whether every named tool is in the catalog.
+func (set chatToolSet) has(names ...string) bool {
+	for _, name := range names {
+		if !set[name] {
+			return false
+		}
+	}
+	return true
+}
+
 // buildChatContextHint returns the extra system-prompt text for the caller's
 // current location, or "" when no surface-specific nudge applies. Kept as a
 // pure function so it is trivial to unit-test.
-func buildChatContextHint(ctx *ChatContext) string {
+func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 	if ctx == nil {
 		return ""
 	}
 	switch ctx.View {
 	case "workspace-actions":
 		if ctx.ActionID > 0 {
+			if !tools.has("get_action", "update_action") {
+				return ""
+			}
 			return fmt.Sprintf(
 				"\n\nThe user is currently editing action %d in workspace %d. Workflow: (1) call get_action with workspace_id=%d, action_id=%d to read the current graph; (2) call describe_action_catalog with workspace_id=%d if you need to recall node configs; (3) compose the full replacement graph and call update_action — the editor live-reloads on success. Optionally validate non-trivial changes with validate_action before the write. update_action is a full replace (not a patch), so you must include every node and edge you want to keep. After update_action succeeds, do not call it again; summarize the completed change to the user.",
 				ctx.ActionID, ctx.WorkspaceID, ctx.WorkspaceID, ctx.ActionID, ctx.WorkspaceID,
 			)
 		}
 		if ctx.WorkspaceID > 0 {
+			if !tools.has("describe_action_catalog", "create_action") {
+				return ""
+			}
 			return fmt.Sprintf(
 				"\n\nThe user is on the action settings page for workspace %d. If they ask you to build an automation, use describe_action_catalog to discover available triggers and nodes, list_action_templates for shipped blueprints, then create_action to persist a new automation in this workspace. After create_action succeeds, do not call it again; summarize the created automation to the user.",
 				ctx.WorkspaceID,
@@ -609,24 +639,43 @@ func buildChatContextHint(ctx *ChatContext) string {
 		}
 	case "item-detail":
 		if chatItemKeyPattern.MatchString(ctx.ItemKey) {
-			return fmt.Sprintf(
-				"\n\nThe user is currently viewing work item %s. For effort or outcome questions call get_task_delivery_summary with item_keys=[%q]. For other item details or before an edit, call get_item with item_key=%q. Use update_item with item_key=%q for field changes, transition_item with item_key=%q for status changes, add_comment with item_key=%q for comments, and get_item_hierarchy for subtasks.",
-				ctx.ItemKey, ctx.ItemKey, ctx.ItemKey, ctx.ItemKey, ctx.ItemKey, ctx.ItemKey,
-			)
+			parts := []string{fmt.Sprintf("The user is currently viewing work item %s.", ctx.ItemKey)}
+			if tools.has("get_task_delivery_summary") {
+				parts = append(parts, fmt.Sprintf("For effort or outcome questions call get_task_delivery_summary with item_keys=[%q].", ctx.ItemKey))
+			}
+			parts = append(parts, fmt.Sprintf("For other item details or before an edit, call get_item with item_key=%q.", ctx.ItemKey))
+			edits := fmt.Sprintf("Use update_item with item_key=%q for field changes, transition_item with item_key=%q for status changes, and add_comment with item_key=%q for comments", ctx.ItemKey, ctx.ItemKey, ctx.ItemKey)
+			if tools.has("get_item_hierarchy") {
+				edits += ", and get_item_hierarchy for subtasks"
+			}
+			return "\n\n" + strings.Join(append(parts, edits+"."), " ")
 		}
 		if ctx.ItemID > 0 {
 			location := fmt.Sprintf("work item %d", ctx.ItemID)
 			if ctx.WorkspaceID > 0 {
 				location += fmt.Sprintf(" in workspace %d", ctx.WorkspaceID)
 			}
-			return fmt.Sprintf(
-				"\n\nThe user is currently viewing %s. For effort or outcome questions call get_task_delivery_summary with item_ids=[%d]. For other item details or before an edit, call get_item with item_id=%d. Use update_item with item_id=%d for field changes, transition_item with item_id=%d for status changes, add_comment with item_id=%d for comments, and get_item_hierarchy for subtasks.",
-				location, ctx.ItemID, ctx.ItemID, ctx.ItemID, ctx.ItemID, ctx.ItemID,
-			)
+			parts := []string{fmt.Sprintf("The user is currently viewing %s.", location)}
+			if tools.has("get_task_delivery_summary") {
+				parts = append(parts, fmt.Sprintf("For effort or outcome questions call get_task_delivery_summary with item_ids=[%d].", ctx.ItemID))
+			}
+			parts = append(parts, fmt.Sprintf("For other item details or before an edit, call get_item with item_id=%d.", ctx.ItemID))
+			edits := fmt.Sprintf("Use update_item with item_id=%d for field changes, transition_item with item_id=%d for status changes, and add_comment with item_id=%d for comments", ctx.ItemID, ctx.ItemID, ctx.ItemID)
+			if tools.has("get_item_hierarchy") {
+				edits += ", and get_item_hierarchy for subtasks"
+			}
+			return "\n\n" + strings.Join(append(parts, edits+"."), " ")
 		}
 	case "workspace-board", "collection-board", "workspace-backlog", "collection-backlog", "workspace-list", "collection-list", "workspace-roadmap", "collection-roadmap":
 		if ctx.CollectionID > 0 {
-			return fmt.Sprintf("\n\nThe current view uses collection_id=%d. Use list_collection_items for its items, and get_delivery_effort_report for booked effort on the view.", ctx.CollectionID)
+			if tools.has("list_collection_items") {
+				hint := fmt.Sprintf("\n\nThe current view uses collection_id=%d. Use list_collection_items for its items", ctx.CollectionID)
+				if tools.has("get_delivery_effort_report") {
+					return hint + ", and get_delivery_effort_report for booked effort on the view."
+				}
+				return hint + "."
+			}
+			return fmt.Sprintf("\n\nThe current view uses collection_id=%d.", ctx.CollectionID)
 		}
 		if ctx.WorkspaceID > 0 {
 			return fmt.Sprintf("\n\nThe current planning view is in workspace_id=%d. Use it for questions about this view.", ctx.WorkspaceID)
@@ -636,13 +685,26 @@ func buildChatContextHint(ctx *ChatContext) string {
 		if !chatQueueKeyPattern.MatchString(key) {
 			key = ""
 		}
-		return fmt.Sprintf("\n\nThe user is on the support queue (workspace_id=%d, collection_id=%d, queue_id=%d, queue_key=%q). Omit zero/empty identifiers. Resolve the visible queue with list_queues before using list_queue_items.", ctx.WorkspaceID, ctx.CollectionID, ctx.QueueID, key)
+		if tools.has("list_queues") {
+			return fmt.Sprintf("\n\nThe user is on the support queue (workspace_id=%d, collection_id=%d, queue_id=%d, queue_key=%q). Omit zero/empty identifiers. Resolve the visible queue with list_queues before using list_queue_items.", ctx.WorkspaceID, ctx.CollectionID, ctx.QueueID, key)
+		}
+		return fmt.Sprintf("\n\nThe user is on the support queue (workspace_id=%d, collection_id=%d, queue_id=%d, queue_key=%q). Omit zero/empty identifiers.", ctx.WorkspaceID, ctx.CollectionID, ctx.QueueID, key)
 	case "iteration-detail", "iteration-dependencies":
 		if ctx.IterationID > 0 {
-			return fmt.Sprintf("\n\nThe current sprint/iteration has iteration_id=%d. Use get_iteration_progress for progress and get_delivery_effort_report for booked effort.", ctx.IterationID)
+			if !tools.has("get_iteration_progress") {
+				return fmt.Sprintf("\n\nThe current sprint/iteration has iteration_id=%d.", ctx.IterationID)
+			}
+			hint := fmt.Sprintf("\n\nThe current sprint/iteration has iteration_id=%d. Use get_iteration_progress for progress", ctx.IterationID)
+			if tools.has("get_delivery_effort_report") {
+				return hint + ", and get_delivery_effort_report for booked effort."
+			}
+			return hint + "."
 		}
 	case "milestone-detail":
 		if ctx.MilestoneID > 0 {
+			if !tools.has("get_milestone_progress") {
+				return fmt.Sprintf("\n\nThe current milestone has milestone_id=%d.", ctx.MilestoneID)
+			}
 			return fmt.Sprintf("\n\nThe current milestone has milestone_id=%d. Use get_milestone_progress for progress.", ctx.MilestoneID)
 		}
 	case "test-run-detail", "test-run-summary-print", "test-execution":
@@ -651,16 +713,42 @@ func buildChatContextHint(ctx *ChatContext) string {
 		}
 	case "test-reports":
 		if ctx.WorkspaceID > 0 {
+			if !tools.has("get_test_reports_summary") {
+				return fmt.Sprintf("\n\nThe current QA reports are in workspace_id=%d. Use list_test_runs for recorded test runs.", ctx.WorkspaceID)
+			}
 			return fmt.Sprintf("\n\nThe current QA reports are in workspace_id=%d. Use get_test_reports_summary for recorded test results and trends.", ctx.WorkspaceID)
 		}
 	case "time", "time-report-print":
 		from, fromErr := time.Parse(time.DateOnly, ctx.DateFrom)
 		to, toErr := time.Parse(time.DateOnly, ctx.DateTo)
 		if fromErr != nil || toErr != nil || from.After(to) {
-			return "\n\nThe user is in time tracking. Use get_active_timer for the current timer. Resolve the date range before running get_worklog_totals."
+			if tools.has("get_active_timer") {
+				hint := "\n\nThe user is in time tracking. Use get_active_timer for the current timer."
+				if tools.has("get_worklog_totals") {
+					hint += " Resolve the date range before running get_worklog_totals."
+				}
+				return hint
+			}
+			return ""
 		}
-		return fmt.Sprintf("\n\nThe user is in time tracking. For totals matching this report, use get_worklog_totals with project_id=%d, customer_id=%d, mine_only=%t, from=%q, and to=%q. Omit unset IDs and resolve missing dates before running the report.",
-			ctx.TimeProjectID, ctx.TimeCustomerID, ctx.TimeMineOnly, from.Format(time.DateOnly), to.Format(time.DateOnly))
+		if !tools.has("get_worklog_totals") {
+			return ""
+		}
+		// Name only the filters the report actually has. Passing an unset ID as
+		// zero makes every aggregate query match nothing, so the model must not
+		// invent project_id=0 or customer_id=0 placeholders.
+		filters := make([]string, 0, 5)
+		if ctx.TimeProjectID > 0 {
+			filters = append(filters, fmt.Sprintf("project_id=%d", ctx.TimeProjectID))
+		}
+		if ctx.TimeCustomerID > 0 {
+			filters = append(filters, fmt.Sprintf("customer_id=%d", ctx.TimeCustomerID))
+		}
+		if ctx.TimeMineOnly {
+			filters = append(filters, "mine_only=true")
+		}
+		filters = append(filters, fmt.Sprintf("from=%q", from.Format(time.DateOnly)), fmt.Sprintf("to=%q", to.Format(time.DateOnly)))
+		return fmt.Sprintf("\n\nThe user is in time tracking. For totals matching this report, use get_worklog_totals with %s, and pass only the filters shown. A zero project or customer ID matches no bookings.", strings.Join(filters, ", "))
 	}
 	return ""
 }
@@ -846,7 +934,10 @@ func (h *AIHandler) Chat(w http.ResponseWriter, r *http.Request) {
 	if session.SessionType == models.AgentSessionGeneral {
 		systemPrompt = fmt.Sprintf(h.promptStore.Get(llm.PromptAIChat),
 			chatNow.Format("2006-01-02"), user.FullName, user.ID, user.ID,
-		) + buildChatContextHint(req.Context)
+		) + buildChatContextHint(req.Context, chatToolSetFor(mode.entries))
+		if h.chatOptInTools {
+			systemPrompt += "\n\n" + h.promptStore.Get(llm.PromptAIChatOptInTools)
+		}
 	}
 	historyAfterMessageID := 0
 	if session.SessionType == models.AgentSessionGeneral {
@@ -1131,7 +1222,7 @@ func (h *AIHandler) prepareChatMode(ctx context.Context, user *models.User, sess
 			}
 			runWorkspaceID = chatCtx.WorkspaceID
 		}
-		entries := aitooladapter.EntriesForGeneralChat(aitools.Default)
+		entries := aitooladapter.EntriesForGeneralChat(aitools.Default, h.chatOptInTools)
 		toolNames := make([]string, 0, len(entries))
 		for _, entry := range entries {
 			toolNames = append(toolNames, entry.Name)

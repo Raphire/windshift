@@ -123,8 +123,10 @@ Enable MCP with `--mcp` or `MCP_ENABLED=true`. Connect a Streamable HTTP client 
 **Review delivery and booked time**
 
 1. Call `get_task_delivery_summary` with `{"item_keys":["PROJ-42"]}` for status, assignee, estimate, visible booked time by contributor, time in each workflow state, and links to recorded outcome evidence. A call can cover up to 20 tasks.
-2. Call `get_delivery_effort_report` with `{"iteration_id":7}` to use the sprint's dates. For a workspace or saved collection, supply `workspace_id` or `collection_id` and inclusive local `from` and `to` dates. Use the `variance` or `coverage` view to find tasks over estimate or tasks completed in the period with no visible worklogs. A report can cover up to 5,000 visible tasks.
+2. Call `get_delivery_effort_report` with `{"iteration_id":7}` to use the sprint's dates. For a workspace or saved collection, supply `workspace_id` or `collection_id` and inclusive local `from` and `to` dates. Use the `variance` or `coverage` view to find tasks over estimate or tasks completed in the period with no visible worklogs. Task rows report totals and contributor attribution; add `"include_evidence":true` only when you need the comments, SCM links, and QA results behind a task. A report can cover up to 5,000 visible tasks.
 3. Follow the evidence with `list_item_worklogs`, `list_project_worklogs`, `get_comment`, or `list_item_test_results`. Project worklogs can be filtered by logger and include bookings with no linked task. Use the `result_id` from a delivery summary to retrieve one linked QA result.
+
+MCP clients always get these tools. In-product General chat keeps the smaller default catalog and offers them only when the deployment sets `AI_CHAT_OPT_IN_TOOLS=true` (or `--ai-chat-opt-in-tools`), which also adds the matching prompt instructions and page hints.
 
 Task delivery and effort reads require `items:read` and `time:read`. A sprint report also requires `iterations:read`, and a collection report also requires `collections:read`. QA evidence requires `tests:read` and permission to view the tests. Ordinary project contributors see their own worklogs, and project managers can see other contributors' bookings in projects they manage.
 

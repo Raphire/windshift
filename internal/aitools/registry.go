@@ -73,7 +73,12 @@ type Tool[Args any] struct {
 	Scopes []string
 	// Sources restricts adapters when the tool needs a runtime-specific context. Empty permits all.
 	Sources []string
-	Run     func(ctx context.Context, env *Env, args Args) (any, error)
+	// OptIn keeps the tool out of the default General chat catalog and the
+	// prompt instructions and page hints that name it. Operators admit the
+	// whole opt-in set with AI_CHAT_OPT_IN_TOOLS. Adapters that expose the full
+	// catalog — MCP and Standard-agent profiles — ignore it.
+	OptIn bool
+	Run   func(ctx context.Context, env *Env, args Args) (any, error)
 }
 
 // Entry is the type-erased view of a registered Tool, suitable for use
@@ -89,6 +94,8 @@ type Entry struct {
 	// register time. See Tool.Scopes for semantics.
 	Scopes  []string
 	Sources []string
+	// OptIn is copied from the Tool; see Tool.OptIn for its selection rules.
+	OptIn bool
 	// Schema is the JSON Schema for the tool's Args, derived from the
 	// typed Args struct via jsonschema.For. Pre-computed at register time.
 	Schema json.RawMessage
@@ -158,6 +165,7 @@ func Register[Args any](r *Registry, t Tool[Args]) {
 		Group:       t.Group,
 		Access:      t.Access,
 		Risk:        t.Risk,
+		OptIn:       t.OptIn,
 		Scopes:      t.Scopes,
 		Sources:     slices.Clone(t.Sources),
 		Schema:      schemaJSON,

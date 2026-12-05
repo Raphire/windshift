@@ -84,10 +84,23 @@ func EntriesForScopes(registry *aitools.Registry, scopes []string) []aitools.Ent
 }
 
 // EntriesForGeneralChat admits these permission-checked reads for cookie-authenticated chat.
-func EntriesForGeneralChat(registry *aitools.Registry) []aitools.Entry {
+// Opt-in tools stay out of the default catalog so an everyday question does not
+// pay for the full delivery and collaboration surface. includeOptIn admits the
+// bundle once the operator enables AI_CHAT_OPT_IN_TOOLS.
+func EntriesForGeneralChat(registry *aitools.Registry, includeOptIn bool) []aitools.Entry {
 	scopes := append(slices.Clone(auth.DefaultAgentScopes),
 		auth.ScopeCollectionsRead, auth.ScopeApprovalsRead, auth.ScopeNotificationsRead, auth.ScopeReviewsRead)
-	return EntriesForScopes(registry, scopes)
+	entries := EntriesForScopes(registry, scopes)
+	if includeOptIn {
+		return entries
+	}
+	kept := entries[:0]
+	for _, entry := range entries {
+		if !entry.OptIn {
+			kept = append(kept, entry)
+		}
+	}
+	return kept
 }
 
 func BuildTools(entries []aitools.Entry) []llm.ToolDefinition {

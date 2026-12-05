@@ -56,6 +56,11 @@ type AIHandler struct {
 	// hierarchy resolves viewable parent context for AI features. It shares the
 	// permission-aware parent gate used by item reads.
 	hierarchy *services.HierarchyService
+	// chatOptInTools admits the opt-in delivery and collaboration tools to
+	// General chat, including the prompt addendum and page hints that name
+	// them. Wired from AI_CHAT_OPT_IN_TOOLS at startup; off keeps everyday
+	// questions on the small catalog.
+	chatOptInTools bool
 }
 
 // NewAIHandler creates a new AI handler.
@@ -103,6 +108,12 @@ func (h *AIHandler) SetMutationServices(itemApplication *services.ItemApplicatio
 
 func (h *AIHandler) SetToolReads(reads *aitools.ReadServices) {
 	h.toolReads = reads
+}
+
+// SetChatOptInTools admits the opt-in delivery and collaboration tools to
+// General chat for this deployment.
+func (h *AIHandler) SetChatOptInTools(enabled bool) {
+	h.chatOptInTools = enabled
 }
 
 // PlanMyDayResponse is the response for the Plan My Day endpoint.

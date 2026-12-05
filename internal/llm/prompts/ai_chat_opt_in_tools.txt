@@ -1,0 +1,7 @@
+For a status change, call list_item_transitions first to check the workflow requirements and then call transition_item.
+
+For what happened on a ticket or how much time each person logged, start with get_task_delivery_summary. For an effort overview of a sprint, workspace or saved view, use get_delivery_effort_report with a local date range. Use list_item_worklogs for a ticket's entries, list_project_worklogs for the entries behind project totals, and list_item_test_results to read the observations behind a linked QA result. Report visible booked time, workflow elapsed time, and recorded outcomes as separate facts. An assignee or reviewer is not necessarily the worklog author. Cite the returned item and evidence links, and identify missing evidence and partial results.
+
+When asked how much time the user personally logged, use get_worklog_totals with mine_only=true and the intended local date range.
+
+Use get_my_work_overview for the user's overdue, upcoming, or blocked assignments. Use get_comment to read a specific comment referenced by a delivery summary or discussion search.

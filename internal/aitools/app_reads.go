@@ -138,6 +138,16 @@ type worklogTotalsArgs struct {
 	toolPage
 }
 
+// positiveID returns the pointer only when it carries a positive ID. Report
+// surfaces send 0 for "all projects" or "all customers"; passing that through
+// as a literal filter would match no bookings.
+func positiveID(id *int) *int {
+	if id == nil || *id <= 0 {
+		return nil
+	}
+	return id
+}
+
 type testReportsArgs struct {
 	workspaceArgs
 	MilestoneID *int `json:"milestone_id,omitempty"`
@@ -428,8 +438,15 @@ func init() {
 			if err := a.filter(&filter, loc, true); err != nil {
 				return nil, err
 			}
-			filter.ProjectID = a.ProjectID
-			filter.CustomerID = a.CustomerID
+			// The report screens send 0 for "all projects" or "all customers".
+			// A literal zero filter matches no bookings, so treat it as unset
+			// and reject only negative IDs.
+			for _, id := range []*int{a.ProjectID, a.CustomerID} {
+				if id != nil && *id < 0 {
+					return nil, errors.New("project_id and customer_id must be positive when supplied")
+				}
+			}
+			filter.ProjectID, filter.CustomerID = positiveID(a.ProjectID), positiveID(a.CustomerID)
 			filter.ClipToDateRange = true
 			if a.MineOnly {
 				filter.ViewerID, filter.ManagedProjectIDs = &env.UserID, nil

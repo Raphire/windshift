@@ -19,6 +19,7 @@ const (
 	PromptReleaseNotes             = "release_notes"
 	PromptDependencyAnalysis       = "dependency_analysis"
 	PromptAIChat                   = "ai_chat"
+	PromptAIChatOptInTools         = "ai_chat_opt_in_tools"
 	PromptDailyBriefing            = "daily_briefing"
 	PromptCodingAgentInitial       = "coding_agent_initial"
 	PromptAgentWorkspaceGuide      = "agent_workspace_guide"
@@ -40,6 +41,7 @@ var allPromptNames = []string{
 	PromptReleaseNotes,
 	PromptDependencyAnalysis,
 	PromptAIChat,
+	PromptAIChatOptInTools,
 	PromptDailyBriefing,
 	PromptCodingAgentInitial,
 	PromptAgentWorkspaceGuide,
