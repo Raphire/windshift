@@ -18,7 +18,7 @@
   let query = $state('');
   let page = $state(1);
   let result = $state(null);
-  let loading = $state(false);
+  let loading = $state(true);
   let error = $state('');
   let requestSequence = 0;
 
@@ -48,19 +48,30 @@
   }
 
   $effect(() => {
-    const search = query;
+    const term = query;
     const currentPage = page;
-    const timer = setTimeout(() => void load(search, currentPage), 200);
+    const timer = setTimeout(() => void load(term, currentPage), 200);
     return () => clearTimeout(timer);
   });
 
+  function resetResults() {
+    requestSequence++;
+    result = null;
+    loading = true;
+    error = '';
+  }
+
   function search(value) {
+    if (value === query) return;
     query = value;
     page = 1;
+    resetResults();
   }
 
   function changePage(event) {
+    if (event.detail.page === page) return;
     page = event.detail.page;
+    resetResults();
   }
 </script>
 

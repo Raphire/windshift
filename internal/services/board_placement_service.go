@@ -10,7 +10,6 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	"golang.org/x/text/cases"
 
 	"windshift/internal/database"
 	"windshift/internal/logger"
@@ -145,12 +144,10 @@ type BoardPlacementCandidatePage struct {
 	InstanceEnabled bool
 }
 
-var boardSearchFold = cases.Fold()
-
 // ListBoardPlacementCandidates returns boards the actor may add to this portal.
 // It shares the save-time eligibility predicate, so the picker cannot offer a
-// board that would be rejected on save. Name and slug search fold in Go so the
-// documented case-insensitive match is not limited to ASCII on SQLite.
+// board that would be rejected on save. Name and slug matching happens in the
+// database with Unicode-aware folding so counts and pages stay exact.
 func (s *CollectionApplicationService) ListBoardPlacementCandidates(ctx context.Context, userID, channelID int, query string, limit, offset int) (BoardPlacementCandidatePage, error) {
 	page := BoardPlacementCandidatePage{Items: []BoardPlacementCandidate{}}
 	if err := s.requirePortalManager(ctx, userID, channelID); err != nil {
@@ -181,51 +178,37 @@ func (s *CollectionApplicationService) ListBoardPlacementCandidates(ctx context.
 	if !admin {
 		args = append(args, userID)
 	}
-	selectCandidates := `SELECT c.id, c.name, COALESCE(w.name, ''), COALESCE(NULLIF(TRIM(u.first_name || ' ' || u.last_name), ''), u.username, ''), COALESCE(c.public_slug, '')` + from
-	if q := boardSearchFold.String(strings.TrimSpace(query)); q != "" {
-		rows, err := s.db.QueryContext(ctx, selectCandidates+` ORDER BY LOWER(c.name), c.id`, args...)
-		if err != nil {
-			return page, err
-		}
-		defer func() { _ = rows.Close() }()
-		matched := []BoardPlacementCandidate{}
-		for rows.Next() {
-			var item BoardPlacementCandidate
-			var slug string
-			if err := rows.Scan(&item.CollectionID, &item.Name, &item.WorkspaceName, &item.OwnerName, &slug); err != nil {
-				return page, err
-			}
-			if strings.Contains(boardSearchFold.String(item.Name), q) || strings.Contains(boardSearchFold.String(slug), q) {
-				matched = append(matched, item)
-			}
-		}
-		if err := rows.Err(); err != nil {
-			return page, err
-		}
-		page.Total = len(matched)
-		start := min(max(0, offset), page.Total)
-		end := min(start+max(1, limit), page.Total)
-		page.Items = matched[start:end]
-		return page, nil
+	search := ""
+	if q := strings.TrimSpace(query); q != "" {
+		pattern := "%" + escapeBoardSearch(database.FoldSearchText(q)) + "%"
+		search = ` AND (c.search_name LIKE ? ESCAPE '!' OR COALESCE(c.public_slug, '') LIKE ? ESCAPE '!')`
+		args = append(args, pattern, pattern)
 	}
-	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*)`+from, args...).Scan(&page.Total); err != nil {
+	if err := s.db.QueryRowContext(ctx, `SELECT COUNT(*)`+from+search, args...).Scan(&page.Total); err != nil {
 		return page, err
 	}
-	args = append(args, max(1, limit), max(0, offset))
-	rows, err := s.db.QueryContext(ctx, selectCandidates+` ORDER BY LOWER(c.name), c.id LIMIT ? OFFSET ?`, args...)
+	selectCandidates := `SELECT c.id, c.name, COALESCE(w.name, ''), COALESCE(NULLIF(TRIM(u.first_name || ' ' || u.last_name), ''), u.username, '')` + from + search
+	queryArgs := make([]any, 0, len(args)+2)
+	queryArgs = append(queryArgs, args...)
+	queryArgs = append(queryArgs, max(1, limit), max(0, offset))
+	rows, err := s.db.QueryContext(ctx, selectCandidates+` ORDER BY c.search_name, c.id LIMIT ? OFFSET ?`, queryArgs...)
 	if err != nil {
 		return page, err
 	}
 	defer func() { _ = rows.Close() }()
 	for rows.Next() {
 		var item BoardPlacementCandidate
-		var slug string
-		if err := rows.Scan(&item.CollectionID, &item.Name, &item.WorkspaceName, &item.OwnerName, &slug); err != nil {
+		if err := rows.Scan(&item.CollectionID, &item.Name, &item.WorkspaceName, &item.OwnerName); err != nil {
 			return page, err
 		}
 		page.Items = append(page.Items, item)
 	}
 	return page, rows.Err()
+}
+
+// escapeBoardSearch keeps literal wildcard characters out of a LIKE pattern.
+func escapeBoardSearch(value string) string {
+	return strings.NewReplacer("!", "!!", "%", "!%", "_", "!_").Replace(value)
 }
 
 func (s *CollectionApplicationService) ListBoardPlacements(ctx context.Context, userID, channelID int) ([]models.BoardPlacement, error) {
