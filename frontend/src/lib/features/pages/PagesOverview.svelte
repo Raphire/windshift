@@ -85,10 +85,10 @@
             hoverable
             padding="default"
             rounded="lg"
-            class="h-full"
+            class="flex flex-col xl:aspect-[210/297]"
             dataTestid={`pages-overview-card-${page.id}`}
           >
-            <div class="flex h-full min-w-0 flex-col gap-2">
+            <div class="flex min-h-0 min-w-0 flex-1 flex-col gap-2">
               {#if PageIcon}
                 <PageIcon
                   size={20}
@@ -102,14 +102,14 @@
               <h2 class="m-0 line-clamp-2 text-[1.0625rem] font-semibold text-ds-text">
                 {page.title || t('pages.untitled')}
               </h2>
-              {#if page.updated_at}
-                <p class="m-0 text-xs text-ds-text-subtle">
-                  {t('pages.overviewUpdated', { time: formatRelativeCompact(page.updated_at) })}
-                </p>
-              {/if}
               {#if page.excerpt}
                 <p class="m-0 line-clamp-6 text-[0.875rem] leading-relaxed text-ds-text-subtle">
                   {page.excerpt}
+                </p>
+              {/if}
+              {#if page.updated_at}
+                <p class="m-0 mt-auto pt-2 text-xs text-ds-text-subtle">
+                  {t('pages.overviewUpdated', { time: formatRelativeCompact(page.updated_at) })}
                 </p>
               {/if}
             </div>

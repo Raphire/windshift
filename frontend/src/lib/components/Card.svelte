@@ -51,7 +51,7 @@
   const hasStructure = $derived(!!header || !!footer);
 
   const baseClasses = $derived(cn(
-    'border',
+    'block border',
     roundedClasses[rounded],
     hoverable && 'card-hoverable',
     // When no header/footer, apply padding directly on outer element
