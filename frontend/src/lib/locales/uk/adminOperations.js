@@ -351,6 +351,7 @@ export default {
     completedVisibilitySaved: 'Налаштування видимості завершеної роботи збережено',
   },
   systemImport: {
+    repeatImport: 'Повторити імпорт',
     csv: {
       connect: 'Підключитися до Jira',
       connectHint: 'Використайте збережене або нове підключення до Jira.',

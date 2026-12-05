@@ -42,6 +42,10 @@ SKIPPED=()
 
 echo "Running pre-commit checks..."
 
+if ! node "$REPO_ROOT/scripts/check-source-policy.mjs" --staged; then
+    FAILED=1
+fi
+
 # --- Fresh schema / upgrade migration pairing ---
 # Blocks schema-only changes that would work on fresh installs but leave
 # existing databases behind.
