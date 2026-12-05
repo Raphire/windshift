@@ -229,6 +229,9 @@ func linkedTestEvidence(ctx context.Context, env *Env, item *models.Item) (map[s
 	return map[string]any{"results": out, "has_more": len(records) > 5}, nil
 }
 
+// taskDelivery builds one report row. Evidence is the expensive half: three
+// comment excerpts per task can add tens of thousands of characters, so callers
+// opt in instead of paying for it on every totals question.
 func taskDelivery(ctx context.Context, env *Env, item *models.Item, effort *itemEffort, completion repository.ItemCompletionFact, includeEvidence bool) (map[string]any, error) {
 	elapsed, err := env.itemApplication().StatusDurations(ctx, env.UserID, item.ID)
 	if err != nil {
@@ -244,9 +247,6 @@ func taskDelivery(ctx context.Context, env *Env, item *models.Item, effort *item
 	if len(contributors) == 0 {
 		result["worklog_evidence"] = "no visible worklogs"
 	}
-	// Evidence is the expensive half of a task row: three comment excerpts per
-	// task can add tens of thousands of characters. Totals and contributor
-	// attribution answer most effort questions, so callers opt in to evidence.
 	if !includeEvidence {
 		return result, nil
 	}

@@ -598,8 +598,10 @@ func (set chatToolSet) has(names ...string) bool {
 }
 
 // buildChatContextHint returns the extra system-prompt text for the caller's
-// current location, or "" when no surface-specific nudge applies. Kept as a
-// pure function so it is trivial to unit-test.
+// current location, or "" when no surface-specific nudge applies. Hints keep
+// describing the page even when the tool that would answer it is not loaded;
+// the prompt teaches the model to discover specialist tools. Kept as a pure
+// function so it is trivial to unit-test.
 func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 	if ctx == nil {
 		return ""
@@ -735,10 +737,6 @@ func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 			}
 			return ""
 		}
-		// Keep the report's filters in the hint even when the totals tool is
-		// unavailable: they describe what the user is looking at. Name only the
-		// filters the report actually has, because passing an unset ID as zero
-		// makes an aggregate query match nothing.
 		fromDate, toDate := from.Format(time.DateOnly), to.Format(time.DateOnly)
 		report := fmt.Sprintf("The user is in time tracking with from=%q and to=%q", fromDate, toDate)
 		if ctx.TimeProjectID > 0 {
@@ -769,9 +767,6 @@ func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 		if tools.has(aitooladapter.DiscoverToolName) {
 			hint := fmt.Sprintf("\n\n%s For totals matching this report, call search_tools with query %q to load get_worklog_totals, then call get_worklog_totals with %s and pass only the filters shown. A zero project or customer ID matches no bookings.",
 				report, "worklog totals", filterList)
-			// list_worklogs filters by user, dates, and project only. On a
-			// customer-filtered report it would mix in other customers'
-			// bookings, so recommend it only when the report has no customer.
 			if tools.has("list_worklogs") && ctx.TimeCustomerID == 0 {
 				entries := fmt.Sprintf(" For the entries behind them, use list_worklogs with date_from=%q and date_to=%q", fromDate, toDate)
 				if ctx.TimeProjectID > 0 {

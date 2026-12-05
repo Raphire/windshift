@@ -160,7 +160,9 @@ var discoverSynonyms = map[string][]string{
 // descriptions and admits the matches. A term can match directly or through a
 // synonym, and any matching term is enough: natural questions include words a
 // tool description does not, so requiring every word would reject useful
-// matches. Name hits rank above description hits.
+// matches. Results rank by distinct terms covered before raw hit counts, so
+// "booked time by person for a sprint" reaches the effort report even though
+// tools whose names contain "time" or "worklog" produce more literal hits.
 func (e *DiscoveringExecutor) search(query string, limit int) (matches []aitools.Entry, total int) {
 	if limit <= 0 {
 		limit = discoverDefaultLimit
@@ -176,10 +178,6 @@ func (e *DiscoveringExecutor) search(query string, limit int) (matches []aitools
 		return nil, 0
 	}
 
-	// Rank by how many distinct query terms a tool covers before counting raw
-	// hits. "booked time by person for a sprint" must reach the sprint effort
-	// report even though tools whose names contain "time" or "worklog" produce
-	// more literal matches.
 	type scored struct {
 		entry        aitools.Entry
 		matchedTerms int

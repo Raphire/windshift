@@ -438,9 +438,6 @@ func init() {
 			if err := a.filter(&filter, loc, true); err != nil {
 				return nil, err
 			}
-			// The report screens send 0 for "all projects" or "all customers".
-			// A literal zero filter matches no bookings, so treat it as unset
-			// and reject only negative IDs.
 			for _, id := range []*int{a.ProjectID, a.CustomerID} {
 				if id != nil && *id < 0 {
 					return nil, errors.New("project_id and customer_id must be positive when supplied")
