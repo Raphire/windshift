@@ -11,8 +11,11 @@ import (
 
 // AgentConfig configures the agent loop.
 type AgentConfig struct {
-	SystemPrompt  string
+	SystemPrompt string
+	// Tools is the static tool list. ToolsFunc, when set, supplies the list for
+	// every round instead, so a caller can admit tools discovered mid-run.
 	Tools         []ToolDefinition
+	ToolsFunc     func() []ToolDefinition
 	MaxIterations int
 	Timeout       time.Duration
 	MaxTokens     int
@@ -124,6 +127,9 @@ func RunAgent(ctx context.Context, client Client, cfg AgentConfig, userMessage s
 
 	for i := 0; i < maxIter; i++ {
 		tools := cfg.Tools
+		if cfg.ToolsFunc != nil {
+			tools = cfg.ToolsFunc()
+		}
 		var toolChoice any = "auto"
 		if forceFinalWithoutTools {
 			tools = nil

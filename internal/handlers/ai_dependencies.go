@@ -731,24 +731,44 @@ func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 			}
 			return ""
 		}
-		if !tools.has("get_worklog_totals") {
-			return ""
-		}
-		// Name only the filters the report actually has. Passing an unset ID as
-		// zero makes every aggregate query match nothing, so the model must not
-		// invent project_id=0 or customer_id=0 placeholders.
-		filters := make([]string, 0, 5)
+		// Keep the report's filters in the hint even when the totals tool is
+		// unavailable: they describe what the user is looking at. Name only the
+		// filters the report actually has, because passing an unset ID as zero
+		// makes an aggregate query match nothing.
+		fromDate, toDate := from.Format(time.DateOnly), to.Format(time.DateOnly)
+		report := fmt.Sprintf("The user is in time tracking with from=%q and to=%q", fromDate, toDate)
 		if ctx.TimeProjectID > 0 {
-			filters = append(filters, fmt.Sprintf("project_id=%d", ctx.TimeProjectID))
+			report += fmt.Sprintf(" for project_id=%d", ctx.TimeProjectID)
 		}
 		if ctx.TimeCustomerID > 0 {
-			filters = append(filters, fmt.Sprintf("customer_id=%d", ctx.TimeCustomerID))
+			report += fmt.Sprintf(" for customer_id=%d", ctx.TimeCustomerID)
 		}
 		if ctx.TimeMineOnly {
-			filters = append(filters, "mine_only=true")
+			report += " for their own bookings"
 		}
-		filters = append(filters, fmt.Sprintf("from=%q", from.Format(time.DateOnly)), fmt.Sprintf("to=%q", to.Format(time.DateOnly)))
-		return fmt.Sprintf("\n\nThe user is in time tracking. For totals matching this report, use get_worklog_totals with %s, and pass only the filters shown. A zero project or customer ID matches no bookings.", strings.Join(filters, ", "))
+		report += "."
+		if tools.has("get_worklog_totals") {
+			filters := make([]string, 0, 5)
+			if ctx.TimeProjectID > 0 {
+				filters = append(filters, fmt.Sprintf("project_id=%d", ctx.TimeProjectID))
+			}
+			if ctx.TimeCustomerID > 0 {
+				filters = append(filters, fmt.Sprintf("customer_id=%d", ctx.TimeCustomerID))
+			}
+			if ctx.TimeMineOnly {
+				filters = append(filters, "mine_only=true")
+			}
+			filters = append(filters, fmt.Sprintf("from=%q", fromDate), fmt.Sprintf("to=%q", toDate))
+			return fmt.Sprintf("\n\n%s For totals matching this report, use get_worklog_totals with %s, and pass only the filters shown. A zero project or customer ID matches no bookings.", report, strings.Join(filters, ", "))
+		}
+		if tools.has("list_worklogs") {
+			entries := fmt.Sprintf("For the current user's entries in this range, use list_worklogs with date_from=%q and date_to=%q", fromDate, toDate)
+			if ctx.TimeProjectID > 0 {
+				entries += fmt.Sprintf(" and project_id=%d", ctx.TimeProjectID)
+			}
+			return "\n\n" + report + " " + entries + "; it returns only their own bookings."
+		}
+		return "\n\n" + report
 	}
 	return ""
 }
@@ -935,9 +955,6 @@ func (h *AIHandler) Chat(w http.ResponseWriter, r *http.Request) {
 		systemPrompt = fmt.Sprintf(h.promptStore.Get(llm.PromptAIChat),
 			chatNow.Format("2006-01-02"), user.FullName, user.ID, user.ID,
 		) + buildChatContextHint(req.Context, chatToolSetFor(mode.entries))
-		if h.chatOptInTools {
-			systemPrompt += "\n\n" + h.promptStore.Get(llm.PromptAIChatOptInTools)
-		}
 	}
 	historyAfterMessageID := 0
 	if session.SessionType == models.AgentSessionGeneral {
@@ -1017,15 +1034,23 @@ func (h *AIHandler) Chat(w http.ResponseWriter, r *http.Request) {
 	if env.CommentService == nil {
 		env.CommentService = services.NewCommentService(h.db)
 	}
-	executor := aitooladapter.NewExecutor(env, mode.entries)
+	var executeTool llm.ToolExecutorFunc
+	var toolsForRound func() []llm.ToolDefinition
+	if len(mode.discoverable) > 0 {
+		discovery := aitooladapter.NewDiscoveringExecutor(env, mode.entries, mode.discoverable)
+		executeTool, toolsForRound = discovery.Execute, discovery.Tools
+	} else {
+		executeTool = aitooladapter.NewExecutor(env, mode.entries).Execute
+	}
 	result, err := llm.RunAgent(ctx, llmClient, llm.AgentConfig{
 		SystemPrompt:  systemPrompt,
 		Tools:         aitooladapter.BuildTools(mode.entries),
+		ToolsFunc:     toolsForRound,
 		MaxTokens:     chatMaxOutputTokens(llmDescriptor),
 		Temperature:   llm.ChatTemperature,
 		MaxIterations: 12,
 		TerminalTools: mode.terminalTools,
-	}, promptMessage, executor.Execute, history)
+	}, promptMessage, executeTool, history)
 	if err != nil {
 		// Persist the provider's own message (redacted) so the failed turn is
 		// diagnosable from the run history, not just the process log.
@@ -1165,6 +1190,7 @@ type chatExecutionMode struct {
 	source                 string
 	accessibleWorkspaceIDs []int
 	entries                []aitools.Entry
+	discoverable           []aitools.Entry
 	terminalTools          map[string]bool
 	systemPrompt           string
 	llmConnectionID        int
@@ -1222,9 +1248,13 @@ func (h *AIHandler) prepareChatMode(ctx context.Context, user *models.User, sess
 			}
 			runWorkspaceID = chatCtx.WorkspaceID
 		}
-		entries := aitooladapter.EntriesForGeneralChat(aitools.Default, h.chatOptInTools)
-		toolNames := make([]string, 0, len(entries))
-		for _, entry := range entries {
+		entries := aitooladapter.EntriesForGeneralChat(aitools.Default)
+		discoverable := aitooladapter.DiscoverableGeneralChatEntries(aitools.Default)
+		callable := make([]aitools.Entry, 0, len(entries)+len(discoverable))
+		callable = append(callable, entries...)
+		callable = append(callable, discoverable...)
+		toolNames := make([]string, 0, len(callable))
+		for _, entry := range callable {
 			toolNames = append(toolNames, entry.Name)
 		}
 		grantsJSON := marshalChatMetadata(map[string]any{
@@ -1241,7 +1271,8 @@ func (h *AIHandler) prepareChatMode(ctx context.Context, user *models.User, sess
 			source:                 aitools.SourceAIChat,
 			accessibleWorkspaceIDs: append([]int(nil), accessibleWSIDs...),
 			entries:                entries,
-			terminalTools:          aitooladapter.TerminalTools(entries),
+			discoverable:           discoverable,
+			terminalTools:          aitooladapter.TerminalTools(callable),
 		}, nil
 	}
 	if session.SessionType != models.AgentSessionStandard ||

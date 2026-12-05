@@ -35,13 +35,18 @@ func (e *Executor) Execute(ctx context.Context, name, arguments string) (string,
 	if !ok {
 		return `{"error":"tool is not available to this agent"}`, nil
 	}
+	return runEntry(ctx, e.env, entry, arguments)
+}
+
+// runEntry parses the wire arguments and executes one admitted registry entry.
+func runEntry(ctx context.Context, env *aitools.Env, entry aitools.Entry, arguments string) (string, error) {
 	args := entry.NewArgs()
 	if arguments != "" {
 		if err := json.Unmarshal([]byte(arguments), args); err != nil {
 			return `{"error":"invalid arguments"}`, nil //nolint:nilerr // Preserve recoverable tool-result semantics.
 		}
 	}
-	out, err := entry.Run(ctx, e.env, args)
+	out, err := entry.Run(ctx, env, args)
 	if err != nil {
 		body, _ := json.Marshal(map[string]string{"error": err.Error()})
 		return string(body), nil //nolint:nilerr // Preserve recoverable tool-result semantics.
@@ -83,24 +88,30 @@ func EntriesForScopes(registry *aitools.Registry, scopes []string) []aitools.Ent
 	return out
 }
 
-// EntriesForGeneralChat admits these permission-checked reads for cookie-authenticated chat.
-// Opt-in tools stay out of the default catalog so an everyday question does not
-// pay for the full delivery and collaboration surface. includeOptIn admits the
-// bundle once the operator enables AI_CHAT_OPT_IN_TOOLS.
-func EntriesForGeneralChat(registry *aitools.Registry, includeOptIn bool) []aitools.Entry {
+// EntriesForGeneralChat admits the small default catalog for cookie-
+// authenticated chat: the permission-checked tools minus the discoverable
+// specialist surface, which the model loads on demand with search_tools.
+func EntriesForGeneralChat(registry *aitools.Registry) []aitools.Entry {
+	return generalChatEntries(registry, false)
+}
+
+// DiscoverableGeneralChatEntries returns the specialist tools that General
+// chat can surface through tool discovery.
+func DiscoverableGeneralChatEntries(registry *aitools.Registry) []aitools.Entry {
+	return generalChatEntries(registry, true)
+}
+
+func generalChatEntries(registry *aitools.Registry, discoverable bool) []aitools.Entry {
 	scopes := append(slices.Clone(auth.DefaultAgentScopes),
 		auth.ScopeCollectionsRead, auth.ScopeApprovalsRead, auth.ScopeNotificationsRead, auth.ScopeReviewsRead)
-	entries := EntriesForScopes(registry, scopes)
-	if includeOptIn {
-		return entries
-	}
-	kept := entries[:0]
-	for _, entry := range entries {
-		if !entry.OptIn {
-			kept = append(kept, entry)
+	all := EntriesForScopes(registry, scopes)
+	out := make([]aitools.Entry, 0, len(all))
+	for _, entry := range all {
+		if entry.Discoverable == discoverable {
+			out = append(out, entry)
 		}
 	}
-	return kept
+	return out
 }
 
 func BuildTools(entries []aitools.Entry) []llm.ToolDefinition {

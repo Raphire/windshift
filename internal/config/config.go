@@ -249,11 +249,6 @@ type LLMConfig struct {
 	// ReleaseNotesTokenBudget caps the estimated token size of the release-notes
 	// input (AI_RELEASE_NOTES_TOKEN_BUDGET). Zero keeps the server default.
 	ReleaseNotesTokenBudget int
-	// ChatOptInTools adds the opt-in delivery and collaboration tools to
-	// General chat, together with the prompt instructions and page hints that
-	// name them (AI_CHAT_OPT_IN_TOOLS). Off by default while the larger catalog
-	// is validated against routine questions; MCP always exposes these tools.
-	ChatOptInTools bool
 }
 
 // CodingAgentConfig configures the coding-agent harness (WI-89). The harness is

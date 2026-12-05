@@ -68,7 +68,6 @@ func Load(frontend embed.FS, shutdownChan chan os.Signal) Config {
 		enableCodingAgent     = flag.Bool("enable-coding-agent", false, "Enable the coding-agent harness")
 		llmProvidersFile      = flag.String("llm-providers", "", "Path to custom LLM providers JSON file")
 		aiPromptsDir          = flag.String("ai-prompts-dir", "", "Directory of custom AI prompt override files")
-		aiChatOptInTools      = flag.Bool("ai-chat-opt-in-tools", false, "Add the opt-in delivery and collaboration tools to General chat")
 		memoryLimitMB         = flag.Int("memory-limit-mb", DefaultMemoryLimitMB, "Total Windshift process memory budget in MiB")
 	)
 	flag.Parse()
@@ -293,7 +292,6 @@ func Load(frontend embed.FS, shutdownChan chan os.Signal) Config {
 			PromptsDir:              resolvedAIPromptsDir,
 			ReleaseNotesItemLimit:   parseIntEnv("AI_RELEASE_NOTES_ITEM_LIMIT", 0),
 			ReleaseNotesTokenBudget: parseIntEnv("AI_RELEASE_NOTES_TOKEN_BUDGET", 0),
-			ChatOptInTools:          *aiChatOptInTools || parseBoolEnv("AI_CHAT_OPT_IN_TOOLS"),
 		},
 		CodingAgent: CodingAgentConfig{
 			Enabled:  codingAgentEnabled,

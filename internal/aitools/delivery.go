@@ -15,7 +15,7 @@ import (
 )
 
 func registerRead[A any](name, description string, group CapabilityGroup, scopes []string, run func(context.Context, *Env, A) (any, error)) {
-	Register(Default, Tool[A]{Name: name, Description: description, Group: group, Scopes: scopes, OptIn: true,
+	Register(Default, Tool[A]{Name: name, Description: description, Group: group, Scopes: scopes, Discoverable: true,
 		Access: AccessRead, Risk: RiskLow, Run: run, Sources: []string{SourceAIChat, SourceMCP}})
 }
 
