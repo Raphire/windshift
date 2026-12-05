@@ -124,15 +124,54 @@ func (e *DiscoveringExecutor) discover(arguments string) (string, error) {
 	return string(body), nil
 }
 
+// discoverStopwords carry no selection signal; a query of only stopwords does
+// not match anything.
+var discoverStopwords = map[string]bool{
+	"a": true, "an": true, "and": true, "are": true, "by": true, "do": true,
+	"for": true, "from": true, "how": true, "i": true, "in": true, "is": true,
+	"it": true, "me": true, "my": true, "of": true, "on": true, "or": true,
+	"our": true, "show": true, "that": true, "the": true, "this": true,
+	"to": true, "was": true, "what": true, "which": true, "who": true, "with": true,
+}
+
+// discoverSynonyms lets a natural question reach the tool vocabulary:
+// "sprint" finds iteration tools, "ticket" finds item tools, and "booked time
+// by person" finds worklog and effort reports.
+var discoverSynonyms = map[string][]string{
+	"automation": {"action", "automation"},
+	"booking":    {"booked", "worklog", "time"},
+	"booked":     {"booked", "worklog", "time", "minutes"},
+	"delivery":   {"delivery", "effort", "outcome", "completion"},
+	"effort":     {"effort", "booked", "time", "minutes", "estimate"},
+	"evidence":   {"evidence", "comment", "test", "result", "scm", "link"},
+	"hours":      {"minutes", "time", "worklog", "booked"},
+	"iteration":  {"iteration", "sprint"},
+	"people":     {"person", "contributor", "user", "member"},
+	"person":     {"person", "contributor", "user", "member"},
+	"qa":         {"test", "qa", "result", "coverage"},
+	"sprint":     {"iteration", "sprint"},
+	"task":       {"item", "task"},
+	"ticket":     {"item", "task", "ticket"},
+	"time":       {"time", "worklog", "booked", "minutes"},
+	"worklog":    {"worklog", "time", "booked", "entry"},
+}
+
 // search matches case-insensitive query terms against tool names and
-// descriptions and admits the matches. Name hits rank above description hits so
-// "worklog" surfaces worklog tools before tools that merely mention worklogs.
+// descriptions and admits the matches. A term can match directly or through a
+// synonym, and any matching term is enough: natural questions include words a
+// tool description does not, so requiring every word would reject useful
+// matches. Name hits rank above description hits.
 func (e *DiscoveringExecutor) search(query string, limit int) (matches []aitools.Entry, total int) {
 	if limit <= 0 {
 		limit = discoverDefaultLimit
 	}
 	limit = min(limit, discoverMaxLimit)
-	terms := strings.Fields(strings.ToLower(strings.TrimSpace(query)))
+	terms := make([]string, 0, 8)
+	for _, term := range strings.Fields(strings.ToLower(strings.TrimSpace(query))) {
+		if !discoverStopwords[term] {
+			terms = append(terms, term)
+		}
+	}
 	if len(terms) == 0 {
 		return nil, 0
 	}
@@ -145,17 +184,17 @@ func (e *DiscoveringExecutor) search(query string, limit int) (matches []aitools
 	for _, entry := range e.deferred {
 		name := strings.ToLower(entry.Name)
 		description := strings.ToLower(entry.Description)
-		score, ok := 0, true
+		score := 0
 		for _, term := range terms {
-			nameHits := strings.Count(name, term)
-			descriptionHits := strings.Count(description, term)
-			if nameHits == 0 && descriptionHits == 0 {
-				ok = false
-				break
+			best := 0
+			for _, variant := range append([]string{term}, discoverSynonyms[term]...) {
+				nameHits := strings.Count(name, variant)
+				descriptionHits := strings.Count(description, variant)
+				best = max(best, nameHits*10+min(descriptionHits, 3))
 			}
-			score += nameHits*10 + min(descriptionHits, 3)
+			score += best
 		}
-		if ok {
+		if score > 0 {
 			candidates = append(candidates, scored{entry: entry, score: score})
 		}
 	}

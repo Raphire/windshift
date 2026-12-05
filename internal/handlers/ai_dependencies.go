@@ -642,6 +642,8 @@ func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 			parts := []string{fmt.Sprintf("The user is currently viewing work item %s.", ctx.ItemKey)}
 			if tools.has("get_task_delivery_summary") {
 				parts = append(parts, fmt.Sprintf("For effort or outcome questions call get_task_delivery_summary with item_keys=[%q].", ctx.ItemKey))
+			} else if tools.has(aitooladapter.DiscoverToolName) {
+				parts = append(parts, `For effort or outcome questions, call search_tools with query "task delivery summary" to load the delivery tools, then use them with this item.`)
 			}
 			parts = append(parts, fmt.Sprintf("For other item details or before an edit, call get_item with item_key=%q.", ctx.ItemKey))
 			edits := fmt.Sprintf("Use update_item with item_key=%q for field changes, transition_item with item_key=%q for status changes, and add_comment with item_key=%q for comments", ctx.ItemKey, ctx.ItemKey, ctx.ItemKey)
@@ -658,6 +660,8 @@ func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 			parts := []string{fmt.Sprintf("The user is currently viewing %s.", location)}
 			if tools.has("get_task_delivery_summary") {
 				parts = append(parts, fmt.Sprintf("For effort or outcome questions call get_task_delivery_summary with item_ids=[%d].", ctx.ItemID))
+			} else if tools.has(aitooladapter.DiscoverToolName) {
+				parts = append(parts, `For effort or outcome questions, call search_tools with query "task delivery summary" to load the delivery tools, then use them with this item.`)
 			}
 			parts = append(parts, fmt.Sprintf("For other item details or before an edit, call get_item with item_id=%d.", ctx.ItemID))
 			edits := fmt.Sprintf("Use update_item with item_id=%d for field changes, transition_item with item_id=%d for status changes, and add_comment with item_id=%d for comments", ctx.ItemID, ctx.ItemID, ctx.ItemID)
@@ -747,19 +751,32 @@ func buildChatContextHint(ctx *ChatContext, tools chatToolSet) string {
 			report += " for their own bookings"
 		}
 		report += "."
+		filters := make([]string, 0, 5)
+		if ctx.TimeProjectID > 0 {
+			filters = append(filters, fmt.Sprintf("project_id=%d", ctx.TimeProjectID))
+		}
+		if ctx.TimeCustomerID > 0 {
+			filters = append(filters, fmt.Sprintf("customer_id=%d", ctx.TimeCustomerID))
+		}
+		if ctx.TimeMineOnly {
+			filters = append(filters, "mine_only=true")
+		}
+		filters = append(filters, fmt.Sprintf("from=%q", fromDate), fmt.Sprintf("to=%q", toDate))
+		filterList := strings.Join(filters, ", ")
 		if tools.has("get_worklog_totals") {
-			filters := make([]string, 0, 5)
-			if ctx.TimeProjectID > 0 {
-				filters = append(filters, fmt.Sprintf("project_id=%d", ctx.TimeProjectID))
+			return fmt.Sprintf("\n\n%s For totals matching this report, use get_worklog_totals with %s, and pass only the filters shown. A zero project or customer ID matches no bookings.", report, filterList)
+		}
+		if tools.has(aitooladapter.DiscoverToolName) {
+			hint := fmt.Sprintf("\n\n%s For totals matching this report, call search_tools with query %q to load get_worklog_totals, then call get_worklog_totals with %s and pass only the filters shown. A zero project or customer ID matches no bookings.",
+				report, "worklog totals", filterList)
+			if tools.has("list_worklogs") {
+				entries := fmt.Sprintf(" For the entries behind them, use list_worklogs with date_from=%q and date_to=%q", fromDate, toDate)
+				if ctx.TimeProjectID > 0 {
+					entries += fmt.Sprintf(" and project_id=%d", ctx.TimeProjectID)
+				}
+				hint += entries + "; it returns only their own bookings."
 			}
-			if ctx.TimeCustomerID > 0 {
-				filters = append(filters, fmt.Sprintf("customer_id=%d", ctx.TimeCustomerID))
-			}
-			if ctx.TimeMineOnly {
-				filters = append(filters, "mine_only=true")
-			}
-			filters = append(filters, fmt.Sprintf("from=%q", fromDate), fmt.Sprintf("to=%q", toDate))
-			return fmt.Sprintf("\n\n%s For totals matching this report, use get_worklog_totals with %s, and pass only the filters shown. A zero project or customer ID matches no bookings.", report, strings.Join(filters, ", "))
+			return hint
 		}
 		if tools.has("list_worklogs") {
 			entries := fmt.Sprintf("For the current user's entries in this range, use list_worklogs with date_from=%q and date_to=%q", fromDate, toDate)
@@ -952,9 +969,13 @@ func (h *AIHandler) Chat(w http.ResponseWriter, r *http.Request) {
 
 	systemPrompt := mode.systemPrompt
 	if session.SessionType == models.AgentSessionGeneral {
+		hintTools := chatToolSetFor(mode.entries)
+		if len(mode.discoverable) > 0 {
+			hintTools[aitooladapter.DiscoverToolName] = true
+		}
 		systemPrompt = fmt.Sprintf(h.promptStore.Get(llm.PromptAIChat),
 			chatNow.Format("2006-01-02"), user.FullName, user.ID, user.ID,
-		) + buildChatContextHint(req.Context, chatToolSetFor(mode.entries))
+		) + buildChatContextHint(req.Context, hintTools)
 	}
 	historyAfterMessageID := 0
 	if session.SessionType == models.AgentSessionGeneral {
