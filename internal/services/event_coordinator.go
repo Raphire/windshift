@@ -1,6 +1,7 @@
 package services
 
 import (
+	"context"
 	"database/sql"
 	"encoding/json"
 	"fmt"
@@ -387,6 +388,7 @@ func (ec *EventCoordinator) EmitApprovalRequested(req *models.ApprovalRequest, i
 				"approval.status_id": req.StatusID,
 				"user.name":          actorName,
 				"workspace.key":      item.WorkspaceKey,
+				"workspace.name":     item.WorkspaceName,
 			},
 		})
 	}
@@ -400,48 +402,61 @@ func (ec *EventCoordinator) EmitApprovalRequested(req *models.ApprovalRequest, i
 // snapshot are always reached, regardless of workspace notification rules.
 // Portal-customer approvers are routed separately to a magic-link email.
 func (ec *EventCoordinator) EmitApprovalStepStarted(req *models.ApprovalRequest, step *models.ApprovalStepInstance, approverUserIDs, approverPortalCustomerIDs []int, item *models.Item, actorUserID int, actorUsername ...string) {
-	if req == nil || step == nil || item == nil || (len(approverUserIDs) == 0 && len(approverPortalCustomerIDs) == 0) {
+	if req == nil || step == nil || item == nil {
 		return
 	}
-	itemKey := fmt.Sprintf("%s-%d", item.WorkspaceKey, item.WorkspaceItemNumber)
-	title := "Approval Required"
-	message := fmt.Sprintf("Your approval is required on %s: %s", itemKey, item.Title)
+	delivered := ec.notifyApprovalApprovers(req, step, approverUserIDs, approverPortalCustomerIDs, item, actorUserID, false)
 
-	if ec.notificationService != nil && len(approverUserIDs) > 0 {
-		_ = ec.notificationService.NotifyUsersI18n(approverUserIDs, item.WorkspaceID, item.ID, actorUserID,
-			models.EventApprovalStepStarted, title, message,
-			"notification.approvalStarted.title", "notification.approvalStarted.message",
-			map[string]any{"itemKey": itemKey, "itemTitle": item.Title})
-		// Also fire a rule-based broadcast for watchers/dashboards.
-		ec.notificationService.EmitEvent(&NotificationEvent{
-			EventType:   models.EventApprovalStepStarted,
-			WorkspaceID: item.WorkspaceID,
-			ActorUserID: actorUserID,
-			ItemID:      item.ID,
-			AssigneeID:  item.AssigneeID,
-			CreatorID:   item.CreatorID,
-			Title:       title,
-			TemplateData: map[string]any{
-				"item.title":              item.Title,
-				"item.key":                itemKey,
-				"approval.id":             req.ID,
-				"approval.step_id":        step.ApprovalStepID,
-				"approval.step_instance":  step.ID,
-				"approval.approver_count": len(approverUserIDs) + len(approverPortalCustomerIDs),
-			},
-		})
-	}
-	if len(approverPortalCustomerIDs) > 0 {
-		ec.notifyPortalCustomersOfApprovalStep(req, approverPortalCustomerIDs, item, itemKey)
+	if ec.notificationService != nil {
+		event := notificationEventFromItem(item, actorUserID, resolveActorName(actorUserID, actorUsername))
+		event.EventType, event.Title = models.EventApprovalStepStarted, "Approval Step Started"
+		event.DirectRecipientIDs = delivered
+		event.TemplateData["approval.id"] = req.ID
+		event.TemplateData["approval.step_id"] = step.ApprovalStepID
+		event.TemplateData["approval.step_instance"] = step.ID
+		event.TemplateData["approval.approver_count"] = len(approverUserIDs) + len(approverPortalCustomerIDs)
+		ec.notificationService.EmitEvent(event)
 	}
 	if ec.webhookDispatcher != nil {
 		ec.webhookDispatcher.DispatchEvent("approval.step_started", item)
 	}
 }
 
+// NotifyNewApprovalApprovers sends direct delivery without rebroadcasting an existing step.
+func (ec *EventCoordinator) NotifyNewApprovalApprovers(req *models.ApprovalRequest, step *models.ApprovalStepInstance, userIDs, customerIDs []int, item *models.Item, actorID int) {
+	ec.notifyApprovalApprovers(req, step, userIDs, customerIDs, item, actorID, false)
+}
+
+func (ec *EventCoordinator) notifyApprovalApprovers(req *models.ApprovalRequest, step *models.ApprovalStepInstance, userIDs, customerIDs []int, item *models.Item, actorID int, escalated bool) []int {
+	itemKey := fmt.Sprintf("%s-%d", item.WorkspaceKey, item.WorkspaceItemNumber)
+	var delivered []int
+	if ec.notificationService != nil && len(userIDs) > 0 {
+		spec := directNotificationSpec{
+			Type: models.EventApprovalStepStarted, Title: "Approval Required",
+			Message:      fmt.Sprintf("Your approval is required on %s: %s", itemKey, item.Title),
+			I18nTitleKey: "notification.approvalStarted.title", I18nMessageKey: "notification.approvalStarted.message",
+			I18nParams: map[string]any{"itemKey": itemKey, "itemTitle": item.Title},
+		}
+		if escalated {
+			spec.Type, spec.Title = models.EventApprovalEscalated, "Approval Escalated to You"
+			spec.Message = fmt.Sprintf("An approval has been escalated to you on %s: %s", itemKey, item.Title)
+			spec.I18nTitleKey, spec.I18nMessageKey = "notification.approvalEscalated.title", "notification.approvalEscalated.message"
+		}
+		rows, err := ec.notificationService.notifyApprovalApprovers(userIDs, item, step.ID, actorID, spec)
+		if err != nil {
+			slog.Warn("failed to deliver direct approval notifications", "step_instance_id", step.ID, "error", err)
+		}
+		for _, row := range rows {
+			delivered = append(delivered, row.UserID)
+		}
+	}
+	ec.notifyPortalCustomersOfApprovalStep(req, step.ID, customerIDs, item, itemKey)
+	return delivered
+}
+
 // notifyPortalCustomersOfApprovalStep emails active portal approvers; missing portal slugs are logged and skipped.
-func (ec *EventCoordinator) notifyPortalCustomersOfApprovalStep(req *models.ApprovalRequest, customerIDs []int, item *models.Item, itemKey string) {
-	if ec.magicLinkService == nil || len(customerIDs) == 0 {
+func (ec *EventCoordinator) notifyPortalCustomersOfApprovalStep(req *models.ApprovalRequest, stepID int, customerIDs []int, item *models.Item, itemKey string) {
+	if ec.magicLinkService == nil || len(customerIDs) == 0 || item.ChannelID == nil {
 		return
 	}
 	portalSlug := ec.lookupPortalSlugForItem(item)
@@ -452,14 +467,23 @@ func (ec *EventCoordinator) notifyPortalCustomersOfApprovalStep(req *models.Appr
 			slog.Int("approval_request_id", req.ID))
 		return
 	}
+	ctx := context.Background()
+	channelID := *item.ChannelID
+	served, err := NewPortalService(ec.db).PortalServesWorkspace(ctx, channelID, item.WorkspaceID)
+	if err != nil || !served {
+		return
+	}
+	approvals := repository.NewApprovalRepository(ec.db)
 	for _, cid := range customerIDs {
-		var email, name string
-		err := ec.db.QueryRow(`SELECT email, COALESCE(name, '') FROM portal_customers WHERE id = ?`, cid).Scan(&email, &name)
-		if err != nil || email == "" {
+		email, name, err := approvals.PortalApprovalStepRecipient(ctx, req.ID, stepID, item.ID, item.WorkspaceID, cid, channelID)
+		if err != nil {
 			slog.Warn("could not load portal customer for approval email",
 				slog.String("component", "event_coordinator"),
 				slog.Int("portal_customer_id", cid),
 				slog.Any("error", err))
+			continue
+		}
+		if email == "" {
 			continue
 		}
 		token, err := ec.magicLinkService.GenerateApprovalMagicLink(cid, item.ChannelID)
@@ -488,7 +512,7 @@ func (ec *EventCoordinator) lookupPortalSlugForItem(item *models.Item) string {
 		return ""
 	}
 	var rawConfig sql.NullString
-	if err := ec.db.QueryRow(`SELECT COALESCE(config, '{}') FROM channels WHERE id = ?`, *item.ChannelID).Scan(&rawConfig); err != nil {
+	if err := ec.db.QueryRow(`SELECT COALESCE(config, '{}') FROM channels WHERE id = ? AND type = 'portal' AND status = 'enabled'`, *item.ChannelID).Scan(&rawConfig); err != nil {
 		return ""
 	}
 	if !rawConfig.Valid || rawConfig.String == "" {
@@ -530,6 +554,7 @@ func (ec *EventCoordinator) EmitApprovalDecided(req *models.ApprovalRequest, dec
 				"item.key":          itemKey,
 				"approval.id":       req.ID,
 				"approval.decision": decision.Decision,
+				"workspace.name":    item.WorkspaceName,
 				"user.name":         actorName,
 			},
 		})
@@ -563,6 +588,7 @@ func (ec *EventCoordinator) EmitApprovalCompleted(req *models.ApprovalRequest, i
 				"item.key":        itemKey,
 				"approval.id":     req.ID,
 				"approval.status": req.Status,
+				"workspace.name":  item.WorkspaceName,
 				"user.name":       actorName,
 			},
 		})
@@ -583,7 +609,7 @@ func (ec *EventCoordinator) EmitApprovalCancelled(req *models.ApprovalRequest, i
 
 	if ec.notificationService != nil {
 		ec.notificationService.EmitEvent(&NotificationEvent{
-			EventType:   models.EventApprovalCancelled,
+			EventType:   models.EventApprovalCancelled, //nolint:misspell // Matches the existing event identifier.
 			WorkspaceID: item.WorkspaceID,
 			ActorUserID: actorUserID,
 			ItemID:      item.ID,
@@ -595,6 +621,7 @@ func (ec *EventCoordinator) EmitApprovalCancelled(req *models.ApprovalRequest, i
 				"item.key":        itemKey,
 				"approval.id":     req.ID,
 				"approval.reason": reason,
+				"workspace.name":  item.WorkspaceName,
 				"user.name":       actorName,
 			},
 		})
@@ -607,39 +634,20 @@ func (ec *EventCoordinator) EmitApprovalCancelled(req *models.ApprovalRequest, i
 // EmitApprovalEscalated fires when a step is escalated by the sweeper or a
 // manual admin action. Notifies the new approver pool directly + broadcasts.
 // Wired in slice 9 alongside the Escalate service method.
-func (ec *EventCoordinator) EmitApprovalEscalated(req *models.ApprovalRequest, step *models.ApprovalStepInstance, action string, newApproverIDs []int, item *models.Item, actorUserID int, actorUsername ...string) {
+func (ec *EventCoordinator) EmitApprovalEscalated(req *models.ApprovalRequest, step *models.ApprovalStepInstance, action string, newApproverIDs, newCustomerIDs []int, item *models.Item, actorUserID int, actorUsername ...string) {
 	if req == nil || step == nil || item == nil {
 		return
 	}
-	actorName := resolveActorName(actorUserID, actorUsername)
-	itemKey := fmt.Sprintf("%s-%d", item.WorkspaceKey, item.WorkspaceItemNumber)
-
+	delivered := ec.notifyApprovalApprovers(req, step, newApproverIDs, newCustomerIDs, item, actorUserID, true)
 	if ec.notificationService != nil {
-		if len(newApproverIDs) > 0 {
-			_ = ec.notificationService.NotifyUsersI18n(newApproverIDs, item.WorkspaceID, item.ID, actorUserID,
-				models.EventApprovalEscalated,
-				"Approval Escalated to You",
-				fmt.Sprintf("An approval has been escalated to you on %s: %s", itemKey, item.Title),
-				"notification.approvalEscalated.title", "notification.approvalEscalated.message",
-				map[string]any{"itemKey": itemKey, "itemTitle": item.Title})
-		}
-		ec.notificationService.EmitEvent(&NotificationEvent{
-			EventType:   models.EventApprovalEscalated,
-			WorkspaceID: item.WorkspaceID,
-			ActorUserID: actorUserID,
-			ItemID:      item.ID,
-			AssigneeID:  item.AssigneeID,
-			CreatorID:   item.CreatorID,
-			Title:       "Approval Escalated",
-			TemplateData: map[string]any{
-				"item.title":       item.Title,
-				"item.key":         itemKey,
-				"approval.id":      req.ID,
-				"approval.step_id": step.ApprovalStepID,
-				"approval.action":  action,
-				"user.name":        actorName,
-			},
-		})
+		event := notificationEventFromItem(item, actorUserID, resolveActorName(actorUserID, actorUsername))
+		event.EventType, event.Title = models.EventApprovalEscalated, "Approval Escalated"
+		event.DirectRecipientIDs = delivered
+		event.TemplateData["approval.id"] = req.ID
+		event.TemplateData["approval.step_id"] = step.ApprovalStepID
+		event.TemplateData["approval.step_instance"] = step.ID
+		event.TemplateData["approval.action"] = action
+		ec.notificationService.EmitEvent(event)
 	}
 	if ec.webhookDispatcher != nil {
 		ec.webhookDispatcher.DispatchEvent("approval.escalated", item)

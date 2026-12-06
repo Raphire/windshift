@@ -1,6 +1,6 @@
 <script>
-  import { onMount } from 'svelte';
   import { notifications, notificationActions } from '../stores/notifications.js';
+  import { useNotificationSeen } from '../features/notifications/useNotificationSeen.svelte.js';
   import Bell from '@lucide/svelte/icons/bell';
   import Check from '@lucide/svelte/icons/check';
   import Filter from '@lucide/svelte/icons/filter';
@@ -18,23 +18,30 @@
   import Card from '../components/Card.svelte';
   import PageHeader from '../layout/PageHeader.svelte';
 
-  let filteredNotifications = $state([]);
-  let unreadCount = $state(0);
+  const filteredNotifications = $derived(applyFilters($notifications));
+  const unreadCount = $derived(notificationActions.getUnreadCount($notifications));
   let searchQuery = $state('');
   let selectedType = $state('all'); // all, assignment, comment, status_change, reminder, milestone
   let selectedStatus = $state('all'); // all, read, unread
   let showFilters = $state(false);
   let clearing = $state(false);
+  useNotificationSeen(() => notificationActions.getNewIDs(filteredNotifications));
 
   // Filter options
-  const typeOptions = [
+  const typeOptions = $derived([
     { value: 'all', label: t('notifications.filters.allTypes') },
     { value: 'assignment', label: t('notifications.filters.assignments') },
     { value: 'comment', label: t('notifications.filters.comments') },
+    { value: 'mention', label: t('notifications.filters.mentions') },
+    { value: 'approval', label: t('notifications.filters.approvals') },
+    { value: 'info', label: t('notifications.filters.information') },
+    { value: 'warning', label: t('notifications.filters.warnings') },
+    { value: 'success', label: t('toast.success') },
+    { value: 'error', label: t('common.error') },
     { value: 'status_change', label: t('notifications.filters.statusChanges') },
     { value: 'reminder', label: t('notifications.filters.reminders') },
     { value: 'milestone', label: t('notifications.filters.milestones') }
-  ];
+  ]);
 
   const statusOptions = [
     { value: 'all', label: t('notifications.filters.all') },
@@ -42,18 +49,8 @@
     { value: 'read', label: t('notifications.filters.readOnly') }
   ];
 
-  // Subscribe to notifications store
-  onMount(() => {
-    const unsubscribe = notifications.subscribe(items => {
-      applyFilters(items);
-      unreadCount = notificationActions.getUnreadCount(items);
-    });
-
-    return unsubscribe;
-  });
-
   function applyFilters(items) {
-    filteredNotifications = items.filter(notification => {
+    return items.filter(notification => {
       // Search filter
       if (searchQuery) {
         const query = searchQuery.toLowerCase();
@@ -64,7 +61,8 @@
       }
 
       // Type filter
-      if (selectedType !== 'all' && notification.type !== selectedType) {
+      const type = notification.type?.startsWith('approval.') ? 'approval' : notification.type;
+      if (selectedType !== 'all' && type !== selectedType) {
         return false;
       }
 
@@ -112,7 +110,6 @@
     searchQuery = '';
     selectedType = 'all';
     selectedStatus = 'all';
-    applyFilters($notifications);
   }
 
   // Build action menu items
@@ -140,12 +137,6 @@
     ];
   }
 
-  // Watch for changes to trigger filtering
-  $effect(() => {
-    // Re-run when notifications, search query, type filter, or status filter changes
-    const _ = [searchQuery, selectedType, selectedStatus];
-    applyFilters($notifications);
-  });
 </script>
 
 <div class="min-h-screen" style="background-color: var(--ds-surface);">

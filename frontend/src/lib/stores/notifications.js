@@ -15,6 +15,7 @@ import { addToast, surfaceError } from './toasts.svelte.js';
 
 // Notification store
 export const notifications = writable([]);
+export const NOTIFICATION_SEEN_DELAY_MS = 5000;
 
 // Notification types that are important enough to interrupt the user with a toast.
 // Plain comments are intentionally excluded — the item view itself live-updates
@@ -146,19 +147,25 @@ export const notificationActions = {
     }
   },
 
-  // Mark all as "seen" — i.e. the user has looked at the tray. Distinct from
-  // read: this drops the new-since-last-glance cue but does NOT suppress the
-  // email batch (the scheduler keys off read = false). Used by the tray's
-  // auto-timer so passive viewing doesn't silently snooze the email digest.
-  markAllAsSeen: async () => {
+  markAsSeen: async (ids) => {
+    const generation = pollerGeneration;
     try {
-      await notificationsApi.markAllAsSeen();
-      const now = new Date().toISOString();
-      notifications.update((items) =>
-        items.map((item) => (item.seen_at ? item : { ...item, seen_at: now }))
-      );
+      for (let offset = 0; offset < ids.length; offset += NOTIFICATION_PAGE_SIZE) {
+        if (generation !== pollerGeneration) return;
+        const batch = ids.slice(offset, offset + NOTIFICATION_PAGE_SIZE);
+        await notificationsApi.markAsSeen(batch);
+        if (loadPromise) await loadPromise;
+        if (generation !== pollerGeneration) return;
+        const seenIDs = new Set(batch);
+        const now = new Date().toISOString();
+        notifications.update((items) =>
+          items.map((item) =>
+            item.seen_at || !seenIDs.has(item.id) ? item : { ...item, seen_at: now }
+          )
+        );
+      }
     } catch (error) {
-      console.error('Failed to mark all notifications as seen:', error);
+      console.error('Failed to mark notifications as seen:', error);
     }
   },
 
@@ -222,6 +229,9 @@ export const notificationActions = {
   },
 
   // Get unread count
+  getNewCount: (items) => items.filter((item) => !item.read && !item.seen_at).length,
+  getNewIDs: (items) => items.filter((item) => !item.read && !item.seen_at).map((item) => item.id),
+
   getUnreadCount: (items) => {
     return items.filter((item) => !item.read).length;
   },
