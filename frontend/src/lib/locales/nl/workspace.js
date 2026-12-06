@@ -877,9 +877,6 @@ export default {
     roadmapHierarchyTruncated: 'Deze hiërarchie is te groot om veilig aan te passen.',
     roadmapHierarchyNotReady: 'Hiërarchiedatums worden nog geladen. Probeer de bewerking opnieuw.',
     roadmapDateUpdateError: 'Roadmapdatums konden niet worden bijgewerkt. Probeer het opnieuw.',
-    roadmapUnscheduledHint: '{count} items hebben datums nodig — selecteer een tijdlijnrij om ze te plannen.',
-    roadmapUnscheduledHint_one: '{count} item heeft datums nodig — selecteer de tijdlijnrij om het te plannen.',
-    roadmapUnscheduledHint_other: '{count} items hebben datums nodig — selecteer een tijdlijnrij om ze te plannen.',
     roadmapItems: 'Items ({count})',
     roadmapScheduleItem: '{title} plannen',
 

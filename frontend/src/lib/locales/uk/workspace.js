@@ -895,11 +895,6 @@ export default {
     roadmapHierarchyTruncated: 'Ця ієрархія завелика для безпечного коригування.',
     roadmapHierarchyNotReady: 'Дати ієрархії ще завантажуються. Спробуйте змінити ще раз.',
     roadmapDateUpdateError: 'Не вдалося оновити дати дорожньої карти. Спробуйте ще раз.',
-    roadmapUnscheduledHint: 'Елементів без дат: {count} — виберіть рядок на часовій шкалі, щоб запланувати їх.',
-    roadmapUnscheduledHint_one: '{count} елемент потребує дат — виберіть його рядок на часовій шкалі, щоб запланувати.',
-    roadmapUnscheduledHint_few: '{count} елементи потребують дат — виберіть рядок на часовій шкалі, щоб запланувати їх.',
-    roadmapUnscheduledHint_many: '{count} елементів потребують дат — виберіть рядок на часовій шкалі, щоб запланувати їх.',
-    roadmapUnscheduledHint_other: '{count} елемента потребують дат — виберіть рядок на часовій шкалі, щоб запланувати їх.',
     roadmapItems: 'Елементи ({count})',
     roadmapScheduleItem: 'Запланувати «{title}»',
 

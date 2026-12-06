@@ -35,7 +35,6 @@
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
   import Diamond from '@lucide/svelte/icons/diamond';
   import ChevronDown from '@lucide/svelte/icons/chevron-down';
-  import CalendarClock from '@lucide/svelte/icons/calendar-clock';
   import RotateCcw from '@lucide/svelte/icons/rotate-ccw';
   import { getVisibleColor } from '../../utils/colorUtils.js';
   import { formatDateWithOptions } from '../../utils/dateFormatter.js';
@@ -548,10 +547,6 @@
     const { start, end } = getEffectiveDateRange(item);
     return !!(start || end);
   }
-
-  let unscheduledItemCount = $derived(
-    collectionStore.loading ? 0 : allItemsSorted.filter((item) => !itemHasDate(item)).length,
-  );
 
   // The shared loader auto-expands base roots with children on load.
 
@@ -1332,8 +1327,8 @@
       </div>
       </div>
 
-      <!-- Toolbar: Zoom + Navigation + Settings toggle -->
-      <div class="flex items-center justify-between mb-4 gap-3">
+      <!-- Toolbar: right-aligned zoom and navigation -->
+      <div class="flex items-center justify-end mb-4 gap-3">
         <div class="flex items-center gap-2">
           <!-- Zoom controls -->
           <ButtonGroup testid="roadmap-zoom-group">
@@ -1385,7 +1380,7 @@
           </Tooltip>
         </div>
 
-        <div class="flex items-center justify-end">
+        <div class="flex items-center">
           {#if isAwayFromToday}
             <Button
               variant="ghost"
@@ -1401,18 +1396,6 @@
         </div>
 
       </div>
-
-      {#if roadmapConfig.start_field_id && unscheduledItemCount > 0}
-        <div
-          class="mb-4 flex items-center gap-2 rounded-md px-3 py-2 text-xs"
-          style="background-color: var(--ds-background-neutral-hovered); color: var(--ctx-text, var(--ds-text));"
-          data-testid="roadmap-unscheduled-hint"
-        >
-          <CalendarClock class="h-4 w-4 shrink-0" />
-          <span>{t('collections.roadmapUnscheduledHint', { count: unscheduledItemCount })}</span>
-        </div>
-      {/if}
-
 
       <!-- No config state -->
       {#if !roadmapConfig.start_field_id}

@@ -895,11 +895,6 @@ export default {
     roadmapHierarchyTruncated: 'Ta hierarchia jest zbyt duża, aby bezpiecznie ją dostosować.',
     roadmapHierarchyNotReady: 'Daty hierarchii wciąż się ładują. Spróbuj edycji ponownie.',
     roadmapDateUpdateError: 'Nie udało się zaktualizować dat mapy drogowej. Spróbuj ponownie.',
-    roadmapUnscheduledHint: '{count} elementów wymaga dat — wybierz wiersz osi czasu, aby je zaplanować.',
-    roadmapUnscheduledHint_one: '{count} element wymaga dat — wybierz jego wiersz osi czasu, aby go zaplanować.',
-    roadmapUnscheduledHint_few: '{count} elementy wymagają dat — wybierz wiersz osi czasu, aby je zaplanować.',
-    roadmapUnscheduledHint_many: '{count} elementów wymaga dat — wybierz wiersz osi czasu, aby je zaplanować.',
-    roadmapUnscheduledHint_other: '{count} elementu wymaga dat — wybierz wiersz osi czasu, aby je zaplanować.',
     roadmapItems: 'Elementy ({count})',
     roadmapScheduleItem: 'Zaplanuj {title}',
 

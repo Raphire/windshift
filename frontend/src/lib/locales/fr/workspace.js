@@ -690,9 +690,6 @@ export default {
     roadmapHierarchyTruncated: 'Cette hiérarchie est trop grande pour être ajustée en toute sécurité.',
     roadmapHierarchyNotReady: 'Les dates de hiérarchie sont toujours en cours de chargement. Réessayez la modification.',
     roadmapDateUpdateError: 'Impossible de mettre à jour les dates de la feuille de route. Réessayez.',
-    roadmapUnscheduledHint: '{count} éléments nécessitent des dates — sélectionnez une ligne de la chronologie pour les planifier.',
-    roadmapUnscheduledHint_one: '{count} élément nécessite des dates — sélectionnez sa ligne de chronologie pour le planifier.',
-    roadmapUnscheduledHint_other: '{count} éléments nécessitent des dates — sélectionnez une ligne de la chronologie pour les planifier.',
     roadmapItems: 'Éléments ({count})',
     roadmapScheduleItem: 'Planifier {title}',
 

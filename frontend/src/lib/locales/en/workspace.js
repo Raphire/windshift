@@ -877,9 +877,6 @@ export default {
     roadmapHierarchyTruncated: 'This hierarchy is too large to adjust safely.',
     roadmapHierarchyNotReady: 'Hierarchy dates are still loading. Try the edit again.',
     roadmapDateUpdateError: 'Could not update roadmap dates. Try again.',
-    roadmapUnscheduledHint: '{count} items need dates — select a timeline row to schedule them.',
-    roadmapUnscheduledHint_one: '{count} item needs dates — select its timeline row to schedule it.',
-    roadmapUnscheduledHint_other: '{count} items need dates — select a timeline row to schedule them.',
     roadmapItems: 'Items ({count})',
     roadmapScheduleItem: 'Schedule {title}',
 
