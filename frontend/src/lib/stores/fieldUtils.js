@@ -19,6 +19,7 @@ export function createFieldObject({ fieldData, parentId, parentType, displayOrde
     field_type: fieldData.type === 'default' ? 'default' : fieldData.type,
     display_order: displayOrder,
     is_required: false,
+    is_hidden: false,
     display_name: fieldData.name,
     description: null,
     step_number: 1,

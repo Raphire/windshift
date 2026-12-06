@@ -550,6 +550,9 @@ export default {
       addFormHint: 'Create request types for this channel to start building forms',
       editFields: 'Edit Fields',
       backToFields: 'Back to Fields',
+      hidden: 'Ausgeblendet',
+      hideTitleHint: 'Das Feld bleibt im Formular, wird dem Absender aber nicht angezeigt. Sein Standardwert wird zum Titel des Elements.',
+      defaultValueHint: 'Wird als Elementtitel verwendet, wenn das Titelfeld ausgeblendet ist. Erforderlich, solange es ausgeblendet ist.',
     },
     settings: {
       title: 'Form Settings',

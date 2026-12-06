@@ -551,6 +551,9 @@ export default {
       addFormHint: '创建第一个表单并选择其响应的去向。',
       editFields: '编辑字段',
       backToFields: '返回字段',
+      hidden: '已隐藏',
+      hideTitleHint: '该字段保留在表单中，但不向提交者显示。其默认值将成为事项标题。',
+      defaultValueHint: '当标题字段隐藏时用作事项标题。隐藏时必填。',
     },
     settings: {
       title: '表单设置',

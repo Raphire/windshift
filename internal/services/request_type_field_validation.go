@@ -295,7 +295,7 @@ func ValidateAndSeparateRequestFields(ctx context.Context, db database.Database,
 	rows, err := db.QueryContext(ctx, `
 		SELECT rtf.field_identifier, rtf.field_type, rtf.is_required,
 		       COALESCE(rtf.virtual_field_type, ''), COALESCE(rtf.virtual_field_options, ''),
-		       COALESCE(cfd.field_type, '')
+		       COALESCE(cfd.field_type, ''), COALESCE(rtf.is_hidden, false)
 		FROM request_type_fields rtf
 		LEFT JOIN custom_field_definitions cfd
 		  ON rtf.field_type = 'custom' AND CAST(cfd.id AS TEXT) = rtf.field_identifier
@@ -309,8 +309,8 @@ func ValidateAndSeparateRequestFields(ctx context.Context, db database.Database,
 
 	for rows.Next() {
 		var fieldID, fieldType, virtualFieldType, virtualFieldOptions, customFieldType string
-		var isRequired bool
-		if err := rows.Scan(&fieldID, &fieldType, &isRequired, &virtualFieldType, &virtualFieldOptions, &customFieldType); err != nil {
+		var isRequired, isHidden bool
+		if err := rows.Scan(&fieldID, &fieldType, &isRequired, &virtualFieldType, &virtualFieldOptions, &customFieldType, &isHidden); err != nil {
 			return nil, fmt.Errorf("scan request type field: %w", err)
 		}
 		if fieldType == "custom" {
@@ -330,11 +330,7 @@ func ValidateAndSeparateRequestFields(ctx context.Context, db database.Database,
 			configuredCustomFieldIDs[fieldID] = true
 		}
 
-		// Title is always required when shown on the form, regardless of the
-		// admin-set is_required flag — items.title is NOT NULL and the
-		// portal's title-template fallback only applies when the field is
-		// hidden entirely.
-		if fieldType == "default" && fieldID == "title" {
+		if fieldType == "default" && fieldID == "title" && !isHidden {
 			result.TitleFieldInForm = true
 			if title == "" {
 				return nil, fmt.Errorf("title is required")

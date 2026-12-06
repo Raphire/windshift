@@ -20627,6 +20627,10 @@
                       "description": "The id value.",
                       "type": "integer"
                     },
+                    "is_hidden": {
+                      "description": "The is hidden value.",
+                      "type": "boolean"
+                    },
                     "is_required": {
                       "description": "The is required value.",
                       "type": "boolean"
@@ -20661,6 +20665,7 @@
                     "field_identifier",
                     "field_type",
                     "id",
+                    "is_hidden",
                     "is_required",
                     "request_type_id",
                     "step_number",
@@ -52363,6 +52368,10 @@
                       "description": "The id value.",
                       "type": "integer"
                     },
+                    "is_hidden": {
+                      "description": "The is hidden value.",
+                      "type": "boolean"
+                    },
                     "is_required": {
                       "description": "The is required value.",
                       "type": "boolean"
@@ -52397,6 +52406,7 @@
                     "field_identifier",
                     "field_type",
                     "id",
+                    "is_hidden",
                     "is_required",
                     "request_type_id",
                     "step_number",

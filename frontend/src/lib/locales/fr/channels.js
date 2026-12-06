@@ -709,6 +709,9 @@ export default {
       addFormHint: 'Créez le premier formulaire et choisissez la destination de ses réponses.',
       editFields: 'Modifier les champs',
       backToFields: 'Retour aux champs',
+      hidden: 'Masqué',
+      hideTitleHint: 'Le champ reste dans le formulaire mais n’est pas affiché à l’expéditeur. Sa valeur par défaut devient le titre de l’élément.',
+      defaultValueHint: 'Utilisée comme titre de l’élément lorsque le champ titre est masqué. Obligatoire tant qu’il est masqué.',
     },
     settings: {
       title: 'Paramètres du formulaire',

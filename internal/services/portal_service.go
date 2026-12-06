@@ -661,6 +661,7 @@ type RequestTypeField struct {
 	StepNumber          int       `json:"step_number"`
 	VirtualFieldType    *string   `json:"virtual_field_type"`
 	VirtualFieldOptions *string   `json:"virtual_field_options"`
+	IsHidden            bool      `json:"is_hidden"`
 	CreatedAt           time.Time `json:"created_at"`
 	UpdatedAt           time.Time `json:"updated_at"`
 	FieldName           string    `json:"field_name"`
@@ -686,6 +687,9 @@ func (s *PortalService) GetRequestTypeFields(ctx context.Context, requestTypeID 
 				continue
 			}
 		}
+		if row.IsHidden {
+			continue
+		}
 		fields = append(fields, RequestTypeField{
 			ID:                  row.ID,
 			RequestTypeID:       row.RequestTypeID,
@@ -698,6 +702,7 @@ func (s *PortalService) GetRequestTypeFields(ctx context.Context, requestTypeID 
 			StepNumber:          row.StepNumber,
 			VirtualFieldType:    row.VirtualFieldType,
 			VirtualFieldOptions: row.VirtualFieldOptions,
+			IsHidden:            row.IsHidden,
 			CreatedAt:           row.CreatedAt,
 			UpdatedAt:           row.UpdatedAt,
 			FieldName:           row.FieldName,

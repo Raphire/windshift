@@ -675,10 +675,14 @@ type RequestTypeField struct {
 	// Multi-step form support
 	StepNumber int `json:"step_number"` // Which step this field appears on (default 1)
 	// Virtual field support (only for field_type = 'virtual')
-	VirtualFieldType    *string   `json:"virtual_field_type,omitempty"`    // 'text', 'textarea', 'select', 'checkbox'
-	VirtualFieldOptions *string   `json:"virtual_field_options,omitempty"` // JSON array for select options
-	CreatedAt           time.Time `json:"created_at"`
-	UpdatedAt           time.Time `json:"updated_at"`
+	VirtualFieldType    *string `json:"virtual_field_type,omitempty"`    // 'text', 'textarea', 'select', 'checkbox'
+	VirtualFieldOptions *string `json:"virtual_field_options,omitempty"` // JSON array for select options
+	// IsHidden keeps the field in the configured schema but omits it from the
+	// rendered form. A hidden field must be satisfiable without user input
+	// (the title field falls back to the request type's title template).
+	IsHidden  bool      `json:"is_hidden"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
 	// Joined/computed fields for API responses
 	FieldName  string `json:"field_name,omitempty"`
 	FieldLabel string `json:"field_label,omitempty"` // Uses display_name if set, otherwise field_name

@@ -840,6 +840,9 @@ export default {
       addFormHint: 'Utwórz pierwszy formularz i wybierz, gdzie mają trafiać jego odpowiedzi.',
       editFields: 'Edytuj pola',
       backToFields: 'Powrót do pól',
+      hidden: 'Ukryte',
+      hideTitleHint: 'Pole pozostaje w formularzu, ale nie jest pokazywane zgłaszającemu. Jego wartość domyślna staje się tytułem elementu.',
+      defaultValueHint: 'Używane jako tytuł elementu, gdy pole tytułu jest ukryte. Wymagane, dopóki jest ukryte.',
     },
     settings: {
       title: 'Ustawienia formularza',

@@ -594,7 +594,8 @@
         description: f.description || null,
         step_number: f.step_number || 1,
         virtual_field_type: f.virtual_field_type || null,
-        virtual_field_options: f.virtual_field_options || null
+        virtual_field_options: f.virtual_field_options || null,
+        is_hidden: f.is_hidden === true
       }));
       await handlers.updateFields(activeResourceId, fieldsToSave);
       onsaved?.();

@@ -836,6 +836,9 @@ export default {
       addFormHint: 'Maak het eerste formulier aan en kies waar de antwoorden naartoe moeten.',
       editFields: 'Velden bewerken',
       backToFields: 'Terug naar velden',
+      hidden: 'Verborgen',
+      hideTitleHint: 'Het veld blijft in het formulier, maar wordt niet aan de indiener getoond. De standaardwaarde wordt de titel van het item.',
+      defaultValueHint: 'Wordt gebruikt als itemtitel wanneer het titelveld is verborgen. Verplicht zolang het verborgen is.',
     },
     settings: {
       title: 'Formulierinstellingen',
