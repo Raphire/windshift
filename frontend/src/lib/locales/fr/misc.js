@@ -165,6 +165,7 @@ export default {
     fieldUpdated: 'Champ mis à jour avec succès',
     fieldDeleted: 'Champ supprimé avec succès',
     configureFields: 'Configurer les champs',
+    fieldsButton: 'Champs',
     searchFields: 'Rechercher des champs…',
     indexSettings: 'Paramètres d’indexation',
     // Field types

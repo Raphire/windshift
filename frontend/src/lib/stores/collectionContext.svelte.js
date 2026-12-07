@@ -1151,6 +1151,16 @@ class CollectionStore {
   }
 
   #fetchSearchPage(query, page) {
+    if (BACKLOG_VIEWS.has(this.#currentView)) {
+      return fetchCollectionBacklog(this.#wsId, this.#colId, {
+        page,
+        limit: SEARCH_PAGE_SIZE,
+        search: query,
+        sub_ql: this.effectiveBacklogSubFilterQL || undefined,
+        collection: this.boardCollection ?? undefined,
+        requestOptions: { ...FOREGROUND_READ, signal: this.#searchController.signal },
+      });
+    }
     return fetchCollectionItems(this.#wsId, this.#colId, {
       page,
       limit: SEARCH_PAGE_SIZE,
@@ -1593,8 +1603,14 @@ class CollectionStore {
    */
   moveBacklogItemToBoundary(item, boundary) {
     if (!item?.id) return;
-    const others = this.backlogItems.filter((existing) => existing.id !== item.id);
-    this.backlogItems = boundary === 'start' ? [item, ...others] : [...others, item];
+    const move = (list) => {
+      const others = list.filter((existing) => existing.id !== item.id);
+      return boundary === 'start' ? [item, ...others] : [...others, item];
+    };
+    this.backlogItems = move(this.backlogItems);
+    if (this.searchItems.some((existing) => existing.id === item.id)) {
+      this.searchItems = move(this.searchItems);
+    }
   }
 
   /**

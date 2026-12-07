@@ -3,8 +3,15 @@ import { collectionStore } from '../stores/collectionContext.svelte.js';
 
 const DEBOUNCE_MS = 250;
 
+const collectionItemsSource = {
+  items: () => collectionStore.items,
+  hasMore: () => collectionStore.itemsHasMore,
+  loadingMore: () => collectionStore.itemsLoadingMore || collectionStore.boardBackgroundLoading,
+  remainingCount: () => collectionStore.itemsRemainingCount,
+};
+
 /**
- * Server-side search shared by the collection views (board, list).
+ * Server-side search shared by the collection views (board, list, backlog).
  *
  * The caller owns the input value; this composable debounces it into
  * `collectionStore.runSearch` and exposes the scoped result set alongside the
@@ -13,22 +20,21 @@ const DEBOUNCE_MS = 250;
  *
  * @param {() => string} getScopeKey Identifies workspace/collection/sub-filter.
  *   Changing it restarts the search so a response for a stale scope never wins.
+ * @param {{ items: () => any[], hasMore: () => boolean, loadingMore: () => boolean,
+ *   remainingCount: () => number }} [source] The unsearched set shown while no
+ *   query is active. Defaults to the board/list items.
  */
-export function useCollectionSearch(getScopeKey) {
+export function useCollectionSearch(getScopeKey, source = collectionItemsSource) {
   let query = $state('');
   let debouncing = $state(false);
   let effectId = 0;
 
   const active = $derived(Boolean(query.trim()));
-  const items = $derived(active ? collectionStore.searchItems : collectionStore.items);
-  const hasMore = $derived(active ? collectionStore.searchHasMore : collectionStore.itemsHasMore);
-  const loadingMore = $derived(
-    active
-      ? collectionStore.searchLoadingMore
-      : collectionStore.itemsLoadingMore || collectionStore.boardBackgroundLoading
-  );
+  const items = $derived(active ? collectionStore.searchItems : source.items());
+  const hasMore = $derived(active ? collectionStore.searchHasMore : source.hasMore());
+  const loadingMore = $derived(active ? collectionStore.searchLoadingMore : source.loadingMore());
   const remainingCount = $derived(
-    active ? collectionStore.searchRemainingCount : collectionStore.itemsRemainingCount
+    active ? collectionStore.searchRemainingCount : source.remainingCount()
   );
 
   $effect(() => {

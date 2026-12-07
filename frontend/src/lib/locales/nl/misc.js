@@ -168,6 +168,7 @@ export default {
     fieldUpdated: 'Veld bijgewerkt',
     fieldDeleted: 'Veld verwijderd',
     configureFields: 'Velden configureren',
+    fieldsButton: 'Velden',
     searchFields: 'Velden zoeken...',
     indexSettings: 'Indexinstellingen',
     // Field types

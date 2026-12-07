@@ -168,6 +168,7 @@ export default {
     fieldUpdated: 'Field updated successfully',
     fieldDeleted: 'Field deleted successfully',
     configureFields: 'Configure Fields',
+    fieldsButton: 'Fields',
     searchFields: 'Search fields...',
     indexSettings: 'Index Settings',
     // Field types

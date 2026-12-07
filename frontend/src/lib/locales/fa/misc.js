@@ -155,6 +155,7 @@ export default {
     "fieldUpdated": "فیلد با موفقیت به روز شد",
     "fieldDeleted": "فیلد با موفقیت حذف شد",
     "configureFields": "فیلدها را پیکربندی کنید",
+    "fieldsButton": "فیلدها",
     "searchFields": "فیلدهای جستجو...",
     "indexSettings": "تنظیمات فهرست",
     "text": "متن",
