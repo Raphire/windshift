@@ -1327,7 +1327,6 @@
       </div>
       </div>
 
-      <!-- Toolbar: right-aligned zoom and navigation -->
       <div class="flex items-center justify-end mb-4 gap-3">
         <div class="flex items-center gap-2">
           <!-- Zoom controls -->

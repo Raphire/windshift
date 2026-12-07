@@ -4369,6 +4369,16 @@ END $$;
 		`,
 	},
 	{
+		Version:       "20261221_collections_search_name",
+		Name:          "Store folded collection names for board search",
+		CheckSQLite:   sqliteColumnCheck("collections", "search_name"),
+		CheckPostgres: pgColumnCheck("collections", "search_name"),
+		SQLite:        "applyCollectionsSearchName:v1",
+		Postgres:      "applyCollectionsSearchName:v1",
+		ApplySQLite:   applyCollectionsSearchName,
+		ApplyPostgres: applyCollectionsSearchName,
+	},
+	{
 		Version:       "20261228_request_type_field_hidden",
 		Name:          "Track hidden request-type fields and backfill a title field",
 		CheckSQLite:   sqliteColumnCheck("request_type_fields", "is_hidden"),
