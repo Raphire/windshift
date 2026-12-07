@@ -73,13 +73,7 @@
   // conflicting with our own immediately preceding save.
   const contentHashByPageId = new Map();
 
-  const pageAutosaveQueue = createPageAutosaveQueue(
-    persistSaveSnapshot,
-    (left, right) =>
-      left.workspaceId === right.workspaceId &&
-      left.title === right.title &&
-      left.content === right.content
-  );
+  const enqueueSave = createPageAutosaveQueue(persistSaveSnapshot);
 
   const pageLinksState = createPageLinksState();
 
@@ -291,7 +285,7 @@
       content: draftContent,
       expectedContentHash: selectedPage.content_hash,
     };
-    return pageAutosaveQueue.enqueue(snapshot.pageId, snapshot);
+    return enqueueSave(snapshot);
   }
 
   async function persistSaveSnapshot(snapshot) {
