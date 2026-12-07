@@ -73,7 +73,12 @@ type Tool[Args any] struct {
 	Scopes []string
 	// Sources restricts adapters when the tool needs a runtime-specific context. Empty permits all.
 	Sources []string
-	Run     func(ctx context.Context, env *Env, args Args) (any, error)
+	// Discoverable keeps the tool out of General chat's default catalog to
+	// keep the context window small. The chat model surfaces it through the
+	// search_tools tool when the task needs it. Adapters that expose the full
+	// catalog — MCP and Standard-agent profiles — ignore the flag.
+	Discoverable bool
+	Run          func(ctx context.Context, env *Env, args Args) (any, error)
 }
 
 // Entry is the type-erased view of a registered Tool, suitable for use
@@ -89,6 +94,8 @@ type Entry struct {
 	// register time. See Tool.Scopes for semantics.
 	Scopes  []string
 	Sources []string
+	// Discoverable is copied from the Tool; see Tool.Discoverable.
+	Discoverable bool
 	// Schema is the JSON Schema for the tool's Args, derived from the
 	// typed Args struct via jsonschema.For. Pre-computed at register time.
 	Schema json.RawMessage
@@ -153,15 +160,16 @@ func Register[Args any](r *Registry, t Tool[Args]) {
 	}
 
 	entry := Entry{
-		Name:        t.Name,
-		Description: t.Description,
-		Group:       t.Group,
-		Access:      t.Access,
-		Risk:        t.Risk,
-		Scopes:      t.Scopes,
-		Sources:     slices.Clone(t.Sources),
-		Schema:      schemaJSON,
-		NewArgs:     func() any { return new(Args) },
+		Name:         t.Name,
+		Description:  t.Description,
+		Group:        t.Group,
+		Access:       t.Access,
+		Risk:         t.Risk,
+		Discoverable: t.Discoverable,
+		Scopes:       t.Scopes,
+		Sources:      slices.Clone(t.Sources),
+		Schema:       schemaJSON,
+		NewArgs:      func() any { return new(Args) },
 		Run: func(ctx context.Context, env *Env, args any) (any, error) {
 			typed, ok := args.(*Args)
 			if !ok {

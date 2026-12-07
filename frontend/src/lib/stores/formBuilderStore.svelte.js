@@ -46,6 +46,7 @@ class FormBuilderStore extends DragStateStore {
     color: '#6b7280',
     workspace_id: null,
     item_type_id: null,
+    title_template: '',
   });
 
   // === Field Search ===
@@ -82,6 +83,21 @@ class FormBuilderStore extends DragStateStore {
     return JSON.stringify(this.routingMeta) !== this.savedRoutingSnapshot;
   }
 
+  get titleField() {
+    return this.formFields.find(
+      (field) => field.field_type === 'default' && field.field_identifier === 'title'
+    );
+  }
+
+  get titleValidationError() {
+    const title = this.titleField;
+    if (!title) return 'A title field is required';
+    if (title.is_hidden && !(this.routingMeta.title_template || '').trim()) {
+      return 'A default value is required when the title field is hidden';
+    }
+    return '';
+  }
+
   // === Data Loading ===
 
   async loadForms(channelId) {
@@ -115,6 +131,7 @@ class FormBuilderStore extends DragStateStore {
       color: form.color || '#6b7280',
       workspace_id: form.workspace_id ?? null,
       item_type_id: form.item_type_id ?? null,
+      title_template: form.title_template || '',
     };
 
     try {
@@ -124,6 +141,8 @@ class FormBuilderStore extends DragStateStore {
       ]);
 
       this.formFields = fields || [];
+
+      this.ensureTitleField();
 
       // Map available fields to a consistent format
       this.availableFields = (available || []).map((f) => ({
@@ -193,6 +212,7 @@ class FormBuilderStore extends DragStateStore {
 
   async saveFormFields() {
     try {
+      this.ensureTitleField();
       await requestTypes.updateFields(this.channelId, this.editingForm.id, this.formFields);
       this.savedFieldsSnapshot = JSON.stringify(this.formFields);
     } catch (err) {
@@ -222,6 +242,7 @@ class FormBuilderStore extends DragStateStore {
         color: this.routingMeta.color,
         item_type_id: this.routingMeta.item_type_id,
         workspace_id: this.routingMeta.workspace_id || null,
+        title_template: (this.routingMeta.title_template || '').trim(),
         is_active: this.editingForm.is_active ?? true,
       });
       // Reflect the saved values locally so the list + header stay in sync
@@ -239,6 +260,22 @@ class FormBuilderStore extends DragStateStore {
   }
 
   // === Field Manipulation ===
+
+  ensureTitleField() {
+    if (this.titleField) return;
+    const titleField = createFieldObject({
+      fieldData: { identifier: 'title', name: 'Title', type: 'default' },
+      parentId: this.editingForm?.id,
+      parentType: 'request_type',
+      displayOrder: 0,
+    });
+    titleField.is_required = true;
+    titleField.is_hidden = Boolean((this.routingMeta.title_template || '').trim());
+    this.formFields = [titleField, ...this.formFields].map((field, index) => ({
+      ...field,
+      display_order: index,
+    }));
+  }
 
   addField(fieldData) {
     let identifier = fieldData.identifier;
@@ -298,6 +335,8 @@ class FormBuilderStore extends DragStateStore {
   }
 
   removeField(index) {
+    const field = this.formFields[index];
+    if (field?.field_type === 'default' && field.field_identifier === 'title') return;
     this.formFields = this.formFields
       .filter((_, i) => i !== index)
       .map((field, i) => ({ ...field, display_order: i }));
@@ -335,6 +374,7 @@ class FormBuilderStore extends DragStateStore {
       color: '#6b7280',
       workspace_id: null,
       item_type_id: null,
+      title_template: '',
     };
   }
 

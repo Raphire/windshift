@@ -413,6 +413,7 @@ func (r *RequestTypeRepository) ListFieldsContext(ctx context.Context, requestTy
 		       rtf.display_order, rtf.is_required, rtf.display_name, rtf.description,
 		       COALESCE(rtf.step_number, 1) as step_number,
 		       rtf.virtual_field_type, rtf.virtual_field_options,
+		       COALESCE(rtf.is_hidden, false) as is_hidden,
 		       rtf.created_at, rtf.updated_at,
 		       CASE
 		           WHEN rtf.field_type = 'virtual' THEN rtf.field_identifier
@@ -439,6 +440,7 @@ func (r *RequestTypeRepository) ListFieldsContext(ctx context.Context, requestTy
 		if err := rows.Scan(&f.ID, &f.RequestTypeID, &f.FieldIdentifier, &f.FieldType,
 			&f.DisplayOrder, &f.IsRequired, &f.DisplayName, &f.Description,
 			&f.StepNumber, &f.VirtualFieldType, &f.VirtualFieldOptions,
+			&f.IsHidden,
 			&f.CreatedAt, &f.UpdatedAt,
 			&f.FieldName, &f.FieldLabel); err != nil {
 			return nil, fmt.Errorf("scan request_type field: %w", err)
@@ -489,11 +491,11 @@ func replaceRequestTypeFields(tx database.Tx, requestTypeID int, fields []models
 		if _, err := tx.Exec(`
 			INSERT INTO request_type_fields (request_type_id, field_identifier, field_type, display_order, is_required,
 			                                  display_name, description, step_number, virtual_field_type, virtual_field_options,
-			                                  created_at, updated_at)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+			                                  is_hidden, created_at, updated_at)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 			`, requestTypeID, f.FieldIdentifier, f.FieldType, f.DisplayOrder, f.IsRequired,
 			f.DisplayName, f.Description, stepNumber, f.VirtualFieldType, f.VirtualFieldOptions,
-			now, now); err != nil {
+			f.IsHidden, now, now); err != nil {
 			return fmt.Errorf("insert field %q: %w", f.FieldIdentifier, err)
 		}
 	}

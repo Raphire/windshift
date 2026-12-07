@@ -18,7 +18,6 @@ import (
 type PortalExperienceSettings struct {
 	Revision      string   `json:"revision"`
 	Presentation  string   `json:"presentation"`
-	Modules       []string `json:"modules"`
 	Navigation    []string `json:"navigation"`
 	DefaultModule string   `json:"default_module"`
 }
@@ -29,13 +28,8 @@ func validatePortalExperienceSettings(input PortalExperienceSettings) error {
 	if input.Presentation != "" && input.Presentation != "classic" && input.Presentation != "compact" {
 		return fmt.Errorf("presentation must be classic or compact")
 	}
-	if len(input.Modules) > len(models.PortalModuleKinds) || len(input.Navigation) > 100 || len(input.DefaultModule) > 200 {
+	if len(input.Navigation) > 100 || len(input.DefaultModule) > 200 {
 		return fmt.Errorf("portal navigation configuration is too large")
-	}
-	for _, module := range input.Modules {
-		if !slices.Contains(models.PortalModuleKinds, module) {
-			return fmt.Errorf("unknown portal module %q", module)
-		}
 	}
 	seen := map[string]bool{}
 	for _, key := range input.Navigation {
@@ -56,7 +50,7 @@ func experienceSettings(config string) (PortalExperienceSettings, error) {
 		return PortalExperienceSettings{}, err
 	}
 	digest := sha256.Sum256([]byte(config))
-	settings := PortalExperienceSettings{Revision: hex.EncodeToString(digest[:]), Presentation: value.PortalPresentation, Modules: value.PortalModules, Navigation: value.PortalNavigation, DefaultModule: value.PortalDefaultModule}
+	settings := PortalExperienceSettings{Revision: hex.EncodeToString(digest[:]), Presentation: value.PortalPresentation, Navigation: value.PortalNavigation, DefaultModule: value.PortalDefaultModule}
 	if settings.Presentation == "" {
 		settings.Presentation = "classic"
 	}
@@ -108,10 +102,11 @@ func (s *CollectionApplicationService) SavePortalExperienceSettings(ctx context.
 	if err := json.Unmarshal([]byte(storedConfig), &channelConfig); err != nil {
 		return nil, err
 	}
-	if (input.Modules == nil || slices.Contains(input.Modules, "forms")) && len(channelConfig.PortalWorkspaceIDs) == 0 {
+	if len(channelConfig.PortalWorkspaceIDs) == 0 {
 		return nil, collectionValidation("configure a target workspace before enabling request forms")
 	}
-	for key, value := range map[string]any{"portal_presentation": input.Presentation, "portal_modules": input.Modules, "portal_navigation": input.Navigation, "portal_default_module": input.DefaultModule} {
+	delete(config, "portal_modules")
+	for key, value := range map[string]any{"portal_presentation": input.Presentation, "portal_navigation": input.Navigation, "portal_default_module": input.DefaultModule} {
 		raw, err := json.Marshal(value)
 		if err != nil {
 			return nil, err

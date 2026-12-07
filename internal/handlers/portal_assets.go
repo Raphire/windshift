@@ -865,14 +865,6 @@ func (h *PortalHandler) SearchPortalAssets(w http.ResponseWriter, r *http.Reques
 	}
 	defer cancel()
 
-	// The report-scoped fallback search belongs to the asset-reports workflow.
-	// A portal that only enables request forms may use the field-scoped picker
-	// (field_id above) but must not enumerate assets from configured reports.
-	if !access.config.PortalModuleEnabled("asset-reports") {
-		respondJSONOK(w, map[string]any{"assets": []any{}})
-		return
-	}
-
 	setIDs := make([]int, 0, len(access.reportsBySet))
 	for setID := range access.reportsBySet {
 		if requestedSetID > 0 && setID != requestedSetID {

@@ -178,7 +178,6 @@ type ChannelConfig struct {
 	PortalTitle         string   `json:"portal_title,omitempty"`       // Display title for portal
 	PortalDescription   string   `json:"portal_description,omitempty"` // Description shown on portal page
 	PortalPresentation  string   `json:"portal_presentation,omitempty"`
-	PortalModules       []string `json:"portal_modules"`
 	PortalNavigation    []string `json:"portal_navigation,omitempty"`
 	PortalDefaultModule string   `json:"portal_default_module,omitempty"`
 
@@ -676,10 +675,14 @@ type RequestTypeField struct {
 	// Multi-step form support
 	StepNumber int `json:"step_number"` // Which step this field appears on (default 1)
 	// Virtual field support (only for field_type = 'virtual')
-	VirtualFieldType    *string   `json:"virtual_field_type,omitempty"`    // 'text', 'textarea', 'select', 'checkbox'
-	VirtualFieldOptions *string   `json:"virtual_field_options,omitempty"` // JSON array for select options
-	CreatedAt           time.Time `json:"created_at"`
-	UpdatedAt           time.Time `json:"updated_at"`
+	VirtualFieldType    *string `json:"virtual_field_type,omitempty"`    // 'text', 'textarea', 'select', 'checkbox'
+	VirtualFieldOptions *string `json:"virtual_field_options,omitempty"` // JSON array for select options
+	// IsHidden keeps the field in the configured schema but omits it from the
+	// rendered form. A hidden field must be satisfiable without user input
+	// (the title field falls back to the request type's title template).
+	IsHidden  bool      `json:"is_hidden"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
 	// Joined/computed fields for API responses
 	FieldName  string `json:"field_name,omitempty"`
 	FieldLabel string `json:"field_label,omitempty"` // Uses display_name if set, otherwise field_name
@@ -922,12 +925,13 @@ const (
 	EventSLAWarning  = "sla.warning"
 
 	// Approval events
-	EventApprovalRequested   = "approval.requested"
-	EventApprovalStepStarted = "approval.step_started"
-	EventApprovalDecided     = "approval.decided"
-	EventApprovalCompleted   = "approval.completed"
-	EventApprovalCancelled   = "approval.cancelled"
-	EventApprovalEscalated   = "approval.escalated"
+	EventApprovalRequested         = "approval.requested"
+	EventApprovalStepStarted       = "approval.step_started"
+	EventApprovalDecided           = "approval.decided"
+	EventApprovalCompleted         = "approval.completed"
+	EventApprovalCancelled         = "approval.cancelled"
+	EventApprovalEscalated         = "approval.escalated"
+	NotificationSourceApprovalStep = "approval.step"
 )
 
 // GetAvailableNotificationEvents returns all available notification event types
@@ -940,12 +944,11 @@ func GetAvailableNotificationEvents() []NotificationEvent {
 		{EventCommentCreated, "Comment Added", "When a comment is added to a work item", "comment"},
 		{EventCommentUpdated, "Comment Updated", "When a comment is modified", "comment"},
 		{EventCommentDeleted, "Comment Deleted", "When a comment is deleted", "comment"},
-		{EventItemLinked, "Item Linked", "When work items are linked together", "link"},
-		{EventItemUnlinked, "Item Unlinked", "When work item links are removed", "link"},
+		{EventItemLinked, "Item Linked", "When a link is added (notifies the source item, or the only item endpoint)", "link"},
+		{EventItemUnlinked, "Item Unlinked", "When a link is removed (notifies the source item, or the only item endpoint)", "link"},
 		{EventStatusChanged, "Status Changed", "When a work item's status is changed", "status"},
 		{EventSLABreached, "SLA Breached", "When a work item misses an SLA goal", "sla"},
 		{EventSLAWarning, "SLA Warning", "When a work item approaches an SLA goal", "sla"},
-		{EventMention, "User Mentioned", "When a user is @mentioned in a comment or description", "mention"},
 		{EventApprovalRequested, "Approval Requested", "When an item enters a status that requires approval", "approval"},
 		{EventApprovalStepStarted, "Approval Step Started", "When a new approval step opens for its approvers", "approval"},
 		{EventApprovalDecided, "Approval Decision Made", "When an approver approves, rejects, or comments on a request", "approval"},

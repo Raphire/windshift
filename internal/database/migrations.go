@@ -4377,6 +4377,42 @@ END $$;
 		Postgres:      "applyCollectionsSearchName:v1",
 		ApplySQLite:   applyCollectionsSearchName,
 		ApplyPostgres: applyCollectionsSearchName,
+	},
+	{
+		Version:       "20261228_request_type_field_hidden",
+		Name:          "Track hidden request-type fields and backfill a title field",
+		CheckSQLite:   sqliteColumnCheck("request_type_fields", "is_hidden"),
+		CheckPostgres: pgColumnCheck("request_type_fields", "is_hidden"),
+		SQLite: `
+			ALTER TABLE request_type_fields ADD COLUMN is_hidden BOOLEAN DEFAULT false;
+			INSERT INTO request_type_fields (
+			    request_type_id, field_identifier, field_type, is_required, display_order,
+			    step_number, is_hidden, created_at, updated_at)
+			SELECT rt.id, 'title', 'default', TRUE, 0, 1,
+			       CASE WHEN COALESCE(rt.title_template, '') != '' THEN TRUE ELSE FALSE END,
+			       CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+			FROM request_types rt
+			WHERE COALESCE(rt.kind, '') != 'email'
+			  AND NOT EXISTS (
+			      SELECT 1 FROM request_type_fields rtf
+			      WHERE rtf.request_type_id = rt.id AND rtf.field_identifier = 'title'
+			  );
+		`,
+		Postgres: `
+			ALTER TABLE request_type_fields ADD COLUMN IF NOT EXISTS is_hidden BOOLEAN DEFAULT false;
+			INSERT INTO request_type_fields (
+			    request_type_id, field_identifier, field_type, is_required, display_order,
+			    step_number, is_hidden, created_at, updated_at)
+			SELECT rt.id, 'title', 'default', true, 0, 1,
+			       (COALESCE(rt.title_template, '') <> ''),
+			       CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+			FROM request_types rt
+			WHERE COALESCE(rt.kind, '') <> 'email'
+			  AND NOT EXISTS (
+			      SELECT 1 FROM request_type_fields rtf
+			      WHERE rtf.request_type_id = rt.id AND rtf.field_identifier = 'title'
+			  );
+		`,
 	}}
 
 // actionTriggerMarkKeyRow is one pre-migration inactivity mark with the

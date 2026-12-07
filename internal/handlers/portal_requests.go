@@ -47,7 +47,7 @@ func (h *PortalHandler) resolvePortalRequest(w http.ResponseWriter, r *http.Requ
 		respondInternalError(w, r, err)
 		return 0, models.ChannelConfig{}, nil, nil, false, nil, nil, false
 	}
-	if canEngage && config.PortalModuleEnabled("requests") {
+	if canEngage {
 		return itemID, config, internalUserID, portalCustomerID, true, ctx, cancel, true
 	}
 

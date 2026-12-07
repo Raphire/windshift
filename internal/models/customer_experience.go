@@ -1,12 +1,9 @@
 package models
 
-import "slices"
-
+// PortalModuleKinds lists every capability a portal can expose. All of them are
+// always enabled; the compact presentation hides the ones a portal has no
+// backing configuration for.
 var PortalModuleKinds = []string{"boards", "requests", "forms", "knowledge-base", "drafts", "approvals", "profile", "asset-reports"}
-
-func (config ChannelConfig) PortalModuleEnabled(kind string) bool {
-	return config.PortalModules == nil || slices.Contains(config.PortalModules, kind)
-}
 
 type CustomerExperienceBoard struct {
 	ID                  string `json:"id"`

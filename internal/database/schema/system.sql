@@ -436,6 +436,9 @@ CREATE TABLE IF NOT EXISTS request_type_fields (
 	-- Virtual field support (field_type = 'virtual')
 	virtual_field_type TEXT,
 	virtual_field_options TEXT,
+	-- Hidden fields stay in the schema (so a default value can satisfy them)
+	-- but are not rendered to the submitter.
+	is_hidden BOOLEAN DEFAULT false,
 	created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 	updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 	FOREIGN KEY (request_type_id) REFERENCES request_types(id) ON DELETE CASCADE

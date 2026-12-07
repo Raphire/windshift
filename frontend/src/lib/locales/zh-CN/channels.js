@@ -19,6 +19,7 @@ export default {
     closeToast: '关闭提示',
     closeNotifications: '关闭通知',
     viewAll: '查看所有通知',
+    newCount: '{count} 条新通知',
     dismiss: '忽略',
     verifyEmail: '请验证您的电子邮件地址',
     verifyEmailDescription: '我们已向您的邮箱发送了验证链接。点击链接以完成账户设置。',
@@ -29,6 +30,10 @@ export default {
     error: '错误',
     filters: {
       allTypes: '所有类型',
+      mentions: '提及',
+      information: '信息',
+      warnings: '警告',
+      approvals: '审批',
       assignments: '分配',
       comments: '评论',
       statusChanges: '状态变更',
@@ -551,6 +556,9 @@ export default {
       addFormHint: '创建第一个表单并选择其响应的去向。',
       editFields: '编辑字段',
       backToFields: '返回字段',
+      hidden: '已隐藏',
+      hideTitleHint: '该字段保留在表单中，但不向提交者显示。其默认值将成为事项标题。',
+      defaultValueHint: '当标题字段隐藏时用作事项标题。隐藏时必填。',
     },
     settings: {
       title: '表单设置',

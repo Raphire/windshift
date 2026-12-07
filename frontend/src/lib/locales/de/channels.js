@@ -23,6 +23,7 @@ export default {
     closeToast: 'Toast schließen',
     closeNotifications: 'Benachrichtigungen schließen',
     viewAll: 'Alle Benachrichtigungen anzeigen',
+    newCount: '{count} neue Benachrichtigungen',
     dismiss: 'Schließen',
     verifyEmail: 'Bitte verifizieren Sie Ihre E-Mail-Adresse',
     verifyEmailDescription: 'Wir haben Ihnen einen Verifizierungslink per E-Mail gesendet. Klicken Sie auf den Link, um Ihre Kontoeinrichtung abzuschließen.',
@@ -33,6 +34,10 @@ export default {
     error: 'Fehler',
     filters: {
       allTypes: 'Alle Typen',
+      mentions: 'Erwähnungen',
+      information: 'Informationen',
+      warnings: 'Warnungen',
+      approvals: 'Genehmigungen',
       assignments: 'Zuweisungen',
       comments: 'Kommentare',
       statusChanges: 'Statusänderungen',
@@ -550,6 +555,9 @@ export default {
       addFormHint: 'Create request types for this channel to start building forms',
       editFields: 'Edit Fields',
       backToFields: 'Back to Fields',
+      hidden: 'Ausgeblendet',
+      hideTitleHint: 'Das Feld bleibt im Formular, wird dem Absender aber nicht angezeigt. Sein Standardwert wird zum Titel des Elements.',
+      defaultValueHint: 'Wird als Elementtitel verwendet, wenn das Titelfeld ausgeblendet ist. Erforderlich, solange es ausgeblendet ist.',
     },
     settings: {
       title: 'Form Settings',

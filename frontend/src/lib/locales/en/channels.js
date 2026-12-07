@@ -19,6 +19,7 @@ export default {
     closeToast: 'Close toast',
     closeNotifications: 'Close notifications',
     viewAll: 'View all notifications',
+    newCount: '{count} new notifications',
     dismiss: 'Dismiss',
     // Email verification
     verifyEmail: 'Please verify your email address',
@@ -34,6 +35,10 @@ export default {
       allTypes: 'All Types',
       assignments: 'Assignments',
       comments: 'Comments',
+      mentions: 'Mentions',
+      information: 'Information',
+      warnings: 'Warnings',
+      approvals: 'Approvals',
       statusChanges: 'Status Changes',
       reminders: 'Reminders',
       milestones: 'Milestones',
@@ -836,6 +841,9 @@ export default {
       addFormHint: 'Create the first form and choose where its responses should go.',
       editFields: 'Edit Fields',
       backToFields: 'Back to Fields',
+      hidden: 'Hidden',
+      hideTitleHint: 'The field stays in the form but is not shown to the submitter. Its default value becomes the item title.',
+      defaultValueHint: 'Used as the item title when the title field is hidden. Required while hidden.',
     },
     settings: {
       title: 'Form Settings',

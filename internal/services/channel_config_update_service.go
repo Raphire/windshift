@@ -387,7 +387,7 @@ func (s *ChannelConfigUpdateService) preparePublicChannelEnable(ctx context.Cont
 	if slug == "" || !channelSlugPattern.MatchString(slug) {
 		return channelConfigInvalid("A valid public slug is required before enabling this channel")
 	}
-	if len(workspaceIDs) == 0 && (channel.Type != "portal" || config.PortalModuleEnabled("forms")) {
+	if len(workspaceIDs) == 0 {
 		return channelConfigInvalid("At least one target workspace is required before enabling this channel")
 	}
 	bad, err := s.channels.repo.FindBadWorkspaceIDs(append([]int(nil), workspaceIDs...))
@@ -408,16 +408,14 @@ func (s *ChannelConfigUpdateService) preparePublicChannelEnable(ctx context.Cont
 			}
 		}
 	}
-	if channel.Type != "portal" || config.PortalModuleEnabled("forms") {
-		if err := s.validateRequestTypeRoutes(channel.ID, channel.Type, config); err != nil {
-			return err
-		}
+	if err := s.validateRequestTypeRoutes(channel.ID, channel.Type, config); err != nil {
+		return err
 	}
 	if channel.Type == "portal" && config.PortalRegistrationMode != "" && config.PortalRegistrationMode != "open" && config.PortalRegistrationMode != "manual" {
 		return channelConfigInvalid("Portal registration mode must be open or manual")
 	}
 	if channel.Type == "portal" {
-		if err := validatePortalExperienceSettings(PortalExperienceSettings{Presentation: config.PortalPresentation, Modules: config.PortalModules, Navigation: config.PortalNavigation, DefaultModule: config.PortalDefaultModule}); err != nil {
+		if err := validatePortalExperienceSettings(PortalExperienceSettings{Presentation: config.PortalPresentation, Navigation: config.PortalNavigation, DefaultModule: config.PortalDefaultModule}); err != nil {
 			return channelConfigInvalid(err.Error())
 		}
 	}
@@ -937,11 +935,7 @@ func validateEnabledChannel(channel *models.Channel, config *models.ChannelConfi
 		if !channelSlugPattern.MatchString(slug) {
 			return channelConfigInvalid("Enabled public channels require a valid slug")
 		}
-		// A board-only portal needs no target workspace; a form channel, or a
-		// portal with request forms enabled, still does. This mirrors
-		// preparePublicChannelEnable so an enabled channel passes the same rule
-		// on later edits that it passed when it was enabled.
-		if len(workspaces) == 0 && (channel.Type != "portal" || config.PortalModuleEnabled("forms")) {
+		if len(workspaces) == 0 {
 			return channelConfigInvalid("Enabled public channels require at least one target workspace")
 		}
 	case "webhook":

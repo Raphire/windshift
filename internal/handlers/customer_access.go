@@ -340,58 +340,6 @@ func (h *CustomerAccessHandler) Guard(next http.Handler) http.Handler {
 				respondInternalError(w, r, err)
 				return
 			}
-			module := ""
-			if len(parts) > 3 {
-				switch parts[3] {
-				case "my-requests", "requests":
-					module = "requests"
-					// Only item context is shared with approvals; the handler still
-					// requires active approver access when requests are disabled.
-					if parts[3] == "requests" && len(parts) == 5 && r.Method == http.MethodGet && config.PortalModuleEnabled("approvals") {
-						module = ""
-					}
-				case "request-types", "submit":
-					module = "forms"
-				case "custom-fields":
-					// Request forms and form-mode asset reports both resolve their
-					// custom-field definitions through this endpoint, so either
-					// enabled workflow may call it. The handler still scopes the
-					// definitions to what the viewer can see.
-					if !config.PortalModuleEnabled("forms") && !config.PortalModuleEnabled("asset-reports") {
-						respondForbidden(w, r)
-						return
-					}
-				case "drafts":
-					module = "drafts"
-				case "approvals":
-					module = "approvals"
-				case "knowledge-base":
-					module = "knowledge-base"
-				case "asset-reports":
-					module = "asset-reports"
-				case "assets":
-					// The asset picker in a request form needs /assets/search. The
-					// other asset lookups stay with the asset-reports workflow.
-					if len(parts) == 5 && parts[4] == "search" {
-						if !config.PortalModuleEnabled("asset-reports") && !config.PortalModuleEnabled("forms") {
-							respondForbidden(w, r)
-							return
-						}
-					} else {
-						module = "asset-reports"
-					}
-				case "credentials", "passkey-prompt":
-					module = "profile"
-				case "auth":
-					if r.Method == http.MethodPut && len(parts) > 4 && parts[4] == "me" {
-						module = "profile"
-					}
-				}
-			}
-			if module != "" && !config.PortalModuleEnabled(module) {
-				respondForbidden(w, r)
-				return
-			}
 			// The branded shell must render for denied visitors, so let the
 			// bootstrap read through with the effective access decision instead
 			// of rejecting it here. Content routes still gate below.

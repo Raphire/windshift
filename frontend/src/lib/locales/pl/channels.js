@@ -21,6 +21,7 @@ export default {
     closeToast: 'Zamknij powiadomienie',
     closeNotifications: 'Zamknij powiadomienia',
     viewAll: 'Zobacz wszystkie powiadomienia',
+    newCount: '{count} nowych powiadomień',
     dismiss: 'Odrzuć',
     // Weryfikacja e-mail
     verifyEmail: 'Potwierdź swój adres e-mail',
@@ -34,6 +35,10 @@ export default {
     // Etykiety filtrów dla NotificationsPage
     filters: {
       allTypes: 'Wszystkie typy',
+      mentions: 'Wzmianki',
+      information: 'Informacje',
+      warnings: 'Ostrzeżenia',
+      approvals: 'Zatwierdzenia',
       assignments: 'Przypisania',
       comments: 'Komentarze',
       statusChanges: 'Zmiany statusu',
@@ -840,6 +845,9 @@ export default {
       addFormHint: 'Utwórz pierwszy formularz i wybierz, gdzie mają trafiać jego odpowiedzi.',
       editFields: 'Edytuj pola',
       backToFields: 'Powrót do pól',
+      hidden: 'Ukryte',
+      hideTitleHint: 'Pole pozostaje w formularzu, ale nie jest pokazywane zgłaszającemu. Jego wartość domyślna staje się tytułem elementu.',
+      defaultValueHint: 'Używane jako tytuł elementu, gdy pole tytułu jest ukryte. Wymagane, dopóki jest ukryte.',
     },
     settings: {
       title: 'Ustawienia formularza',

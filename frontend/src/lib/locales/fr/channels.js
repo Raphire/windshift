@@ -19,6 +19,7 @@ export default {
     closeToast: 'Fermer le message instantané',
     closeNotifications: 'Fermer les notifications',
     viewAll: 'Voir toutes les notifications',
+    newCount: '{count} nouvelles notifications',
     dismiss: 'Ignorer',
     // Email verification
     verifyEmail: 'Veuillez vérifier votre adresse e-mail',
@@ -32,6 +33,10 @@ export default {
     // Filter labels for NotificationsPage
     filters: {
       allTypes: 'Tous les types',
+      mentions: 'Mentions',
+      information: 'Informations',
+      warnings: 'Avertissements',
+      approvals: 'Approbations',
       assignments: 'Attributions',
       comments: 'Commentaires',
       statusChanges: 'Changements de statut',
@@ -709,6 +714,9 @@ export default {
       addFormHint: 'Créez le premier formulaire et choisissez la destination de ses réponses.',
       editFields: 'Modifier les champs',
       backToFields: 'Retour aux champs',
+      hidden: 'Masqué',
+      hideTitleHint: 'Le champ reste dans le formulaire mais n’est pas affiché à l’expéditeur. Sa valeur par défaut devient le titre de l’élément.',
+      defaultValueHint: 'Utilisée comme titre de l’élément lorsque le champ titre est masqué. Obligatoire tant qu’il est masqué.',
     },
     settings: {
       title: 'Paramètres du formulaire',

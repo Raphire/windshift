@@ -44,7 +44,6 @@
     registration_mode: 'open',
     allowed_domains: '',
     presentation: 'classic',
-    modules: null,
     navigation: [],
     default_module: '',
   });

@@ -41,7 +41,7 @@ type watchArgs struct {
 }
 
 func registerWrite[A any](name, description string, group CapabilityGroup, scope string, run func(context.Context, *Env, A) (any, error)) {
-	Register(Default, Tool[A]{Name: name, Description: description, Group: group, Access: AccessWrite, Risk: RiskMedium,
+	Register(Default, Tool[A]{Name: name, Description: description, Group: group, Access: AccessWrite, Risk: RiskMedium, Discoverable: true,
 		Scopes: []string{scope}, Sources: []string{SourceAIChat, SourceMCP}, Run: run})
 }
 

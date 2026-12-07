@@ -21,6 +21,7 @@ export default {
     closeToast: 'Закрити сповіщення',
     closeNotifications: 'Закрити сповіщення',
     viewAll: 'Переглянути всі сповіщення',
+    newCount: 'Нових сповіщень: {count}',
     dismiss: 'Закрити',
     // Email verification
     verifyEmail: 'Підтвердьте свою адресу електронної пошти',
@@ -34,6 +35,10 @@ export default {
     // Filter labels for NotificationsPage
     filters: {
       allTypes: 'Усі типи',
+      mentions: 'Згадки',
+      information: 'Інформація',
+      warnings: 'Попередження',
+      approvals: 'Погодження',
       assignments: 'Призначення',
       comments: 'Коментарі',
       statusChanges: 'Зміни статусу',
@@ -840,6 +845,9 @@ export default {
       addFormHint: 'Створіть першу форму й виберіть, куди надходитимуть її заявки.',
       editFields: 'Редагувати поля',
       backToFields: 'Назад до полів',
+      hidden: 'Приховано',
+      hideTitleHint: 'Поле залишається у формі, але не показується відправнику. Його значення за замовчуванням стає заголовком елемента.',
+      defaultValueHint: 'Використовується як заголовок елемента, коли поле заголовка приховано. Обов’язкове, доки воно приховане.',
     },
     settings: {
       title: 'Налаштування форми',

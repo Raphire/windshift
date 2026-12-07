@@ -651,10 +651,6 @@
       "count": 2
     },
     {
-      "file": "src/lib/features/channels/FormFieldPalette.svelte",
-      "count": 12
-    },
-    {
       "file": "src/lib/features/channels/FormIntegrationPanel.svelte",
       "count": 12
     },

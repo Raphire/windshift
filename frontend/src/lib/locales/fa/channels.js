@@ -19,6 +19,7 @@ export default {
     "closeToast": "بستن اعلان",
     "closeNotifications": "بستن اعلان ها",
     "viewAll": "مشاهده تمام اعلان ها",
+    "newCount": "{count} اعلان جدید",
     "dismiss": "رد کردن",
     "verifyEmail": "لطفا آدرس ایمیل خود را تأیید کنید",
     "verifyEmailDescription": "ما یک پیوند تأیید به ایمیل شما ارسال کرده ایم. برای تکمیل تنظیمات حساب خود روی پیوند کلیک کنید.",
@@ -29,6 +30,10 @@ export default {
     "error": "خطا",
     "filters": {
       "allTypes": "همه انواع",
+      "mentions": "اشاره‌ها",
+      "information": "اطلاعات",
+      "warnings": "هشدارها",
+      "approvals": "تأییدها",
       "assignments": "تخصیص‌ها",
       "comments": "نظرات",
       "statusChanges": "تغییرات وضعیت",
@@ -754,7 +759,10 @@ export default {
       "noForms": "هنوز هیچ فرمی پیکربندی نشده است",
       "addFormHint": "اولین فرم را ایجاد کنید و انتخاب کنید که پاسخ‌های آن کجا باشد.",
       "editFields": "ویرایش فیلدها",
-      "backToFields": "بازگشت به فیلدها"
+      "backToFields": "بازگشت به فیلدها",
+      "hidden": "پنهان",
+      "hideTitleHint": "این فیلد در فرم می‌ماند اما به فرستنده نمایش داده نمی‌شود. مقدار پیش‌فرض آن عنوان مورد می‌شود.",
+      "defaultValueHint": "هنگامی که فیلد عنوان پنهان است به عنوان عنوان مورد استفاده می‌شود. تا زمانی که پنهان است الزامی است."
     },
     "settings": {
       "title": "تنظیمات فرم",

@@ -6,6 +6,7 @@
   import BellOff from '@lucide/svelte/icons/bell-off';
   import CommandIcon from '@lucide/svelte/icons/command';
   import { notifications, notificationActions } from '../stores/notifications.js';
+  import { useNotificationSeen } from '../features/notifications/useNotificationSeen.svelte.js';
   import { navigate } from '../router.js';
   import { getPushState, enablePush, disablePush } from './pushClient.js';
   import { mobileActionUrl } from '../utils/actionUrl.js';
@@ -38,6 +39,8 @@
     [...$notifications].sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
   );
   const hasUnread = $derived($notifications.some((n) => !n.read));
+
+  useNotificationSeen(() => notificationActions.getNewIDs(list));
 
   async function open(n) {
     if (!n.read) notificationActions.markAsRead(n.id);

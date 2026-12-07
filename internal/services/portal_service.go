@@ -661,6 +661,7 @@ type RequestTypeField struct {
 	StepNumber          int       `json:"step_number"`
 	VirtualFieldType    *string   `json:"virtual_field_type"`
 	VirtualFieldOptions *string   `json:"virtual_field_options"`
+	IsHidden            bool      `json:"is_hidden"`
 	CreatedAt           time.Time `json:"created_at"`
 	UpdatedAt           time.Time `json:"updated_at"`
 	FieldName           string    `json:"field_name"`
@@ -686,6 +687,9 @@ func (s *PortalService) GetRequestTypeFields(ctx context.Context, requestTypeID 
 				continue
 			}
 		}
+		if row.IsHidden {
+			continue
+		}
 		fields = append(fields, RequestTypeField{
 			ID:                  row.ID,
 			RequestTypeID:       row.RequestTypeID,
@@ -698,6 +702,7 @@ func (s *PortalService) GetRequestTypeFields(ctx context.Context, requestTypeID 
 			StepNumber:          row.StepNumber,
 			VirtualFieldType:    row.VirtualFieldType,
 			VirtualFieldOptions: row.VirtualFieldOptions,
+			IsHidden:            row.IsHidden,
 			CreatedAt:           row.CreatedAt,
 			UpdatedAt:           row.UpdatedAt,
 			FieldName:           row.FieldName,
@@ -838,11 +843,7 @@ func (s *PortalService) collectVisibleChannelCustomFieldIDs(ctx context.Context,
 		servedWorkspaceIDs = channelConfig.FormWorkspaceIDs
 	}
 
-	// A portal only publishes field definitions for the workflows it enables.
-	// Request forms and form-mode asset reports share this endpoint, so each
-	// block is gated by its module; a form channel always serves forms.
-	formsEnabled := channelType == "form" || channelConfig.PortalModuleEnabled("forms")
-	assetsEnabled := channelType == "portal" && channelConfig.PortalModuleEnabled("asset-reports")
+	assetsEnabled := channelType == "portal"
 
 	type visibleRoute struct {
 		id          int
@@ -850,47 +851,40 @@ func (s *PortalService) collectVisibleChannelCustomFieldIDs(ctx context.Context,
 		workspaceID int
 	}
 
-	if formsEnabled {
-		// Visible request types → their custom-typed configured fields.
-		rtRows, err := s.db.QueryContext(ctx, `
-			SELECT rt.id, rt.item_type_id, rt.workspace_id, rt.visibility_group_ids, rt.visibility_org_ids
-			FROM request_types rt
-			WHERE rt.channel_id = ? AND rt.is_active = true AND rt.kind != 'email'
-		`, channelID)
-		if err != nil {
-			return nil, fmt.Errorf("list channel request types: %w", err)
-		}
-		var visibleRTRoutes []visibleRoute
-		func() {
-			defer rtRows.Close()
-			for rtRows.Next() {
-				var id, itemTypeID int
-				var workspaceID *int
-				var groups, orgs sql.NullString
-				if err := rtRows.Scan(&id, &itemTypeID, &workspaceID, &groups, &orgs); err != nil {
-					continue
-				}
-				if !isAdmin && !portalRowVisible(groups, orgs, userGroupIDs, customerOrgID) {
-					continue
-				}
-				// Request types pin their workspace at creation; an unpinned row is
-				// not routable and contributes no fields.
-				if workspaceID == nil || !containsInt(servedWorkspaceIDs, *workspaceID) {
-					continue
-				}
-				visibleRTRoutes = append(visibleRTRoutes, visibleRoute{id: id, itemTypeID: itemTypeID, workspaceID: *workspaceID})
+	rtRows, err := s.db.QueryContext(ctx, `
+		SELECT rt.id, rt.item_type_id, rt.workspace_id, rt.visibility_group_ids, rt.visibility_org_ids
+		FROM request_types rt
+		WHERE rt.channel_id = ? AND rt.is_active = true AND rt.kind != 'email'
+	`, channelID)
+	if err != nil {
+		return nil, fmt.Errorf("list channel request types: %w", err)
+	}
+	var visibleRTRoutes []visibleRoute
+	func() {
+		defer rtRows.Close()
+		for rtRows.Next() {
+			var id, itemTypeID int
+			var workspaceID *int
+			var groups, orgs sql.NullString
+			if err := rtRows.Scan(&id, &itemTypeID, &workspaceID, &groups, &orgs); err != nil {
+				continue
 			}
-		}()
-		if err := rtRows.Err(); err != nil {
-			return nil, fmt.Errorf("iterate channel request types: %w", err)
-		}
-		// Portal channels can resolve asset custom fields through their own asset
-		// endpoints; public form channels cannot.
-		allowAssets := channelType == "portal"
-		for _, route := range visibleRTRoutes {
-			if err := s.collectBoundCustomFieldIDs(ctx, cfIDs, "request_type", route.id, route.workspaceID, route.itemTypeID, allowAssets); err != nil {
-				return nil, err
+			if !isAdmin && !portalRowVisible(groups, orgs, userGroupIDs, customerOrgID) {
+				continue
 			}
+			if workspaceID == nil || !containsInt(servedWorkspaceIDs, *workspaceID) {
+				continue
+			}
+			visibleRTRoutes = append(visibleRTRoutes, visibleRoute{id: id, itemTypeID: itemTypeID, workspaceID: *workspaceID})
+		}
+	}()
+	if err := rtRows.Err(); err != nil {
+		return nil, fmt.Errorf("iterate channel request types: %w", err)
+	}
+	allowAssets := channelType == "portal"
+	for _, route := range visibleRTRoutes {
+		if err := s.collectBoundCustomFieldIDs(ctx, cfIDs, "request_type", route.id, route.workspaceID, route.itemTypeID, allowAssets); err != nil {
+			return nil, err
 		}
 	}
 

@@ -62,6 +62,26 @@ func requestTypeFieldSchemas(fields []models.RequestTypeField) []publicFormField
 	return schemas
 }
 
+// validateRequestTypeTitleSource enforces that a form can always produce an
+// item title: either the title field is shown to the submitter, or a non-empty
+// title template is configured to render one. A hidden title field counts as
+// shown=false, so it needs the template. The system Email intake kind carries
+// no fields and is exempt.
+func validateRequestTypeTitleSource(rt *models.RequestType, fields []models.RequestTypeField) error {
+	if rt.Kind == models.RequestTypeKindEmail {
+		return nil
+	}
+	for _, field := range fields {
+		if field.FieldType == "default" && field.FieldIdentifier == "title" && !field.IsHidden {
+			return nil
+		}
+	}
+	if strings.TrimSpace(rt.TitleTemplate) == "" {
+		return errors.New("a visible title field or a title template is required")
+	}
+	return nil
+}
+
 type RequestTypeHandler struct {
 	repo           *repository.RequestTypeRepository
 	channelRepo    *repository.ChannelRepository
@@ -653,6 +673,10 @@ func (h *RequestTypeHandler) UpdateFields(w http.ResponseWriter, r *http.Request
 	}
 	// The legacy GetFields response cannot surface sanitization warnings.
 	_ = sanitizeRequestTypeFields(fields)
+	if err := validateRequestTypeTitleSource(rt, fields); err != nil {
+		respondValidationError(w, r, err.Error())
+		return
+	}
 	available, err := h.availableFieldsForRequestType(r.Context(), rt)
 	if err != nil {
 		respondInternalError(w, r, err)

@@ -19,6 +19,7 @@ export default {
     closeToast: 'Melding sluiten',
     closeNotifications: 'Meldingen sluiten',
     viewAll: 'Alle meldingen bekijken',
+    newCount: '{count} nieuwe meldingen',
     dismiss: 'Sluiten',
     // Email verification
     verifyEmail: 'Verifieer je e-mailadres',
@@ -32,6 +33,10 @@ export default {
     // Filter labels for NotificationsPage
     filters: {
       allTypes: 'Alle types',
+      mentions: 'Vermeldingen',
+      information: 'Informatie',
+      warnings: 'Waarschuwingen',
+      approvals: 'Goedkeuringen',
       assignments: 'Toewijzingen',
       comments: 'Reacties',
       statusChanges: 'Statuswijzigingen',
@@ -836,6 +841,9 @@ export default {
       addFormHint: 'Maak het eerste formulier aan en kies waar de antwoorden naartoe moeten.',
       editFields: 'Velden bewerken',
       backToFields: 'Terug naar velden',
+      hidden: 'Verborgen',
+      hideTitleHint: 'Het veld blijft in het formulier, maar wordt niet aan de indiener getoond. De standaardwaarde wordt de titel van het item.',
+      defaultValueHint: 'Wordt gebruikt als itemtitel wanneer het titelveld is verborgen. Verplicht zolang het verborgen is.',
     },
     settings: {
       title: 'Formulierinstellingen',
