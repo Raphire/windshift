@@ -154,6 +154,7 @@ export default {
     fieldUpdated: '字段更新成功',
     fieldDeleted: '字段删除成功',
     configureFields: '配置字段',
+    fieldsButton: '字段',
     searchFields: '搜索字段...',
     indexSettings: '索引设置',
     text: '文本',

@@ -22,7 +22,7 @@
     positioning: {
       strategy: 'fixed',
       fitViewport: true,
-      placement: 'bottom-start',
+      placement: 'bottom-end',
     },
     portal: 'body',
     disableFocusTrap: ownedPopup.withinModal,
@@ -65,7 +65,7 @@
   data-testid="backlog-field-selector-trigger"
 >
   <SlidersHorizontal class="w-4 h-4" />
-  <span>{t('fields.configureFields')}</span>
+  <span>{t('fields.fieldsButton')}</span>
   <ChevronDown class="w-3 h-3" />
 </button>
 

@@ -225,6 +225,7 @@ type ItemTypeChangeInput struct {
 type ItemBacklogRequest struct {
 	UserID, WorkspaceID, CollectionID int
 	QL, SubQL                         string
+	Search                            string
 	Pagination                        PaginationParams
 	OmitDescriptions                  bool
 	IncludeWatermark                  bool
@@ -504,7 +505,7 @@ func (s *ItemApplicationService) Backlog(ctx context.Context, request ItemBacklo
 	}
 	items, total, err := s.crud.GetBacklogItemsContext(ctx, BacklogParams{
 		WorkspaceID: request.WorkspaceID, CollectionID: request.CollectionID,
-		QLQuery: request.QL, SubQLQuery: request.SubQL, WorkspaceIDs: workspaceIDs,
+		QLQuery: request.QL, SubQLQuery: request.SubQL, SearchQuery: request.Search, WorkspaceIDs: workspaceIDs,
 		UserID: request.UserID, Pagination: request.Pagination, OmitDescriptions: request.OmitDescriptions,
 	})
 	if err != nil {

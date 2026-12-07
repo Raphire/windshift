@@ -17,6 +17,7 @@
   import List from '@lucide/svelte/icons/list';
   import Plus from '@lucide/svelte/icons/plus';
   import EmptyState from '../../components/EmptyState.svelte';
+  import SearchInput from '../../components/SearchInput.svelte';
   import Toggle from '../../components/Toggle.svelte';
   import { dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
   import { registerReorderable } from '../../composables/reorderableDrag.js';
@@ -50,6 +51,7 @@
   import { buildDisplayColumns } from './boardColumns.js';
   import { objectDisplayName } from '../../utils/systemLabels.js';
   import { useEventListener } from 'runed';
+  import { useCollectionSearch } from '../../composables/useCollectionSearch.svelte.js';
   import { DEFAULT_BACKLOG_FIELDS, normalizeBacklogFields } from './backlogFields.js';
 
   let { workspaceId, collectionId = null } = $props();
@@ -63,7 +65,16 @@
   let priorities = $derived(workspaceDataStore.priorities);
   let wdsLabels = $derived(workspaceDataStore.labels);
 
-  let backlogItems = $derived(collectionStore.backlogItems);
+  const search = useCollectionSearch(
+    () => `${workspaceId ?? ''}|${collectionId ?? ''}|${collectionStore.effectiveBacklogSubFilterQL}`,
+    {
+      items: () => collectionStore.backlogItems,
+      hasMore: () => collectionStore.backlogHasMore,
+      loadingMore: () => collectionStore.backlogLoadingMore,
+      remainingCount: () => collectionStore.backlogRemaining,
+    }
+  );
+  let backlogItems = $derived(search.items);
   let backlogItemsById = $derived(new Map(backlogItems.map((item) => [item.id, item])));
 
   // Multi-select mirrors the board and list: the same composable owns the
@@ -238,7 +249,9 @@
     backlogItems.filter(i => !i.iteration_id || !visibleIterationIds.has(i.iteration_id))
   );
   const virtualBacklogRows = $derived(projectBacklogRows(
-    [...iterationSections, { iteration: null, items: unassignedItems }], collapsedSections,
+    [...iterationSections, { iteration: null, items: unassignedItems }]
+      .filter((section) => !search.active || section.items.length > 0),
+    collapsedSections,
   ));
 
   // Shift selection extends across the rendered item rows, matching the order
@@ -354,9 +367,14 @@
   );
 
   let backlogTotal = $derived(collectionStore.backlogTotal ?? backlogItems.length);
-  let backlogShownCount = $derived(collectionStore.loading ? null : shownItemCount);
-  let backlogRemaining = $derived(collectionStore.backlogRemaining);
-  let backlogCountSummary = $derived(formatItemCount(backlogTotal, backlogShownCount, t));
+  let backlogShownCount = $derived(
+    collectionStore.loading || (search.active && collectionStore.searchLoading) ? null : shownItemCount
+  );
+  let backlogCountSummary = $derived(formatItemCount(
+    search.active ? (collectionStore.searchPagination?.total_items ?? null) : backlogTotal,
+    backlogShownCount,
+    t,
+  ));
 
   // Centralized gradient styling
   const styles = useGradientStyles();
@@ -620,6 +638,7 @@
       },
       getDropData: () => ({ sectionId: element.dataset.sectionId || 'unassigned' }),
       canDrop: ({ source }) => {
+        if (search.active) return false;
         const data = /** @type {any} */ (source.data);
         return virtualDropAllowed(data) && data.type === 'work-item' && data.item?.id !== itemId &&
           !isSectionClosed(element.dataset.sectionId || 'unassigned');
@@ -814,37 +833,63 @@
       </div>
 
       <!-- Controls Bar -->
-      <div class="flex flex-wrap items-center gap-3 mb-6">
-        <SubFilterBar {workspaceId} {collectionId} showCompletionToggle={false} />
-        <BacklogFieldSelector fields={visibleFields} onchange={setVisibleFields} />
-        <Toggle
-          checked={showCompletedIterations}
-          onchange={setShowCompletedIterations}
-          label={t('iterations.showCompletedIterations')}
-          labelPosition="left"
-          size="small"
-          dataTestid="backlog-show-completed-iterations"
-        />
-        <!-- Selection is an explicit mode, matching the board and list. -->
-        <ButtonGroup testid="backlog-controls-group">
-          {#snippet children(segment)}
-            <button
-              type="button"
-              class={segment}
-              data-active={selection.selectionMode}
-              aria-pressed={selection.selectionMode}
-              title={t('collections.selectItems')}
-              onclick={selection.toggleSelectionMode}
-              data-testid="backlog-select-mode-toggle"
-            >
-              <CheckSquare class="w-4 h-4" />
-              {t('common.select')}
-            </button>
-          {/snippet}
-        </ButtonGroup>
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="flex flex-wrap items-center gap-4">
+          <SearchInput
+            bind:value={search.query}
+            placeholder={t('common.search')}
+            dataTestid="backlog-search-input"
+          />
+          <SubFilterBar {workspaceId} {collectionId} showCompletionToggle={false} />
+          <Toggle
+            checked={showCompletedIterations}
+            onchange={setShowCompletedIterations}
+            label={t('iterations.showCompletedIterations')}
+            labelPosition="left"
+            size="small"
+            dataTestid="backlog-show-completed-iterations"
+          />
+        </div>
+        <div class="flex items-center gap-2">
+          <ButtonGroup testid="backlog-controls-group">
+            {#snippet children(segment)}
+              <button
+                type="button"
+                class={segment}
+                data-active={selection.selectionMode}
+                aria-pressed={selection.selectionMode}
+                title={t('collections.selectItems')}
+                onclick={selection.toggleSelectionMode}
+                data-testid="backlog-select-mode-toggle"
+              >
+                <CheckSquare class="w-4 h-4" />
+                {t('common.select')}
+              </button>
+            {/snippet}
+          </ButtonGroup>
+          <BacklogFieldSelector fields={visibleFields} onchange={setVisibleFields} />
+        </div>
       </div>
 
-      {#if backlogItems.length === 0 && visibleIterations.length === 0}
+      {#if search.active && (search.debouncing || collectionStore.searchLoading)}
+        <p class="-mt-2 mb-4 text-sm text-[var(--ctx-text-subtle,var(--ds-text-subtle))]" data-testid="backlog-search-status">
+          {t('common.searching')}
+        </p>
+      {:else if search.active && collectionStore.searchError}
+        <p class="-mt-2 mb-4 text-sm text-ds-text-danger" data-testid="backlog-search-error">
+          {t('common.error')}
+        </p>
+      {/if}
+
+      {#if search.active && backlogItems.length === 0}
+        {#if !search.debouncing && !collectionStore.searchLoading && !collectionStore.searchError}
+          <EmptyState
+            icon={List}
+            title={t('items.noItemsInFilter')}
+            description={t('items.noItemsInFilter')}
+          />
+        {/if}
+      {:else if backlogItems.length === 0 && visibleIterations.length === 0}
         <EmptyState
           icon={List}
           title={t('collections.noItemsInBacklog')}
@@ -856,7 +901,7 @@
           <VirtualRows items={virtualBacklogRows} getKey={(row) => row.key}
             listElement={backlogListElement}
             estimateSize={(row) => row.kind === 'item' ? 56 : 64}
-            identity={`backlog:${workspaceId ?? ''}:${collectionId ?? ''}:${collectionStore.effectiveBacklogSubFilterQL}`}
+            identity={`backlog:${workspaceId ?? ''}:${collectionId ?? ''}:${collectionStore.effectiveBacklogSubFilterQL}:${search.query}`}
             layoutRevision={visibleFields.join('|')}
             dragSources dragRevision={backlogDragRevision}
           >
@@ -894,18 +939,18 @@
           </VirtualRows>
 
           <!-- Load More -->
-          {#if collectionStore.backlogHasMore}
+          {#if search.hasMore}
             <div class="mt-6 text-center">
               <Button
                 variant="context"
-                dataTestid="backlog-load-more"
+                dataTestid={search.active ? 'backlog-search-load-more' : 'backlog-load-more'}
                 disabled={collectionStore.loading}
-                loading={collectionStore.backlogLoadingMore}
-                onclick={() => collectionStore.loadMoreBacklog()}
+                loading={search.loadingMore}
+                onclick={() => (search.active ? search.loadMore() : collectionStore.loadMoreBacklog())}
               >
-                {collectionStore.backlogLoadingMore ? t('common.loading') : t('common.loadMore')}
-                {#if !collectionStore.backlogLoadingMore && collectionStore.backlogPagination?.total_items}
-                  ({backlogRemaining} {t('common.remaining')})
+                {search.loadingMore ? t('common.loading') : t('common.loadMore')}
+                {#if !search.loadingMore && search.remainingCount > 0}
+                  ({search.remainingCount} {t('common.remaining')})
                 {/if}
               </Button>
             </div>

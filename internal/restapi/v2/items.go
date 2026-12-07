@@ -438,6 +438,7 @@ func registerItemSetRoutes(builder *routeBuilder, app *services.ItemApplicationS
 		result, err := app.Backlog(r.Context(), services.ItemBacklogRequest{
 			UserID: user.ID, WorkspaceID: workspaceID, CollectionID: collectionID,
 			QL: r.URL.Query().Get("ql"), SubQL: r.URL.Query().Get("sub_ql"),
+			Search:           strings.TrimSpace(r.URL.Query().Get("search")),
 			Pagination:       services.PaginationParams{Page: page.Page, Limit: page.PageSize, Offset: page.Offset},
 			OmitDescriptions: r.URL.Query().Get("fields") == "summary", IncludeWatermark: r.URL.Query().Get("include_watermark") == "true",
 			ExcludePersonal: excludePersonal(r),
