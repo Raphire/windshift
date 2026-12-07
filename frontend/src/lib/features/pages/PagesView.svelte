@@ -36,7 +36,7 @@
   let draftTitle = $state('');
   let draftContent = $state('');
   let dirty = $state(false);
-  let loadingPage = $state(false);
+  let loadingPage = $state(pageId != null);
   let error = $state('');
   // Monotonic token for loadPage. A user who clicks page A then quickly
   // page B can get the slow A response back after B's fast response —
@@ -132,6 +132,7 @@
       draftTitle = '';
       draftContent = '';
       dirty = false;
+      loadingPage = false;
       saveStatus = 'idle';
       pageLinksState.clear();
       pageEffectiveLevel = '';
