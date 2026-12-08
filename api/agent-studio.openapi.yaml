@@ -778,22 +778,33 @@ components:
               type: string
     AgentSession:
       type: object
-      required: [id, user_id]
+      required: [id, session_type, owner_user_id, title, created_at, updated_at]
       properties:
         id:
           type: integer
-        user_id:
+        session_type:
+          type: string
+          enum: [general, standard]
+        owner_user_id:
           type: integer
         workspace_id:
           type: integer
           nullable: true
-        profile_id:
+        agent_profile_id:
           type: integer
           nullable: true
+        title:
+          type: string
         archived_at:
           type: string
           format: date-time
           nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
       additionalProperties: true
     AgentRun:
       type: object
