@@ -3,7 +3,7 @@
   import { t } from '../../stores/i18n.svelte.js';
 
   let {
-    epic,
+    parent,
     items = [],
     width = null,
     workspace = null,
@@ -21,9 +21,9 @@
   const noop = () => {};
 </script>
 
-{#snippet card(item, isEpic)}
+{#snippet card(item, isParent)}
   <WorkItemRow {item} {workspace} {itemTypes} {statuses} {priorities} {statusCategories}
-    onclick={noop} growTitle={!isEpic}
+    onclick={noop} growTitle={!isParent}
     showStatus={fields.has('status')} showPriority={fields.has('priority')}
     showParent={false} showAssignee={fields.has('assignee')}
     showDueDate={fields.has('due_date')} showMilestones={fields.has('milestone')}
@@ -31,7 +31,7 @@
 {/snippet}
 
 <div class="flex flex-col gap-0.5" style:width={width ? `${width}px` : '28rem'} data-testid="backlog-drag-preview">
-  {@render card(epic, true)}
+  {@render card(parent, true)}
   {#each shown as item (item.id)}
     <div class="pl-6">{@render card(item, false)}</div>
   {/each}

@@ -351,6 +351,11 @@ func schemaFor(t reflect.Type, active map[reflect.Type]bool) map[string]any {
 func applyFieldDescription(field reflect.StructField, name string, schema map[string]any) {
 	schema["description"] = "The " + strings.ReplaceAll(name, "_", " ") + " value."
 	switch name {
+	case "backlog_group_item_type_id":
+		schema["minimum"] = 0
+		schema["description"] = "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it."
+	case "backlog_grouping_inherited":
+		schema["description"] = "This collection uses the default backlog grouping."
 	case "is_task":
 		schema["description"] = "Whether the item is a personal task. True is valid only in the authenticated caller's personal workspace and only with the Open or Done system status."
 	case "ids":

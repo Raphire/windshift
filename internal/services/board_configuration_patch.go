@@ -68,7 +68,6 @@ func (s *CollectionApplicationService) materializeBoardConfiguration(scope Board
 			RoadmapConfig:              current.RoadmapConfig,
 			ShowRightmostColumnLast50:  current.ShowRightmostColumnLast50,
 			CompletedItemRetentionDays: current.CompletedItemRetentionDays,
-			ViewSettings:               current.ViewSettings,
 		}
 	}
 	applyBoardConfigurationPatch(&input, patch)

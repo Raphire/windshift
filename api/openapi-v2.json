@@ -7586,6 +7586,10 @@
                 "description": "The board configuration value.",
                 "nullable": true,
                 "properties": {
+                  "backlog_grouping_inherited": {
+                    "description": "This collection uses the default backlog grouping.",
+                    "type": "boolean"
+                  },
                   "backlog_status_ids": {
                     "description": "The backlog status ids value.",
                     "items": {
@@ -7784,10 +7788,11 @@
                     "description": "The view settings value.",
                     "nullable": true,
                     "properties": {
-                      "backlog_group_by_epic": {
-                        "description": "The backlog group by epic value.",
+                      "backlog_group_item_type_id": {
+                        "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                        "minimum": 0,
                         "nullable": true,
-                        "type": "boolean"
+                        "type": "integer"
                       },
                       "completed_limit": {
                         "description": "The completed limit value.",
@@ -8039,6 +8044,10 @@
           "data": {
             "additionalProperties": false,
             "properties": {
+              "backlog_grouping_inherited": {
+                "description": "This collection uses the default backlog grouping.",
+                "type": "boolean"
+              },
               "backlog_status_ids": {
                 "description": "The backlog status ids value.",
                 "items": {
@@ -8237,10 +8246,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
-                  "backlog_group_by_epic": {
-                    "description": "The backlog group by epic value.",
+                  "backlog_group_item_type_id": {
+                    "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                    "minimum": 0,
                     "nullable": true,
-                    "type": "boolean"
+                    "type": "integer"
                   },
                   "completed_limit": {
                     "description": "The completed limit value.",
@@ -36826,6 +36836,10 @@
                 "description": "The board configuration value.",
                 "nullable": true,
                 "properties": {
+                  "backlog_grouping_inherited": {
+                    "description": "This collection uses the default backlog grouping.",
+                    "type": "boolean"
+                  },
                   "backlog_status_ids": {
                     "description": "The backlog status ids value.",
                     "items": {
@@ -37024,10 +37038,11 @@
                     "description": "The view settings value.",
                     "nullable": true,
                     "properties": {
-                      "backlog_group_by_epic": {
-                        "description": "The backlog group by epic value.",
+                      "backlog_group_item_type_id": {
+                        "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                        "minimum": 0,
                         "nullable": true,
-                        "type": "boolean"
+                        "type": "integer"
                       },
                       "completed_limit": {
                         "description": "The completed limit value.",
@@ -37279,6 +37294,10 @@
           "data": {
             "additionalProperties": false,
             "properties": {
+              "backlog_grouping_inherited": {
+                "description": "This collection uses the default backlog grouping.",
+                "type": "boolean"
+              },
               "backlog_status_ids": {
                 "description": "The backlog status ids value.",
                 "items": {
@@ -37477,10 +37496,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
-                  "backlog_group_by_epic": {
-                    "description": "The backlog group by epic value.",
+                  "backlog_group_item_type_id": {
+                    "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                    "minimum": 0,
                     "nullable": true,
-                    "type": "boolean"
+                    "type": "integer"
                   },
                   "completed_limit": {
                     "description": "The completed limit value.",
@@ -57384,10 +57404,11 @@
             "description": "The view settings value.",
             "nullable": true,
             "properties": {
-              "backlog_group_by_epic": {
-                "description": "The backlog group by epic value.",
+              "backlog_group_item_type_id": {
+                "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                "minimum": 0,
                 "nullable": true,
-                "type": "boolean"
+                "type": "integer"
               },
               "completed_limit": {
                 "description": "The completed limit value.",
@@ -57446,6 +57467,10 @@
           "data": {
             "additionalProperties": false,
             "properties": {
+              "backlog_grouping_inherited": {
+                "description": "This collection uses the default backlog grouping.",
+                "type": "boolean"
+              },
               "backlog_status_ids": {
                 "description": "The backlog status ids value.",
                 "items": {
@@ -57644,10 +57669,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
-                  "backlog_group_by_epic": {
-                    "description": "The backlog group by epic value.",
+                  "backlog_group_item_type_id": {
+                    "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                    "minimum": 0,
                     "nullable": true,
-                    "type": "boolean"
+                    "type": "integer"
                   },
                   "completed_limit": {
                     "description": "The completed limit value.",
@@ -64469,10 +64495,11 @@
             "description": "The view settings value.",
             "nullable": true,
             "properties": {
-              "backlog_group_by_epic": {
-                "description": "The backlog group by epic value.",
+              "backlog_group_item_type_id": {
+                "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                "minimum": 0,
                 "nullable": true,
-                "type": "boolean"
+                "type": "integer"
               },
               "completed_limit": {
                 "description": "The completed limit value.",
@@ -64531,6 +64558,10 @@
           "data": {
             "additionalProperties": false,
             "properties": {
+              "backlog_grouping_inherited": {
+                "description": "This collection uses the default backlog grouping.",
+                "type": "boolean"
+              },
               "backlog_status_ids": {
                 "description": "The backlog status ids value.",
                 "items": {
@@ -64729,10 +64760,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
-                  "backlog_group_by_epic": {
-                    "description": "The backlog group by epic value.",
+                  "backlog_group_item_type_id": {
+                    "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                    "minimum": 0,
                     "nullable": true,
-                    "type": "boolean"
+                    "type": "integer"
                   },
                   "completed_limit": {
                     "description": "The completed limit value.",
@@ -103748,10 +103780,11 @@
             "description": "The view settings value.",
             "nullable": true,
             "properties": {
-              "backlog_group_by_epic": {
-                "description": "The backlog group by epic value.",
+              "backlog_group_item_type_id": {
+                "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                "minimum": 0,
                 "nullable": true,
-                "type": "boolean"
+                "type": "integer"
               },
               "completed_limit": {
                 "description": "The completed limit value.",
@@ -103814,6 +103847,10 @@
           "data": {
             "additionalProperties": false,
             "properties": {
+              "backlog_grouping_inherited": {
+                "description": "This collection uses the default backlog grouping.",
+                "type": "boolean"
+              },
               "backlog_status_ids": {
                 "description": "The backlog status ids value.",
                 "items": {
@@ -104012,10 +104049,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
-                  "backlog_group_by_epic": {
-                    "description": "The backlog group by epic value.",
+                  "backlog_group_item_type_id": {
+                    "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                    "minimum": 0,
                     "nullable": true,
-                    "type": "boolean"
+                    "type": "integer"
                   },
                   "completed_limit": {
                     "description": "The completed limit value.",
@@ -105446,10 +105484,11 @@
             "description": "The view settings value.",
             "nullable": true,
             "properties": {
-              "backlog_group_by_epic": {
-                "description": "The backlog group by epic value.",
+              "backlog_group_item_type_id": {
+                "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                "minimum": 0,
                 "nullable": true,
-                "type": "boolean"
+                "type": "integer"
               },
               "completed_limit": {
                 "description": "The completed limit value.",
@@ -105512,6 +105551,10 @@
           "data": {
             "additionalProperties": false,
             "properties": {
+              "backlog_grouping_inherited": {
+                "description": "This collection uses the default backlog grouping.",
+                "type": "boolean"
+              },
               "backlog_status_ids": {
                 "description": "The backlog status ids value.",
                 "items": {
@@ -105710,10 +105753,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
-                  "backlog_group_by_epic": {
-                    "description": "The backlog group by epic value.",
+                  "backlog_group_item_type_id": {
+                    "description": "Group by this eligible item type ID. Zero disables grouping. On write, null clears the override and omission preserves it.",
+                    "minimum": 0,
                     "nullable": true,
-                    "type": "boolean"
+                    "type": "integer"
                   },
                   "completed_limit": {
                     "description": "The completed limit value.",

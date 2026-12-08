@@ -1,8 +1,6 @@
 import { collections } from '../api/collections.js';
-/**
- * Load the Board Configuration editor's route-specific data with one API
- * request while reusing the shell-owned workspace/global reference snapshot.
- */
+import { itemTypes as itemTypeCatalog } from '../api/configuration.js';
+import { workspaces } from '../api/workspaces.js';
 export async function loadBoardConfigurationPageData(referenceStore, workspaceId, collectionId) {
   const referenceRequest = workspaceId
     ? referenceStore.initialize(workspaceId)
@@ -15,6 +13,15 @@ export async function loadBoardConfigurationPageData(referenceStore, workspaceId
   const customFieldDefinitions = Array.isArray(referenceStore.customFieldDefinitions)
     ? referenceStore.customFieldDefinitions
     : [];
+
+  const groupingWorkspaceId =
+    collectionId == null ? workspaceId : bootstrap?.collection?.workspace_id;
+  let itemTypes = referenceStore.itemTypes ?? [];
+  if (Number(groupingWorkspaceId ?? 0) !== Number(workspaceId ?? 0)) {
+    itemTypes = groupingWorkspaceId
+      ? await workspaces.getItemTypes(groupingWorkspaceId)
+      : await itemTypeCatalog.getAll();
+  }
 
   return {
     workspace: referenceStore.workspace ?? null,
@@ -29,6 +36,7 @@ export async function loadBoardConfigurationPageData(referenceStore, workspaceId
         ? referenceStore.statuses
         : [],
     customFieldDefinitions,
+    itemTypes,
   };
 }
 

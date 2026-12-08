@@ -1,4 +1,4 @@
-import { epicGroupCollapseKey, layoutSectionByEpic } from './backlogEpicGroups.js';
+import { backlogGroupCollapseKey, layoutSectionByGroup } from './backlogGroups.js';
 import { collectionItemRowKey } from './collectionVirtualRows';
 
 interface BacklogItem {
@@ -9,17 +9,17 @@ interface BacklogSection {
   iteration: { id: number } | null;
   items: BacklogItem[];
 }
-interface EpicGrouping {
-  epicsByItemId: Map<number, BacklogItem | null>;
-  epicOrder: Map<number, number>;
+interface GroupedRows {
+  groupsByItemId: Map<number, BacklogItem | null>;
+  groupOrder: Map<number, number>;
   partialSectionIds: Set<number | string>;
 }
-type EpicGroup = ReturnType<typeof layoutSectionByEpic>['groups'][number];
+type BacklogGroup = ReturnType<typeof layoutSectionByGroup>['groups'][number];
 
 export function projectBacklogRows(
   sections: BacklogSection[],
   collapsed: Set<number | string>,
-  grouping: EpicGrouping | null = null
+  grouping: GroupedRows | null = null
 ) {
   return sections.flatMap((section) => {
     const sectionId = section.iteration?.id ?? 'unassigned';
@@ -29,8 +29,8 @@ export function projectBacklogRows(
       section,
       sectionId,
       item: null as BacklogItem | null,
-      epicId: null as number | null,
-      group: null as EpicGroup | null,
+      groupId: null as number | null,
+      group: null as BacklogGroup | null,
       groupCollapseKey: null as string | null,
       partial: false,
     };
@@ -38,27 +38,27 @@ export function projectBacklogRows(
     if (!section.items.length)
       return [header, { ...header, key: `empty:${sectionId}`, kind: 'empty' }];
 
-    const itemRow = (item: BacklogItem, epicId: number | null = null) => ({
+    const itemRow = (item: BacklogItem, groupId: number | null = null) => ({
       ...header,
       key: collectionItemRowKey(item),
       kind: 'item',
       item,
-      epicId,
+      groupId,
     });
     if (!grouping) return [header, ...section.items.map((item) => itemRow(item))];
 
-    const { groups, ungrouped } = layoutSectionByEpic(
+    const { groups, ungrouped } = layoutSectionByGroup(
       section.items,
-      grouping.epicsByItemId,
-      grouping.epicOrder
+      grouping.groupsByItemId,
+      grouping.groupOrder
     );
     const partial = grouping.partialSectionIds.has(sectionId);
     const groupRows = groups.flatMap((group) => {
-      const groupCollapseKey = epicGroupCollapseKey(sectionId, group.groupId);
+      const groupCollapseKey = backlogGroupCollapseKey(sectionId, group.groupId);
       const groupHeader = {
         ...header,
         key: `group:${sectionId}:${group.groupId}`,
-        kind: 'epic',
+        kind: 'group',
         group,
         groupCollapseKey,
         partial,
