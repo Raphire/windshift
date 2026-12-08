@@ -114,7 +114,14 @@
     <div class="msg assistant thinking" data-testid="chat-thinking"><Loader class="spin" size={16} /> {t('mobile.chat.thinking')}</div>
   {/if}
   {#if chatStore.conversationError || chatStore.draftError}
-    <p class="err" role="alert">{chatStore.conversationError || t('mobile.chat.draftSaveFailed')}</p>
+    <div class="alert-row">
+      <p class="err" role="alert">{chatStore.conversationError || t('mobile.chat.draftSaveFailed')}</p>
+      {#if chatStore.conversationError}
+        <button type="button" class="retry" data-testid="mobile-chat-retry" onclick={() => chatStore.loadGeneralHistory(true)}>
+          {t('common.retry')}
+        </button>
+      {/if}
+    </div>
   {/if}
 </div>
 
@@ -164,6 +171,8 @@
   .assistant { align-self: flex-start; background-color: var(--ds-surface-raised); color: var(--ds-text); border: 1px solid var(--ds-border); border-bottom-left-radius: var(--radius-sm, 4px); }
   .assistant :global(.html-content) { font-size: 0.9375rem; }
   .err { margin: 0; color: var(--ds-text-danger, var(--ds-danger)); }
+  .alert-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .retry { flex-shrink: 0; border: none; background: transparent; padding: 0; color: var(--ds-text-link, var(--ds-interactive)); font-size: 0.875rem; text-decoration: underline; cursor: pointer; }
   .err-detail { margin: 4px 0 0; font-size: 12px; word-break: break-word; color: var(--ds-text-subtle); }
   .review { margin: 0.4rem 0 0; font-size: 0.75rem; color: var(--ds-text-warning, var(--ds-text-subtle)); }
   .thinking { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--ds-text-subtle); }
