@@ -180,6 +180,7 @@ export default {
     moveEpicGroupMessage_other: 'Переместить {count} элемента из {epic} в {target}?',
     moveEpicGroupAction: 'Переместить',
     moveEpicGroupIncludeEpic: 'Также переместить родительский элемент {key}',
+    moveGroupPartialWarning: 'Будут перемещены только показанные здесь элементы. Элементы, скрытые фильтром или ещё не загруженные, останутся на месте.',
     movedEpicGroup: '{count} элемента перемещены в {target}',
     movedEpicGroup_one: '{count} элемент перемещён в {target}',
     movedEpicGroup_few: '{count} элемента перемещены в {target}',

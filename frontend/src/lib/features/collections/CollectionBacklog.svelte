@@ -1179,10 +1179,13 @@
     const groupTitleText = groupTitle(data.groupId);
     const target = sectionName(targetKey);
     const movingIds = new Set(data.itemIds);
-    const wholeGroup = backlogItems.every(
+    const filtered = Boolean(collectionStore.effectiveBacklogSubFilterQL);
+    const partialSource = filtered || (collectionStore.backlogHasMore && String(data.sectionId) === 'unassigned');
+    const wholeGroup = !filtered && !collectionStore.backlogHasMore && backlogItems.every(
       (item) => item.id === data.groupId || groupOf(item.id) !== data.groupId || movingIds.has(item.id)
     );
-    const message = t('collections.moveEpicGroupMessage', { count: moving.length, epic: groupTitleText, target });
+    const summary = t('collections.moveEpicGroupMessage', { count: moving.length, epic: groupTitleText, target });
+    const message = partialSource ? `${summary} ${t('collections.moveGroupPartialWarning')}` : summary;
     const options = {
       title: t('collections.moveEpicGroupTitle'),
       message,

@@ -897,6 +897,7 @@ export default {
     moveEpicGroupMessage_other: '{count} items van {epic} naar {target} verplaatsen?',
     moveEpicGroupAction: 'Verplaatsen',
     moveEpicGroupIncludeEpic: 'Bovenliggend item {key} ook verplaatsen',
+    moveGroupPartialWarning: 'Alleen de hier getoonde items worden verplaatst. Items die door een filter verborgen zijn of nog niet geladen zijn, blijven waar ze zijn.',
     movedEpicGroup: '{count} items verplaatst naar {target}',
     movedEpicGroup_one: '{count} item verplaatst naar {target}',
     movedEpicGroup_other: '{count} items verplaatst naar {target}',
