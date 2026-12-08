@@ -155,7 +155,7 @@ type CommandRequest struct {
 // StartCommand starts a process and returns its pid plus a stream of events.
 // The stream is closed when the process ends, the context is canceled, or envd
 // closes the RPC.
-func (c *Client) StartCommand(ctx context.Context, sb Sandbox, req CommandRequest) (int, <-chan ProcEvent, error) {
+func (c *Client) StartCommand(ctx context.Context, sb Sandbox, req CommandRequest) (startedPID int, events <-chan ProcEvent, err error) {
 	process := map[string]any{"cmd": req.Cmd, "stdin": req.Stdin}
 	if len(req.Args) > 0 {
 		process["args"] = req.Args
@@ -304,7 +304,7 @@ func asStatus(err error, target **StatusError) bool {
 	return true
 }
 
-func (c *Client) apiJSON(ctx context.Context, method, path string, body any, dest any) error {
+func (c *Client) apiJSON(ctx context.Context, method, path string, body, dest any) error {
 	return c.apiJSONHeaders(ctx, method, path, body, dest, nil)
 }
 

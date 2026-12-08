@@ -109,9 +109,8 @@ func (r *E2BRepository) SetAPIKey(ctx context.Context, capabilityID int, ciphert
 }
 
 // APIKeyCiphertext returns the stored ciphertext. The second result is false when none is stored.
-func (r *E2BRepository) APIKeyCiphertext(ctx context.Context, capabilityID int) (string, bool, error) {
-	var ciphertext string
-	err := r.db.QueryRowContext(ctx, `
+func (r *E2BRepository) APIKeyCiphertext(ctx context.Context, capabilityID int) (ciphertext string, configured bool, err error) {
+	err = r.db.QueryRowContext(ctx, `
 		SELECT api_key_encrypted FROM runner_pool_secrets WHERE capability_id = ?
 	`, capabilityID).Scan(&ciphertext)
 	if err == sql.ErrNoRows {

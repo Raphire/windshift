@@ -17,8 +17,11 @@ func writeConnectFrames(w io.Writer, messages ...any) error {
 		if err != nil {
 			return err
 		}
+		if len(payload) > 8<<20 {
+			return fmt.Errorf("e2b connect frame is %d bytes", len(payload))
+		}
 		var header [5]byte
-		binary.BigEndian.PutUint32(header[1:], uint32(len(payload)))
+		binary.BigEndian.PutUint32(header[1:], uint32(len(payload))) //nolint:gosec // G115: bounded by the frame limit above
 		if _, err := w.Write(header[:]); err != nil {
 			return err
 		}
@@ -59,11 +62,8 @@ func (f connectFrame) endError() error {
 		return nil
 	}
 	var end connectEnd
-	if err := json.Unmarshal(f.payload, &end); err != nil {
-		return nil
+	if json.Unmarshal(f.payload, &end) == nil && len(end.Error) > 0 && string(end.Error) != "null" {
+		return fmt.Errorf("e2b connect: %s", string(end.Error))
 	}
-	if len(end.Error) == 0 || string(end.Error) == "null" {
-		return nil
-	}
-	return fmt.Errorf("e2b connect: %s", string(end.Error))
+	return nil
 }

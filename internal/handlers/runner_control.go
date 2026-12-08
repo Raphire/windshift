@@ -122,6 +122,7 @@ func (h *RunnerControlHandler) loadPoolConfig(poolID int) (models.RunnerPoolConf
 	return cfg, nil
 }
 
+//nolint:unused // exercised by the runner control security tests in core-tests
 func (h *RunnerControlHandler) poolMaxConcurrent(poolID int) (int, error) {
 	cfg, err := h.loadPoolConfig(poolID)
 	if err != nil {

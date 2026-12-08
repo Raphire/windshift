@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "total": 7786,
+  "total": 7500,
   "files": [
     {
       "file": "src/App.svelte",
@@ -179,10 +179,6 @@
       "count": 49
     },
     {
-      "file": "src/lib/features/items/itemdetailview/AIModalShell.svelte",
-      "count": 7
-    },
-    {
       "file": "src/lib/components/AlertBox.svelte",
       "count": 3
     },
@@ -205,10 +201,6 @@
     {
       "file": "src/lib/components/Card.svelte",
       "count": 4
-    },
-    {
-      "file": "src/lib/components/ConsentCard.svelte",
-      "count": 17
     },
     {
       "file": "src/lib/components/CopyButton.svelte",
@@ -292,7 +284,7 @@
     },
     {
       "file": "src/lib/components/TabNav.svelte",
-      "count": 3
+      "count": 1
     },
     {
       "file": "src/lib/components/Tabs.svelte",
@@ -333,10 +325,6 @@
     {
       "file": "src/lib/dialogs/AddSCMLinkModal.svelte",
       "count": 9
-    },
-    {
-      "file": "src/lib/features/items/itemdetailview/AIConfirmModal.svelte",
-      "count": 13
     },
     {
       "file": "src/lib/dialogs/AssetReportFormModal.svelte",
@@ -396,7 +384,7 @@
     },
     {
       "file": "src/lib/dialogs/LinkItemModal.svelte",
-      "count": 13
+      "count": 12
     },
     {
       "file": "src/lib/dialogs/LinkItemSearchResult.svelte",
@@ -468,7 +456,7 @@
     },
     {
       "file": "src/lib/editors/FieldLayoutEditor.svelte",
-      "count": 22
+      "count": 21
     },
     {
       "file": "src/lib/editors/InlineDateEditor.svelte",
@@ -491,16 +479,12 @@
       "count": 4
     },
     {
-      "file": "src/lib/editors/LazyMilkdownEditor.svelte",
-      "count": 2
-    },
-    {
       "file": "src/lib/editors/RecurrenceEditor.svelte",
       "count": 14
     },
     {
       "file": "src/lib/editors/ScreenFieldLayoutEditor.svelte",
-      "count": 22
+      "count": 18
     },
     {
       "file": "src/lib/features/actions/ActionFlowEditor.svelte",
@@ -520,6 +504,10 @@
     },
     {
       "file": "src/lib/features/actions/CreateAssetConfigPanel.svelte",
+      "count": 1
+    },
+    {
+      "file": "src/lib/features/actions/CreateItemConfigPanel.svelte",
       "count": 1
     },
     {
@@ -632,7 +620,7 @@
     },
     {
       "file": "src/lib/features/channels/Channels.svelte",
-      "count": 11
+      "count": 9
     },
     {
       "file": "src/lib/features/channels/ChannelSMTPConfig.svelte",
@@ -644,7 +632,7 @@
     },
     {
       "file": "src/lib/features/channels/FormBuilder.svelte",
-      "count": 26
+      "count": 10
     },
     {
       "file": "src/lib/features/channels/FormChannelPage.svelte",
@@ -664,7 +652,7 @@
     },
     {
       "file": "src/lib/features/chat/ChatPanel.svelte",
-      "count": 24
+      "count": 11
     },
     {
       "file": "src/lib/features/collections/BacklogIterationSection.svelte",
@@ -684,7 +672,7 @@
     },
     {
       "file": "src/lib/features/collections/CollectionBoard.svelte",
-      "count": 26
+      "count": 22
     },
     {
       "file": "src/lib/features/collections/CollectionHierarchyLoadMore.svelte",
@@ -692,7 +680,7 @@
     },
     {
       "file": "src/lib/features/collections/CollectionList.svelte",
-      "count": 12
+      "count": 10
     },
     {
       "file": "src/lib/features/collections/CollectionMap.svelte",
@@ -704,7 +692,7 @@
     },
     {
       "file": "src/lib/features/collections/CollectionRoadmap.svelte",
-      "count": 51
+      "count": 42
     },
     {
       "file": "src/lib/features/collections/Collections.svelte",
@@ -732,7 +720,7 @@
     },
     {
       "file": "src/lib/features/collections/ColumnSelector.svelte",
-      "count": 27
+      "count": 26
     },
     {
       "file": "src/lib/features/collections/DependencySummary.svelte",
@@ -799,16 +787,8 @@
       "count": 18
     },
     {
-      "file": "src/lib/features/items/itemdetailview/AIActionsDropdown.svelte",
-      "count": 6
-    },
-    {
       "file": "src/lib/features/items/ApprovalsTimeline.svelte",
       "count": 21
-    },
-    {
-      "file": "src/lib/features/items/itemdetailview/CatchMeUpBriefing.svelte",
-      "count": 3
     },
     {
       "file": "src/lib/features/items/CommentReactions.svelte",
@@ -824,19 +804,15 @@
     },
     {
       "file": "src/lib/features/items/CustomFieldRenderer.svelte",
-      "count": 62
+      "count": 35
     },
     {
       "file": "src/lib/features/items/DynamicFieldFilter.svelte",
       "count": 17
     },
     {
-      "file": "src/lib/features/items/itemdetailview/FindSimilarResults.svelte",
-      "count": 5
-    },
-    {
       "file": "src/lib/features/items/ItemAgentLog.svelte",
-      "count": 26
+      "count": 22
     },
     {
       "file": "src/lib/features/items/ItemDetail.svelte",
@@ -856,7 +832,7 @@
     },
     {
       "file": "src/lib/features/items/ItemDetailHeader.svelte",
-      "count": 3
+      "count": 1
     },
     {
       "file": "src/lib/features/items/ItemDetailLinks.svelte",
@@ -864,11 +840,31 @@
     },
     {
       "file": "src/lib/features/items/ItemDetailSidebar.svelte",
-      "count": 32
+      "count": 26
     },
     {
       "file": "src/lib/features/items/ItemDetailTabs.svelte",
       "count": 14
+    },
+    {
+      "file": "src/lib/features/items/itemdetailview/AIActionsDropdown.svelte",
+      "count": 6
+    },
+    {
+      "file": "src/lib/features/items/itemdetailview/AIConfirmModal.svelte",
+      "count": 13
+    },
+    {
+      "file": "src/lib/features/items/itemdetailview/AIModalShell.svelte",
+      "count": 7
+    },
+    {
+      "file": "src/lib/features/items/itemdetailview/CatchMeUpBriefing.svelte",
+      "count": 3
+    },
+    {
+      "file": "src/lib/features/items/itemdetailview/FindSimilarResults.svelte",
+      "count": 5
     },
     {
       "file": "src/lib/features/items/ItemHistory.svelte",
@@ -912,7 +908,7 @@
     },
     {
       "file": "src/lib/features/items/ScreenFieldsForm.svelte",
-      "count": 8
+      "count": 3
     },
     {
       "file": "src/lib/features/items/SidebarDateField.svelte",
@@ -928,7 +924,7 @@
     },
     {
       "file": "src/lib/features/items/WatchersSection.svelte",
-      "count": 10
+      "count": 9
     },
     {
       "file": "src/lib/features/items/WorkItemFilterPanel.svelte",
@@ -952,7 +948,7 @@
     },
     {
       "file": "src/lib/features/iterations/IterationDependencies.svelte",
-      "count": 29
+      "count": 28
     },
     {
       "file": "src/lib/features/iterations/IterationDetail.svelte",
@@ -961,10 +957,6 @@
     {
       "file": "src/lib/features/iterations/Iterations.svelte",
       "count": 15
-    },
-    {
-      "file": "src/lib/features/actions/CreateItemConfigPanel.svelte",
-      "count": 1
     },
     {
       "file": "src/lib/features/milestones/MilestoneActivity.svelte",
@@ -1040,19 +1032,19 @@
     },
     {
       "file": "src/lib/features/personal/PersonalReview.svelte",
-      "count": 25
+      "count": 23
     },
     {
       "file": "src/lib/features/personal/PersonalTaskDetail.svelte",
-      "count": 13
+      "count": 7
     },
     {
       "file": "src/lib/features/personal/PersonalTasksPanel.svelte",
-      "count": 18
+      "count": 16
     },
     {
       "file": "src/lib/features/personal/PlanMyDay.svelte",
-      "count": 19
+      "count": 18
     },
     {
       "file": "src/lib/features/shared/DynamicFilterPopover.svelte",
@@ -1224,7 +1216,7 @@
     },
     {
       "file": "src/lib/forms/WorkItemForm.svelte",
-      "count": 61
+      "count": 60
     },
     {
       "file": "src/lib/forms/WorkspaceForm.svelte",
@@ -1272,7 +1264,7 @@
     },
     {
       "file": "src/lib/layout/DropdownMenu.svelte",
-      "count": 23
+      "count": 21
     },
     {
       "file": "src/lib/layout/Footer.svelte",
@@ -1296,7 +1288,7 @@
     },
     {
       "file": "src/lib/layout/Portal.svelte",
-      "count": 16
+      "count": 10
     },
     {
       "file": "src/lib/layout/SectionHeader.svelte",
@@ -1400,7 +1392,7 @@
     },
     {
       "file": "src/lib/pages/MainApp.svelte",
-      "count": 3
+      "count": 2
     },
     {
       "file": "src/lib/pages/MainAppOverlays.svelte",
@@ -1424,7 +1416,7 @@
     },
     {
       "file": "src/lib/pages/PublicBoard.svelte",
-      "count": 47
+      "count": 27
     },
     {
       "file": "src/lib/pages/PublicBoardItemDetail.svelte",
@@ -1449,10 +1441,6 @@
     {
       "file": "src/lib/pages/UserProfile.svelte",
       "count": 15
-    },
-    {
-      "file": "src/lib/pages/WelcomeAssistant.svelte",
-      "count": 26
     },
     {
       "file": "src/lib/pickers/ApprovalSetPicker.svelte",
@@ -1493,10 +1481,6 @@
     {
       "file": "src/lib/pickers/CustomerOrganisationPicker.svelte",
       "count": 1
-    },
-    {
-      "file": "src/lib/pickers/DocumentPicker.svelte",
-      "count": 4
     },
     {
       "file": "src/lib/pickers/FieldSelector.svelte",
@@ -1580,7 +1564,7 @@
     },
     {
       "file": "src/lib/portal/AssetReportTable.svelte",
-      "count": 26
+      "count": 20
     },
     {
       "file": "src/lib/portal/PortalCustomizePanel.svelte",
@@ -1596,7 +1580,7 @@
     },
     {
       "file": "src/lib/portal/PortalHero.svelte",
-      "count": 17
+      "count": 16
     },
     {
       "file": "src/lib/portal/PortalLoginModal.svelte",
@@ -1688,7 +1672,7 @@
     },
     {
       "file": "src/lib/settings/BoardConfigurationPage.svelte",
-      "count": 70
+      "count": 64
     },
     {
       "file": "src/lib/settings/CapabilityManager.svelte",
@@ -1712,7 +1696,7 @@
     },
     {
       "file": "src/lib/settings/ConfigurationSetItemTypes.svelte",
-      "count": 19
+      "count": 18
     },
     {
       "file": "src/lib/settings/ConfigurationSetManager.svelte",
@@ -1752,7 +1736,7 @@
     },
     {
       "file": "src/lib/settings/diagnostics/DiagnosticsSection.svelte",
-      "count": 14
+      "count": 8
     },
     {
       "file": "src/lib/settings/diagnostics/DomainEventsSection.svelte",
@@ -1768,7 +1752,7 @@
     },
     {
       "file": "src/lib/settings/diagnostics/LLMHealthSection.svelte",
-      "count": 33
+      "count": 30
     },
     {
       "file": "src/lib/settings/diagnostics/RecurrenceVolumeSection.svelte",
@@ -1856,7 +1840,7 @@
     },
     {
       "file": "src/lib/settings/PackManager.svelte",
-      "count": 10
+      "count": 5
     },
     {
       "file": "src/lib/settings/PermissionManager.svelte",
@@ -1879,10 +1863,6 @@
       "count": 6
     },
     {
-      "file": "src/lib/settings/RunnerPoolManager.svelte",
-      "count": 28
-    },
-    {
       "file": "src/lib/settings/SCMProviderManager.svelte",
       "count": 32
     },
@@ -1900,11 +1880,11 @@
     },
     {
       "file": "src/lib/settings/SetListPage.svelte",
-      "count": 3
+      "count": 1
     },
     {
       "file": "src/lib/settings/SSOSettings.svelte",
-      "count": 33
+      "count": 31
     },
     {
       "file": "src/lib/settings/StatusCategoryManager.svelte",
@@ -1916,7 +1896,7 @@
     },
     {
       "file": "src/lib/settings/ThemeManager.svelte",
-      "count": 39
+      "count": 32
     },
     {
       "file": "src/lib/settings/TodoistSyncSettings.svelte",
@@ -2000,7 +1980,7 @@
     },
     {
       "file": "src/lib/widgets/dashboard/SavedSearchWidget.svelte",
-      "count": 13
+      "count": 10
     },
     {
       "file": "src/lib/widgets/dashboard/UpcomingMilestonesWidget.svelte",
@@ -2060,7 +2040,7 @@
     },
     {
       "file": "src/lib/widgets/ZammadSupportWidget.svelte",
-      "count": 32
+      "count": 31
     },
     {
       "file": "src/lib/workspaces/ContactDetail.svelte",
@@ -2076,11 +2056,11 @@
     },
     {
       "file": "src/lib/workspaces/NavigationConfigPage.svelte",
-      "count": 16
+      "count": 15
     },
     {
       "file": "src/lib/workspaces/OrganisationDetail.svelte",
-      "count": 29
+      "count": 19
     },
     {
       "file": "src/lib/workspaces/WorkspaceAgentBindings.svelte",
@@ -2128,7 +2108,7 @@
     },
     {
       "file": "src/lib/workspaces/WorkspaceSCMSettings.svelte",
-      "count": 47
+      "count": 46
     },
     {
       "file": "src/lib/workspaces/WorkspaceSelector.svelte",

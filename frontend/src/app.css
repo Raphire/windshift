@@ -24,6 +24,7 @@
 
   /* Surface */
   --color-ds-surface: var(--ds-surface);
+  --color-ds-surface-sunken: var(--ds-surface-sunken);
   --color-ds-surface-hovered: var(--ds-surface-hovered);
   --color-ds-surface-raised: var(--ds-surface-raised);
   --color-ds-surface-overlay: var(--ds-surface-overlay);

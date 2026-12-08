@@ -353,10 +353,10 @@
       emptyDescription={t('settings.adminOperations.runnerPools.emptyDescription')}
     >
       {#snippet name(pool)}
-        <span style="color: var(--ds-text);">{pool.name}</span>
+        <span class="text-ds-text">{pool.name}</span>
       {/snippet}
       {#snippet driver(pool)}
-        <span class="text-sm" style="color: var(--ds-text-subtle);">
+        <span class="text-sm text-ds-text-subtle">
           {poolDriver(pool) === 'e2b' ? t('settings.adminOperations.runnerPools.driverE2B') : t('settings.adminOperations.runnerPools.driverDocker')}
         </span>
       {/snippet}
@@ -366,20 +366,20 @@
         </Lozenge>
       {/snippet}
       {#snippet concurrency(pool)}
-        <span class="text-sm" style="color: var(--ds-text-subtle);">{maxConcurrentLabel(pool)}</span>
+        <span class="text-sm text-ds-text-subtle">{maxConcurrentLabel(pool)}</span>
       {/snippet}
     </DataTable>
   {/if}
 
   {#if selectedPool && selectedIsE2B}
     <section class="space-y-3">
-      <h3 class="text-sm font-medium" style="color: var(--ds-text);">{selectedPool.name}</h3>
-      <p class="text-sm" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.runnerPools.e2bHelp')}</p>
-      <p class="text-sm" style="color: var(--ds-text);">
+      <h3 class="text-sm font-medium text-ds-text">{selectedPool.name}</h3>
+      <p class="text-sm text-ds-text-subtle">{t('settings.adminOperations.runnerPools.e2bHelp')}</p>
+      <p class="text-sm text-ds-text">
         {e2bKeyConfigured ? t('settings.adminOperations.runnerPools.apiKeyConfigured') : t('settings.adminOperations.runnerPools.apiKeyMissing')}
       </p>
       <label class="block max-w-md">
-        <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.replaceAPIKey')}</span>
+        <span class="text-sm text-ds-text">{t('settings.adminOperations.runnerPools.replaceAPIKey')}</span>
         <Input type="password" class="mt-1" size="small" bind:value={replacementKey} autocomplete="new-password" />
       </label>
       <Button variant="secondary" size="sm" onclick={saveAPIKey} loading={savingKey} disabled={!replacementKey.trim()}>
@@ -390,7 +390,7 @@
     <!-- Registration tokens -->
     <section class="space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-medium flex items-center gap-2" style="color: var(--ds-text);">
+        <h3 class="text-sm font-medium flex items-center gap-2 text-ds-text">
           <KeyRound size={16} /> {t('settings.adminOperations.runnerPools.registrationTokens', { name: selectedPool.name })}
         </h3>
         <Button variant="secondary" size="sm" onclick={openMint}>
@@ -402,16 +402,16 @@
       {:else}
         <DataTable columns={tokenColumns} data={tokens} keyField="id" emptyMessage={t('settings.adminOperations.runnerPools.noTokens')}>
           {#snippet prefix(tok)}
-            <code class="text-xs" style="color: var(--ds-text);">{tok.token_prefix}…</code>
+            <code class="text-xs text-ds-text">{tok.token_prefix}…</code>
           {/snippet}
           {#snippet description(tok)}
-            <span class="text-sm" style="color: var(--ds-text-subtle);">{tok.description || '—'}</span>
+            <span class="text-sm text-ds-text-subtle">{tok.description || '—'}</span>
           {/snippet}
           {#snippet created(tok)}
-            <span class="text-xs" style="color: var(--ds-text-subtle);">{fmtDate(tok.created_at)}</span>
+            <span class="text-xs text-ds-text-subtle">{fmtDate(tok.created_at)}</span>
           {/snippet}
           {#snippet expires(tok)}
-            <span class="text-xs" style="color: var(--ds-text-subtle);">{tok.expires_at ? fmtDate(tok.expires_at) : t('settings.adminOperations.runnerPools.never')}</span>
+            <span class="text-xs text-ds-text-subtle">{tok.expires_at ? fmtDate(tok.expires_at) : t('settings.adminOperations.runnerPools.never')}</span>
           {/snippet}
           {#snippet status(tok)}
             {@const s = tokenStatus(tok)}
@@ -428,7 +428,7 @@
 
     <!-- Runner instances -->
     <section class="space-y-3">
-      <h3 class="text-sm font-medium flex items-center gap-2" style="color: var(--ds-text);">
+      <h3 class="text-sm font-medium flex items-center gap-2 text-ds-text">
         <Server size={16} /> {t('settings.adminOperations.runnerPools.runnersForPool', { name: selectedPool.name })}
       </h3>
       {#if loadingInstances}
@@ -436,17 +436,17 @@
       {:else}
         <DataTable columns={instanceColumns} data={instances} keyField="id" emptyMessage={t('settings.adminOperations.runnerPools.noRunners')}>
           {#snippet name(inst)}
-            <span class="text-sm" style="color: var(--ds-text);">{inst.name || `#${inst.id}`}</span>
+            <span class="text-sm text-ds-text">{inst.name || `#${inst.id}`}</span>
           {/snippet}
           {#snippet status(inst)}
             {@const s = instanceStatus(inst)}
             <Lozenge appearance={s.appearance} size="sm">{s.label}</Lozenge>
           {/snippet}
           {#snippet registered(inst)}
-            <span class="text-xs" style="color: var(--ds-text-subtle);">{fmtDate(inst.registered_at)}</span>
+            <span class="text-xs text-ds-text-subtle">{fmtDate(inst.registered_at)}</span>
           {/snippet}
           {#snippet heartbeat(inst)}
-            <span class="text-xs" style="color: var(--ds-text-subtle);">{fmtDate(inst.last_heartbeat_at)}</span>
+            <span class="text-xs text-ds-text-subtle">{fmtDate(inst.last_heartbeat_at)}</span>
           {/snippet}
           {#snippet actions(inst)}
             {#if !inst.revoked_at}
@@ -465,7 +465,7 @@
       <ModalHeader title={t('settings.adminOperations.runnerPools.newPoolTitle')} onclose={() => (showCreatePool = false)} />
       <div class="space-y-4 p-4">
         <label class="block">
-          <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.driver')}</span>
+          <span class="text-sm text-ds-text">{t('settings.adminOperations.runnerPools.driver')}</span>
           <Select
             class="mt-1"
             size="small"
@@ -478,33 +478,33 @@
         </label>
         {#if poolForm.driver === 'e2b'}
           <label class="block">
-            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.apiBaseURL')}</span>
+            <span class="text-sm text-ds-text">{t('settings.adminOperations.runnerPools.apiBaseURL')}</span>
             <Input class="mt-1" size="small" bind:value={poolForm.apiBase} placeholder="https://api.e2b.app" />
           </label>
           <label class="block">
-            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.sandboxBaseURL')}</span>
+            <span class="text-sm text-ds-text">{t('settings.adminOperations.runnerPools.sandboxBaseURL')}</span>
             <Input class="mt-1" size="small" bind:value={poolForm.sandboxBase} placeholder="http://localhost:3002" />
           </label>
           <label class="block">
-            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.templateID')}</span>
+            <span class="text-sm text-ds-text">{t('settings.adminOperations.runnerPools.templateID')}</span>
             <Input class="mt-1" size="small" bind:value={poolForm.templateId} />
           </label>
           <label class="block">
-            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.runTimeoutHours')}</span>
+            <span class="text-sm text-ds-text">{t('settings.adminOperations.runnerPools.runTimeoutHours')}</span>
             <Input type="number" min="1" class="mt-1" size="small" bind:value={poolForm.timeoutHours} />
           </label>
           <label class="block">
-            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.startupTimeoutSeconds')}</span>
+            <span class="text-sm text-ds-text">{t('settings.adminOperations.runnerPools.startupTimeoutSeconds')}</span>
             <Input type="number" min="0" class="mt-1" size="small" bind:value={poolForm.startupTimeout} />
           </label>
           <label class="block">
-            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.apiKey')}</span>
+            <span class="text-sm text-ds-text">{t('settings.adminOperations.runnerPools.apiKey')}</span>
             <Input type="password" class="mt-1" size="small" bind:value={poolForm.apiKey} autocomplete="new-password" />
           </label>
-          <p class="text-xs" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.runnerPools.e2bHelp')}</p>
+          <p class="text-xs text-ds-text-subtle">{t('settings.adminOperations.runnerPools.e2bHelp')}</p>
         {/if}
         <label class="block">
-          <span class="text-sm" style="color: var(--ds-text);">{t('common.name')}</span>
+          <span class="text-sm text-ds-text">{t('common.name')}</span>
           <Input
             class="mt-1"
             size="small"
@@ -513,7 +513,7 @@
           />
         </label>
         <label class="block">
-          <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.maxConcurrentRuns')}</span>
+          <span class="text-sm text-ds-text">{t('settings.adminOperations.runnerPools.maxConcurrentRuns')}</span>
           <Input
             type="number"
             min="0"
@@ -521,11 +521,11 @@
             size="small"
             bind:value={poolForm.maxConcurrent}
           />
-          <span class="text-xs" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.runnerPools.zeroUnlimited')}</span>
+          <span class="text-xs text-ds-text-subtle">{t('settings.adminOperations.runnerPools.zeroUnlimited')}</span>
         </label>
         <Checkbox bind:checked={poolForm.appliesToAll} label={t('settings.adminOperations.runnerPools.availableAll')} size="small" />
         <Checkbox bind:checked={poolForm.enabled} label={t('common.enabled')} size="small" />
-        <div class="flex justify-end gap-2 pt-2 border-t" style="border-color: var(--ds-border);">
+        <div class="flex justify-end gap-2 pt-2 border-t border-ds-border">
           <Button variant="secondary" onclick={() => (showCreatePool = false)} keyboardHint="Esc">{t('common.cancel')}</Button>
           <Button variant="primary" onclick={createPool} loading={creating} disabled={!canCreate} keyboardHint={submitHint}>{t('settings.adminOperations.runnerPools.createPool')}</Button>
         </div>
@@ -540,7 +540,7 @@
       <ModalHeader title={t('settings.adminOperations.runnerPools.mintTitle')} onclose={() => (showMint = false)} />
       <div class="space-y-4 p-4">
         <label class="block">
-          <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.descriptionOptional')}</span>
+          <span class="text-sm text-ds-text">{t('settings.adminOperations.runnerPools.descriptionOptional')}</span>
           <Input
             class="mt-1"
             size="small"
@@ -549,7 +549,7 @@
           />
         </label>
         <label class="block">
-          <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.expiresHours')}</span>
+          <span class="text-sm text-ds-text">{t('settings.adminOperations.runnerPools.expiresHours')}</span>
           <Input
             type="number"
             min="0"
@@ -557,9 +557,9 @@
             size="small"
             bind:value={mintForm.ttlHours}
           />
-          <span class="text-xs" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.runnerPools.zeroNeverExpires')}</span>
+          <span class="text-xs text-ds-text-subtle">{t('settings.adminOperations.runnerPools.zeroNeverExpires')}</span>
         </label>
-        <div class="flex justify-end gap-2 pt-2 border-t" style="border-color: var(--ds-border);">
+        <div class="flex justify-end gap-2 pt-2 border-t border-ds-border">
           <Button variant="secondary" onclick={() => (showMint = false)} keyboardHint="Esc">{t('common.cancel')}</Button>
           <Button variant="primary" onclick={mintToken} loading={minting} keyboardHint={submitHint}>{t('settings.adminOperations.runnerPools.mintToken')}</Button>
         </div>
@@ -575,14 +575,13 @@
       <div class="space-y-4 p-4">
         {#if mintedToken.installCommand}
           <div class="space-y-2">
-            <p class="text-sm" style="color: var(--ds-text-subtle);">
+            <p class="text-sm text-ds-text-subtle">
               {t('settings.adminOperations.runnerPools.installHelp')}
             </p>
             <div class="flex items-start gap-2">
               <code
                 data-testid="runner-install-command"
-                class="flex-1 overflow-x-auto whitespace-pre rounded-md border px-3 py-2 text-xs"
-                style="background: var(--ds-surface-sunken); color: var(--ds-text); border-color: var(--ds-border);"
+                class="flex-1 overflow-x-auto whitespace-pre rounded-md border px-3 py-2 text-xs bg-ds-surface-sunken text-ds-text border-ds-border"
               >{mintedToken.installCommand}</code>
               <CopyButton
                 getText={() => mintedToken.installCommand}
@@ -595,15 +594,14 @@
           </div>
         {/if}
         <div class="space-y-2">
-          <p class="text-sm" style="color: var(--ds-text-subtle);">
+          <p class="text-sm text-ds-text-subtle">
             {#if mintedToken.installCommand}{t('settings.adminOperations.runnerPools.manualPrefix')}{:else}{t('settings.adminOperations.runnerPools.setTokenPrefix')}{/if}
             <code>{REGISTRATION_TOKEN_ENV}</code> {t('settings.adminOperations.runnerPools.tokenOnce')}
           </p>
           <div class="flex items-center gap-2">
             <code
               data-testid="runner-registration-token"
-              class="flex-1 overflow-x-auto rounded-md border px-3 py-2 text-xs"
-              style="background: var(--ds-surface-sunken); color: var(--ds-text); border-color: var(--ds-border);"
+              class="flex-1 overflow-x-auto rounded-md border px-3 py-2 text-xs bg-ds-surface-sunken text-ds-text border-ds-border"
             >{mintedToken.token}</code>
             <CopyButton
               getText={() => mintedToken.token}
@@ -614,7 +612,7 @@
             />
           </div>
         </div>
-        <div class="flex justify-end pt-2 border-t" style="border-color: var(--ds-border);">
+        <div class="flex justify-end pt-2 border-t border-ds-border">
           <Button variant="primary" dataTestid="runner-token-done" onclick={() => (mintedToken = null)}>{t('common.done')}</Button>
         </div>
       </div>

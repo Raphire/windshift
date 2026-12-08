@@ -91,14 +91,14 @@ func NewE2BController(runs *repository.AgentRunRepository, store *repository.E2B
 
 // E2BQueueWarning is the stall message for an e2b pool. handled is false for docker pools.
 // An empty message means a leader is holding the lease and the last provider call succeeded.
-func E2BQueueWarning(ctx context.Context, caps *repository.ActionRepository, store *repository.E2BRepository, poolID int, now time.Time) (string, bool, error) {
+func E2BQueueWarning(ctx context.Context, caps *repository.ActionRepository, store *repository.E2BRepository, poolID int, now time.Time) (message string, handled bool, err error) {
 	capRow, err := caps.GetCapabilityByID(poolID)
 	if err != nil || capRow == nil || capRow.CapabilityType != models.CapabilityRunnerPool {
-		return "", false, nil
+		return "", false, nil //nolint:nilerr // unreadable or non-runner-pool capability is not handled here
 	}
 	var cfg models.RunnerPoolConfig
 	if err := json.Unmarshal([]byte(capRow.Config), &cfg); err != nil || !cfg.IsE2B() {
-		return "", false, nil
+		return "", false, nil //nolint:nilerr // an unreadable or docker pool config has no E2B warning
 	}
 	fresh, err := store.LeaseFresh(ctx, now)
 	if err != nil {
@@ -111,7 +111,7 @@ func E2BQueueWarning(ctx context.Context, caps *repository.ActionRepository, sto
 	if fresh && last == "" {
 		return "", true, nil
 	}
-	message := "queued without an E2B controller lease"
+	message = "queued without an E2B controller lease"
 	if fresh {
 		message = "E2B pool last provider error: " + last
 	}
@@ -436,7 +436,7 @@ func (c *E2BController) supervise(ctx context.Context, pool e2bPool, runID int) 
 		}
 	}
 	if ctx.Err() != nil {
-		c.onCancel(ctx, client, run, sandboxID, createdHere)
+		c.onCancel(client, run, sandboxID, createdHere)
 		return
 	}
 	repos, err := c.checkout(ctx, client, sb, spec, run.ID, apiBase)
@@ -481,13 +481,13 @@ func (c *E2BController) supervise(ctx context.Context, pool e2bPool, runID int) 
 
 func (c *E2BController) stopRun(ctx context.Context, client *e2b.Client, run *models.AgentRun, sandboxID string, createdHere bool, err error) {
 	if errors.Is(err, errE2BLeaseLost) || ctx.Err() != nil {
-		c.onCancel(ctx, client, run, sandboxID, createdHere)
+		c.onCancel(client, run, sandboxID, createdHere)
 		return
 	}
 	c.fail(ctx, client, run, sandboxID, err.Error())
 }
 
-func (c *E2BController) onCancel(ctx context.Context, client *e2b.Client, run *models.AgentRun, sandboxID string, createdHere bool) {
+func (c *E2BController) onCancel(client *e2b.Client, run *models.AgentRun, sandboxID string, createdHere bool) {
 	if !c.shuttingDown.Load() {
 		c.forgetOpened(run.ID)
 		return
@@ -1086,9 +1086,9 @@ func remaining(deadline, now time.Time) time.Duration {
 	return d
 }
 
-func truncateText(s string, max int) string {
-	if max <= 0 || len(s) <= max {
+func truncateText(s string, limit int) string {
+	if limit <= 0 || len(s) <= limit {
 		return s
 	}
-	return s[:max]
+	return s[:limit]
 }

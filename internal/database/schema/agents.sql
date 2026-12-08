@@ -416,11 +416,12 @@ INSERT INTO e2b_controller_lease (id, owner)
 SELECT 1, ''
 WHERE NOT EXISTS (SELECT 1 FROM e2b_controller_lease WHERE id = 1);
 
+-- migration: 20261208_e2b_runner_pool
 CREATE TABLE IF NOT EXISTS e2b_run_state (
     run_id INTEGER PRIMARY KEY,
     sandbox_id TEXT,
     pid INTEGER,
-    task_sent BOOLEAN NOT NULL DEFAULT 0,
+    task_sent BOOLEAN NOT NULL DEFAULT false,
     sandbox_created_at DATETIME,
     run_token_encrypted TEXT,
     creation_id TEXT,

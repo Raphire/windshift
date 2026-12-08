@@ -233,7 +233,22 @@ export default {
         "active": "فعال",
         "online": "آنلاین",
         "stale": "کهنه",
-        "unknown": "ناشناس"
+        "unknown": "ناشناس",
+        "driver": "درایور",
+        "driverDocker": "رانر Docker",
+        "driverE2B": "محیط ایزوله E2B",
+        "apiBaseURL": "نشانی پایه API",
+        "sandboxBaseURL": "نشانی پایه محیط ایزوله (اختیاری)",
+        "templateID": "شناسه الگو",
+        "runTimeoutHours": "مهلت اجرا (ساعت)",
+        "startupTimeoutSeconds": "مهلت راه‌اندازی (ثانیه)",
+        "apiKey": "کلید API",
+        "apiKeyConfigured": "کلید API پیکربندی شده است",
+        "apiKeyMissing": "کلید API پیکربندی نشده است",
+        "replaceAPIKey": "جایگزینی کلید API",
+        "apiKeySaved": "کلید API ذخیره شد",
+        "apiKeySaveFailed": "ذخیره کلید API انجام نشد",
+        "e2bHelp": "این سرور در هر اجرا یک محیط ایزوله باز می‌کند. از توکن‌های ثبت نام و میزبان‌های رانر استفاده نمی‌شود."
       }
     }
   },

@@ -25,7 +25,7 @@ func (h *ActionsHandler) SetE2BSecrets(store *repository.E2BRepository, sessionS
 	h.e2bKeys = sso.NewSecretEncryptionWithInfo(sessionSecret, services.E2BPoolKeyInfo)
 }
 
-func validateRunnerPoolConfig(configStr string) (models.RunnerPoolConfig, string) {
+func validateRunnerPoolConfig(configStr string) (config models.RunnerPoolConfig, errMsg string) {
 	var raw map[string]json.RawMessage
 	if err := json.Unmarshal([]byte(configStr), &raw); err != nil {
 		return models.RunnerPoolConfig{}, fmt.Sprintf("Invalid runner_pool config: %v", err)
@@ -35,7 +35,6 @@ func validateRunnerPoolConfig(configStr string) (models.RunnerPoolConfig, string
 			return models.RunnerPoolConfig{}, fmt.Sprintf("runner pool config must not contain %s", key)
 		}
 	}
-	var config models.RunnerPoolConfig
 	if err := json.Unmarshal([]byte(configStr), &config); err != nil {
 		return models.RunnerPoolConfig{}, fmt.Sprintf("Invalid runner_pool config: %v", err)
 	}

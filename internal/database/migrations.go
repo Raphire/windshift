@@ -4452,7 +4452,7 @@ END $$;
 				run_id INTEGER PRIMARY KEY,
 				sandbox_id TEXT,
 				pid INTEGER,
-				task_sent BOOLEAN NOT NULL DEFAULT 0,
+				task_sent BOOLEAN NOT NULL DEFAULT false,
 				sandbox_created_at DATETIME,
 				FOREIGN KEY (run_id) REFERENCES agent_runs(id) ON DELETE CASCADE
 			);
