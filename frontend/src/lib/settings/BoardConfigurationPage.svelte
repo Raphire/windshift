@@ -42,7 +42,7 @@
   import DragHandleDots from '../components/DragHandleDots.svelte';
   import CollectionViewSwitcher from '../features/collections/CollectionViewSwitcher.svelte';
   import { objectDisplayName } from '../utils/systemLabels.js';
-  import { resolveEpicLevel } from '../features/collections/backlogEpicGroups.js';
+  import { groupableItemTypes } from '../features/collections/backlogGroups.js';
 
   let { workspaceId, collectionId = null } = $props();
 
@@ -58,8 +58,9 @@
   let hasChanges = $state(false);
   let activeTab = $state('columns');
   let backlogStatusIDs = $state([]);
-  let backlogGroupByEpic = $state(false);
-  let backlogGroupByEpicDirty = $state(false);
+  let itemTypes = $state([]);
+  let backlogGroupItemTypeId = $state(null);
+  let backlogGroupItemTypeIdDirty = $state(false);
   let cardFields = $state([]);
   // Completed-work preset (WI-100) — the board's single display control.
   let completedVisibility = $state('all');
@@ -181,6 +182,7 @@
       );
       workspace = data.workspace;
       statuses = data.statuses;
+      itemTypes = data.itemTypes;
       customFieldDefinitions = data.customFieldDefinitions;
       currentCollectionName = data.collection?.name || 'Default';
       isPublicCollection = data.collection?.is_public === true;
@@ -207,13 +209,15 @@
         // A board saved before presets existed migrates on the next save.
         completedVisibilityDirty = storedVisibility === '';
         completedLimitDirty = false;
-        backlogGroupByEpic = boardConfig.view_settings?.backlog_group_by_epic === true;
-        backlogGroupByEpicDirty = false;
+        backlogGroupItemTypeId = boardConfig.backlog_grouping_inherited
+          ? null
+          : boardConfig.view_settings?.backlog_group_item_type_id ?? 0;
+        backlogGroupItemTypeIdDirty = false;
       } else {
         columns = [];
         backlogStatusIDs = statuses.filter(s => !s.is_default && !s.is_completed).map(s => s.id);
-        backlogGroupByEpic = false;
-        backlogGroupByEpicDirty = false;
+        backlogGroupItemTypeId = collectionId == null ? 0 : null;
+        backlogGroupItemTypeIdDirty = false;
         cardFields = [];
         completedVisibility = 'all';
         completedVisibilityDirty = false;
@@ -539,11 +543,22 @@
     hasChanges = true;
   }
 
-  function setBacklogGroupByEpic(value) {
-    if (backlogGroupByEpic === value) return;
-    backlogGroupByEpic = value;
-    backlogGroupByEpicDirty = true;
+  function setBacklogGroupItemTypeId(value) {
+    if (backlogGroupItemTypeId === value) return;
+    backlogGroupItemTypeId = value;
+    backlogGroupItemTypeIdDirty = true;
     hasChanges = true;
+  }
+
+  function setBacklogLayout(layout) {
+    if (layout === 'default') setBacklogGroupItemTypeId(null);
+    else if (layout === 'ungrouped') setBacklogGroupItemTypeId(0);
+    else if (!backlogGroupItemType) setBacklogGroupItemTypeId(defaultBacklogGroupItemTypeId());
+  }
+
+  function defaultBacklogGroupItemTypeId() {
+    const epicType = backlogGroupItemTypes.find((itemType) => itemType.builtin_key === 'epic');
+    return (epicType ?? backlogGroupItemTypes[0])?.id ?? 0;
   }
 
   // --- Board display options ---
@@ -555,19 +570,27 @@
     { value: 'limit', labelKey: 'completedLimit' },
     { value: 'none', labelKey: 'completedNone' },
   ];
-  let groupLevelTypeName = $derived.by(() => {
-    const itemTypes = workspaceDataStore.itemTypes || [];
-    const level = resolveEpicLevel(itemTypes);
-    return itemTypes
-      .filter((itemType) => Number(itemType.hierarchy_level) === level)
-      .map((itemType) => objectDisplayName(itemType, 'item_type'))
-      .filter(Boolean)
-      .join(' / ');
-  });
+  let backlogGroupItemTypes = $derived(
+    [...groupableItemTypes(itemTypes)].sort(
+      (left, right) =>
+        Number(left.hierarchy_level) - Number(right.hierarchy_level) ||
+        (left.sort_order ?? 0) - (right.sort_order ?? 0)
+    )
+  );
+  let backlogGroupItemType = $derived(
+    backlogGroupItemTypes.find((itemType) => itemType.id === backlogGroupItemTypeId) ?? null
+  );
+  let backlogGroupItemTypeOptions = $derived(
+    backlogGroupItemTypes.map((itemType) => ({
+      value: String(itemType.id),
+      label: objectDisplayName(itemType, 'item_type'),
+    }))
+  );
 
   let backlogLayoutOptions = $derived([
+    ...(collectionId == null ? [] : [{ value: 'default', label: t('common.default') }]),
     { value: 'ungrouped', label: t('settings.boardConfig.backlogUngrouped') },
-    { value: 'grouped', label: t('settings.boardConfig.backlogGrouped') },
+    { value: 'grouped', label: t('settings.boardConfig.backlogGrouped'), disabled: backlogGroupItemTypes.length === 0 },
   ]);
 
   let completedVisibilityOptions = $derived(
@@ -732,8 +755,8 @@
       if (completedVisibility === 'limit' && (completedVisibilityDirty || completedLimitDirty)) {
         viewSettings.completed_limit = normalizeCompletedLimit(completedLimit);
       }
-      if (backlogGroupByEpicDirty) {
-        viewSettings.backlog_group_by_epic = backlogGroupByEpic;
+      if (backlogGroupItemTypeIdDirty) {
+        viewSettings.backlog_group_item_type_id = backlogGroupItemTypeId;
       }
       if (Object.keys(viewSettings).length > 0) {
         payload.view_settings = viewSettings;
@@ -783,7 +806,7 @@
           view_settings: {
             completed_visibility: 'all',
             completed_limit: DEFAULT_COMPLETED_LIMIT,
-            backlog_group_by_epic: false,
+            backlog_group_item_type_id: collectionId == null ? 0 : null,
             milestone_swimlanes: {
               global_milestone_ids: [],
               show_completed: true,
@@ -799,8 +822,8 @@
         completedVisibilityDirty = false;
         completedLimit = DEFAULT_COMPLETED_LIMIT;
         completedLimitDirty = false;
-        backlogGroupByEpic = false;
-        backlogGroupByEpicDirty = false;
+        backlogGroupItemTypeId = collectionId == null ? 0 : null;
+        backlogGroupItemTypeIdDirty = false;
         hasChanges = false;
         goToBoard();
       } catch (error) {
@@ -817,8 +840,8 @@
       completedVisibilityDirty = false;
       completedLimit = DEFAULT_COMPLETED_LIMIT;
       completedLimitDirty = false;
-      backlogGroupByEpic = false;
-      backlogGroupByEpicDirty = false;
+      backlogGroupItemTypeId = collectionId == null ? 0 : null;
+      backlogGroupItemTypeIdDirty = false;
       hasChanges = false;
     }
   }
@@ -1177,29 +1200,51 @@
             <p class="text-sm" style="color: var(--ds-text-subtle);">{t('settings.boardConfig.backlogDisplayOptionsHint')}</p>
           </div>
           <div>
-            <div class="max-w-xs">
-              <label
-                for="backlog-layout"
-                class="mb-1.5 block text-xs font-medium"
-                style="color: var(--ds-text-subtle);"
-              >
-                {t('settings.boardConfig.backlogLayout')}
-              </label>
-              <NativeSelect
-                id="backlog-layout"
-                value={backlogGroupByEpic ? 'grouped' : 'ungrouped'}
-                options={backlogLayoutOptions}
-                disabled={!canConfigure}
-                size="small"
-                dataTestid="board-config-backlog-layout"
-                onchange={(value) => setBacklogGroupByEpic(value === 'grouped')}
-              />
+            <div class="flex flex-wrap gap-4">
+              <div class="w-full max-w-xs">
+                <label
+                  for="backlog-layout"
+                  class="mb-1.5 block text-xs font-medium text-ds-text-subtle"
+                >
+                  {t('settings.boardConfig.backlogLayout')}
+                </label>
+                <NativeSelect
+                  id="backlog-layout"
+                  value={backlogGroupItemTypeId == null ? 'default' : backlogGroupItemType ? 'grouped' : 'ungrouped'}
+                  options={backlogLayoutOptions}
+                  disabled={!canConfigure}
+                  size="small"
+                  dataTestid="board-config-backlog-layout"
+                  onchange={setBacklogLayout}
+                />
+              </div>
+              {#if backlogGroupItemType}
+                <div class="w-full max-w-xs">
+                  <label
+                    for="backlog-group-item-type"
+                    class="mb-1.5 block text-xs font-medium text-ds-text-subtle"
+                  >
+                    {t('settings.boardConfig.backlogGroupBy')}
+                  </label>
+                  <NativeSelect
+                    id="backlog-group-item-type"
+                    value={String(backlogGroupItemTypeId)}
+                    options={backlogGroupItemTypeOptions}
+                    disabled={!canConfigure}
+                    size="small"
+                    dataTestid="board-config-backlog-group-item-type"
+                    onchange={(value) => setBacklogGroupItemTypeId(Number(value))}
+                  />
+                </div>
+              {/if}
             </div>
-            <p class="mt-1.5 text-xs" style="color: var(--ds-text-subtlest);">
-              {groupLevelTypeName
-                ? t('settings.boardConfig.backlogDisplayOptionsHelp', { type: groupLevelTypeName })
-                : t('settings.boardConfig.backlogDisplayOptionsHelpGeneric')}
-            </p>
+            {#if backlogGroupItemTypeId != null}
+              <p class="mt-1.5 text-xs text-ds-text-subtlest">
+                {backlogGroupItemType
+                  ? t('settings.boardConfig.backlogDisplayOptionsHelp', { type: objectDisplayName(backlogGroupItemType, 'item_type') })
+                  : t('settings.boardConfig.backlogDisplayOptionsHelpUngrouped')}
+              </p>
+            {/if}
           </div>
         </div>
 

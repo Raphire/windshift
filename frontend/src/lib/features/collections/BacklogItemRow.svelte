@@ -16,7 +16,7 @@
     visibleFields = [], onOpenItem, onMoveItemToBoundary, onAssignItemToIteration,
     storyPointsConfiguredForItem = null, storyPointsPendingItemIds = new Set(),
     onUpdateStoryPoints, itemDndAction = () => {}, deferred = true, virtualRow = null,
-    epicId = null, dragKey = undefined, readOnly = false, showDragHandle = !readOnly, growTitle = true, leadingExtra = null, trailingExtra = null,
+    groupId = null, dragKey = undefined, readOnly = false, showDragHandle = !readOnly, growTitle = true, leadingExtra = null, trailingExtra = null,
   } = $props();
   const backlogSelection = useBacklogSelection();
   const selectionMode = $derived(!readOnly && (backlogSelection?.selection.selectionMode ?? false));
@@ -55,7 +55,7 @@
     dataTestid={`backlog-row-${item.id}`}
     onclick={handleRowClick} {growTitle}
     showStatus={visibleFieldSet.has('status')} showPriority={visibleFieldSet.has('priority')}
-    showParent={visibleFieldSet.has('parent') && (epicId == null || item.parent_id !== epicId)} showAssignee={visibleFieldSet.has('assignee')}
+    showParent={visibleFieldSet.has('parent') && (groupId == null || item.parent_id !== groupId)} showAssignee={visibleFieldSet.has('assignee')}
     showDueDate={visibleFieldSet.has('due_date')} showMilestones={visibleFieldSet.has('milestone')}
     showStoryPoints={!readOnly && visibleFieldSet.has('story_points') && (storyPointsConfiguredForItem?.(item) ?? false)}
     storyPointsSaving={storyPointsPendingItemIds.has(item.id)}
@@ -102,7 +102,7 @@
   </WorkItemRow>
 {/snippet}
 
-<div use:virtualAttachment use:itemDndAction={item.id} class="relative backlog-item" class:pl-6={epicId != null}
+<div use:virtualAttachment use:itemDndAction={item.id} class="relative backlog-item" class:pl-6={groupId != null}
   class:opacity-50={rowDragState?.isDragging === true}
   style={`padding-bottom: ${backlogRowGap}px;`}
   data-testid="backlog-item" data-item-card data-item-id={item.id} data-section-id={sectionId}

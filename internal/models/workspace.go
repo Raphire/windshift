@@ -383,9 +383,11 @@ type ViewSettings struct {
 	// CompletedLimit caps how many completed items a board fetches when
 	// CompletedVisibility is "limit". nil uses DefaultCompletedLimit.
 	CompletedLimit *int `json:"completed_limit,omitempty"`
-	// BacklogGroupByEpic nests backlog items under their epic within each
-	// iteration section. nil inherits the workspace default (off).
-	BacklogGroupByEpic *bool `json:"backlog_group_by_epic,omitempty"`
+	// BacklogGroupItemTypeID nests backlog items under their nearest ancestor
+	// of this item type within each iteration section. 0 turns grouping off
+	// explicitly; nil inherits the workspace default (off).
+	BacklogGroupItemTypeID *int `json:"backlog_group_item_type_id,omitempty"`
+	ClearBacklogGrouping   bool `json:"-"`
 }
 
 // CompletedVisibilityValues are the accepted completed-work presets. The empty
@@ -415,7 +417,7 @@ func (v *ViewSettings) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	for key := range fields {
-		if key != "enabled_views" && key != "milestone_swimlanes" && key != "completed_visibility" && key != "completed_limit" && key != "backlog_group_by_epic" {
+		if key != "enabled_views" && key != "milestone_swimlanes" && key != "completed_visibility" && key != "completed_limit" && key != "backlog_group_item_type_id" {
 			return fmt.Errorf("view_settings: unknown key %q", key)
 		}
 	}
@@ -455,13 +457,15 @@ func (v *ViewSettings) UnmarshalJSON(data []byte) error {
 		}
 		v.CompletedLimit = &limit
 	}
-	v.BacklogGroupByEpic = nil
-	if raw, ok := fields["backlog_group_by_epic"]; ok && string(raw) != "null" {
-		var groupByEpic bool
-		if err := json.Unmarshal(raw, &groupByEpic); err != nil {
+	v.BacklogGroupItemTypeID = nil
+	rawGrouping := fields["backlog_group_item_type_id"]
+	v.ClearBacklogGrouping = string(rawGrouping) == "null"
+	if rawGrouping != nil && !v.ClearBacklogGrouping {
+		var itemTypeID int
+		if err := json.Unmarshal(rawGrouping, &itemTypeID); err != nil {
 			return err
 		}
-		v.BacklogGroupByEpic = &groupByEpic
+		v.BacklogGroupItemTypeID = &itemTypeID
 	}
 	return nil
 }
@@ -503,12 +507,12 @@ func (v ViewSettings) MarshalJSON() ([]byte, error) {
 		}
 		fields["completed_limit"] = encoded
 	}
-	if v.BacklogGroupByEpic != nil {
-		encoded, err := json.Marshal(*v.BacklogGroupByEpic)
+	if v.BacklogGroupItemTypeID != nil {
+		encoded, err := json.Marshal(*v.BacklogGroupItemTypeID)
 		if err != nil {
 			return nil, err
 		}
-		fields["backlog_group_by_epic"] = encoded
+		fields["backlog_group_item_type_id"] = encoded
 	}
 	return json.Marshal(fields)
 }
@@ -551,7 +555,8 @@ type BoardConfiguration struct {
 	// ViewSettingsInherited reports that ViewSettings was resolved from the
 	// workspace default rather than this collection's own row. Only set on
 	// collection-scoped reads.
-	ViewSettingsInherited bool `json:"view_settings_inherited,omitempty"`
+	ViewSettingsInherited    bool `json:"view_settings_inherited,omitempty"`
+	BacklogGroupingInherited bool `json:"backlog_grouping_inherited,omitempty"`
 }
 
 // MilestoneSwimlaneConfig controls which milestone lanes a board renders.

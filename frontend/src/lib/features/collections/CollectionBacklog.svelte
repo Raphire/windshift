@@ -32,17 +32,17 @@
   import SubFilterBar from './SubFilterBar.svelte';
   import CollectionViewSwitcher from './CollectionViewSwitcher.svelte';
   import BacklogIterationSection from './BacklogIterationSection.svelte';
-  import BacklogEpicGroupHeader from './BacklogEpicGroupHeader.svelte';
+  import BacklogGroupHeader from './BacklogGroupHeader.svelte';
   import BacklogDragPreview from './BacklogDragPreview.svelte';
   import {
-    epicGroupCollapseKey,
-    epicHeaderDragKey,
-    epicReorderNeighbors,
-    needsEpicAncestors,
-    rankEpics,
-    resolveEpicLevel,
-    resolveItemEpics,
-  } from './backlogEpicGroups.js';
+    backlogGroupCollapseKey,
+    groupHeaderDragKey,
+    groupReorderNeighbors,
+    needsGroupAncestors,
+    rankGroups,
+    resolveBacklogGrouping,
+    resolveItemGroups,
+  } from './backlogGroups.js';
   import { sortBacklogIterations } from './backlogIterationOrder.js';
   import ItemPicker from '../../pickers/ItemPicker.svelte';
   import { backlogStore } from '../../stores/backlogStore.svelte.js';
@@ -257,9 +257,9 @@
   }
 
   /**
-   * Epic group collapse keys accumulate per sprint and epic. Drop keys whose
+   * Group collapse keys accumulate per sprint and parent. Drop keys whose
    * sprint no longer exists and, when the whole backlog is loaded unfiltered
-   * with every epic resolved, groups that no longer exist. Partial data never
+   * with every parent resolved, groups that no longer exist. Partial data never
    * prunes a group key, so filtering or paging cannot lose collapse state.
    *
    * @param {Array<number|string>} keys
@@ -269,10 +269,10 @@
     if (allIterations.length === 0) return keys;
     const sectionIds = new Set(['unassigned', ...allIterations.map((iteration) => String(iteration.id))]);
     const visibleSectionIds = new Set(['unassigned', ...visibleIterations.map((iteration) => String(iteration.id))]);
-    const groupKeys = liveEpicGroupKeys();
+    const groupKeys = liveGroupCollapseKeys();
     return keys.filter((key) => {
       const text = String(key);
-      if (!text.startsWith('epic:')) return sectionIds.has(text);
+      if (!text.startsWith('backlog-group:')) return sectionIds.has(text);
       const sectionId = text.split(':')[1];
       if (!sectionIds.has(sectionId)) return false;
       return groupKeys === null || !visibleSectionIds.has(sectionId) || groupKeys.has(text);
@@ -280,18 +280,18 @@
   }
 
   /** @returns {Set<string>|null} null when the loaded data cannot prove a group is gone */
-  function liveEpicGroupKeys() {
-    if (!epicsByItemId || collectionStore.backlogHasMore || collectionStore.effectiveBacklogSubFilterQL) return null;
+  function liveGroupCollapseKeys() {
+    if (!groupsByItemId || collectionStore.backlogHasMore || collectionStore.effectiveBacklogSubFilterQL) return null;
     const unresolved = backlogItems.some((item) =>
-      needsEpicAncestors(item, itemTypesById, epicLevel) && !ancestorChains.has(item.id)
+      needsGroupAncestors(item, itemTypesById, grouping) && !ancestorChains.has(item.id)
     );
     if (unresolved) return null;
     const keys = new Set();
     for (const section of [...iterationSections, { iteration: null, items: unassignedItems }]) {
       const sectionId = section.iteration?.id ?? 'unassigned';
       for (const item of section.items) {
-        const epic = epicsByItemId.get(item.id);
-        if (epic) keys.add(epicGroupCollapseKey(sectionId, epic.id));
+        const parent = groupsByItemId.get(item.id);
+        if (parent) keys.add(backlogGroupCollapseKey(sectionId, parent.id));
       }
     }
     return keys;
@@ -348,12 +348,13 @@
   let unassignedItems = $derived(
     backlogItems.filter(i => !i.iteration_id || !visibleIterationIds.has(i.iteration_id))
   );
-  let groupByEpic = $derived(backlogViewSettings.backlog_group_by_epic === true);
-  let epicLevel = $derived(resolveEpicLevel(itemTypes || []));
+  let grouping = $derived(
+    resolveBacklogGrouping(itemTypes || [], backlogViewSettings.backlog_group_item_type_id)
+  );
   let itemTypesById = $derived(new Map((itemTypes || []).map((type) => [type.id, type])));
 
   $effect(() => {
-    if (!groupByEpic) return;
+    if (!grouping) return;
     const generation = collectionStore.dataGeneration;
     const tokenFor = (item) => `${generation}:${item.id}:${item.parent_id}`;
     const liveIds = new Set(backlogItems.map((item) => item.id));
@@ -364,7 +365,7 @@
       }
     });
     const missing = backlogItems.filter((item) =>
-      needsEpicAncestors(item, itemTypesById, epicLevel) && ancestorTokens.get(item.id) !== tokenFor(item)
+      needsGroupAncestors(item, itemTypesById, grouping) && ancestorTokens.get(item.id) !== tokenFor(item)
     );
     if (missing.length === 0) return;
     for (const item of missing) ancestorTokens.set(item.id, tokenFor(item));
@@ -379,51 +380,51 @@
       })
       .catch((error) => {
         for (const id of ids) ancestorTokens.delete(id);
-        console.error('Failed to load epic ancestors:', error);
+        console.error('Failed to load group ancestors:', error);
         if (!ancestorErrorShown) errorToast(t('collections.epicGroupingFailed'));
         ancestorErrorShown = true;
       });
   });
 
-  let epicsByItemId = $derived(
-    groupByEpic ? resolveItemEpics(backlogItems, ancestorChains, itemTypesById, epicLevel) : null
+  let groupsByItemId = $derived(
+    grouping ? resolveItemGroups(backlogItems, ancestorChains, grouping) : null
   );
 
-  let rankedEpics = $derived(epicsByItemId ? rankEpics(epicsByItemId) : []);
+  let rankedGroups = $derived(groupsByItemId ? rankGroups(groupsByItemId) : []);
 
   const virtualBacklogRows = $derived(projectBacklogRows(
     [...iterationSections, { iteration: null, items: unassignedItems }]
       .filter((section) => !search.active || section.items.length > 0),
     collapsedSections,
-    epicsByItemId
+    groupsByItemId
       ? {
-          epicsByItemId,
-          epicOrder: new Map(rankedEpics.map((epic, index) => [epic.id, index])),
+          groupsByItemId,
+          groupOrder: new Map(rankedGroups.map((parent, index) => [parent.id, index])),
           partialSectionIds: new Set(collectionStore.backlogHasMore ? ['unassigned'] : []),
         }
       : null,
   ));
 
-  function iterationNameFor(epic) {
-    if (!epic?.iteration_id) return '';
-    return allIterations.find((iteration) => iteration.id === epic.iteration_id)?.name ?? epic.iteration_name ?? '';
+  function iterationNameFor(parent) {
+    if (!parent?.iteration_id) return '';
+    return allIterations.find((iteration) => iteration.id === parent.iteration_id)?.name ?? parent.iteration_name ?? '';
   }
 
-  function setEpicDragEdge(dragKey, closestEdge) {
+  function setGroupDragEdge(dragKey, closestEdge) {
     if ((dragState.get(dragKey)?.closestEdge ?? null) === closestEdge) return;
     dragState.set(dragKey, { isDragging: false, closestEdge });
     dragState = new Map(dragState);
   }
 
-  async function reorderEpic(draggedId, targetId, edge) {
-    const neighbors = epicReorderNeighbors(rankedEpics, draggedId, targetId, edge);
+  async function reorderGroup(draggedId, targetId, edge) {
+    const neighbors = groupReorderNeighbors(rankedGroups, draggedId, targetId, edge);
     if (!neighbors || pendingActionItemIds.has(draggedId)) return;
     setItemActionPending(draggedId, true);
     try {
       await items.updateFracIndex(draggedId, neighbors);
       reloadCollection();
     } catch (error) {
-      console.error('Failed to reorder epic:', error);
+      console.error('Failed to reorder group:', error);
       errorToast(t('collections.backlogActionFailed'));
     } finally {
       setItemActionPending(draggedId, false);
@@ -431,40 +432,42 @@
   }
 
   /**
-   * How a dragged epic group lands on a target. Another section takes the
-   * group's items ('move'); another epic header in the same section reorders
-   * the epics ('reorder'); anything else in the same section is not a target.
+   * How a dragged group lands on a target. Another section takes the
+   * group's items ('move'); another group header in the same section reorders
+   * the groups ('reorder'); anything else in the same section is not a target.
    *
    * @param {any} data drag payload
    * @param {number|string} targetKey section id
-   * @param {number|null} [targetEpicId] epic of the header under the pointer
+   * @param {number|null} [targetGroupId] group of the header under the pointer
    * @returns {'move'|'reorder'|null}
    */
-  function groupDropMode(data, targetKey, targetEpicId = null) {
-    if (data?.type !== 'epic-group') return null;
+  function groupDropMode(data, targetKey, targetGroupId = null) {
+    if (data?.type !== 'backlog-group') return null;
     if (String(data.sectionId) !== String(targetKey)) {
-      return data.itemIds.length > 0 && !isSectionClosed(targetKey) ? 'move' : null;
+      const canMove = data.itemIds.length > 0 || data.headerInSourceSection;
+      return canMove && !isSectionClosed(targetKey) ? 'move' : null;
     }
-    return targetEpicId != null && targetEpicId !== data.epicId && data.reorderable ? 'reorder' : null;
+    return targetGroupId != null && targetGroupId !== data.groupId && data.reorderable ? 'reorder' : null;
   }
 
-  function registerEpicHeader(element, epicId) {
+  function registerGroupHeader(element, groupId) {
     const sectionKey = () => element.dataset.sectionId || 'unassigned';
-    const headerKey = () => epicHeaderDragKey(sectionKey(), epicId);
+    const headerKey = () => groupHeaderDragKey(sectionKey(), groupId);
     const cleanup = registerReorderable({
       element,
       getDragData: () => {
         const sectionId = sectionKey();
         return {
-          type: 'epic-group',
-          epicId,
+          type: 'backlog-group',
+          groupId,
           sectionId,
-          itemIds: groupItemsIn(sectionId, epicId).map((item) => item.id),
-          reorderable: backlogItemsById.has(epicId),
+          itemIds: groupItemsIn(sectionId, groupId).map((item) => item.id),
+          headerInSourceSection: sectionHasItem(sectionId, groupId),
+          reorderable: backlogItemsById.has(groupId),
         };
       },
       onGenerateDragPreview: ({ nativeSetDragImage }) => {
-        const moving = groupItemsIn(sectionKey(), epicId);
+        const moving = groupItemsIn(sectionKey(), groupId);
         if (moving.length === 0) return;
         setCustomNativeDragPreview({
           nativeSetDragImage,
@@ -473,7 +476,7 @@
             const preview = mount(BacklogDragPreview, {
               target: container,
               props: {
-                epic: epicRecord(epicId),
+                parent: groupRecord(groupId),
                 items: moving,
                 width: element.getBoundingClientRect().width,
                 workspace, itemTypes, statuses, priorities, statusCategories, visibleFields,
@@ -484,10 +487,10 @@
         });
       },
       canDrop: ({ source }) =>
-        virtualDropAllowed(source.data) && groupDropMode(source.data, sectionKey(), epicId) !== null,
+        virtualDropAllowed(source.data) && groupDropMode(source.data, sectionKey(), groupId) !== null,
       onDragStart: () => {
         document.body.classList.add('is-dragging');
-        for (const item of groupItemsIn(sectionKey(), epicId)) {
+        for (const item of groupItemsIn(sectionKey(), groupId)) {
           dragState.set(item.id, { isDragging: true, closestEdge: null });
         }
         dragState = new Map(dragState);
@@ -498,21 +501,21 @@
         sectionDropHighlight = new Map();
       },
       onEnter: (closestEdge, source) => {
-        const mode = groupDropMode(source.data, sectionKey(), epicId);
-        if (mode === 'reorder') setEpicDragEdge(headerKey(), closestEdge);
+        const mode = groupDropMode(source.data, sectionKey(), groupId);
+        if (mode === 'reorder') setGroupDragEdge(headerKey(), closestEdge);
         else if (mode === 'move') setSectionHighlight(sectionKey(), true);
       },
       onLeave: () => {
-        setEpicDragEdge(headerKey(), null);
+        setGroupDragEdge(headerKey(), null);
         setSectionHighlight(sectionKey(), false);
       },
       onDrop: ({ source, closestEdge }) => {
         const data = /** @type {any} */ (source.data);
-        setEpicDragEdge(headerKey(), null);
-        const mode = groupDropMode(data, sectionKey(), epicId);
+        setGroupDragEdge(headerKey(), null);
+        const mode = groupDropMode(data, sectionKey(), groupId);
         if (!mode || !claimVirtualDrop(data)) return;
-        if (mode === 'reorder' && closestEdge) void reorderEpic(data.epicId, epicId, closestEdge);
-        else if (mode === 'move') void moveEpicGroup(data, sectionKey());
+        if (mode === 'reorder' && closestEdge) void reorderGroup(data.groupId, groupId, closestEdge);
+        else if (mode === 'move') void moveGroup(data, sectionKey());
       },
     });
     return {
@@ -629,10 +632,9 @@
     }
   }
 
-  let shownItemCount = $derived(virtualBacklogRows.filter((row) =>
-    row.kind === 'item' ||
-    (row.kind === 'epic' && row.section.items.some((item) => item.id === row.group.epic.id))
-  ).length);
+  let shownItemCount = $derived(virtualBacklogRows.reduce((count, row) =>
+    count + Number(row.kind === 'item' || (row.kind === 'group' && row.group.headerInSection)), 0
+  ));
 
   let backlogTotal = $derived(collectionStore.backlogTotal ?? backlogItems.length);
   let backlogShownCount = $derived(
@@ -904,11 +906,11 @@
 
   /**
    * @param {number|undefined} itemId
-   * @returns {number|null|undefined} epic id, null for ungrouped, undefined when not grouping
+   * @returns {number|null|undefined} parent id, null for ungrouped, undefined when not grouping
    */
-  function epicGroupOf(itemId) {
-    if (!epicsByItemId || itemId == null) return undefined;
-    return epicsByItemId.get(itemId)?.id ?? null;
+  function groupOf(itemId) {
+    if (!groupsByItemId || itemId == null) return undefined;
+    return groupsByItemId.get(itemId)?.id ?? null;
   }
 
   function sectionIterationId(sectionId) {
@@ -926,16 +928,16 @@
     return getSectionItems(sectionId).some((item) => item.id === itemId);
   }
 
-  function groupItemsIn(sectionId, epicId) {
-    return getSectionItems(sectionId).filter((item) => item.id !== epicId && epicGroupOf(item.id) === epicId);
+  function groupItemsIn(sectionId, groupId) {
+    return getSectionItems(sectionId).filter((item) => item.id !== groupId && groupOf(item.id) === groupId);
   }
 
-  function epicRecord(epicId) {
-    return backlogItemsById.get(epicId) ?? rankedEpics.find((epic) => epic.id === epicId);
+  function groupRecord(groupId) {
+    return backlogItemsById.get(groupId) ?? rankedGroups.find((parent) => parent.id === groupId);
   }
 
-  function epicTitle(epicId) {
-    return epicRecord(epicId)?.title ?? '';
+  function groupTitle(groupId) {
+    return groupRecord(groupId)?.title ?? '';
   }
 
   function setSectionHighlight(sectionId, highlighted) {
@@ -948,7 +950,7 @@
   }
 
   /**
-   * How a dragged work item lands on an item row. Rows of its own epic group
+   * How a dragged work item lands on an item row. Rows of its own parent group
    * take an edge drop; rows of another group in another section route the item
    * to its own group there ('section'); another group in the same section is
    * not a target because the item already sits in that section.
@@ -957,13 +959,13 @@
    */
   function itemDropMode(data, targetItemId, targetKey) {
     if (data?.type !== 'work-item' || !data.item || data.item.id === targetItemId || isSectionClosed(targetKey)) return null;
-    if (epicGroupOf(data.item.id) === epicGroupOf(targetItemId)) return 'edge';
+    if (groupOf(data.item.id) === groupOf(targetItemId)) return 'edge';
     return sectionHasItem(targetKey, data.item.id) ? null : 'section';
   }
 
   $effect(() => {
     const stopMonitor = monitorForElements({
-      canMonitor: ({ source }) => source.data?.type === 'work-item' || source.data?.type === 'epic-group',
+      canMonitor: ({ source }) => source.data?.type === 'work-item' || source.data?.type === 'backlog-group',
       onDragStart: () => preventUnhandled.start(),
       onDrop: () => preventUnhandled.stop(),
     });
@@ -988,7 +990,7 @@
         if (search.active) return false;
         const data = /** @type {any} */ (source.data);
         if (!virtualDropAllowed(data)) return false;
-        if (data.type === 'epic-group') return groupDropMode(data, sectionKey()) === 'move';
+        if (data.type === 'backlog-group') return groupDropMode(data, sectionKey()) === 'move';
         return itemDropMode(data, itemId, sectionKey()) !== null;
       },
       onDragStart: () => {
@@ -1018,8 +1020,8 @@
       onDrop: ({ source, closestEdge }) => {
         const data = /** @type {any} */ (source.data);
         const key = sectionKey();
-        if (data.type === 'epic-group') {
-          if (groupDropMode(data, key) === 'move' && claimVirtualDrop(data)) void moveEpicGroup(data, key);
+        if (data.type === 'backlog-group') {
+          if (groupDropMode(data, key) === 'move' && claimVirtualDrop(data)) void moveGroup(data, key);
           return;
         }
         const item = backlogItemsById.get(itemId);
@@ -1050,7 +1052,7 @@
       canDrop: ({ source }) => {
         const data = /** @type {any} */ (source.data);
         if (!virtualDropAllowed(data) || isSectionClosed(key)) return false;
-        if (data.type === 'epic-group') return groupDropMode(data, key) === 'move';
+        if (data.type === 'backlog-group') return groupDropMode(data, key) === 'move';
         return data.type === 'work-item' && Boolean(data.item);
       },
       getData: () => ({ type: 'section-drop', iterationId: key }),
@@ -1061,8 +1063,8 @@
         sectionDropHighlight = new Map();
         const itemTarget = location.current.dropTargets.some((target) => target.element.hasAttribute('data-item-card'));
         if (itemTarget || isSectionClosed(key) || !claimVirtualDrop(data)) return;
-        if (data.type === 'epic-group') {
-          void moveEpicGroup(data, key);
+        if (data.type === 'backlog-group') {
+          void moveGroup(data, key);
         } else if (data.type === 'work-item') {
           void moveItemsToSection([data.item], key);
         }
@@ -1110,7 +1112,7 @@
 
   /**
    * Move items into a section in one atomic update. Items keep their backlog
-   * rank, so in a grouped backlog they slot into their epic group by priority.
+   * rank, so in a grouped backlog they slot into their parent group by priority.
    * Items already in the section stay put.
    *
    * @param {Array<{ id: number }>} movingItems
@@ -1145,18 +1147,22 @@
     }
   }
 
-  async function moveEpicGroup(data, targetKey) {
+  async function moveGroup(data, targetKey) {
+    const parent = backlogItemsById.get(data.groupId);
+    const offerParent = Boolean(parent) && sectionHasItem(data.sectionId, data.groupId);
+    if (data.itemIds.length === 0) {
+      if (data.headerInSourceSection && offerParent) await moveItemsToSection([parent], targetKey);
+      return;
+    }
     const moving = data.itemIds.map((id) => backlogItemsById.get(id)).filter(Boolean);
     if (moving.length === 0) return;
-    const epic = backlogItemsById.get(data.epicId);
-    const epicTitleText = epicTitle(data.epicId);
+    const groupTitleText = groupTitle(data.groupId);
     const target = sectionName(targetKey);
-    const offerEpic = Boolean(epic) && sectionHasItem(data.sectionId, data.epicId);
     const movingIds = new Set(data.itemIds);
-    const wholeEpic = backlogItems.every(
-      (item) => item.id === data.epicId || epicGroupOf(item.id) !== data.epicId || movingIds.has(item.id)
+    const wholeGroup = backlogItems.every(
+      (item) => item.id === data.groupId || groupOf(item.id) !== data.groupId || movingIds.has(item.id)
     );
-    const message = t('collections.moveEpicGroupMessage', { count: moving.length, epic: epicTitleText, target });
+    const message = t('collections.moveEpicGroupMessage', { count: moving.length, epic: groupTitleText, target });
     const options = {
       title: t('collections.moveEpicGroupTitle'),
       message,
@@ -1165,16 +1171,16 @@
       variant: 'info',
       icon: MoveRight,
     };
-    if (!offerEpic) {
+    if (!offerParent) {
       if (await confirm(options)) await moveItemsToSection(moving, targetKey);
       return;
     }
     const result = await confirmWithCheckbox({
       ...options,
-      checkboxLabel: t('collections.moveEpicGroupIncludeEpic', { key: formatItemKey(epic) ?? epicTitleText }),
-      checkboxChecked: wholeEpic,
+      checkboxLabel: t('collections.moveEpicGroupIncludeEpic', { key: formatItemKey(parent) ?? groupTitleText }),
+      checkboxChecked: wholeGroup,
     });
-    if (result.confirmed) await moveItemsToSection(result.checked ? [epic, ...moving] : moving, targetKey);
+    if (result.confirmed) await moveItemsToSection(result.checked ? [parent, ...moving] : moving, targetKey);
   }
 
 
@@ -1299,9 +1305,9 @@
         <div class="w-full" bind:this={backlogListElement} style="overflow-anchor: none;">
           <VirtualRows items={virtualBacklogRows} getKey={(row) => row.key}
             listElement={backlogListElement}
-            estimateSize={(row) => row.kind === 'item' ? 56 : row.kind === 'epic' ? 60 : row.kind === 'divider' ? 17 : 64}
+            estimateSize={(row) => row.kind === 'item' ? 56 : row.kind === 'group' ? 60 : row.kind === 'divider' ? 17 : 64}
             identity={`backlog:${workspaceId ?? ''}:${collectionId ?? ''}:${collectionStore.effectiveBacklogSubFilterQL}:${search.query}`}
-            layoutRevision={`${visibleFields.join('|')}:${groupByEpic}`}
+            layoutRevision={`${visibleFields.join('|')}:${grouping?.typeId ?? ''}`}
             dragSources dragRevision={backlogDragRevision}
           >
             {#snippet row(entry, virtual)}
@@ -1317,19 +1323,19 @@
                   onCompleteIteration={completeIteration} onRemoveGlobal={removeGlobalIteration}
                   sectionDndAction={registerBacklogSection}
                 />
-              {:else if entry.kind === 'epic'}
-                <BacklogEpicGroupHeader virtualRow={virtual}
+              {:else if entry.kind === 'group'}
+                <BacklogGroupHeader virtualRow={virtual}
                   group={entry.group} sectionId={entry.sectionId} collapseKey={entry.groupCollapseKey}
                   collapsed={collapsedSections.has(entry.groupCollapseKey)} partial={entry.partial}
-                  isBacklogItem={backlogItemsById.has(entry.group.epic.id)}
-                  iterationName={iterationNameFor(entry.group.epic)}
+                  isBacklogItem={backlogItemsById.has(entry.group.parent.id)}
+                  iterationName={iterationNameFor(entry.group.parent)}
                   {workspace} {itemTypes} {statuses} {priorities} {statusCategories} {styles} {dragState}
                   {backlogRowGap} {assignableIterations} {pendingActionItemIds} {visibleFields}
                   {storyPointsConfiguredForItem} storyPointsPendingItemIds={pendingStoryPointsItemIds}
                   onUpdateStoryPoints={updateStoryPoints}
                   onToggleCollapse={toggleCollapse} onOpenItem={openItem}
                   onMoveItemToBoundary={moveItemToBoundary} onAssignItemToIteration={assignItemToIteration}
-                  sectionDndAction={registerBacklogSection} epicDndAction={registerEpicHeader}
+                  sectionDndAction={registerBacklogSection} groupDndAction={registerGroupHeader}
                 />
               {:else if entry.kind === 'divider'}
                 <div use:virtual.attach class="py-2" data-testid={`backlog-ungrouped-divider-${entry.sectionId}`}>
@@ -1342,7 +1348,7 @@
                   data-testid={`backlog-empty-section-${entry.sectionId}`}
                 >{t('collections.dragItemsHere')}</div>
               {:else}
-                <BacklogItemRow virtualRow={virtual} deferred={false} epicId={entry.epicId}
+                <BacklogItemRow virtualRow={virtual} deferred={false} groupId={entry.groupId}
                   item={entry.item} sectionId={entry.sectionId}
                   {workspace} {itemTypes} {statuses} {priorities} {statusCategories} {styles} {dragState}
                   {backlogRowGap} {assignableIterations} {pendingActionItemIds} {visibleFields}

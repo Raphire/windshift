@@ -716,15 +716,23 @@ func (s *CollectionApplicationService) PutBoardConfiguration(actor AuditActor, s
 			return nil, err
 		}
 	}
+	groupingWorkspaceID := scope.WorkspaceID
 	if scope.CollectionID != nil {
 		collection, err := s.repository.GetByID(*scope.CollectionID)
 		if err != nil {
 			return nil, boardRepositoryError(err)
 		}
+		groupingWorkspaceID = collection.WorkspaceID
 		if collection.IsPublic {
 			if err := ValidatePublicBoardCardFields(input.CardFields); err != nil {
 				return nil, collectionValidation(err.Error())
 			}
+		}
+	}
+
+	if input.ViewSettings != nil && input.ViewSettings.BacklogGroupItemTypeID != nil && *input.ViewSettings.BacklogGroupItemTypeID > 0 {
+		if err := s.validateGroupingItemType(groupingWorkspaceID, *input.ViewSettings.BacklogGroupItemTypeID); err != nil {
+			return nil, err
 		}
 	}
 
@@ -942,6 +950,9 @@ func validateViewSettings(settings *models.ViewSettings, collectionScope bool) e
 	if settings.CompletedLimit != nil && (*settings.CompletedLimit < models.MinCompletedLimit || *settings.CompletedLimit > models.MaxCompletedLimit) {
 		return collectionValidation(fmt.Sprintf("completed_limit must be between %d and %d", models.MinCompletedLimit, models.MaxCompletedLimit))
 	}
+	if settings.BacklogGroupItemTypeID != nil && *settings.BacklogGroupItemTypeID < 0 {
+		return collectionValidation("backlog_group_item_type_id must be 0 (ungrouped) or an item type id")
+	}
 	if settings.EnabledViews == nil {
 		return nil
 	}
@@ -970,6 +981,28 @@ func validateViewSettings(settings *models.ViewSettings, collectionScope bool) e
 		seen[id] = struct{}{}
 	}
 	return nil
+}
+
+func (s *CollectionApplicationService) validateGroupingItemType(workspaceID *int, id int) error {
+	types := repository.NewItemTypeRepository(s.db)
+	if workspaceID == nil {
+		itemType, err := types.GetByID(id)
+		if err != nil && !errors.Is(err, repository.ErrNotFound) {
+			return err
+		}
+		if err == nil && itemType.HierarchyLevel >= 0 {
+			return nil
+		}
+	} else {
+		available, err := types.ListForWorkspace(*workspaceID)
+		if err != nil {
+			return err
+		}
+		if slices.ContainsFunc(available, func(t models.ItemType) bool { return t.ID == id && t.HierarchyLevel >= 0 }) {
+			return nil
+		}
+	}
+	return collectionValidation("backlog_group_item_type_id must identify a groupable item type available to this board")
 }
 
 // validateWorkspaceDefaultView rejects a workspace-scope enabled-views
@@ -1014,8 +1047,8 @@ func mergeViewSettings(current, update *models.ViewSettings) *models.ViewSetting
 	if update.CompletedLimit != nil {
 		merged.CompletedLimit = update.CompletedLimit
 	}
-	if update.BacklogGroupByEpic != nil {
-		merged.BacklogGroupByEpic = update.BacklogGroupByEpic
+	if update.BacklogGroupItemTypeID != nil || update.ClearBacklogGrouping {
+		merged.BacklogGroupItemTypeID = update.BacklogGroupItemTypeID
 	}
 	return &merged
 }
@@ -1078,21 +1111,22 @@ func (s *CollectionApplicationService) applyEffectiveViewSettings(config *models
 	if resolvedCompletedLimit == nil && wsErr == nil && wsConfig.ViewSettings != nil {
 		resolvedCompletedLimit = wsConfig.ViewSettings.CompletedLimit
 	}
-	var ownBacklogGroupByEpic *bool
+	var ownBacklogGroupItemTypeID *int
 	if config.ViewSettings != nil {
-		ownBacklogGroupByEpic = config.ViewSettings.BacklogGroupByEpic
+		ownBacklogGroupItemTypeID = config.ViewSettings.BacklogGroupItemTypeID
 	}
-	resolvedBacklogGroupByEpic := ownBacklogGroupByEpic
-	if resolvedBacklogGroupByEpic == nil && wsErr == nil && wsConfig.ViewSettings != nil {
-		resolvedBacklogGroupByEpic = wsConfig.ViewSettings.BacklogGroupByEpic
+	config.BacklogGroupingInherited = config.CollectionID != nil && ownBacklogGroupItemTypeID == nil
+	resolvedBacklogGroupItemTypeID := ownBacklogGroupItemTypeID
+	if resolvedBacklogGroupItemTypeID == nil && wsErr == nil && wsConfig.ViewSettings != nil {
+		resolvedBacklogGroupItemTypeID = wsConfig.ViewSettings.BacklogGroupItemTypeID
 	}
 	settingsWith := func(views *[]string) *models.ViewSettings {
 		return &models.ViewSettings{
-			EnabledViews:        views,
-			MilestoneSwimlanes:  resolvedMilestones,
-			CompletedVisibility: resolvedCompletedVisibility,
-			CompletedLimit:      resolvedCompletedLimit,
-			BacklogGroupByEpic:  resolvedBacklogGroupByEpic,
+			EnabledViews:           views,
+			MilestoneSwimlanes:     resolvedMilestones,
+			CompletedVisibility:    resolvedCompletedVisibility,
+			CompletedLimit:         resolvedCompletedLimit,
+			BacklogGroupItemTypeID: resolvedBacklogGroupItemTypeID,
 		}
 	}
 	allViews := func() *models.ViewSettings {
@@ -1114,7 +1148,7 @@ func (s *CollectionApplicationService) applyEffectiveViewSettings(config *models
 		config.ViewSettings.MilestoneSwimlanes = resolvedMilestones
 		config.ViewSettings.CompletedVisibility = resolvedCompletedVisibility
 		config.ViewSettings.CompletedLimit = resolvedCompletedLimit
-		config.ViewSettings.BacklogGroupByEpic = resolvedBacklogGroupByEpic
+		config.ViewSettings.BacklogGroupItemTypeID = resolvedBacklogGroupItemTypeID
 		return nil
 	}
 	config.ViewSettingsInherited = true
