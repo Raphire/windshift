@@ -1,4 +1,5 @@
 <script>
+  import { ICON_STROKE } from '../utils/iconDefaults.js';
   import { onMount } from 'svelte';
   import StateDisplay from '../components/StateDisplay.svelte';
   import IconClockPause from '@tabler/icons-svelte-runes/icons/clock-pause';
@@ -73,10 +74,10 @@
         <div class="mb-4 flex items-start gap-3">
           <div class="mt-0.5 shrink-0 rounded-md p-2"
             style="background-color: var(--ds-surface); color: var(--ds-text-subtle);">
-            <IconClockPause size={20} stroke={1.5} />
+            <IconClockPause size={20} stroke={ICON_STROKE.tabler} />
           </div>
           <div class="min-w-0">
-            <h2 id="work-item-staleness-heading" class="text-base font-semibold" style="color: var(--ds-text);">
+            <h2 id="work-item-staleness-heading" class="text-base font-medium" style="color: var(--ds-text);">
               {t('settings.workItemStaleness.thresholdTitle')}
             </h2>
             <p class="mt-1 max-w-[70ch] text-sm" style="color: var(--ds-text-subtle);">

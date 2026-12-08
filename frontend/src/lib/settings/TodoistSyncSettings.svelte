@@ -139,7 +139,7 @@
 	{:else}
 		<div class="flex items-center justify-between gap-3">
 			<div class="min-w-0">
-				<div class="text-sm font-medium" style="color: var(--ds-text);">
+				<div class="text-sm" style="color: var(--ds-text);">
 					Sync personal tasks
 				</div>
 				<p class="text-xs mt-0.5" style="color: var(--ds-text-subtle);">

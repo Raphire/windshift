@@ -90,7 +90,7 @@
 
   // Base styles
   const baseClasses = $derived(cn(
-    'ds-focus-ring inline-flex items-center justify-center font-medium transition-colors duration-200 cursor-pointer border border-transparent',
+    'ds-focus-ring inline-flex items-center justify-center font-normal transition-colors duration-200 cursor-pointer border border-transparent',
     'disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none',
     fullWidth && 'w-full'
   ));

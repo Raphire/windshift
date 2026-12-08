@@ -1,4 +1,6 @@
 <script>
+  import FileText from '@lucide/svelte/icons/file-text';
+  import User from '@lucide/svelte/icons/user';
   import { t } from '../../stores/i18n.svelte.js';
   import StateDisplay from '../../components/StateDisplay.svelte';
   import { confirm } from '../../composables/useConfirm.js';
@@ -12,6 +14,8 @@
   import MoreHorizontal from '@lucide/svelte/icons/more-horizontal';
   import History from '@lucide/svelte/icons/history';
   import Pencil from '@lucide/svelte/icons/pencil';
+  import CirclePause from '@lucide/svelte/icons/circle-pause';
+  import CirclePlay from '@lucide/svelte/icons/circle-play';
   import Copy from '@lucide/svelte/icons/copy';
   import Trash2 from '@lucide/svelte/icons/trash-2';
   import DropdownMenu from '../../layout/DropdownMenu.svelte';
@@ -179,23 +183,19 @@
                 <Badge variant={action.is_enabled ? 'success' : 'neutral'}>
                   {action.is_enabled ? t('actions.enabled') : t('actions.disabled')}
                 </Badge>
-                <h3 class="text-base font-medium action-name">{action.name}</h3>
+                <h3 class="text-base action-name">{action.name}</h3>
               </div>
               {#if action.description}
                 <p class="mt-1 text-sm action-description">{action.description}</p>
               {/if}
               <div class="mt-2 flex items-center gap-4 text-xs action-meta">
                 <span class="flex items-center gap-1">
-                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
+                  <Zap class="h-4 w-4" />
                   {getTriggerSummary(action)}
                 </span>
                 {#if action.creator_name}
                   <span class="flex items-center gap-1">
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
+                    <User class="h-4 w-4" />
                     {action.creator_name}
                   </span>
                 {/if}
@@ -216,9 +216,7 @@
                 title={t('actions.viewLogs')}
                 data-testid="action-view-logs"
               >
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
+                <FileText class="h-5 w-5" />
               </button>
               <button
                 class="p-2 rounded-md action-button"
@@ -235,14 +233,9 @@
                 data-testid="action-toggle"
               >
                 {#if action.is_enabled}
-                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
+                  <CirclePause class="h-5 w-5" />
                 {:else}
-                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
+                  <CirclePlay class="h-5 w-5" />
                 {/if}
               </button>
               <button
@@ -251,9 +244,7 @@
                 title={t('common.edit')}
                 data-testid={`action-edit-${action.id}`}
               >
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                </svg>
+                <Pencil class="h-5 w-5" />
               </button>
               <DropdownMenu
                 triggerIcon={MoreHorizontal}

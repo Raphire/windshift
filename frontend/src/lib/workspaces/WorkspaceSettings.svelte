@@ -317,7 +317,7 @@ import WorkspaceCannedResponses from './WorkspaceCannedResponses.svelte';
   <Card rounded="xl" shadow padding="loose" dataTestid="workspace-settings-access-denied">
     <div class="text-center py-8">
       <Shield class="w-12 h-12 mx-auto mb-4 text-ds-icon-warning" />
-      <h2 class="text-lg font-semibold mb-2" style="color: var(--ds-text);">{t('workspaceSettings.accessDenied')}</h2>
+      <h2 class="text-lg font-medium mb-2" style="color: var(--ds-text);">{t('workspaceSettings.accessDenied')}</h2>
       <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">{t('workspaceSettings.accessDeniedDescription')}</p>
       <Button href={`/workspaces/${workspaceId}`} variant="primary">
         {t('workspaceSettings.backToWorkspace')}
@@ -404,7 +404,7 @@ import WorkspaceCannedResponses from './WorkspaceCannedResponses.svelte';
 
         <div class="flex items-center justify-between">
           <div>
-            <div class="text-sm font-medium mb-1" style="color: var(--ds-text);">
+            <div class="text-sm mb-1" style="color: var(--ds-text);">
               {t('workspaceSettings.activeWorkspace')}
             </div>
             <p class="text-xs" style="color: var(--ds-text-subtle);">
@@ -416,7 +416,7 @@ import WorkspaceCannedResponses from './WorkspaceCannedResponses.svelte';
 
         <div class="flex items-center justify-between">
           <div>
-            <div class="text-sm font-medium mb-1" style="color: var(--ds-text);">
+            <div class="text-sm mb-1" style="color: var(--ds-text);">
               {t('workspaceSettings.enableInternalComments')}
             </div>
             <p class="text-xs" style="color: var(--ds-text-subtle);">
@@ -429,7 +429,7 @@ import WorkspaceCannedResponses from './WorkspaceCannedResponses.svelte';
         {#if workspace && !workspace.is_personal}
           <div class="flex items-center justify-between" data-testid="workspace-assignee-restriction-row">
             <div>
-              <div class="text-sm font-medium mb-1 text-ds-text">
+              <div class="text-sm mb-1 text-ds-text">
                 {t('workspaceSettings.restrictAssigneesToMembers')}
               </div>
               <p class="text-xs text-ds-text-subtle">
@@ -446,7 +446,7 @@ import WorkspaceCannedResponses from './WorkspaceCannedResponses.svelte';
         {#if workspace && !workspace.is_personal}
           <div class="flex items-center justify-between" data-testid="workspace-template-toggle-row">
             <div>
-              <div class="text-sm font-medium mb-1" style="color: var(--ds-text);">
+              <div class="text-sm mb-1" style="color: var(--ds-text);">
                 {t('workspaceSettings.availableAsTemplate')}
               </div>
               <p class="text-xs" style="color: var(--ds-text-subtle);">
@@ -585,7 +585,7 @@ import WorkspaceCannedResponses from './WorkspaceCannedResponses.svelte';
             <li>{t('workspaceSettings.removeWarningScreens')}</li>
             <li>{t('workspaceSettings.removeWarningFiles')}</li>
           </ul>
-          <p class="mt-4 font-medium">{t('workspaceSettings.removeWarningFinal')}</p>
+          <p class="mt-4">{t('workspaceSettings.removeWarningFinal')}</p>
         </div>
 
         {#if !showDeleteConfirm}
@@ -600,7 +600,7 @@ import WorkspaceCannedResponses from './WorkspaceCannedResponses.svelte';
         {:else}
           <div class="space-y-4">
             <div>
-              <label for="delete-confirm" class="block text-sm font-medium text-ds-text-danger mb-2">
+              <label for="delete-confirm" class="block text-sm text-ds-text-danger mb-2">
                 {t('workspaceSettings.typeToConfirm', { name: workspace.name })}
               </label>
               <Input

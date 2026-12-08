@@ -17,7 +17,7 @@
 </script>
 
 <div class="flex items-center gap-1 mb-1">
-  <label for={forId} class="block text-xs font-medium">{label}</label>
+  <label for={forId} class="block text-xs">{label}</label>
   {#if required}
     <span class="text-ds-text-danger text-xs">*</span>
   {/if}

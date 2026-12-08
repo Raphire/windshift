@@ -198,7 +198,7 @@
       >
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-sm font-semibold" style="color: var(--ds-text);">
+            <span class="text-sm font-medium" style="color: var(--ds-text);">
               {#if row.blockIndex === -1}
                 <!-- Plain scenario: the implicit execution row is the whole scenario. -->
                 {spec.scenario_keyword}: {spec.scenario_name}
@@ -233,7 +233,7 @@
         <div>
           <label
             for={`bdd-example-notes-${row.exampleIndex}`}
-            class="text-xs font-semibold uppercase tracking-wider"
+            class="text-xs font-medium uppercase tracking-wider"
             style="color: var(--ds-text-subtle);">{t('common.notes')}</label
           >
           <textarea
@@ -272,7 +272,7 @@
                     {#if step.isBackground}
                       <span class="text-xs uppercase mr-1" style="color: var(--ds-text-subtle);">{t('testing.background')}</span>
                     {/if}
-                    <span class="font-semibold" style="color: var(--ds-interactive);">{step.keyword || ''}</span>
+                    <span class="font-medium" style="color: var(--ds-interactive);">{step.keyword || ''}</span>
                     <span style="color: var(--ds-text);">
                       {applyExampleRow(step.text, result.row_values)}
                     </span>

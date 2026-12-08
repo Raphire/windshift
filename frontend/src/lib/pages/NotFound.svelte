@@ -16,8 +16,8 @@
       <div class="mb-4 text-ds-text-subtlest flex justify-center">
         <Telescope class="w-12 h-12" />
       </div>
-      <h1 class="text-6xl font-bold text-ds-text-subtlest mb-2">404</h1>
-      <h2 class="text-2xl font-semibold text-ds-text mb-2">Page Not Found</h2>
+      <h1 class="text-6xl font-semibold text-ds-text-subtlest mb-2">404</h1>
+      <h2 class="text-2xl font-medium text-ds-text mb-2">Page Not Found</h2>
       <p class="text-ds-text-subtle">
         {t('errors.NOT_FOUND')}
       </p>

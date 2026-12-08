@@ -481,7 +481,7 @@
 <!-- Text Input Modal -->
 <Modal bind:isOpen={showTextModal} maxWidth="max-w-md" onclose={closeTextModal} onSubmit={applyTextValue}>
   <div class="p-4">
-    <h3 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+    <h3 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
       {filter.field?.label || 'Enter Value'}
     </h3>
     <Input

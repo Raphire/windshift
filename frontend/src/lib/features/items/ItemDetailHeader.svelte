@@ -30,15 +30,15 @@
         oncommit={commitTitle}
         displayTestid="item-title-edit"
         inputTestid="item-title-input"
-        displayClass="block text-xl font-semibold text-start cursor-pointer title-geometry break-words"
-        inputClass="w-full text-xl font-semibold bg-transparent border-0 focus:outline-none break-words title-geometry"
+        displayClass="block text-xl font-medium text-start cursor-pointer title-geometry break-words"
+        inputClass="w-full text-xl font-medium bg-transparent border-0 focus:outline-none break-words title-geometry"
         placeholder={t('items.enterTitle')}
       />
     {:else}
       <!-- Read-only title for users without item.edit (server enforces the
            PATCH; the UI simply must not offer the affordance). -->
       <h1
-        class="text-xl font-semibold text-start title-geometry break-words"
+        class="text-xl font-medium text-start title-geometry break-words"
         dir="auto"
         style="color: var(--ds-text); word-wrap: break-word; overflow-wrap: break-word;"
         data-testid="item-title-readonly"

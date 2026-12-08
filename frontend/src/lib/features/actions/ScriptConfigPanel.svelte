@@ -22,7 +22,7 @@ return { comment_id: res.body?.id ?? null };`;
 
 <div class="script-panel">
   <div>
-    <label for="execute-script-source" class="block text-xs font-medium mb-1">JavaScript (function body)</label>
+    <label for="execute-script-source" class="block text-xs mb-1">JavaScript (function body)</label>
     <Textarea
       id="execute-script-source"
       data-testid="execute-script-source"
@@ -41,7 +41,7 @@ return { comment_id: res.body?.id ?? null };`;
   </div>
 
   <div>
-    <label for="execute-script-output-variable" class="block text-xs font-medium mb-1">Output variable</label>
+    <label for="execute-script-output-variable" class="block text-xs mb-1">Output variable</label>
     <Input
       id="execute-script-output-variable"
       dataTestid="execute-script-output-variable"
@@ -57,7 +57,7 @@ return { comment_id: res.body?.id ?? null };`;
 
   <div class="script-grid">
     <div>
-      <label for="execute-script-timeout" class="block text-xs font-medium mb-1">Timeout (ms)</label>
+      <label for="execute-script-timeout" class="block text-xs mb-1">Timeout (ms)</label>
       <Input
         id="execute-script-timeout"
         dataTestid="execute-script-timeout"
@@ -69,7 +69,7 @@ return { comment_id: res.body?.id ?? null };`;
       />
     </div>
     <div>
-      <label for="execute-script-max-calls" class="block text-xs font-medium mb-1">Max API calls</label>
+      <label for="execute-script-max-calls" class="block text-xs mb-1">Max API calls</label>
       <Input
         id="execute-script-max-calls"
         dataTestid="execute-script-max-calls"
@@ -132,7 +132,7 @@ return { comment_id: res.body?.id ?? null };`;
   }
   .reference-title {
     font-size: 11px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     margin-bottom: 4px;
   }
 </style>

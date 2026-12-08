@@ -38,7 +38,7 @@
     data-testid={testId}
     aria-expanded={expanded}
     onclick={() => (expanded = !expanded)}
-    class="mt-1 rounded-sm text-xs font-medium text-ds-text-link hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-border-focused"
+    class="mt-1 rounded-sm text-xs text-ds-text-link hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-border-focused"
   >
     {expanded ? t('common.collapse') : t('common.expand')}
   </button>

@@ -868,7 +868,7 @@
     background: color-mix(in srgb, var(--ds-surface) 65%, transparent);
     box-shadow: 0 1px 0 var(--ds-border-bold);
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     font-size: 0.6875rem;
     line-height: 1rem;
     text-align: center;

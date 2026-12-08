@@ -147,7 +147,7 @@
         <div class="flex items-center gap-3">
           <ChannelIcon class="h-4 w-4 flex-shrink-0" style="color: var(--ds-icon-subtle);" />
           <div class="min-w-0">
-            <div class="truncate font-medium" style="color: var(--ds-text);">{item.name}</div>
+            <div class="truncate" style="color: var(--ds-text);">{item.name}</div>
             {#if item.description}
               <div class="truncate text-xs" style="color: var(--ds-text-subtle);">
                 {item.description}

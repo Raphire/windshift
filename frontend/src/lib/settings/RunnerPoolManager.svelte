@@ -353,7 +353,7 @@
       emptyDescription={t('settings.adminOperations.runnerPools.emptyDescription')}
     >
       {#snippet name(pool)}
-        <span class="font-medium" style="color: var(--ds-text);">{pool.name}</span>
+        <span style="color: var(--ds-text);">{pool.name}</span>
       {/snippet}
       {#snippet driver(pool)}
         <span class="text-sm" style="color: var(--ds-text-subtle);">
@@ -373,13 +373,13 @@
 
   {#if selectedPool && selectedIsE2B}
     <section class="space-y-3">
-      <h3 class="text-sm font-semibold" style="color: var(--ds-text);">{selectedPool.name}</h3>
+      <h3 class="text-sm font-medium" style="color: var(--ds-text);">{selectedPool.name}</h3>
       <p class="text-sm" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.runnerPools.e2bHelp')}</p>
       <p class="text-sm" style="color: var(--ds-text);">
         {e2bKeyConfigured ? t('settings.adminOperations.runnerPools.apiKeyConfigured') : t('settings.adminOperations.runnerPools.apiKeyMissing')}
       </p>
       <label class="block max-w-md">
-        <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.replaceAPIKey')}</span>
+        <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.replaceAPIKey')}</span>
         <Input type="password" class="mt-1" size="small" bind:value={replacementKey} autocomplete="new-password" />
       </label>
       <Button variant="secondary" size="sm" onclick={saveAPIKey} loading={savingKey} disabled={!replacementKey.trim()}>
@@ -390,7 +390,7 @@
     <!-- Registration tokens -->
     <section class="space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-semibold flex items-center gap-2" style="color: var(--ds-text);">
+        <h3 class="text-sm font-medium flex items-center gap-2" style="color: var(--ds-text);">
           <KeyRound size={16} /> {t('settings.adminOperations.runnerPools.registrationTokens', { name: selectedPool.name })}
         </h3>
         <Button variant="secondary" size="sm" onclick={openMint}>
@@ -428,7 +428,7 @@
 
     <!-- Runner instances -->
     <section class="space-y-3">
-      <h3 class="text-sm font-semibold flex items-center gap-2" style="color: var(--ds-text);">
+      <h3 class="text-sm font-medium flex items-center gap-2" style="color: var(--ds-text);">
         <Server size={16} /> {t('settings.adminOperations.runnerPools.runnersForPool', { name: selectedPool.name })}
       </h3>
       {#if loadingInstances}
@@ -436,7 +436,7 @@
       {:else}
         <DataTable columns={instanceColumns} data={instances} keyField="id" emptyMessage={t('settings.adminOperations.runnerPools.noRunners')}>
           {#snippet name(inst)}
-            <span class="font-medium text-sm" style="color: var(--ds-text);">{inst.name || `#${inst.id}`}</span>
+            <span class="text-sm" style="color: var(--ds-text);">{inst.name || `#${inst.id}`}</span>
           {/snippet}
           {#snippet status(inst)}
             {@const s = instanceStatus(inst)}
@@ -465,7 +465,7 @@
       <ModalHeader title={t('settings.adminOperations.runnerPools.newPoolTitle')} onclose={() => (showCreatePool = false)} />
       <div class="space-y-4 p-4">
         <label class="block">
-          <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.driver')}</span>
+          <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.driver')}</span>
           <Select
             class="mt-1"
             size="small"
@@ -478,33 +478,33 @@
         </label>
         {#if poolForm.driver === 'e2b'}
           <label class="block">
-            <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.apiBaseURL')}</span>
+            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.apiBaseURL')}</span>
             <Input class="mt-1" size="small" bind:value={poolForm.apiBase} placeholder="https://api.e2b.app" />
           </label>
           <label class="block">
-            <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.sandboxBaseURL')}</span>
+            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.sandboxBaseURL')}</span>
             <Input class="mt-1" size="small" bind:value={poolForm.sandboxBase} placeholder="http://localhost:3002" />
           </label>
           <label class="block">
-            <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.templateID')}</span>
+            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.templateID')}</span>
             <Input class="mt-1" size="small" bind:value={poolForm.templateId} />
           </label>
           <label class="block">
-            <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.runTimeoutHours')}</span>
+            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.runTimeoutHours')}</span>
             <Input type="number" min="1" class="mt-1" size="small" bind:value={poolForm.timeoutHours} />
           </label>
           <label class="block">
-            <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.startupTimeoutSeconds')}</span>
+            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.startupTimeoutSeconds')}</span>
             <Input type="number" min="0" class="mt-1" size="small" bind:value={poolForm.startupTimeout} />
           </label>
           <label class="block">
-            <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.apiKey')}</span>
+            <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.apiKey')}</span>
             <Input type="password" class="mt-1" size="small" bind:value={poolForm.apiKey} autocomplete="new-password" />
           </label>
           <p class="text-xs" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.runnerPools.e2bHelp')}</p>
         {/if}
         <label class="block">
-          <span class="text-sm font-medium" style="color: var(--ds-text);">{t('common.name')}</span>
+          <span class="text-sm" style="color: var(--ds-text);">{t('common.name')}</span>
           <Input
             class="mt-1"
             size="small"
@@ -513,7 +513,7 @@
           />
         </label>
         <label class="block">
-          <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.maxConcurrentRuns')}</span>
+          <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.maxConcurrentRuns')}</span>
           <Input
             type="number"
             min="0"
@@ -540,7 +540,7 @@
       <ModalHeader title={t('settings.adminOperations.runnerPools.mintTitle')} onclose={() => (showMint = false)} />
       <div class="space-y-4 p-4">
         <label class="block">
-          <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.descriptionOptional')}</span>
+          <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.descriptionOptional')}</span>
           <Input
             class="mt-1"
             size="small"
@@ -549,7 +549,7 @@
           />
         </label>
         <label class="block">
-          <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.expiresHours')}</span>
+          <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.runnerPools.expiresHours')}</span>
           <Input
             type="number"
             min="0"

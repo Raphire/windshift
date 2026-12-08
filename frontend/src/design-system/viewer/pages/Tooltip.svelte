@@ -7,14 +7,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Tooltip</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Tooltip</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Tooltips open on hover or keyboard focus on the actual trigger, dismiss with Escape and remain hoverable. No wrapper tab stop is added. Descriptions belong to the trigger only while the tooltip exists; names must remain available independently. Button uses ariaLabel, visible text or a title fallback for icon-only content. Supply triggerElement for snippets containing multiple controls.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <div class="flex items-center gap-4">
       <Tooltip content="This is a helpful tooltip">
         <span class="underline decoration-dotted cursor-help" style="color: var(--ds-text);">
@@ -30,7 +30,7 @@
 
   <!-- Placements -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Placements</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Placements</h2>
     <div class="flex flex-wrap items-center gap-6 py-8">
       <Tooltip content="Tooltip on top" placement="top">
         <Button variant="default">Top</Button>
@@ -52,7 +52,7 @@
 
   <!-- With Icons -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Icons</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Icons</h2>
     <div class="flex items-center gap-6">
       <Tooltip content="Need help? Click for documentation">
         <HelpCircle class="w-5 h-5 cursor-pointer" style="color: var(--ds-text-subtle);" />
@@ -70,7 +70,7 @@
 
   <!-- Custom Delay -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Custom Delay</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Custom Delay</h2>
     <div class="flex items-center gap-6">
       <Tooltip content="Instant tooltip" delay={{ open: 0, close: 0 }}>
         <Button variant="secondary">No Delay</Button>
@@ -88,13 +88,13 @@
 
   <!-- In Context -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">In Context</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">In Context</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
       <div class="flex items-center gap-2 mb-2">
-        <label class="text-sm font-medium" style="color: var(--ds-text);">API Key</label>
+        <label class="text-sm" style="color: var(--ds-text);">API Key</label>
         <Tooltip content="Your API key is used for authentication. Keep it secure and never share it publicly.">
           <Info class="w-4 h-4 cursor-help" style="color: var(--ds-text-subtle);" />
         </Tooltip>
@@ -111,7 +111,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -119,9 +119,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

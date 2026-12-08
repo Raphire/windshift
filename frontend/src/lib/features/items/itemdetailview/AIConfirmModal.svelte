@@ -77,7 +77,7 @@
       <!-- Select all toggle -->
       <div class="flex items-center gap-2 mb-3 pb-2 border-b" style="border-color: var(--ds-border);">
         <button
-          class="inline-flex items-center gap-2 text-xs font-medium transition-colors"
+          class="inline-flex items-center gap-2 text-xs transition-colors"
           style="color: var(--ds-text-subtle);"
           onclick={toggleAll}
         >
@@ -108,7 +108,7 @@
                 {/if}
               </div>
               <div class="flex-1 min-w-0">
-                <p class="text-sm font-medium" style="color: var(--ds-text);">{task.title}</p>
+                <p class="text-sm" style="color: var(--ds-text);">{task.title}</p>
                 {#if task.description}
                   <DescriptionText>{task.description}</DescriptionText>
                 {/if}
@@ -127,7 +127,7 @@
       <div class="px-6 py-3 border-t flex justify-end gap-2" style="border-color: var(--ds-border);">
         <button
           onclick={close}
-          class="secondary-btn px-4 py-2 text-sm font-medium rounded-md transition-colors"
+          class="secondary-btn px-4 py-2 text-sm rounded-md transition-colors"
         >
           Cancel
         </button>
@@ -145,7 +145,7 @@
       <div class="px-6 py-3 border-t flex justify-end" style="border-color: var(--ds-border);">
         <button
           onclick={close}
-          class="secondary-btn px-4 py-2 text-sm font-medium rounded-md transition-colors"
+          class="secondary-btn px-4 py-2 text-sm rounded-md transition-colors"
         >
           Close
         </button>

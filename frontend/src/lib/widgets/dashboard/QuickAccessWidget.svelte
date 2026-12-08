@@ -31,7 +31,7 @@
     <p class="text-sm">{t('dashboard.states.noWorkspaces')}</p>
     {#if canCreate}
       <button
-        class="mt-3 inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded"
+        class="mt-3 inline-flex items-center gap-1 text-xs px-2 py-1 rounded"
         style="color: var(--ds-link);"
         onclick={createWorkspace}
       >
@@ -65,7 +65,7 @@
             <Icon class="w-3.5 h-3.5" />
           </div>
         {/if}
-        <span class="text-xs font-medium truncate" style="color: var(--ds-text);">
+        <span class="text-xs truncate" style="color: var(--ds-text);">
           {workspace.name || workspace.workspace_name || t('common.workspace')}
         </span>
       </button>

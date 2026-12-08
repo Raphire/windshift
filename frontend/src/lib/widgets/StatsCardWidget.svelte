@@ -36,7 +36,7 @@
       <Icon size={14} class="shrink-0" style={`color: ${color};`} aria-hidden="true" />
       <span class="wrap-anywhere">{label}</span>
     </dt>
-    <dd class="mt-2 text-3xl leading-none font-semibold tracking-tight tabular-nums text-ds-text">
+    <dd class="mt-2 text-3xl leading-none font-medium tracking-tight tabular-nums text-ds-text">
       {value}
     </dd>
   </div>

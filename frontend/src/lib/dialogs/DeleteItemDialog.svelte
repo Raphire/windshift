@@ -239,7 +239,7 @@
               <div class="flex-1">
                 <div class="flex items-center gap-2">
                   <Trash2 class="w-4 h-4" style="color: var(--ds-icon-danger);" />
-                  <span class="font-medium" style="color: var(--ds-text);">
+                  <span style="color: var(--ds-text);">
                     {t('items.deleteAllOption', { count: totalCount })}
                   </span>
                 </div>
@@ -266,7 +266,7 @@
               <div class="flex-1">
                 <div class="flex items-center gap-2">
                   <Users class="w-4 h-4" style="color: var(--ds-icon);" />
-                  <span class="font-medium" style="color: var(--ds-text);">
+                  <span style="color: var(--ds-text);">
                     {t('items.reparentOption')}
                   </span>
                 </div>
@@ -280,7 +280,7 @@
           <!-- New parent picker for reparent mode -->
           {#if selectedMode === 'reparent'}
             <div class="mt-4">
-              <span class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+              <span class="block text-sm mb-2" style="color: var(--ds-text);">
                 {t('items.selectNewParent')}
               </span>
               {#if loadingCandidates}

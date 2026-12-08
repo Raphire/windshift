@@ -9,7 +9,7 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">DatePicker</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">DatePicker</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     A calendar-aware date picker built on Melt UI's headless calendar and
     <code>@internationalized/date</code>. The bound value stays a Gregorian
@@ -18,7 +18,7 @@
   </p>
 
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic</h2>
     <div class="max-w-xs">
       <DatePicker bind:value={basic} label="Due date" dataTestid="ds-datepicker-basic" />
     </div>
@@ -26,7 +26,7 @@
   </section>
 
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Prefilled and clearable</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Prefilled and clearable</h2>
     <div class="max-w-xs">
       <DatePicker bind:value={prefilled} label="Start date" dataTestid="ds-datepicker-prefilled" />
     </div>
@@ -34,7 +34,7 @@
   </section>
 
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Calendar override</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Calendar override</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Force the Persian or Gregorian calendar regardless of the UI locale.
     </p>
@@ -57,7 +57,7 @@
   </section>
 
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Bounded</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Bounded</h2>
     <div class="max-w-xs">
       <DatePicker
         bind:value={bounded}

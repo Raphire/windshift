@@ -251,9 +251,9 @@
   <!-- Section Header -->
   <div class="w-full flex items-center gap-2 mb-3 group">
     <Button variant="ghost" class="flex-1 justify-start p-0" ariaLabel={t('personal.personalTasks')} ariaExpanded={expanded} ariaControls={contentId} dataTestid="personal-tasks-disclosure" onclick={toggleExpanded}>
-      <Text variant="subtle" size="xs" weight="semibold" class="uppercase tracking-wider">{t('personal.personalTasks')}</Text>
+      <Text variant="subtle" size="xs" weight="medium" class="uppercase tracking-wider">{t('personal.personalTasks')}</Text>
       {#if openTasks.length > 0}
-        <span class="px-1.5 py-0.5 text-xs font-medium rounded-full" style="background-color: var(--ds-accent-blue-subtler); color: var(--ds-accent-blue);">
+        <span class="px-1.5 py-0.5 text-xs rounded-full" style="background-color: var(--ds-accent-blue-subtler); color: var(--ds-accent-blue);">
           {openTasks.length}
         </span>
       {/if}
@@ -264,7 +264,7 @@
           type="button"
           data-testid="personal-tasks-filter-completed"
           aria-pressed={showCompleted}
-          class="ds-focus-ring px-1.5 py-0.5 text-xs font-medium rounded-full transition-colors"
+          class="ds-focus-ring px-1.5 py-0.5 text-xs rounded-full transition-colors"
           style="background-color: {showCompleted ? 'var(--ds-background-success-subtle)' : 'var(--ds-surface)'}; color: {showCompleted ? 'var(--ds-text-success)' : 'var(--ds-text-subtle)'};"
           onclick={toggleShowCompleted}
           title="{showCompleted ? 'Hide' : 'Show'} {completedTasks.length} completed task{completedTasks.length === 1 ? '' : 's'}"

@@ -570,7 +570,7 @@
   <div class="mb-6">
     <div class="inline-flex rounded-lg p-1" style="background-color: var(--ds-background-neutral);">
       <button
-        class="px-4 py-2 text-sm font-medium rounded-md transition-colors"
+        class="px-4 py-2 text-sm rounded-md transition-colors"
         class:mode-active={mode === 'personal'}
         class:mode-inactive={mode !== 'personal'}
         onclick={() => mode = 'personal'}
@@ -578,7 +578,7 @@
         {t('time.reports.personal')}
       </button>
       <button
-        class="px-4 py-2 text-sm font-medium rounded-md transition-colors"
+        class="px-4 py-2 text-sm rounded-md transition-colors"
         class:mode-active={mode === 'project'}
         class:mode-inactive={mode !== 'project'}
         onclick={() => mode = 'project'}
@@ -594,10 +594,10 @@
 
   <!-- Filters -->
   <Card rounded="xl" shadow padding="spacious" class="mb-8">
-    <h3 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('time.reports.filters')}</h3>
+    <h3 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('time.reports.filters')}</h3>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
       <div>
-        <label for="report-customer-picker" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.customer')}</label>
+        <label for="report-customer-picker" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.customer')}</label>
         <BasePicker
           id="report-customer-picker"
           bind:value={filters.customer_id}
@@ -610,7 +610,7 @@
         />
       </div>
       <div>
-        <label for="report-project-picker" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.project')}</label>
+        <label for="report-project-picker" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.project')}</label>
         <BasePicker
           id="report-project-picker"
           bind:value={filters.project_id}
@@ -623,17 +623,17 @@
         />
       </div>
       <div>
-        <label for="report-description-filter" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.descriptionFilter')}</label>
+        <label for="report-description-filter" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.descriptionFilter')}</label>
         <Input id="report-description-filter" bind:value={filters.description_filter} placeholder={t('time.reports.searchDescriptions')} size="small" />
       </div>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
       <div>
-        <label for="report-date-from" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.fromDate')}</label>
+        <label for="report-date-from" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.fromDate')}</label>
         <Input id="report-date-from" type="date" bind:value={filters.date_from} size="small" dataTestid="time-report-date-from" />
       </div>
       <div>
-        <label for="report-date-to" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.toDate')}</label>
+        <label for="report-date-to" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.toDate')}</label>
         <Input id="report-date-to" type="date" bind:value={filters.date_to} size="small" />
       </div>
     </div>
@@ -680,7 +680,7 @@
       class="rounded-none border-0 shadow-none overflow-hidden"
     >
       {#snippet project(worklog)}
-        <span class="text-sm font-medium" style="color: var(--ds-text);">{worklog.project_name}</span>
+        <span class="text-sm" style="color: var(--ds-text);">{worklog.project_name}</span>
       {/snippet}
 
       {#snippet time(worklog)}
@@ -699,7 +699,7 @@
     <!-- Summary Footer -->
     {#if filteredWorklogs.length > 0}
       <div class="px-6 py-4 border-t" style="background-color: var(--ds-surface); border-color: var(--ds-border);">
-        <div class="text-sm font-semibold" style="color: var(--ds-text);">
+        <div class="text-sm font-medium" style="color: var(--ds-text);">
           {t('time.reports.totalTime')}: {summary.totalHours}h
           <span class="ml-2 font-normal" style="color: var(--ds-text-subtle);">({t('time.reports.entriesShown', { count: filteredWorklogs.length })}{worklogs.length < entryTotal ? ` · ${entryTotal}` : ''})</span>
         </div>
@@ -726,10 +726,10 @@
 
   <!-- Project Picker & Date Range -->
   <Card rounded="xl" shadow padding="spacious" class="mb-8">
-    <h3 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('time.reports.filters')}</h3>
+    <h3 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('time.reports.filters')}</h3>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
       <div>
-        <label for="project-report-picker" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.project')}</label>
+        <label for="project-report-picker" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.project')}</label>
         <BasePicker
           id="project-report-picker"
           bind:value={selectedProjectId}
@@ -741,11 +741,11 @@
         />
       </div>
       <div>
-        <label for="project-date-from" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.fromDate')}</label>
+        <label for="project-date-from" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.fromDate')}</label>
         <Input id="project-date-from" type="date" bind:value={projectDateFrom} size="small" />
       </div>
       <div>
-        <label for="project-date-to" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.toDate')}</label>
+        <label for="project-date-to" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.toDate')}</label>
         <Input id="project-date-to" type="date" bind:value={projectDateTo} size="small" />
       </div>
     </div>
@@ -794,7 +794,7 @@
     <!-- Daily Hours Chart -->
     {#if dailyChartData.length > 1}
       <Card rounded="xl" shadow padding="spacious" class="mb-8">
-        <h3 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('time.reports.dailyHours')}</h3>
+        <h3 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('time.reports.dailyHours')}</h3>
         <Chart
           type="line"
           series={[{ key: 'hours', label: t('time.reports.hoursLogged'), color: 'var(--ds-accent-blue)', values: dailyChartData.map(d => d.count ?? 0) }]}
@@ -811,7 +811,7 @@
     <!-- Member Breakdown -->
     <Card rounded="xl" shadow padding="none" class="mb-8 overflow-hidden">
       <div class="px-6 py-4 border-b" style="border-color: var(--ds-border);">
-        <h3 class="text-sm font-semibold" style="color: var(--ds-text);">{t('time.reports.memberBreakdown')}</h3>
+        <h3 class="text-sm font-medium" style="color: var(--ds-text);">{t('time.reports.memberBreakdown')}</h3>
       </div>
       <DataTable
         columns={memberColumns}
@@ -824,7 +824,7 @@
       />
       {#if memberBreakdown.length > 0}
         <div class="px-6 py-4 border-t" style="background-color: var(--ds-surface); border-color: var(--ds-border);">
-          <div class="text-sm font-semibold" style="color: var(--ds-text);">
+          <div class="text-sm font-medium" style="color: var(--ds-text);">
             {t('time.reports.totalTime')}: {projectSummary.totalHours}h
             <span class="ml-2 font-normal" style="color: var(--ds-text-subtle);">({t('time.reports.contributors')}: {projectSummary.contributors})</span>
           </div>

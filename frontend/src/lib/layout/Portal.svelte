@@ -544,7 +544,7 @@
             data-testid="portal-editing-bar"
           >
             <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-full">
-              <span class="text-sm font-semibold" style="color: #92400e;">Editing portal</span>
+              <span class="text-sm font-medium" style="color: #92400e;">Editing portal</span>
               <Button variant="primary" size="small" icon={Check} onclick={() => portalStore.toggleEditing()}>
                 Done
               </Button>
@@ -695,7 +695,7 @@
                   : ''}
               >
                 <div
-                  class="text-xs font-semibold uppercase tracking-[0.16em] mb-4"
+                  class="text-xs font-medium uppercase tracking-[0.16em] mb-4"
                   style="color: {(portalStore.hasBackgroundImage || portalStore.hasGradient)
                     ? 'rgba(255,255,255,0.78)'
                     : 'var(--ds-text-subtle)'};"
@@ -703,7 +703,7 @@
                   Customer portal
                 </div>
                 <h1
-                  class="text-4xl sm:text-5xl font-semibold tracking-tight mb-5"
+                  class="text-4xl sm:text-5xl font-medium tracking-tight mb-5"
                   style="color: {(portalStore.hasBackgroundImage || portalStore.hasGradient)
                     ? '#ffffff'
                     : 'var(--ds-text)'};"

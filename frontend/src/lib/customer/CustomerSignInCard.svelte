@@ -18,7 +18,7 @@
   class="rounded-lg border border-ds-border bg-ds-surface-card p-6 sm:p-8"
   data-testid={testid}
 >
-  <h2 class="mb-2 text-lg font-semibold text-ds-text">{title}</h2>
+  <h2 class="mb-2 text-lg font-medium text-ds-text">{title}</h2>
   {#if description}
     <p class="mb-6 text-sm leading-relaxed text-ds-text-subtle">{description}</p>
   {/if}

@@ -176,12 +176,12 @@
       {/if}
     {:else if step===3}
       {#each Object.entries(preview.choices||{}) as [target, choices]}
-        <h3 class="font-semibold">{fieldLabel(target)}</h3>
+        <h3 class="font-medium">{fieldLabel(target)}</h3>
         {#each Object.entries(choices) as [raw,count]}
           <SelectField label={`${raw} (${count})`} value={chosen(target,raw)} onchange={v=>setValue(target,raw,v)} options={fieldOptions(target)} searchable placeholder={csv('chooseValue')}/>
         {/each}
       {/each}
-      {#if Object.keys(preview.people||{}).length}<h3 class="font-semibold">{t('pickers.fieldCategories.people')}</h3>{/if}
+      {#if Object.keys(preview.people||{}).length}<h3 class="font-medium">{t('pickers.fieldCategories.people')}</h3>{/if}
       {#each Object.entries(preview.people||{}) as [ref,id]}
         <SelectField label={preview.people_labels?.[ref]?`${preview.people_labels[ref]} · ${ref}`:ref} helper={ref.startsWith('name:') && id>0 && people[ref]===undefined && catalog.users.find(u=>u.id===id)?.username.toLowerCase()===ref.slice(5).toLowerCase()?csv('matched'):''}
           searchable value={people[ref] ?? id} onchange={v=>people={...people,[ref]:Number(v)}}

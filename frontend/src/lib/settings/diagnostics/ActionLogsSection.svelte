@@ -51,7 +51,7 @@
 >
   {#snippet children()}
     <div>
-      <h4 class="text-sm font-semibold mb-2" style="color: var(--ds-text);">Recent failures</h4>
+      <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">Recent failures</h4>
       <DataTable
         columns={failedColumns}
         data={view.failed}
@@ -67,7 +67,7 @@
     </div>
 
     <div>
-      <h4 class="text-sm font-semibold mb-2" style="color: var(--ds-text);">Slowest completed runs</h4>
+      <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">Slowest completed runs</h4>
       <DataTable
         columns={slowestColumns}
         data={view.slowest}

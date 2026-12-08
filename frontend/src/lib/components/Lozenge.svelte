@@ -2,6 +2,7 @@
   import { getLuminance, darkenColor, lightenColor, isGrayColor } from '../utils/colorUtils.js';
   import { themeStore } from '../stores/theme.svelte.js';
   import { namedColorHex } from '../utils/colors.js';
+  import { ICON_SIZE, ICON_STROKE } from '../utils/iconDefaults.js';
 
   /**
    * @type {{
@@ -111,13 +112,13 @@
 </script>
 
 <span
-  class="inline-flex items-center whitespace-nowrap {square ? '' : 'gap-1'} font-semibold border {rounded} {square ? 'w-4 h-4 flex-shrink-0' : sizeClass} {className}"
+  class="inline-flex items-center whitespace-nowrap {square ? '' : 'gap-1'} font-normal border {rounded} {square ? 'w-4 h-4 flex-shrink-0' : sizeClass} {className}"
   style={computedStyle}
   dir="auto"
   data-testid={dataTestid}
 >
   {#if Icon}
-    <Icon size={12} />
+    <Icon size={ICON_SIZE.compact} strokeWidth={ICON_STROKE.lucide} />
   {/if}
   {#if text}{text}{/if}
   {@render children?.()}

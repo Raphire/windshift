@@ -8,7 +8,7 @@
   style="background-color: var(--ds-surface); border-color: var(--ds-border); {customStyle}"
 >
   <div
-    class="header-grid grid gap-4 items-center text-xs font-semibold tracking-wide"
+    class="header-grid grid gap-4 items-center text-xs font-medium tracking-wide"
     style="grid-template-columns: {columns}; {minWidth ? `min-width: ${minWidth};` : ''} color: var(--ds-text);"
   >
     {@render children()}

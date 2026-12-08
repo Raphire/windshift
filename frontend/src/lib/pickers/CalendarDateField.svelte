@@ -271,7 +271,7 @@
 
   .date-picker-label {
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
   }
 
   .date-picker-control {

@@ -433,7 +433,7 @@
   {/if}
 
   {#if showTestCases && testCaseCount > 0}
-    <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-xs font-medium rounded-full flex-shrink-0" style="background-color: var(--ds-background-accent-green-subtler); color: var(--ds-accent-green);">
+    <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-xs rounded-full flex-shrink-0" style="background-color: var(--ds-background-accent-green-subtler); color: var(--ds-accent-green);">
       <FileCheck class="w-3 h-3" />
       {testCaseCount}
     </span>

@@ -157,7 +157,7 @@
       <!-- Optional Priority -->
       {#if showPriority && priority}
         <span
-          class="inline-flex flex-shrink-0 rounded-md px-2 py-0.5 text-xs font-medium"
+          class="inline-flex flex-shrink-0 rounded-md px-2 py-0.5 text-xs"
           style="background-color: {priority.color}20; color: {priority.color};"
           data-testid={`work-item-priority-${item.id}`}
         >

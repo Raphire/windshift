@@ -44,7 +44,7 @@
             <Mail class="h-5 w-5 text-ds-icon-warning" />
           </div>
           <div class="text-sm text-ds-text-warning">
-            <p class="font-medium">
+            <p>
               {t('notifications.verifyEmail')}
             </p>
             <p class="text-ds-text-warning opacity-90">

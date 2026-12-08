@@ -216,7 +216,7 @@
 
 <div class="pt-6 border-t space-y-4" style="border-color: var(--ds-border);">
   <div>
-    <h4 class="text-sm font-semibold" style="color: var(--ds-text);">{t('channel.intakesTitle')}</h4>
+    <h4 class="text-sm font-medium" style="color: var(--ds-text);">{t('channel.intakesTitle')}</h4>
     <DescriptionText>{t('channel.intakesHelp')}</DescriptionText>
     {#if mailboxAddress}
       <DescriptionText>
@@ -239,7 +239,7 @@
         >
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="font-medium text-sm" style="color: var(--ds-text);">{intake.folder}</span>
+              <span class="text-sm" style="color: var(--ds-text);">{intake.folder}</span>
               <Lozenge
                 color={intake.status === 'enabled'
                   ? 'green'
@@ -410,7 +410,7 @@
         data-testid="channel-intake-add"
       >
         <IconPlus size={16} />
-        <span class="font-medium">{t('channel.intakeAdd')}</span>
+        <span>{t('channel.intakeAdd')}</span>
       </button>
     {/if}
   {/if}

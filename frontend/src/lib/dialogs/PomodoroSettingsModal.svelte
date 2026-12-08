@@ -173,7 +173,7 @@
   >
     <div class="flex items-center justify-between border-b px-6 py-4" style="border-color: var(--ds-border);">
       <div>
-        <h2 id="{dialogId}-title" class="text-lg font-semibold">{t('time.pomodoro.title')}</h2>
+        <h2 id="{dialogId}-title" class="text-lg font-medium">{t('time.pomodoro.title')}</h2>
         <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">{t('time.pomodoro.subtitle')}</p>
       </div>
       <Button variant="ghost" icon={X} onclick={close} title={t('common.close')} />
@@ -187,7 +187,7 @@
           <section class="md:col-span-2">
             <div class="mb-3 flex items-center gap-2">
               <Clock class="h-5 w-5" style="color: var(--ds-icon);" />
-              <h3 class="text-sm font-semibold uppercase tracking-wide" style="color: var(--ds-text-subtle);">{t('time.pomodoro.timer')}</h3>
+              <h3 class="text-sm font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">{t('time.pomodoro.timer')}</h3>
             </div>
 
             <div class="grid gap-x-4 md:grid-cols-2">
@@ -209,7 +209,7 @@
           <section>
             <div class="mb-3 flex items-center gap-2">
               <Play class="h-5 w-5" style="color: var(--ds-icon);" />
-              <h3 class="text-sm font-semibold uppercase tracking-wide" style="color: var(--ds-text-subtle);">{t('time.pomodoro.behavior')}</h3>
+              <h3 class="text-sm font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">{t('time.pomodoro.behavior')}</h3>
             </div>
             <div class="space-y-4 rounded border p-4" style="border-color: var(--ds-border); background-color: var(--ds-surface);">
               <Toggle bind:checked={form.auto_start_break} label={t('time.pomodoro.autoStartBreaks')} />
@@ -221,7 +221,7 @@
         <section class="mt-6">
           <div class="mb-3 flex items-center gap-2">
             <FileText class="h-5 w-5" style="color: var(--ds-icon);" />
-            <h3 class="text-sm font-semibold uppercase tracking-wide" style="color: var(--ds-text-subtle);">{t('time.pomodoro.logging')}</h3>
+            <h3 class="text-sm font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">{t('time.pomodoro.logging')}</h3>
           </div>
 
           <div class="rounded border p-4" style="border-color: var(--ds-border); background-color: var(--ds-surface);">

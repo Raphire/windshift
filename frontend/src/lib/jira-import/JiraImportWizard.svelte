@@ -335,7 +335,7 @@
         <Cloud class="h-5 w-5 shrink-0" style="color: var(--ds-interactive);" />
       {/if}
       <div class="min-w-0 flex-1">
-        <h2 class="truncate text-base font-semibold leading-5" style="color: var(--ds-text);">
+        <h2 class="truncate text-base font-medium leading-5" style="color: var(--ds-text);">
           {modalTitle}
         </h2>
         {#if modalSubtitle}
@@ -376,7 +376,7 @@
             <div class="flex items-start gap-3 p-4 rounded-lg border" style="border-color: var(--ds-border-warning); background: var(--ds-background-warning-subtle);">
               <Paperclip size={20} class="flex-shrink-0 mt-0.5" style="color: var(--ds-text-warning);" />
               <div>
-                <p class="font-medium" style="color: var(--ds-text-warning);">{t('jiraImport.messages.noAttachments')}</p>
+                <p style="color: var(--ds-text-warning);">{t('jiraImport.messages.noAttachments')}</p>
                 <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
                   {t('jiraImport.messages.noAttachmentsDesc')}
                 </p>
@@ -400,7 +400,7 @@
                 </div>
                 <div>
                   <div class="flex items-center gap-2">
-                    <p class="font-medium" style="color: var(--ds-text);">{connection.instanceInfo?.display_name || (isDataCenter ? t('jiraImport.deploymentType.datacenter') : t('jiraImport.deploymentType.cloud'))}</p>
+                    <p style="color: var(--ds-text);">{connection.instanceInfo?.display_name || (isDataCenter ? t('jiraImport.deploymentType.datacenter') : t('jiraImport.deploymentType.cloud'))}</p>
                     <span class="text-xs px-1.5 py-0.5 rounded"
                           style="background: {isDataCenter ? 'var(--ds-background-accent-purple-subtler)' : 'var(--ds-background-accent-blue-subtler)'}; color: {isDataCenter ? 'var(--ds-text-accent-purple)' : 'var(--ds-text-accent-blue)'};">
                       {isDataCenter ? t('jiraImport.deploymentType.datacenter') : t('jiraImport.deploymentType.cloud')}
@@ -439,7 +439,7 @@
                       </div>
                       <div class="flex-1">
                         <div class="flex items-center gap-2">
-                          <p class="font-medium" style="color: var(--ds-text);">
+                          <p style="color: var(--ds-text);">
                             {conn.instance_name || (isDataCenter ? t('jiraImport.deploymentType.datacenter') : t('jiraImport.deploymentType.cloud'))}
                           </p>
                           <span class="text-xs px-1.5 py-0.5 rounded"
@@ -468,7 +468,7 @@
             <!-- New connection form -->
             {#if savedConnections.items.length > 0}
               <div class="flex items-center justify-between mb-4">
-                <span class="text-sm font-medium" style="color: var(--ds-text);">{t('connections.createConnection')}</span>
+                <span class="text-sm" style="color: var(--ds-text);">{t('connections.createConnection')}</span>
                 <Button variant="ghost" size="small" onclick={() => showNewConnectionForm = false}>
                   {t('jiraImport.buttons.useExisting')}
                 </Button>
@@ -489,7 +489,7 @@
                   <Cloud class="w-5 h-5" style="color: var(--ds-text-accent-blue);" />
                 </div>
                 <div>
-                  <p class="font-medium" style="color: var(--ds-text);">{t('jiraImport.deploymentType.cloud')}</p>
+                  <p style="color: var(--ds-text);">{t('jiraImport.deploymentType.cloud')}</p>
                   <p class="text-xs" style="color: var(--ds-text-subtle);">{t('jiraImport.deploymentType.cloudDesc')}</p>
                 </div>
                 {#if deploymentType === 'cloud'}
@@ -508,7 +508,7 @@
                   <Server class="w-5 h-5" style="color: var(--ds-text-accent-purple);" />
                 </div>
                 <div>
-                  <p class="font-medium" style="color: var(--ds-text);">{t('jiraImport.deploymentType.datacenter')}</p>
+                  <p style="color: var(--ds-text);">{t('jiraImport.deploymentType.datacenter')}</p>
                   <p class="text-xs" style="color: var(--ds-text-subtle);">{t('jiraImport.deploymentType.datacenterDesc')}</p>
                 </div>
                 {#if deploymentType === 'datacenter'}
@@ -636,7 +636,7 @@
           {#if projects.error && projects.available.length === 0}
             <AlertBox variant="error" class="mb-4">
               <div class="flex items-start gap-3 w-full">
-                <p class="flex-1 font-medium">{projects.error.message}</p>
+                <p class="flex-1">{projects.error.message}</p>
                 {#if projects.error.code === 'JIRA_AUTH_FAILED'}
                   <Button
                     variant="primary"
@@ -690,7 +690,7 @@
                         {#if project.avatar_url}
                           <img src={project.avatar_url} alt="" class="w-6 h-6 rounded" />
                         {/if}
-                        <span class="font-medium truncate" style="color: var(--ds-text);">
+                        <span class="truncate" style="color: var(--ds-text);">
                           {project.name}
                         </span>
                         {#if project.is_team_managed}
@@ -727,7 +727,7 @@
             <div class="flex items-start gap-3">
               <Check size={22} style="color: var(--ds-text-success);" class="mt-0.5 flex-shrink-0" />
               <div class="space-y-1">
-                <h3 class="font-medium" style="color: var(--ds-text);">
+                <h3 style="color: var(--ds-text);">
                   Xray test cases found
                 </h3>
                 <p class="text-sm" style="color: var(--ds-text-subtle);">
@@ -818,7 +818,7 @@
           <div class="space-y-3">
             <div class="flex items-center gap-2 pb-2 border-b" style="border-color: var(--ds-border);">
               <Briefcase size={18} style="color: var(--ds-text-accent-blue);" />
-              <h3 class="font-medium" style="color: var(--ds-text);">{t('jiraImport.mapping.workspaces')}</h3>
+              <h3 style="color: var(--ds-text);">{t('jiraImport.mapping.workspaces')}</h3>
               <span class="text-xs px-1.5 py-0.5 rounded ml-auto" style="background: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                 {mappings.workspaces.length}
               </span>
@@ -836,7 +836,7 @@
                   <div class="flex items-center gap-3">
                     <div class="flex-1 min-w-0">
                       <div class="flex items-center gap-2">
-                        <span class="font-medium truncate" style="color: var(--ds-text);">{mapping.jiraName}</span>
+                        <span class="truncate" style="color: var(--ds-text);">{mapping.jiraName}</span>
                         <span class="text-xs px-1.5 py-0.5 rounded flex-shrink-0"
                               style="background: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                           {mapping.jiraKey}
@@ -925,7 +925,7 @@
           <div class="space-y-3">
             <div class="flex items-center gap-2 pb-2 border-b" style="border-color: var(--ds-border);">
               <FileText size={18} style="color: var(--ds-text-accent-purple);" />
-              <h3 class="font-medium" style="color: var(--ds-text);">{t('jiraImport.mapping.issueTypes')}</h3>
+              <h3 style="color: var(--ds-text);">{t('jiraImport.mapping.issueTypes')}</h3>
               <span class="text-xs px-1.5 py-0.5 rounded ml-auto" style="background: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                 {mappings.issueTypes.length}
               </span>
@@ -968,7 +968,7 @@
           <div class="space-y-3">
             <div class="flex items-center gap-2 pb-2 border-b" style="border-color: var(--ds-border);">
               <Activity size={18} style="color: var(--ds-text-accent-green);" />
-              <h3 class="font-medium" style="color: var(--ds-text);">{t('jiraImport.mapping.statuses')}</h3>
+              <h3 style="color: var(--ds-text);">{t('jiraImport.mapping.statuses')}</h3>
               <span class="text-xs px-1.5 py-0.5 rounded ml-auto" style="background: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                 {mappings.statuses.length}
               </span>
@@ -1013,7 +1013,7 @@
             <div class="space-y-3">
               <div class="flex items-center gap-2 pb-2 border-b" style="border-color: var(--ds-border);">
                 <Flag size={18} style="color: var(--ds-text-accent-teal);" />
-                <h3 class="font-medium" style="color: var(--ds-text);">{t('jiraImport.mapping.versions')}</h3>
+                <h3 style="color: var(--ds-text);">{t('jiraImport.mapping.versions')}</h3>
                 <span class="text-xs px-1.5 py-0.5 rounded ml-auto" style="background: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                   {mappings.versions.length}
                 </span>
@@ -1048,7 +1048,7 @@
             <div class="space-y-3">
               <div class="flex items-center gap-2 pb-2 border-b" style="border-color: var(--ds-border);">
                 <Hash size={18} style="color: var(--ds-text-accent-orange);" />
-                <h3 class="font-medium" style="color: var(--ds-text);">{t('jiraImport.mapping.customFields')}</h3>
+                <h3 style="color: var(--ds-text);">{t('jiraImport.mapping.customFields')}</h3>
                 <span class="text-xs px-1.5 py-0.5 rounded ml-auto" style="background: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                   {mappings.customFields.filter(f => f.action !== 'skip').length} / {mappings.customFields.length}
                 </span>
@@ -1133,7 +1133,7 @@
             >
               <div class="flex items-center gap-2">
                 <Box size={18} style="color: var(--ds-text-accent-yellow);" />
-                <h3 class="font-medium" style="color: var(--ds-text);">Jira Assets schemas</h3>
+                <h3 style="color: var(--ds-text);">Jira Assets schemas</h3>
                 <span
                   class="text-xs px-1.5 py-0.5 rounded ml-auto"
                   style="background: var(--ds-background-neutral); color: var(--ds-text-subtle);"
@@ -1164,10 +1164,10 @@
                         checked={jiraImport.isAssetSchemaSelected(schema.id)}
                         onchange={() => jiraImport.toggleAssetSchema(schema.id)}
                       />
-                      <span class="text-sm font-medium" style="color: var(--ds-text);">
+                      <span class="text-sm" style="color: var(--ds-text);">
                         {schema.name}
                         {#if schema.key}
-                          <span class="text-xs font-normal ml-1" style="color: var(--ds-text-subtle);">({schema.key})</span>
+                          <span class="text-xs ml-1" style="color: var(--ds-text-subtle);">({schema.key})</span>
                         {/if}
                       </span>
                     </span>
@@ -1189,7 +1189,7 @@
             >
               <div class="flex items-center gap-2">
                 <Users size={18} style="color: var(--ds-text-accent-blue);" />
-                <h3 class="font-medium" style="color: var(--ds-text);">Jira Service Management portals</h3>
+                <h3 style="color: var(--ds-text);">Jira Service Management portals</h3>
               </div>
               <p class="text-xs" style="color: var(--ds-text-subtle);">
                 Each service project becomes a Windshift portal. Its request types are created before requests and portal customers are imported.
@@ -1203,7 +1203,7 @@
                     data-request-type-count={project.request_type_count}
                     style="background: var(--ds-background-neutral);"
                   >
-                    <span class="text-sm font-medium" style="color: var(--ds-text);">{project.project_key}</span>
+                    <span class="text-sm" style="color: var(--ds-text);">{project.project_key}</span>
                     <span class="text-xs" style="color: var(--ds-text-subtle);">
                       {project.request_type_count} request {project.request_type_count === 1 ? 'type' : 'types'}
                     </span>
@@ -1226,7 +1226,7 @@
             >
               <div class="flex items-center gap-2">
                 <Users size={18} style="color: var(--ds-text-accent-blue);" />
-                <h3 class="font-medium" style="color: var(--ds-text);">Jira Service Management organizations</h3>
+                <h3 style="color: var(--ds-text);">Jira Service Management organizations</h3>
                 <span
                   class="text-xs px-1.5 py-0.5 rounded ml-auto"
                   style="background: var(--ds-background-neutral); color: var(--ds-text-subtle);"
@@ -1275,7 +1275,7 @@
                   <Briefcase class="w-5 h-5" style="color: var(--ds-text-accent-blue);" />
                 </div>
                 <div>
-                  <p class="text-2xl font-semibold" style="color: var(--ds-text);">
+                  <p class="text-2xl font-medium" style="color: var(--ds-text);">
                     {projects.selected.length}
                   </p>
                   <p class="text-sm" style="color: var(--ds-text-subtle);">{t('jiraImport.preview.workspaces')}</p>
@@ -1290,7 +1290,7 @@
                   <FileText class="w-5 h-5" style="color: var(--ds-text-accent-green);" />
                 </div>
                 <div>
-                  <p class="text-2xl font-semibold" style="color: var(--ds-text);">
+                  <p class="text-2xl font-medium" style="color: var(--ds-text);">
                     {Math.max(
                       0,
                       (analysis.result?.total_issues || 0) - (xray.importTests ? xray.totalTests : 0)
@@ -1315,7 +1315,7 @@
                     <Check class="w-5 h-5" style="color: var(--ds-text-accent-green);" />
                   </div>
                   <div>
-                    <p class="text-2xl font-semibold" style="color: var(--ds-text);">
+                    <p class="text-2xl font-medium" style="color: var(--ds-text);">
                       {xray.totalTests.toLocaleString()}
                     </p>
                     <p class="text-sm" style="color: var(--ds-text-subtle);">Xray test cases</p>
@@ -1331,7 +1331,7 @@
                   <Activity class="w-5 h-5" style="color: var(--ds-text-accent-purple);" />
                 </div>
                 <div>
-                  <p class="text-2xl font-semibold" style="color: var(--ds-text);">
+                  <p class="text-2xl font-medium" style="color: var(--ds-text);">
                     {mappings.statuses.length}
                   </p>
                   <p class="text-sm" style="color: var(--ds-text-subtle);">{t('jiraImport.preview.statuses')}</p>
@@ -1346,7 +1346,7 @@
                   <Hash class="w-5 h-5" style="color: var(--ds-text-accent-orange);" />
                 </div>
                 <div>
-                  <p class="text-2xl font-semibold" style="color: var(--ds-text);">
+                  <p class="text-2xl font-medium" style="color: var(--ds-text);">
                     {mappings.issueTypes.length}
                   </p>
                   <p class="text-sm" style="color: var(--ds-text-subtle);">{t('jiraImport.preview.itemTypes')}</p>
@@ -1361,7 +1361,7 @@
                   <Box class="w-5 h-5" style="color: var(--ds-text-accent-teal);" />
                 </div>
                 <div>
-                  <p class="text-2xl font-semibold" style="color: var(--ds-text);">
+                  <p class="text-2xl font-medium" style="color: var(--ds-text);">
                     {mappings.customFields.filter(f => f.action !== 'skip').length}
                   </p>
                   <p class="text-sm" style="color: var(--ds-text-subtle);">{t('jiraImport.preview.customFields')}</p>
@@ -1377,7 +1377,7 @@
                     <Flag class="w-5 h-5" style="color: var(--ds-text-accent-teal);" />
                   </div>
                   <div>
-                    <p class="text-2xl font-semibold" style="color: var(--ds-text);">
+                    <p class="text-2xl font-medium" style="color: var(--ds-text);">
                       {mappings.versions.length}
                     </p>
                     <p class="text-sm" style="color: var(--ds-text-subtle);">{t('jiraImport.preview.milestones')}</p>
@@ -1394,7 +1394,7 @@
                     <Users class="w-5 h-5" style="color: var(--ds-text-accent-blue);" />
                   </div>
                   <div>
-                    <p class="text-2xl font-semibold" style="color: var(--ds-text);">
+                    <p class="text-2xl font-medium" style="color: var(--ds-text);">
                       {analysis.result.users.length}
                     </p>
                     <p class="text-sm" style="color: var(--ds-text-subtle);">
@@ -1423,7 +1423,7 @@
                     <Users class="w-5 h-5" style="color: var(--ds-text-accent-blue);" />
                   </div>
                   <div>
-                    <p class="text-2xl font-semibold" style="color: var(--ds-text);">
+                    <p class="text-2xl font-medium" style="color: var(--ds-text);">
                       {mappings.serviceManagement.importOrganizations
                         ? analysis.result.service_management_projects.reduce((total, project) => total + project.organization_count, 0)
                         : 0}
@@ -1449,7 +1449,7 @@
                     <Box class="w-5 h-5" style="color: var(--ds-text-accent-yellow);" />
                   </div>
                   <div>
-                    <p class="text-2xl font-semibold" style="color: var(--ds-text);">
+                    <p class="text-2xl font-medium" style="color: var(--ds-text);">
                       {analysis.result?.total_assets?.toLocaleString() || 0}
                     </p>
                     <p class="text-sm" style="color: var(--ds-text-subtle);">{t('jiraImport.preview.assets')}</p>
@@ -1461,14 +1461,14 @@
 
           <!-- Project breakdown -->
           <div class="space-y-2">
-            <h3 class="font-medium" style="color: var(--ds-text);">{t('jiraImport.preview.projectsToImport')}</h3>
+            <h3 style="color: var(--ds-text);">{t('jiraImport.preview.projectsToImport')}</h3>
             {#each analysis.result?.projects || [] as project}
               <div data-testid={`jira-import-preview-project-${project.key}`}
                    class="p-3 rounded-lg border flex items-center justify-between"
                    style="border-color: var(--ds-border); background: var(--ds-surface);">
                 <div class="flex items-center gap-2">
                   <Briefcase size={16} style="color: var(--ds-text-subtle);" />
-                  <span class="font-medium" style="color: var(--ds-text);">{project.name}</span>
+                  <span style="color: var(--ds-text);">{project.name}</span>
                   <span class="text-xs px-1.5 py-0.5 rounded"
                         style="background: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                     {project.key}
@@ -1495,7 +1495,7 @@
                   <div class="flex items-start gap-3">
                     <AlertCircle class="w-5 h-5 mt-0.5 flex-shrink-0" style="color: var(--ds-text-warning);" />
                     <div>
-                      <p class="font-medium" style="color: var(--ds-text);">Previous Jira import data exists</p>
+                      <p style="color: var(--ds-text);">Previous Jira import data exists</p>
                       <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
                         Re-import updates issues matched by their stable Jira ID, reuses imported comments, worklogs, and attachments, and keeps Jira Rank order. You can still close the wizard and delete the previous import data from Import History for a clean replacement.
                       </p>
@@ -1565,7 +1565,7 @@
               {:else}
                 <Check class="w-16 h-16 mx-auto" style="color: var(--ds-text-success);" />
               {/if}
-              <p class="text-lg font-medium mt-4" style="color: var(--ds-text);">
+              <p class="text-lg mt-4" style="color: var(--ds-text);">
                 {importData.result.status === 'completed_with_errors'
                   ? t('jiraImport.import.completeWithErrors')
                   : t('jiraImport.import.complete')}
@@ -1609,7 +1609,7 @@
           {:else if importData.isImporting || importData.jobId}
             <div class="text-center" data-testid="jira-import-progress">
               <Spinner size="lg" class="mx-auto" />
-              <p class="text-lg font-medium mt-4" style="color: var(--ds-text);">
+              <p class="text-lg mt-4" style="color: var(--ds-text);">
                 {t('jiraImport.import.importing')}
               </p>
               <p class="text-sm mt-2" style="color: var(--ds-text-subtle);">
@@ -1639,7 +1639,7 @@
           {:else}
             <div class="text-center">
               <FileText class="w-16 h-16 mx-auto" style="color: var(--ds-text-subtle);" />
-              <p class="text-lg font-medium mt-4" style="color: var(--ds-text);">
+              <p class="text-lg mt-4" style="color: var(--ds-text);">
                 {t('jiraImport.import.ready')}
               </p>
               <p class="text-sm mt-2" style="color: var(--ds-text-subtle);">

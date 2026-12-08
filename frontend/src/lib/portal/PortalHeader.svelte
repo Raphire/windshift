@@ -164,13 +164,13 @@
           oninput={(event) =>
             (portalStore.editableTitle = /** @type {HTMLInputElement} */ (event.target).value)}
           onclick={(event) => event.stopPropagation()}
-          class="min-w-0 w-full max-w-md bg-transparent text-base font-semibold focus:outline-none"
+          class="min-w-0 w-full max-w-md bg-transparent text-base font-medium focus:outline-none"
           style="color: {shellText};"
           placeholder="Portal title"
         />
       {:else}
         <span
-          class="block min-w-0 truncate text-sm sm:text-base font-semibold"
+          class="block min-w-0 truncate text-sm sm:text-base font-medium"
           style="color: {shellText};"
         >
           {portalStore.editableTitle}
@@ -183,7 +183,7 @@
         <button
           type="button"
           onclick={() => portalRequestsStore.toggle()}
-          class="hidden sm:inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors"
+          class="hidden sm:inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm transition-colors"
           style="color: {shellText}; background-color: {portalRequestsStore.visible
             ? shellControl
             : 'transparent'};"
@@ -193,7 +193,7 @@
           <span>{t('portal.myRequests')}</span>
           {#if portalRequestsStore.openCount > 0}
             <span
-              class="min-w-5 h-5 px-1.5 inline-flex items-center justify-center rounded-full text-[11px] font-semibold"
+              class="min-w-5 h-5 px-1.5 inline-flex items-center justify-center rounded-full text-[11px] font-medium"
               style="background-color: var(--ds-danger-subtle); color: var(--ds-text-danger);"
             >
               {portalRequestsStore.openCount}
@@ -205,7 +205,7 @@
           <button
             type="button"
             onclick={goToKnowledgeBase}
-            class="hidden sm:inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors"
+            class="hidden sm:inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm transition-colors"
             style="color: {shellText}; background-color: {isKBRoute ? shellControl : 'transparent'};"
             title="Knowledge base"
             data-testid="portal-kb-nav"
@@ -219,7 +219,7 @@
           <button
             type="button"
             onclick={() => portalApprovalsStore.toggle()}
-            class="hidden md:inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors"
+            class="hidden md:inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm transition-colors"
             style="color: {shellText}; background-color: {portalApprovalsStore.visible
               ? shellControl
               : 'transparent'};"
@@ -228,7 +228,7 @@
             <ShieldCheck class="w-4 h-4" />
             <span>Approvals</span>
             <span
-              class="min-w-5 h-5 px-1.5 inline-flex items-center justify-center rounded-full text-[11px] font-semibold"
+              class="min-w-5 h-5 px-1.5 inline-flex items-center justify-center rounded-full text-[11px] font-medium"
               style="background-color: var(--ds-warning-subtle, #fffbeb); color: var(--ds-text-warning, #92400e);"
             >
               {portalApprovalsStore.pendingCount}
@@ -327,7 +327,7 @@
           >
             <span
               data-testid="portal-user-avatar-fallback"
-              class="relative z-0 flex items-center justify-center text-xs font-semibold select-none"
+              class="relative z-0 flex items-center justify-center text-xs font-medium select-none"
               aria-hidden="true"
             >
               {#if accountInitials}
@@ -347,7 +347,7 @@
             {/if}
             {#if portalRequestsStore.openCount + portalApprovalsStore.pendingCount > 0}
               <span
-                class="sm:hidden absolute -top-1 -right-1 min-w-4 h-4 px-1 inline-flex items-center justify-center rounded-full text-[10px] font-semibold text-white bg-ds-background-danger-bold"
+                class="sm:hidden absolute -top-1 -right-1 min-w-4 h-4 px-1 inline-flex items-center justify-center rounded-full text-[10px] font-medium text-white bg-ds-background-danger-bold"
               >
                 {portalRequestsStore.openCount + portalApprovalsStore.pendingCount}
               </span>
@@ -358,7 +358,7 @@
             type="button"
             id="portal-avatar-button"
             onclick={handleLoginClick}
-            class="h-9 inline-flex items-center gap-2 rounded-md px-3 text-sm font-medium"
+            class="h-9 inline-flex items-center gap-2 rounded-md px-3 text-sm"
             style="color: {shellText}; background-color: {shellControl};"
             aria-label={t('portal.signIn')}
           >
@@ -383,7 +383,7 @@
                 <div class="relative w-9 h-9 flex-none">
                   <div
                     data-testid="portal-account-avatar-fallback"
-                    class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-semibold select-none"
+                    class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-medium select-none"
                     style="background-color: var(--ds-background-neutral); color: var(--ds-text);"
                     aria-hidden="true"
                   >
@@ -403,7 +403,7 @@
                   {/if}
                 </div>
                 <div class="min-w-0">
-                  <div class="font-medium text-sm truncate" style="color: var(--ds-text);">
+                  <div class="text-sm truncate" style="color: var(--ds-text);">
                     {account.name}
                   </div>
                   <div class="text-xs truncate" style="color: var(--ds-text-subtle);">
@@ -519,7 +519,7 @@
     justify-content: center;
     border-radius: 9999px;
     font-size: 0.6875rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     background-color: var(--ds-background-neutral);
     color: var(--ds-text-subtle);
   }

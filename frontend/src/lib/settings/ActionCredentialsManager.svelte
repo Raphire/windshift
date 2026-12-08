@@ -334,7 +334,7 @@
 
 {#snippet scopeFields()}
   <div class="space-y-2 pt-2 border-t" style="border-color: var(--ds-border);">
-    <div class="block text-xs font-medium" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCredentials.workspaceScope')}</div>
+    <div class="block text-xs" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCredentials.workspaceScope')}</div>
     <label class="flex items-start gap-2 text-sm cursor-pointer" style="color: var(--ds-text);">
       <Radio
         name="cred-scope"
@@ -382,7 +382,7 @@
     data-testid={testids.accessDenied}
   >
     <Shield class="w-12 h-12 mb-4" style="color: var(--ds-icon-warning, var(--ds-text-subtle));" />
-    <h2 class="text-lg font-semibold mb-2" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-2" style="color: var(--ds-text);">
       {t(i18n.noPermissionTitle)}
     </h2>
     <p class="text-sm" style="color: var(--ds-text-subtle);">
@@ -446,7 +446,6 @@
       <DataTable {columns} data={credentials} keyField="id">
         {#snippet name(cred)}
           <span
-            class="font-medium"
             style="color: var(--ds-text);"
             data-testid={rowTestid('name', cred.id)}
             data-credential-id={testids.rowPrefix ? cred.id : undefined}
@@ -526,7 +525,7 @@
   >
     {#snippet fields()}
       <label class="block">
-        <span class="text-sm font-medium" style="color: var(--ds-text);">{t('common.name')}</span>
+        <span class="text-sm" style="color: var(--ds-text);">{t('common.name')}</span>
         <Input
           type="text"
           class="mt-1"
@@ -537,11 +536,11 @@
         />
       </label>
       <label class="block">
-        <span class="text-sm font-medium" style="color: var(--ds-text);">{t('common.type')}</span>
+        <span class="text-sm" style="color: var(--ds-text);">{t('common.type')}</span>
         <Select bind:value={form.credential_type} options={CREDENTIAL_TYPES} class="mt-1" />
       </label>
       <label class="block">
-        <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.actionCredentials.secret')}</span>
+        <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.actionCredentials.secret')}</span>
         <Input
           id="action-credential-secret"
           type="password"
@@ -557,7 +556,7 @@
         </p>
       </label>
       <label class="block">
-        <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.actionCredentials.metadata')}</span>
+        <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.actionCredentials.metadata')}</span>
         <Textarea
           class="mt-1 font-mono"
           rows={3}
@@ -591,17 +590,17 @@
   >
     {#snippet fields()}
       <label class="block">
-        <span class="text-sm font-medium" style="color: var(--ds-text);">{t('common.name')}</span>
+        <span class="text-sm" style="color: var(--ds-text);">{t('common.name')}</span>
         <Input type="text" class="mt-1" bind:value={form.name} required />
       </label>
       <div>
-        <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.actionCredentials.secret')}</span>
+        <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.actionCredentials.secret')}</span>
         <p class="mt-1 text-xs" style="color: var(--ds-text-subtle);">
           {t('settings.adminOperations.actionCredentials.storedRotate', { prefix: editing.secret_prefix || '••••••••' })}
         </p>
       </div>
       <label class="block">
-        <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.actionCredentials.metadata')}</span>
+        <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.actionCredentials.metadata')}</span>
         <Textarea class="mt-1 font-mono" rows={3} bind:value={form.secret_metadata} />
       </label>
       <Checkbox bind:checked={form.is_enabled} label={t('common.enabled')} />
@@ -627,7 +626,7 @@
         {t('settings.adminOperations.actionCredentials.rotateHelp')}
       </p>
       <label class="block">
-        <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.adminOperations.actionCredentials.newSecret')}</span>
+        <span class="text-sm" style="color: var(--ds-text);">{t('settings.adminOperations.actionCredentials.newSecret')}</span>
         <Input
           type="password"
           autocomplete="new-password"

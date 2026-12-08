@@ -32,7 +32,7 @@
     </div>
     <div class="flex-1 min-w-0 sm:flex sm:items-center sm:gap-4">
       <div class="flex-1 min-w-0">
-        <div class="text-sm font-medium" style="color: var(--ds-text);">
+        <div class="text-sm" style="color: var(--ds-text);">
           {t('portal.passkeyBannerTitle') || 'Skip the email next time'}
         </div>
         <div class="text-xs sm:text-sm mt-0.5" style="color: var(--ds-text-subtle);">
@@ -42,7 +42,7 @@
       </div>
       <button
         type="button"
-        class="mt-2 sm:mt-0 text-sm font-medium whitespace-nowrap hover:underline"
+        class="mt-2 sm:mt-0 text-sm whitespace-nowrap hover:underline"
         style="color: var(--ds-text-link);"
         onclick={goSetup}
       >

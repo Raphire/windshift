@@ -125,13 +125,13 @@
   {#if editing}
     <div class="space-y-4 max-w-xl">
       <div>
-        <label for="overview-team-name" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="overview-team-name" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.name')}
         </label>
         <Input id="overview-team-name" bind:value={formData.name} required />
       </div>
       <div>
-        <label for="overview-team-description" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="overview-team-description" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.descriptionOptional')}
         </label>
         <Textarea id="overview-team-description" bind:value={formData.description} rows={3} />
@@ -193,7 +193,7 @@
 
     {#if canEdit}
       <Card rounded="xl" shadow padding="spacious">
-        <h3 class="text-base font-medium mb-2" style="color: var(--ds-text);">{t('teams.identityTitle')}</h3>
+        <h3 class="text-base mb-2" style="color: var(--ds-text);">{t('teams.identityTitle')}</h3>
         <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">{t('teams.identitySubtitle')}</p>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">

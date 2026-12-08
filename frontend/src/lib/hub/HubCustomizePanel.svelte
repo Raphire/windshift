@@ -40,7 +40,7 @@
   >
     <!-- Panel Header -->
     <div class="p-4 border-b flex items-center justify-between" style="border-color: var(--ds-border);">
-      <h2 class="font-semibold" style="color: var(--ds-text);">{t('hub.customizeHub', 'Customize Hub')}</h2>
+      <h2 class="font-medium" style="color: var(--ds-text);">{t('hub.customizeHub', 'Customize Hub')}</h2>
       <button
         onclick={() => hubStore.showCustomizePanel = false}
         class="p-1 rounded hover:bg-black/5 transition-colors"
@@ -68,7 +68,7 @@
         <div class="space-y-6">
           <!-- Title & Description -->
           <div>
-            <span class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+            <span class="block text-sm mb-2" style="color: var(--ds-text);">
               <TextCursorInput class="w-4 h-4 inline mr-1" />
               {t('hub.heroContent', 'Hero Content')}
             </span>
@@ -90,7 +90,7 @@
 
           <!-- Gradient Selection -->
           <div>
-            <span class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+            <span class="block text-sm mb-2" style="color: var(--ds-text);">
               <Palette class="w-4 h-4 inline mr-1" />
               {t('portal.gradient', 'Gradient')}
             </span>
@@ -119,7 +119,7 @@
 
           <!-- Search Box Customization -->
           <div>
-            <label for="hub-search-box" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+            <label for="hub-search-box" class="block text-sm mb-2" style="color: var(--ds-text);">
               {t('portal.searchBox', 'Search Box')}
             </label>
             <Input
@@ -170,7 +170,7 @@
                   type="text"
                   value={section.title}
                   oninput={(e) => hubStore.updateSection(section.id, 'title', e.currentTarget.value)}
-                  class="flex-1 font-medium"
+                  class="flex-1"
                   size="small"
                   placeholder="Section title"
                 />
@@ -200,7 +200,7 @@
           <!-- Exit Edit Mode -->
           <button
             onclick={() => { hubStore.isEditing = false; hubStore.activeSection = 'hero-gradient'; }}
-            class="w-full p-2 rounded text-sm font-medium transition-colors"
+            class="w-full p-2 rounded text-sm transition-colors"
             style="background-color: var(--ds-interactive); color: white;"
           >
             {t('common.done', 'Done')}

@@ -668,7 +668,7 @@
     {/if}
     <!-- DETAILS Section Header -->
     <div class="flex items-center justify-between mb-2">
-      <Text variant="subtle" size="xs" weight="semibold" class="uppercase tracking-wider">{t('common.details')}</Text>
+      <Text variant="subtle" size="xs" weight="medium" class="uppercase tracking-wider">{t('common.details')}</Text>
       <div class="flex items-center gap-1" data-testid="item-detail-actions">
         <DropdownMenu
           triggerText=""
@@ -757,7 +757,7 @@
           >
             <div class="flex items-center gap-2">
               <Text variant="subtle" size="sm">{t('common.status')}</Text>
-              <kbd class="px-1.5 py-0.5 text-xs font-medium rounded opacity-0 group-hover:opacity-70 transition-opacity"
+              <kbd class="px-1.5 py-0.5 text-xs rounded opacity-0 group-hover:opacity-70 transition-opacity"
                    style="background-color: var(--ds-background-neutral-subtle); box-shadow: inset 0 0 0 1px var(--ds-border); color: var(--ds-text-subtle);">
                 {getShortcutDisplay('itemDetail', 'focusStatus')}
               </kbd>
@@ -1205,7 +1205,7 @@
         disabled={schedulingForcedOpen}
         style="cursor: {schedulingForcedOpen ? 'default' : 'pointer'};"
       >
-        <Text variant="subtle" size="xs" weight="semibold" class="uppercase tracking-wider">{t('common.scheduling')}</Text>
+        <Text variant="subtle" size="xs" weight="medium" class="uppercase tracking-wider">{t('common.scheduling')}</Text>
         {#if !schedulingForcedOpen}
           <ChevronDown
             size={14}
@@ -1279,7 +1279,7 @@
 
         <!-- Custom Fields Header -->
         <div class="flex items-center justify-between mb-2">
-          <Text variant="subtle" size="xs" weight="semibold" class="uppercase tracking-wider">{t('fields.title')}</Text>
+          <Text variant="subtle" size="xs" weight="medium" class="uppercase tracking-wider">{t('fields.title')}</Text>
         </div>
 
         <div class="space-y-1">
@@ -1320,7 +1320,7 @@
       {#if visibleVirtualFields.length > 0}
         <div class="border-t my-3" style="border-color: var(--ds-border);"></div>
         <div class="flex items-center justify-between mb-2">
-          <Text variant="subtle" size="xs" weight="semibold" class="uppercase tracking-wider">{t('fields.requestFormFields')}</Text>
+          <Text variant="subtle" size="xs" weight="medium" class="uppercase tracking-wider">{t('fields.requestFormFields')}</Text>
         </div>
         <div class="space-y-1">
           {#each visibleVirtualFields as field (field.id)}

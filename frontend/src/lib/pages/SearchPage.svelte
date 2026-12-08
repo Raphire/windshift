@@ -192,7 +192,7 @@
           <div class="flex items-start gap-3">
             <AlertCircle class="w-5 h-5 flex-shrink-0 mt-0.5" style="color: var(--ds-text-danger);" />
             <div class="min-w-0 flex-1">
-              <p class="font-medium" style="color: var(--ds-text-danger);">{t('common.error')}</p>
+              <p style="color: var(--ds-text-danger);">{t('common.error')}</p>
               <p class="mt-1 text-sm break-words" style="color: var(--ds-text-subtle);">{qlError}</p>
               <Button
                 dataTestid="global-search-retry"

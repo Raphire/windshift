@@ -40,7 +40,7 @@
   for={controlId}
   onclick={focusCustomControl}
   data-testid={dataTestid}
-  class="block font-medium {sizeClass} {className}"
+  class="block font-normal {sizeClass} {className}"
   style="color: var({colorToken});"
 >
   {@render children?.()}

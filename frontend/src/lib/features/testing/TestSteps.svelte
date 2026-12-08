@@ -343,7 +343,7 @@
       rowAttrs={(step) => ({ 'data-testid': `test-step-row-${step.id}` })}
     >
       {#snippet step_number(step)}
-        <span style="color: var(--ds-text-link); font-weight: 500;">
+        <span style="color: var(--ds-text-link); font-weight: var(--ds-weight-regular);">
           {step.step_number || (testSteps.findIndex(s => s.id === step.id) + 1)}
         </span>
       {/snippet}

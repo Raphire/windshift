@@ -93,7 +93,7 @@
   {#if error}<AlertBox variant="error" message={error} />{/if}
   {#if loading}<Spinner />{:else if draft}
     <div>
-      <h3 class="font-semibold">{original.name}</h3>
+      <h3 class="font-medium">{original.name}</h3>
       <DescriptionText>Owner: {original.owner_name || 'Missing owner'}. Source scope: {original.scope || 'Unscoped collection'}.</DescriptionText>
     </div>
     {#if !original.instance_enabled}<AlertBox variant="warning" message="Public boards are paused on this instance. Configuration is retained; disabling remains available." />{/if}
@@ -108,7 +108,7 @@
       </div>
     {/if}
     <CustomerPolicyFields bind:policy={draft.policy} disabled={saving || locked} />
-    <section class="space-y-2"><h4 class="font-medium">Used by / current effective access</h4><BoardPublicationLocations publication={original} /></section>
+    <section class="space-y-2"><h4>Used by / current effective access</h4><BoardPublicationLocations publication={original} /></section>
     <DescriptionText>{draft.policy.mode === 'public' && draft.standalone_enabled ? 'Anyone with the standalone link can view this board when publication is enabled.' : 'Every placement must also satisfy this board audience. An empty restricted allowlist admits nobody.'}</DescriptionText>
     <Checkbox id="public-board-milestone-swimlanes-input" dataTestid="public-board-milestone-swimlanes" label="Milestone swimlanes" checked={draft.milestone_swimlanes} disabled={saving || locked} onchange={value => draft.milestone_swimlanes = value} />
     <div class="flex flex-wrap justify-end gap-2">

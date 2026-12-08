@@ -58,7 +58,7 @@
         <Panel>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="font-medium" style="color: var(--ds-text);">{pack.name}</span>
+              <span style="color: var(--ds-text);">{pack.name}</span>
               <Lozenge appearance="default">{pack.version}</Lozenge>
               {#if pack.has_content}
                 <Lozenge appearance="info">{t('settings.featurePacks.content')}</Lozenge>

@@ -211,7 +211,7 @@
     aria-label={triggerLabel || triggerText || resolvedTooltip || undefined}
     title={resolvedTooltip ? undefined : triggerText || undefined}
     onkeydown={(e) => e.stopPropagation()}
-    class="menu-trigger {triggerAvatar ? 'p-0' : iconOnly ? '' : triggerClass ? '' : 'px-4 py-2'} rounded text-sm font-medium transition flex items-center {alignmentClass} {triggerGap} flex-shrink-0 {triggerBgColor ? getTextColorForBackground(triggerBgColor) : ''} {triggerClass} {isDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}"
+    class="menu-trigger {triggerAvatar ? 'p-0' : iconOnly ? '' : triggerClass ? '' : 'px-4 py-2'} rounded text-sm transition flex items-center {alignmentClass} {triggerGap} flex-shrink-0 {triggerBgColor ? getTextColorForBackground(triggerBgColor) : ''} {triggerClass} {isDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}"
     style={triggerBgColor ? `background-color: ${triggerBgColor}; ${triggerStyle}` : triggerStyle}
   >
     {#if children}
@@ -345,7 +345,7 @@
               {/if}
             {/if}
             <div class="flex-1 text-left">
-              <div class="font-medium">{itemData.title}</div>
+              <div>{itemData.title}</div>
               {#if itemData.subtitle}
                 <div class="text-xs line-clamp-1" style="color: var(--ds-text-subtle);">{itemData.subtitle}</div>
               {/if}
@@ -370,7 +370,7 @@
                   {@const SubIcon = subItem.icon}
                   <SubIcon class="w-4 h-4 mr-3 flex-shrink-0" style="color: var(--ds-icon-subtle);" />
                 {/if}
-                <span class="flex-1 text-left font-medium">{subItem.title}</span>
+                <span class="flex-1 text-left">{subItem.title}</span>
                 {#if subItem.selected}
                   <Check class="w-4 h-4 flex-shrink-0" style="color: var(--ds-icon-brand);" />
                 {/if}
@@ -422,7 +422,7 @@
               {:else}
                 <!-- Simple text content -->
                 <div class="flex-1 text-left">
-                  <div class="font-medium">{groupItem.title}</div>
+                  <div>{groupItem.title}</div>
                   {#if groupItem.subtitle}
                     <div class="text-xs line-clamp-1" style="color: var(--ds-text-subtle);">{groupItem.subtitle}</div>
                   {/if}
@@ -484,7 +484,7 @@
                 {@html sanitizeHtml(itemData.content)}
               {:else}
                 <!-- Simple text content -->
-                <div class="font-medium">{itemData.title}</div>
+                <div>{itemData.title}</div>
                 {#if itemData.subtitle}
                   <div class="text-xs line-clamp-1" style="color: var(--ds-text-subtle);">{itemData.subtitle}</div>
                 {/if}
@@ -544,6 +544,12 @@
 
   .menu-item-selected:hover {
     background-color: var(--ds-background-selected);
+  }
+
+  /* A selected radio row keeps one weight step above ordinary menu rows. */
+  .menu-item[aria-checked='true'],
+  .menu-item-selected {
+    font-weight: var(--ds-weight-medium);
   }
 
   /* Radio-checked items keep their selected background instead of the hover. */

@@ -53,7 +53,7 @@
             </div>
           {/if}
           <div class="min-w-0 flex-1">
-            <p class="text-sm font-medium truncate" style="color: var(--ds-text);">
+            <p class="text-sm truncate" style="color: var(--ds-text);">
               {ws.workspace_name}
             </p>
             <p class="text-xs" style="color: var(--ds-text-subtle);">

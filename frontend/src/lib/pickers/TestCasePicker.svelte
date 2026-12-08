@@ -104,7 +104,7 @@
     <div class="flex items-center gap-3 flex-1 min-w-0">
       <FileText size={16} style="color: var(--ds-text-subtle); flex-shrink: 0;" />
       <div class="flex-1 min-w-0">
-        <div class="font-medium truncate">{testCase.title}</div>
+        <div class="truncate">{testCase.title}</div>
         <div class="text-xs truncate" style="color: var(--ds-text-subtle);">
           {testCase.folder_name || t('common.root')}
         </div>

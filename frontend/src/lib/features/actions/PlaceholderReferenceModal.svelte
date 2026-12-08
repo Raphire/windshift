@@ -26,7 +26,7 @@
     <div class="space-y-5">
       {#each placeholderCategories as category}
         <div>
-          <h4 class="text-xs font-semibold uppercase tracking-wide mb-2" style="color: var(--ds-text-subtlest);">
+          <h4 class="text-xs font-medium uppercase tracking-wide mb-2" style="color: var(--ds-text-subtlest);">
             {t(`actions.placeholders.categories.${category.key}`)}
           </h4>
           <div class="rounded-lg border overflow-hidden" style="border-color: var(--ds-border);">

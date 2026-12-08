@@ -203,7 +203,7 @@
 				>
 					<div class="flex-1 min-w-0">
 						<div class="flex items-center gap-2">
-							<h3 class="text-sm font-medium" style="color: var(--ds-text);">{provider.name}</h3>
+							<h3 class="text-sm" style="color: var(--ds-text);">{provider.name}</h3>
 							<Lozenge appearance={provider.enabled ? 'success' : 'default'}>
 				{provider.enabled ? t('common.enabled') : t('common.disabled')}
 							</Lozenge>

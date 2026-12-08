@@ -189,7 +189,7 @@
   .op-summary {
     margin: 12px 0 0;
     font-size: 20px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     line-height: 1.3;
     color: var(--ds-text);
   }
@@ -224,7 +224,7 @@
   }
   .op-section h3 {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--ds-text-subtle);
@@ -233,7 +233,7 @@
   .hint {
     text-transform: none;
     letter-spacing: 0;
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
     color: var(--ds-text-subtlest, var(--ds-text-subtle));
   }
 
@@ -244,7 +244,7 @@
   }
   .params thead th {
     text-align: left;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -284,7 +284,7 @@
   .response-code {
     font-family: var(--ds-font-mono, ui-monospace, monospace);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
   }
   .response-desc {
     color: var(--ds-text-subtle);

@@ -175,7 +175,7 @@
   <!-- Override Configuration Table (only when showOverrides is enabled and there are assigned item types) -->
   {#if showOverrides && assignedItemTypes.length > 0}
     <div>
-      <h4 class="text-sm font-medium mb-3" style="color: var(--ds-text);">
+      <h4 class="text-sm mb-3" style="color: var(--ds-text);">
         {t('settings.configSets.workflowScreenOverrides')}
       </h4>
       <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">
@@ -200,7 +200,7 @@
                 <td class="px-4 py-3">
                   <div class="flex items-center gap-2">
                     <ItemTypeIcon itemType={itemType} />
-                    <span class="font-medium" style="color: var(--ds-text);">{getItemTypeDisplayName(itemType)}</span>
+                    <span style="color: var(--ds-text);">{getItemTypeDisplayName(itemType)}</span>
                   </div>
                 </td>
                 <td class="px-4 py-3">
@@ -247,7 +247,7 @@
                       class="rounded-md border p-3"
                       style="border-color: var(--ds-border); background-color: var(--ds-surface-raised);"
                     >
-                      <div class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--ds-text-subtle);">
+                      <div class="text-xs font-medium uppercase tracking-wider mb-2" style="color: var(--ds-text-subtle);">
                         {t('settings.configSets.screens')}
                       </div>
                       <div class="grid grid-cols-3 gap-3">

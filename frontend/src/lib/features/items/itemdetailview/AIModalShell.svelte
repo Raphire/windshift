@@ -51,7 +51,7 @@
           {#if Icon}
             <Icon class="w-5 h-5" style="color: var(--ds-interactive);" />
           {/if}
-          <h3 id={titleId} class="text-lg font-semibold" style="color: var(--ds-text);">{title}</h3>
+          <h3 id={titleId} class="text-lg font-medium" style="color: var(--ds-text);">{title}</h3>
         </div>
         <button
           onclick={close}
@@ -86,7 +86,7 @@
         <div class="px-6 py-3 border-t flex justify-end" style="border-color: var(--ds-border);">
           <button
             onclick={close}
-            class="secondary-btn px-4 py-2 text-sm font-medium rounded-md transition-colors"
+            class="secondary-btn px-4 py-2 text-sm rounded-md transition-colors"
           >
             Close
           </button>

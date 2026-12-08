@@ -203,7 +203,7 @@
     background-color: var(--ds-surface);
     color: var(--ds-text-subtle);
     font-size: 0.8125rem;
-    font-weight: var(--font-medium, 500);
+    font-weight: var(--ds-weight-regular);
     cursor: pointer;
   }
 
@@ -211,5 +211,6 @@
     background-color: var(--ds-surface-selected, var(--ds-background-neutral));
     color: var(--ds-text);
     border-color: var(--ds-border-bold, var(--ds-border));
+    font-weight: var(--ds-weight-medium);
   }
 </style>

@@ -366,7 +366,7 @@
                 </div>
                 <div>
                   <div class="flex items-center gap-2">
-                    <span class="font-medium" style="color: var(--ds-text);">
+                    <span style="color: var(--ds-text);">
                       {connection.instance_name || 'Jira Cloud'}
                     </span>
                     <a href={safeHref(connection.instance_url)}
@@ -441,17 +441,17 @@
           <table class="w-full">
             <thead>
               <tr style="border-bottom: 1px solid var(--ds-border);">
-                <th class="text-left py-3 px-4 text-xs font-semibold tracking-wide"
+                <th class="text-left py-3 px-4 text-xs font-medium tracking-wide"
                     style="color: var(--ds-text);">{t('common.status')}</th>
-                <th class="text-left py-3 px-4 text-xs font-semibold tracking-wide"
+                <th class="text-left py-3 px-4 text-xs font-medium tracking-wide"
                     style="color: var(--ds-text);">{t('systemImport.instance')}</th>
-                <th class="text-left py-3 px-4 text-xs font-semibold tracking-wide"
+                <th class="text-left py-3 px-4 text-xs font-medium tracking-wide"
                     style="color: var(--ds-text);">{t('systemImport.scope')}</th>
-                <th class="text-left py-3 px-4 text-xs font-semibold tracking-wide"
+                <th class="text-left py-3 px-4 text-xs font-medium tracking-wide"
                     style="color: var(--ds-text);">{t('systemImport.started')}</th>
-                <th class="text-left py-3 px-4 text-xs font-semibold tracking-wide"
+                <th class="text-left py-3 px-4 text-xs font-medium tracking-wide"
                     style="color: var(--ds-text);">{t('systemImport.completed')}</th>
-                <th class="text-left py-3 px-4 text-xs font-semibold tracking-wide"
+                <th class="text-left py-3 px-4 text-xs font-medium tracking-wide"
                     style="color: var(--ds-text);">{t('common.actions')}</th>
               </tr>
             </thead>
@@ -564,7 +564,7 @@
       <div class="flex gap-3 rounded-lg border p-4" style="border-color: var(--ds-border-warning); background: var(--ds-background-warning-subtle);">
         <AlertTriangle class="w-5 h-5 flex-shrink-0" style="color: var(--ds-text-warning);" />
         <div class="space-y-2">
-          <p class="font-medium" style="color: var(--ds-text);">{t('systemImport.deleteWarningTitle')}</p>
+          <p style="color: var(--ds-text);">{t('systemImport.deleteWarningTitle')}</p>
           <p class="text-sm" style="color: var(--ds-text-subtle);">
             {t('systemImport.deleteWarningDescription')}
           </p>
@@ -601,7 +601,7 @@
       </div>
 
       <div class="space-y-2">
-        <label for="delete-import-confirmation" class="text-sm font-medium" style="color: var(--ds-text);">
+        <label for="delete-import-confirmation" class="text-sm" style="color: var(--ds-text);">
           {t('systemImport.typeJobId')}
         </label>
         <Input
@@ -640,7 +640,7 @@
       </p>
 
       <div class="rounded-lg border p-4 space-y-1" style="border-color: var(--ds-border); background: var(--ds-surface);">
-        <p class="font-medium" style="color: var(--ds-text);">
+        <p style="color: var(--ds-text);">
           {editConnection.instance_name || 'Jira'}
         </p>
         <p class="text-sm break-all" style="color: var(--ds-text-subtle);">

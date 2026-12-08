@@ -39,12 +39,12 @@
     </div>
   {:else if error === 'not_found'}
     <div class="py-12 text-center">
-      <p class="text-base font-medium mb-1">Item not found</p>
+      <p class="text-base mb-1">Item not found</p>
       <p class="text-xs" style="color: var(--ds-text-subtle);">This item doesn't exist or isn't part of this board.</p>
     </div>
   {:else if error}
     <div class="py-12 text-center">
-      <p class="text-base font-medium mb-1">Failed to load item</p>
+      <p class="text-base mb-1">Failed to load item</p>
       <p class="text-xs" style="color: var(--ds-text-subtle);">Something went wrong. Please try again.</p>
     </div>
   {:else if item}
@@ -56,7 +56,7 @@
       <div class="flex-1 min-w-0 overflow-y-auto pt-5 pb-5 px-6">
         <!-- Description -->
         <div class="mb-6">
-          <h4 class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--ds-text-subtle);">Description</h4>
+          <h4 class="text-xs font-medium uppercase tracking-wider mb-2" style="color: var(--ds-text-subtle);">Description</h4>
           {#if item.description}
             <div class="rounded-md p-3" style="border: 1px solid var(--ds-border);">
               <LazyMilkdownEditor content={item.description} readonly={true} showToolbar={false} />
@@ -68,7 +68,7 @@
 
         <!-- Comments -->
         <div>
-          <h4 class="text-xs font-semibold uppercase tracking-wider mb-3" style="color: var(--ds-text-subtle);">
+          <h4 class="text-xs font-medium uppercase tracking-wider mb-3" style="color: var(--ds-text-subtle);">
             Comments {#if item.comments.length > 0}<span class="font-normal">({item.comments.length})</span>{/if}
           </h4>
 
@@ -82,7 +82,7 @@
                   {#if comment.author_avatar}
                     <img src={comment.author_avatar} alt={comment.author_name} class="w-7 h-7 rounded-full object-cover flex-shrink-0" />
                   {:else}
-                    <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-semibold" style="background: #2874BB; color: white;">
+                    <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-medium" style="background: #2874BB; color: white;">
                       {getInitials(comment.author_name)}
                     </div>
                   {/if}
@@ -90,7 +90,7 @@
                   <div class="flex-1 min-w-0">
                     <!-- Author + time -->
                     <div class="flex items-baseline gap-2 mb-1">
-                      <span class="text-[13px] font-semibold">{comment.author_name}</span>
+                      <span class="text-[13px] font-medium">{comment.author_name}</span>
                       <span class="text-[11px]" style="color: var(--ds-text-disabled);">{formatRelativeTime(comment.created_at)}</span>
                     </div>
                     <!-- Content -->
@@ -154,7 +154,7 @@
                 {#if item.assignee_avatar}
                   <img src={item.assignee_avatar} alt={item.assignee_name} class="w-5.5 h-5.5 rounded-full object-cover" />
                 {:else}
-                  <div class="w-5.5 h-5.5 rounded-full flex items-center justify-center text-[10px] font-semibold" style="background: #2874BB; color: white;">
+                  <div class="w-5.5 h-5.5 rounded-full flex items-center justify-center text-[10px] font-medium" style="background: #2874BB; color: white;">
                     {getInitials(item.assignee_name)}
                   </div>
                 {/if}
@@ -170,7 +170,7 @@
             <div class="w-full flex items-center justify-between px-2 py-1.5 text-sm rounded">
               <Text variant="subtle" size="sm">Due Date</Text>
               <div class="flex items-center gap-2">
-                <span class="text-[13px]" class:text-ds-text-danger={isOverdue} class:font-medium={isOverdue}>
+                <span class="text-[13px]" class:text-ds-text-danger={isOverdue} class:font-normal={isOverdue}>
                   {formatDateOnly(item.due_date)}
                 </span>
               </div>

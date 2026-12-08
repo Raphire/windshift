@@ -54,7 +54,7 @@
           data-testid={`time-draft-${draft.id}`}
         >
           <div class="flex-1 min-w-0">
-            <div class="text-sm font-medium truncate text-ds-text">{draftLabel(draft)}</div>
+            <div class="text-sm truncate text-ds-text">{draftLabel(draft)}</div>
             <div class="text-xs text-ds-text-subtle">
               {#if draft.project_name}{draft.project_name} · {/if}
               {formatDuration(draft.duration_minutes)}

@@ -169,7 +169,7 @@
 
 {#snippet categoryNameCell(category)}
   <div class="flex items-center gap-3">
-    <h3 class="font-medium" style="color: var(--ds-text);">{getCategoryDisplayValue(category, 'name')}</h3>
+    <h3 style="color: var(--ds-text);">{getCategoryDisplayValue(category, 'name')}</h3>
     {#if category.is_default}
       <Lozenge color="blue" text={t('settings.statusCategories.default')} />
     {/if}

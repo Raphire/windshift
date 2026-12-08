@@ -150,7 +150,7 @@
     display: flex;
     gap: 6px;
     align-items: center;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     margin-bottom: 4px;
   }
   .mermaid-block__error-msg,

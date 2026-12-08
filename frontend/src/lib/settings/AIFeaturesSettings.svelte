@@ -1,4 +1,5 @@
 <script>
+  import { ICON_STROKE } from '../utils/iconDefaults.js';
   import { onMount } from 'svelte';
   import Spinner from '../components/Spinner.svelte';
   import StateDisplay from '../components/StateDisplay.svelte';
@@ -152,11 +153,11 @@
           <div class="flex items-start gap-3">
             {#if FeatureIcon}
               <div class="mt-0.5 shrink-0 rounded-md p-1.5" style="background-color: var(--ds-surface); color: var(--ds-text-subtle);">
-                <FeatureIcon size={18} stroke={1.5} />
+                <FeatureIcon size={18} stroke={ICON_STROKE.tabler} />
               </div>
             {/if}
             <div class="min-w-0">
-              <h3 class="text-sm font-medium" style="color: var(--ds-text);">
+              <h3 class="text-sm" style="color: var(--ds-text);">
                 {t(`settings.aiFeatures.features.${key}.name`)}
               </h3>
               <p class="text-xs mt-0.5" style="color: var(--ds-text-subtle);">

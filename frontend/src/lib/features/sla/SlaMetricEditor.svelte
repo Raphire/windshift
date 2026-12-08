@@ -314,7 +314,7 @@
 
       <fieldset class="mb-4" data-testid="sla-metric-conditions">
         <legend>
-          <Text as="span" weight="semibold">{t('workspaceSettings.serviceLevels.conditions')}</Text>
+          <Text as="span" weight="medium">{t('workspaceSettings.serviceLevels.conditions')}</Text>
         </legend>
         <Text as="p" variant="subtle" size="xs" class="mb-2">
           {t('workspaceSettings.serviceLevels.conditionsHelp')}
@@ -376,7 +376,7 @@
 
       <fieldset class="mb-4" data-testid="sla-metric-goals">
         <legend>
-          <Text as="span" weight="semibold">{t('workspaceSettings.serviceLevels.goals')}</Text>
+          <Text as="span" weight="medium">{t('workspaceSettings.serviceLevels.goals')}</Text>
         </legend>
         {#each formData.goals as goal, goalIndex (goalIndex)}
           <Panel padding="compact" class="mb-3">

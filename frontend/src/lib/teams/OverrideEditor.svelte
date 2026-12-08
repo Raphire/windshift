@@ -69,7 +69,7 @@
   <ModalHeader title={t('teams.oncall.createOverride')} onClose={onCancel} />
   <div class="px-6 py-4 space-y-4">
     <div>
-      <div class="block text-sm font-medium mb-1" style="color: var(--ds-text)">
+      <div class="block text-sm mb-1" style="color: var(--ds-text)">
         {t('teams.oncall.replacedUser')}
       </div>
       <UserPicker
@@ -79,7 +79,7 @@
       />
     </div>
     <div>
-      <div class="block text-sm font-medium mb-1" style="color: var(--ds-text)">
+      <div class="block text-sm mb-1" style="color: var(--ds-text)">
         {t('teams.oncall.replacementUser')}
       </div>
       <UserPicker
@@ -89,19 +89,19 @@
       />
     </div>
     <div>
-      <label for="override-start" class="block text-sm font-medium" style="color: var(--ds-text)">
+      <label for="override-start" class="block text-sm" style="color: var(--ds-text)">
         {t('teams.oncall.startTime')}
       </label>
       <Input id="override-start" dataTestid="override-start" type="datetime-local" bind:value={formData.start_time} required />
     </div>
     <div>
-      <label for="override-end" class="block text-sm font-medium" style="color: var(--ds-text)">
+      <label for="override-end" class="block text-sm" style="color: var(--ds-text)">
         {t('teams.oncall.endTime')}
       </label>
       <Input id="override-end" dataTestid="override-end" type="datetime-local" bind:value={formData.end_time} required />
     </div>
     <div>
-      <label for="override-reason" class="block text-sm font-medium" style="color: var(--ds-text)">
+      <label for="override-reason" class="block text-sm" style="color: var(--ds-text)">
         {t('teams.oncall.reasonOptional')}
       </label>
       <Textarea id="override-reason" bind:value={formData.reason} rows={2} />

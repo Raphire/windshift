@@ -305,7 +305,7 @@
         <div class="min-w-0 flex-1">
           <div class="flex items-center justify-between gap-4">
             <div class="min-w-0">
-              <h3 class="text-base font-medium text-ds-text">Public boards</h3>
+              <h3 class="text-base text-ds-text">Public boards</h3>
               <p class="text-sm mt-1 text-ds-text-subtle">
                 Allow external board publications
               </p>
@@ -343,7 +343,7 @@
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-4">
               <div class="min-w-0">
-                <h3 class="text-base font-medium" style="color: var(--ds-text);">{t('settings.security.calendarFeeds')}</h3>
+                <h3 class="text-base" style="color: var(--ds-text);">{t('settings.security.calendarFeeds')}</h3>
                 <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
                   {t('settings.security.calendarFeedsDesc')}
                 </p>
@@ -375,7 +375,7 @@
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-4">
               <div class="min-w-0">
-                <h3 class="text-base font-medium" style="color: var(--ds-text);">
+                <h3 class="text-base" style="color: var(--ds-text);">
                   {t('settings.security.externalImages')}
                 </h3>
                 <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
@@ -414,7 +414,7 @@
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-4">
               <div class="min-w-0">
-                <h3 class="text-base font-medium" style="color: var(--ds-text);">{t('settings.security.pluginExecution')}</h3>
+                <h3 class="text-base" style="color: var(--ds-text);">{t('settings.security.pluginExecution')}</h3>
                 <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
                   {t('settings.security.pluginExecutionDesc')}
                 </p>
@@ -450,7 +450,7 @@
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-4">
               <div class="min-w-0">
-                <h3 class="text-base font-medium" style="color: var(--ds-text);">{t('securitySettings.workspaceAgents')}</h3>
+                <h3 class="text-base" style="color: var(--ds-text);">{t('securitySettings.workspaceAgents')}</h3>
                 <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
                   {t('securitySettings.workspaceAgentsDescription')}
                 </p>
@@ -477,7 +477,7 @@
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-4">
               <div class="min-w-0">
-                <h3 class="text-base font-medium" style="color: var(--ds-text);">{t('securitySettings.userAgents')}</h3>
+                <h3 class="text-base" style="color: var(--ds-text);">{t('securitySettings.userAgents')}</h3>
                 <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
                   {t('securitySettings.userAgentsDescription')}
                 </p>
@@ -492,7 +492,7 @@
 
             {#if allowUserManagedAgents}
               <div class="mt-4">
-                <label for="max-agents-per-user" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+                <label for="max-agents-per-user" class="block text-sm mb-2" style="color: var(--ds-text);">
                   {t('securitySettings.maxAgentsPerUser')}
                 </label>
                 <div class="w-32">
@@ -527,7 +527,7 @@
           <div class="min-w-0 flex-1">
             <div class="flex items-center justify-between gap-4">
               <div class="min-w-0">
-                <h3 class="text-base font-medium" style="color: var(--ds-text);">{t('securitySettings.centralizedUsers')}</h3>
+                <h3 class="text-base" style="color: var(--ds-text);">{t('securitySettings.centralizedUsers')}</h3>
                 <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
                   {t('securitySettings.centralizedUsersDescription')}
                 </p>
@@ -567,7 +567,7 @@
         </div>
         <div class="min-w-0 flex-1">
           <div>
-            <h3 class="text-base font-medium" style="color: var(--ds-text);">{t('securitySettings.authenticationPolicy')}</h3>
+            <h3 class="text-base" style="color: var(--ds-text);">{t('securitySettings.authenticationPolicy')}</h3>
             <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
               {t('securitySettings.authenticationPolicyDescription')}
             </p>
@@ -578,7 +578,7 @@
           {:else}
             <!-- Policy Selector -->
             <div class="mt-4">
-              <label for="auth-policy-select" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+              <label for="auth-policy-select" class="block text-sm mb-2" style="color: var(--ds-text);">
                 {t('securitySettings.authenticationMethod')}
               </label>
               <Select
@@ -601,7 +601,7 @@
             {#if authPolicyConfig.policy !== 'password'}
               <div class="mt-4 flex items-center justify-between">
                 <div>
-                  <span class="text-sm font-medium" style="color: var(--ds-text);">{t('securitySettings.previewMode')}</span>
+                  <span class="text-sm" style="color: var(--ds-text);">{t('securitySettings.previewMode')}</span>
                   <p class="text-xs" style="color: var(--ds-text-subtle);">
                     {t('securitySettings.previewModeDescription')}
                   </p>
@@ -619,7 +619,7 @@
               <div class="mt-4 p-3 rounded-md" style="background-color: var(--ds-background-neutral);">
                 <div class="flex items-center gap-2 mb-2">
                   <Users class="w-4 h-4" style="color: var(--ds-icon);" />
-                  <span class="text-sm font-medium" style="color: var(--ds-text);">{t('securitySettings.userStatistics')}</span>
+                  <span class="text-sm" style="color: var(--ds-text);">{t('securitySettings.userStatistics')}</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2 text-sm">
                   <div style="color: var(--ds-text-subtle);">{t('securitySettings.totalUsers')}:</div>
@@ -644,7 +644,7 @@
                 <button
                   type="button"
                   onclick={() => showAffectedUsers = !showAffectedUsers}
-                  class="flex items-center gap-2 text-sm font-medium"
+                  class="flex items-center gap-2 text-sm"
                   style="color: var(--ds-text);"
                 >
                   <AlertTriangle class="w-4 h-4" style="color: var(--ds-icon-warning);" />

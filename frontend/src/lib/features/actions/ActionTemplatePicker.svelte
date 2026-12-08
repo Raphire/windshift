@@ -187,7 +187,7 @@
   }
   .template-name {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
     margin: 0;
   }

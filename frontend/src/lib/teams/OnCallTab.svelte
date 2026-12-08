@@ -128,7 +128,7 @@
 
 <div class="space-y-6" data-testid="on-call-tab" data-ready={!loading}>
   <div class="flex items-center justify-between">
-    <h3 class="text-base font-medium" style="color: var(--ds-text)">
+    <h3 class="text-base" style="color: var(--ds-text)">
       {t('teams.oncall.schedules')}
     </h3>
     {#if canEdit}
@@ -168,7 +168,7 @@
             <div class="flex items-start justify-between">
               <div>
                 <div class="flex items-center gap-2">
-                  <h4 class="text-sm font-medium" style="color: var(--ds-text)">
+                  <h4 class="text-sm" style="color: var(--ds-text)">
                     {schedule.name}
                   </h4>
                   <Lozenge
@@ -232,7 +232,7 @@
 
             <!-- Overrides (current + upcoming) -->
             <div class="space-y-2" data-testid="override-list">
-              <h5 class="text-sm font-medium" style="color: var(--ds-text)">
+              <h5 class="text-sm" style="color: var(--ds-text)">
                 {t('teams.oncall.overrides')}
               </h5>
               {#if !schedule.overrides || schedule.overrides.length === 0}

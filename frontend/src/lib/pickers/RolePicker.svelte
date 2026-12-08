@@ -62,7 +62,7 @@
 
       <!-- Role Info -->
       <div class="flex flex-col min-w-0">
-        <span class="font-medium truncate">{objectDisplayName(role, 'workspace_role')}</span>
+        <span class="truncate">{objectDisplayName(role, 'workspace_role')}</span>
         {#if role.description}
           <span class="text-sm truncate" style="color: var(--ds-text-subtle);">{objectDisplayDescription(role, 'workspace_role')}</span>
         {/if}

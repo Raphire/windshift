@@ -80,13 +80,13 @@
   maxWidth="max-w-2xl"
 >
   <div class="p-6">
-    <h3 class="text-xl font-semibold mb-6" style="color: var(--ds-text);">
+    <h3 class="text-xl font-medium mb-6" style="color: var(--ds-text);">
       {title}
     </h3>
 
     <!-- Add New Category Form -->
     <div class="mb-6 p-4 rounded border" style="background-color: var(--ds-background-neutral); border-color: var(--ds-border);">
-      <h4 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('categories.addNewCategory')}</h4>
+      <h4 class="text-sm mb-3" style="color: var(--ds-text);">{t('categories.addNewCategory')}</h4>
       <div class="flex gap-3 items-center" data-testid="category-create-form">
         <div class="flex-1">
           <Input
@@ -120,7 +120,7 @@
 
     <!-- Existing Categories List -->
     <div>
-      <h4 class="text-sm font-medium mb-3" style="color: var(--ds-text);">
+      <h4 class="text-sm mb-3" style="color: var(--ds-text);">
         {t('categories.existingCategories')} ({categories.length})
       </h4>
 
@@ -133,7 +133,7 @@
                   class="w-4 h-4 rounded-full flex-shrink-0"
                   style="background-color: {category.color || '#6b7280'};"
                 ></div>
-                <span class="font-medium" style="color: var(--ds-text);">
+                <span style="color: var(--ds-text);">
                   {category.name}
                 </span>
               </div>

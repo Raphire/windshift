@@ -1,4 +1,5 @@
 <script>
+  import CirclePlus from '@lucide/svelte/icons/circle-plus';
   // Drag-and-drop layout editor for one screen's fields. Shared by the Screens
   // admin page and the workflow designer's transition inspector, which needs to
   // add fields right after creating a screen. The parent owns the Save/Cancel
@@ -120,7 +121,7 @@
   <!-- Screen Fields Configuration (min-w-0 so long field names and hint
        previews truncate instead of widening the column) -->
   <div class="min-w-0 rounded-xl p-6 border" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
-    <h3 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">{t('screensPage.screenFields')} ({screenFields.length})</h3>
+    <h3 class="text-lg font-medium mb-4" style="color: var(--ds-text);">{t('screensPage.screenFields')} ({screenFields.length})</h3>
     <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">{t('screensPage.dragToReorder')}</p>
 
     <div
@@ -130,9 +131,7 @@
     >
       {#if screenFields.length === 0}
         <div class="text-center py-12">
-          <svg class="w-12 h-12 mx-auto mb-4" style="color: var(--ds-text-disabled);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-          </svg>
+          <CirclePlus class="w-12 h-12 mx-auto mb-4" />
           <p class="text-sm" style="color: var(--ds-text-subtle);">{t('screensPage.dropFieldsHere')}</p>
         </div>
       {:else}
@@ -149,7 +148,7 @@
           >
             <div class="flex-1 flex items-center gap-2 min-w-0">
               <FieldTypeIcon fieldType={screenEditorStore.getFieldTypeKey(field)} />
-              <span class="font-medium truncate" style="color: var(--ds-text);">
+              <span class="truncate" style="color: var(--ds-text);">
                 {screenEditorStore.getFieldDisplayName(field)}
               </span>
             </div>
@@ -201,7 +200,7 @@
 
   <!-- Available Fields -->
   <div class="rounded-xl p-6 border" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
-    <h3 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">{t('screensPage.availableFields')}</h3>
+    <h3 class="text-lg font-medium mb-4" style="color: var(--ds-text);">{t('screensPage.availableFields')}</h3>
     <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">{t('screensPage.dragFieldsHint')}</p>
 
     <Input
@@ -215,7 +214,7 @@
     <div class="space-y-1 min-h-96 max-h-[70vh] overflow-y-auto">
       {#each searchFilteredFields as field, index (field.identifier)}
         {#if index === 0 || field.category !== searchFilteredFields[index - 1].category}
-          <div class="text-xs font-semibold uppercase tracking-wider mt-4 mb-2 first:mt-0" style="color: var(--ds-text-subtle);">
+          <div class="text-xs font-medium uppercase tracking-wider mt-4 mb-2 first:mt-0" style="color: var(--ds-text-subtle);">
             {field.category === 'System Fields' ? t('screensPage.systemFields') : field.category === 'Custom Fields' ? t('screensPage.customFields') : field.category}
           </div>
         {/if}
@@ -233,7 +232,7 @@
 
           <div class="flex-1 flex items-center gap-2 min-w-0">
             <FieldTypeIcon fieldType={screenEditorStore.getFieldTypeKey(field)} />
-            <span class="font-medium truncate" style="color: var(--ds-text);">{field.name}</span>
+            <span class="truncate" style="color: var(--ds-text);">{field.name}</span>
           </div>
         </div>
       {/each}

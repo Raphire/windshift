@@ -162,7 +162,7 @@
         class="p-4 rounded border mb-4"
         style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);"
       >
-        <h4 class="text-sm font-medium mb-4" style="color: var(--ds-text);">
+        <h4 class="text-sm mb-4" style="color: var(--ds-text);">
           {activeTab === 'managers' ? t('time.permissions.addManager') : t('time.permissions.addMember')}
         </h4>
 
@@ -192,7 +192,7 @@
             <div class="flex justify-center mb-3">
               <Shield class="w-12 h-12" style="color: var(--ds-text-subtle);" />
             </div>
-            <p class="text-sm font-medium" style="color: var(--ds-text);">
+            <p class="text-sm" style="color: var(--ds-text);">
               {t('time.permissions.noManagers')}
             </p>
             <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
@@ -220,11 +220,11 @@
               <!-- Info -->
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2">
-                  <h4 class="text-sm font-medium" style="color: var(--ds-text);">
+                  <h4 class="text-sm" style="color: var(--ds-text);">
                     {manager.name}
                   </h4>
                   <span
-                    class="px-2 py-0.5 text-xs font-medium rounded"
+                    class="px-2 py-0.5 text-xs rounded"
                     style="background-color: {manager.principal_type === 'user' ? 'var(--ds-interactive-subtle)' : 'var(--ds-surface)'}; color: {manager.principal_type === 'user' ? 'var(--ds-interactive-pressed)' : 'var(--ds-text-subtle)'};"
                   >
                     {manager.principal_type === 'user' ? t('common.user') : t('common.group')}
@@ -259,7 +259,7 @@
             <div class="flex justify-center mb-3">
               <UserCheck class="w-12 h-12" style="color: var(--ds-text-subtle);" />
             </div>
-            <p class="text-sm font-medium" style="color: var(--ds-text);">
+            <p class="text-sm" style="color: var(--ds-text);">
               {t('time.permissions.noMembers')}
             </p>
             <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
@@ -287,11 +287,11 @@
               <!-- Info -->
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2">
-                  <h4 class="text-sm font-medium" style="color: var(--ds-text);">
+                  <h4 class="text-sm" style="color: var(--ds-text);">
                     {member.name}
                   </h4>
                   <span
-                    class="px-2 py-0.5 text-xs font-medium rounded"
+                    class="px-2 py-0.5 text-xs rounded"
                     style="background-color: {member.principal_type === 'user' ? 'var(--ds-interactive-subtle)' : 'var(--ds-surface)'}; color: {member.principal_type === 'user' ? 'var(--ds-interactive-pressed)' : 'var(--ds-text-subtle)'};"
                   >
                     {member.principal_type === 'user' ? t('common.user') : t('common.group')}

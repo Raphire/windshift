@@ -398,7 +398,7 @@
       />
     {:else}
       <div>
-        <h2 class="text-base font-semibold" style="color: var(--ds-text);">
+        <h2 class="text-base font-medium" style="color: var(--ds-text);">
           Choose a specialist
         </h2>
         <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
@@ -430,7 +430,7 @@
                   >
                     <TemplateIcon class="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span class="font-medium" style="color: var(--ds-text);">{template.name}</span>
+                  <span style="color: var(--ds-text);">{template.name}</span>
                 </div>
                 <p
                   class="mt-3 text-xs leading-5"
@@ -578,7 +578,7 @@
             </div>
           {:else}
             <div class="md:col-span-2 mb-4">
-              <h3 class="text-sm font-semibold" style="color: var(--ds-text);">
+              <h3 class="text-sm font-medium" style="color: var(--ds-text);">
                 Tools and access
               </h3>
               <p class="mt-1 text-xs" style="color: var(--ds-text-subtle);">

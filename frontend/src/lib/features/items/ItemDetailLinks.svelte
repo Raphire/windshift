@@ -307,12 +307,12 @@
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
           <Link2 class="w-4 h-4" style="color: var(--ds-text-subtle);" />
-          <h3 class="ds-text-metadata font-semibold uppercase tracking-wider" style="color: var(--ds-text-subtle);">{t('items.linkedItems')}</h3>
+          <h3 class="ds-text-metadata font-medium uppercase tracking-wider" style="color: var(--ds-text-subtle);">{t('items.linkedItems')}</h3>
         </div>
         <button
           type="button"
           data-testid="add-link-button"
-          class="add-link-btn inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded transition-colors cursor-pointer"
+          class="add-link-btn inline-flex items-center gap-1 px-2 py-1 text-xs rounded transition-colors cursor-pointer"
           onclick={() => handleShowLinkModal()}
         >
           <Plus class="w-3 h-3" />
@@ -434,13 +434,13 @@
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
           <FileText class="w-4 h-4" style="color: var(--ds-text-subtle);" />
-          <h3 class="ds-text-metadata font-semibold uppercase tracking-wider" style="color: var(--ds-text-subtle);">{t('items.linkedPages')}</h3>
+          <h3 class="ds-text-metadata font-medium uppercase tracking-wider" style="color: var(--ds-text-subtle);">{t('items.linkedPages')}</h3>
         </div>
         {#if pageLinkTypeId != null}
           <button
             type="button"
             data-testid="add-page-link-button"
-            class="add-link-btn inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded transition-colors cursor-pointer"
+            class="add-link-btn inline-flex items-center gap-1 px-2 py-1 text-xs rounded transition-colors cursor-pointer"
             onclick={() => handleShowLinkModal(pageLinkTypeId)}
           >
             <Plus class="w-3 h-3" />
@@ -502,7 +502,7 @@
     <div class="pt-2">
       <div class="flex items-center gap-2 mb-4">
         <FileText class="w-4 h-4" style="color: var(--ds-text-subtle);" />
-        <h3 class="ds-text-metadata font-semibold uppercase tracking-wider" style="color: var(--ds-text-subtle);">{t('items.childWorkItems')}</h3>
+        <h3 class="ds-text-metadata font-medium uppercase tracking-wider" style="color: var(--ds-text-subtle);">{t('items.childWorkItems')}</h3>
       </div>
 
       {#if loadingChildItems}

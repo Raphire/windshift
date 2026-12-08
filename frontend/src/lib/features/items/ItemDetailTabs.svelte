@@ -359,19 +359,19 @@
             <div class="grid min-[761px]:grid-cols-2">
               <div class="min-w-0 px-4 py-4 min-[421px]:px-6" data-testid="item-health-activity">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--ds-text-subtle)]"><Activity class="h-4 w-4" />{t('items.activity')}</span>
+                  <span class="inline-flex items-center gap-2 text-xs font-medium text-[var(--ds-text-subtle)]"><Activity class="h-4 w-4" />{t('items.activity')}</span>
                   {#if activityHealth.state === 'stale'}
                     <Badge variant="warning" size="xs">{t('items.activityHealthStale')}</Badge>
                   {/if}
                 </div>
                 {#if activityHealth.state === 'completed'}
-                  <p class="mt-3 text-base font-semibold leading-snug text-[var(--ds-text)]">{t('items.activityHealthCompleted')}</p>
+                  <p class="mt-3 text-base font-medium leading-snug text-[var(--ds-text)]">{t('items.activityHealthCompleted')}</p>
                 {:else if activityHealth.days === 0}
-                  <p class="mt-3 text-base font-semibold leading-snug text-[var(--ds-text)]">{t('items.activityToday')}</p>
+                  <p class="mt-3 text-base font-medium leading-snug text-[var(--ds-text)]">{t('items.activityToday')}</p>
                 {:else if activityHealth.days !== null}
-                  <p class="mt-3 text-base font-semibold leading-snug text-[var(--ds-text)]">{t('items.activityIdleDays', { count: activityHealth.days })}</p>
+                  <p class="mt-3 text-base font-medium leading-snug text-[var(--ds-text)]">{t('items.activityIdleDays', { count: activityHealth.days })}</p>
                 {:else}
-                  <p class="mt-3 text-base font-semibold leading-snug text-[var(--ds-text)]">—</p>
+                  <p class="mt-3 text-base font-medium leading-snug text-[var(--ds-text)]">—</p>
                 {/if}
                 <p class="mt-1 text-xs leading-5 text-[var(--ds-text-subtle)]">
                   {#if activityTimestamp}
@@ -383,13 +383,13 @@
               </div>
 
               <div class="min-w-0 border-t border-[var(--ds-border)] px-4 py-4 min-[421px]:px-6 min-[761px]:border-t-0 min-[761px]:border-l" data-testid="item-health-due-date">
-                <span class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--ds-text-subtle)]"><CalendarClock class="h-4 w-4" />{t('items.dueDate')}</span>
+                <span class="inline-flex items-center gap-2 text-xs font-medium text-[var(--ds-text-subtle)]"><CalendarClock class="h-4 w-4" />{t('items.dueDate')}</span>
                 {#if dueHealth.state === 'completed'}
-                  <p class="mt-3 text-base font-semibold leading-snug text-[var(--ds-text)]">
+                  <p class="mt-3 text-base font-medium leading-snug text-[var(--ds-text)]">
                     {item.completed_at ? t('items.completedOn', { date: formatDateOnly(item.completed_at) }) : t('items.workCompleted')}
                   </p>
                 {:else}
-                  <p class="mt-3 text-base font-semibold leading-snug text-[var(--ds-text)]">{item.due_date ? formatDueDate(item.due_date) : t('dueDate.noDueDate')}</p>
+                  <p class="mt-3 text-base font-medium leading-snug text-[var(--ds-text)]">{item.due_date ? formatDueDate(item.due_date) : t('dueDate.noDueDate')}</p>
                 {/if}
                 {#if item.due_date && ['overdue', 'today', 'soon'].includes(dueHealth.state)}
                   <p class="mt-1 text-xs leading-5 text-[var(--ds-text-subtle)]">
@@ -401,7 +401,7 @@
             </div>
 
             <div class="border-t border-[var(--ds-border)] px-4 py-4 min-[421px]:px-6" data-testid="item-health-status-durations">
-              <h4 class="inline-flex items-center gap-2 text-xs font-semibold text-[var(--ds-text-subtle)]"><TimerReset class="h-4 w-4" />{t('items.timeInStatus')}</h4>
+              <h4 class="inline-flex items-center gap-2 text-xs font-medium text-[var(--ds-text-subtle)]"><TimerReset class="h-4 w-4" />{t('items.timeInStatus')}</h4>
 
               {#if statusDurationsLoading}
                 <div class="flex items-center gap-3 py-6 text-xs text-[var(--ds-text-subtle)]" data-testid="item-status-durations-loading">
@@ -413,7 +413,7 @@
                   <p class="text-xs leading-5 text-[var(--ds-text-subtle)]">{t('items.statusDurationsLoadError')}</p>
                   <button
                     type="button"
-                    class="inline-flex items-center gap-2 rounded-md border border-[var(--ds-border)] px-3 py-1.5 text-xs font-semibold text-[var(--ds-text)] transition-colors hover:bg-[var(--ds-surface-sunken)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-interactive)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-surface-raised)]"
+                    class="inline-flex items-center gap-2 rounded-md border border-[var(--ds-border)] px-3 py-1.5 text-xs font-medium text-[var(--ds-text)] transition-colors hover:bg-[var(--ds-surface-sunken)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-interactive)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--ds-surface-raised)]"
                     data-testid="item-status-durations-retry"
                     onclick={() => statusDurationsRetry += 1}
                   >
@@ -428,12 +428,12 @@
                   {#each statusDurations as duration (duration.status_id)}
                     <li class="flex min-w-0 items-center justify-between gap-4 py-2.5" data-testid={`item-status-duration-${duration.status_id}`}>
                       <div class="flex min-w-0 items-center gap-2">
-                        <span class="truncate text-sm font-medium text-[var(--ds-text)]">{duration.status_name || t('items.unknown')}</span>
+                        <span class="truncate text-sm text-[var(--ds-text)]">{duration.status_name || t('items.unknown')}</span>
                         {#if duration.is_current}
                           <Badge variant="info" size="xs">{t('items.currentStatus')}</Badge>
                         {/if}
                       </div>
-                      <span class="shrink-0 text-sm font-semibold tabular-nums text-[var(--ds-text)]">{formatStatusDuration(duration.duration_seconds)}</span>
+                      <span class="shrink-0 text-sm font-medium tabular-nums text-[var(--ds-text)]">{formatStatusDuration(duration.duration_seconds)}</span>
                     </li>
                   {/each}
                 </ul>
@@ -443,7 +443,7 @@
 
           <div class="grid gap-8 min-[761px]:grid-cols-2 min-[761px]:gap-10">
             <section aria-labelledby="item-timeline-heading">
-              <h3 id="item-timeline-heading" class="mb-3 text-sm font-semibold text-[var(--ds-text)]">{t('items.timeline')}</h3>
+              <h3 id="item-timeline-heading" class="mb-3 text-sm font-medium text-[var(--ds-text)]">{t('items.timeline')}</h3>
               <dl class="border-t border-[var(--ds-border)]">
                 <div class="grid gap-1 border-b border-[var(--ds-border)] py-3.5 min-[421px]:grid-cols-[minmax(7rem,0.8fr)_minmax(0,1.2fr)] min-[421px]:gap-4">
                   <dt class="text-xs text-[var(--ds-text-subtle)]">{t('items.created')}</dt>
@@ -467,7 +467,7 @@
             </section>
 
             <section aria-labelledby="item-information-heading">
-              <h3 id="item-information-heading" class="mb-3 text-sm font-semibold text-[var(--ds-text)]">{t('items.workItemInformation')}</h3>
+              <h3 id="item-information-heading" class="mb-3 text-sm font-medium text-[var(--ds-text)]">{t('items.workItemInformation')}</h3>
               <dl class="border-t border-[var(--ds-border)]">
                 <div class="grid gap-1 border-b border-[var(--ds-border)] py-3.5 min-[421px]:grid-cols-[minmax(7rem,0.8fr)_minmax(0,1.2fr)] min-[421px]:gap-4">
                   <dt class="text-xs text-[var(--ds-text-subtle)]">{t('items.id')}</dt>
@@ -494,7 +494,7 @@
             <div class="flex items-center justify-between">
               <div class="flex flex-col gap-1">
                 <div class="flex items-center gap-3">
-                  <h4 class="text-sm font-medium" style="color: var(--ds-text);">
+                  <h4 class="text-sm" style="color: var(--ds-text);">
                     {t('items.timeEntries')} ({timeWorklogs.length})
                   </h4>
                   <Toggle
@@ -508,7 +508,7 @@
                   {#if rollupLoading}
                     {t('common.loading')}
                   {:else if hasEstimate}
-                    <span style={overBudget ? 'color: var(--ds-text-danger, #cc3344); font-weight: 600;' : ''}>
+                    <span style={overBudget ? 'color: var(--ds-text-danger, #cc3344); font-weight: var(--ds-weight-medium);' : ''}>
                       {durationToString(totalLoggedMinutes, { withDays: true })}
                     </span>
                     {' '}{t('items.loggedOf')}{' '}
@@ -607,7 +607,7 @@
                 {#if rollupLoading}
                   {t('common.loading')}
                 {:else if hasEstimate}
-                  <span style={overBudget ? 'color: var(--ds-text-danger, #cc3344); font-weight: 600;' : ''}>
+                  <span style={overBudget ? 'color: var(--ds-text-danger, #cc3344); font-weight: var(--ds-weight-medium);' : ''}>
                     {durationToString(totalLoggedMinutes, { withDays: true })}
                   </span>
                   {' '}{t('items.loggedOf')}{' '}

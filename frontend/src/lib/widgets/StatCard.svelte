@@ -14,8 +14,8 @@
       {/if}
     </div>
     <dl class="min-w-0 flex-1">
-      <dt class="truncate text-xs font-medium" style="color: var(--ds-text-subtle);">{label}</dt>
-      <dd class="text-xl font-semibold tabular-nums" style="color: var(--ds-text);">{value}</dd>
+      <dt class="truncate text-xs" style="color: var(--ds-text-subtle);">{label}</dt>
+      <dd class="text-xl font-medium tabular-nums" style="color: var(--ds-text);">{value}</dd>
     </dl>
   </div>
 </div>

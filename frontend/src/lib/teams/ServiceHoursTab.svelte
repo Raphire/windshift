@@ -137,7 +137,7 @@
 <div class="space-y-4" data-testid="team-service-hours">
   <div class="flex items-center justify-between">
     <div>
-      <h3 class="text-base font-semibold" style="color: var(--ds-text)">
+      <h3 class="text-base font-medium" style="color: var(--ds-text)">
         {t('teams.serviceHours.title')}
       </h3>
       <p class="text-sm" style="color: var(--ds-text-subtle)">
@@ -209,7 +209,7 @@
       {:else}
         {#each impact.workspaces as workspace (workspace.workspace_id)}
           <div class="mb-4 rounded border p-3" style="border-color: var(--ds-border)">
-            <div class="font-medium" data-testid="team-calendar-impact-workspace-{workspace.workspace_id}">
+            <div data-testid="team-calendar-impact-workspace-{workspace.workspace_id}">
               {workspace.workspace_name}
             </div>
             <div class="text-xs mt-1" style="color: var(--ds-text-subtle)">

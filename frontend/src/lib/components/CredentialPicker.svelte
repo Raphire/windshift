@@ -88,7 +88,7 @@
   <div class="text-sm text-ds-text-danger">{loadError}</div>
 {:else if !options.length}
   <div class="text-sm text-ds-text-subtle">
-    No credentials available. Create one in <span class="font-medium">Action credentials</span>.
+    No credentials available. Create one in <span>Action credentials</span>.
   </div>
 {:else}
   <Select

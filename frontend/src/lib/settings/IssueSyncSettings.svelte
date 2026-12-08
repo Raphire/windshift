@@ -294,7 +294,7 @@
 {:else}
   <div class="space-y-6" data-testid="issue-sync-settings">
     <div>
-      <h3 class="text-lg font-semibold" style="color: var(--ds-text);">{t('issueSync.title')}</h3>
+      <h3 class="text-lg font-medium" style="color: var(--ds-text);">{t('issueSync.title')}</h3>
       <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">{t('issueSync.subtitle')}</p>
     </div>
 
@@ -359,7 +359,7 @@
         {:else}
           <div class="space-y-3">
             <div class="flex items-center gap-3">
-              <span class="text-sm font-medium w-32" style="color: var(--ds-text);">{t('issueSync.githubOpen')}</span>
+              <span class="text-sm w-32" style="color: var(--ds-text);">{t('issueSync.githubOpen')}</span>
               <span class="text-xs" style="color: var(--ds-text-subtle);">{t('issueSync.mapsTo')}</span>
               <NativeSelect
                 value={formData.status_mapping.open ? String(formData.status_mapping.open) : ''}
@@ -369,7 +369,7 @@
               />
             </div>
             <div class="flex items-center gap-3">
-              <span class="text-sm font-medium w-32" style="color: var(--ds-text);">{t('issueSync.githubClosed')}</span>
+              <span class="text-sm w-32" style="color: var(--ds-text);">{t('issueSync.githubClosed')}</span>
               <span class="text-xs" style="color: var(--ds-text-subtle);">{t('issueSync.mapsTo')}</span>
               <NativeSelect
                 value={formData.status_mapping.closed ? String(formData.status_mapping.closed) : ''}
@@ -583,7 +583,7 @@
               {#each syncedItems as item}
                 <div class="flex items-center justify-between py-1 text-sm">
                   <span style="color: var(--ds-text);">
-                    <span class="font-medium" style="color: var(--ds-text-subtle);">{item.workspace_key}-{item.workspace_item_number}</span>
+                    <span style="color: var(--ds-text-subtle);">{item.workspace_key}-{item.workspace_item_number}</span>
                     {item.item_title}
                   </span>
                   <a href={safeHref(item.github_issue_url)} target="_blank" rel="noopener noreferrer" class="flex items-center gap-1 text-xs hover:underline" style="color: var(--ds-link);">

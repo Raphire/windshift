@@ -312,6 +312,7 @@
 <style>
   [data-highlighted] {
     background-color: var(--ds-background-neutral-hovered) !important;
+    font-weight: var(--ds-weight-medium);
   }
 
   [data-melt-combobox-menu] {
@@ -333,7 +334,7 @@
   .bucket-header {
     padding: 0.5rem 1rem 0.25rem;
     font-size: 0.7rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     border-top: 1px solid;
@@ -381,7 +382,7 @@
               type="button"
               onclick={exitRecentMode}
               data-testid="command-palette-recent-back"
-              class="w-full flex items-center gap-2 px-4 py-2 text-left text-sm font-medium command-option"
+              class="w-full flex items-center gap-2 px-4 py-2 text-left text-sm command-option"
               style="color: var(--ds-text-subtle); border-bottom: 1px solid var(--ds-border);"
             >
               <span aria-hidden="true">←</span>
@@ -416,7 +417,7 @@
                   class="block w-full text-left px-4 py-2.5 transition-colors cursor-pointer no-underline command-option"
                 >
                   <div class="flex items-center gap-2">
-                    <div class="font-medium" style="color: var(--ds-text);">
+                    <div style="color: var(--ds-text);">
                       {#if command.labelTitle}
                         <span dir="ltr">{command.labelKey}:</span>
                         <span dir="auto">{command.labelTitle}</span>
@@ -425,7 +426,7 @@
                       {/if}
                     </div>
                     {#if command._isContextCommand}
-                      <span class="px-1.5 py-0.5 text-xs rounded font-medium" style="background-color: var(--ds-accent-blue-subtler); color: var(--ds-accent-blue);">
+                      <span class="px-1.5 py-0.5 text-xs rounded" style="background-color: var(--ds-accent-blue-subtler); color: var(--ds-accent-blue);">
                         {t('commandPalette.context')}
                       </span>
                     {/if}

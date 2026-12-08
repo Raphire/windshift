@@ -92,9 +92,7 @@
         disabled={tab.disabled}
         data-testid={tab.testid}
         aria-selected={activeTab === tab.id}
-        class="ds-focus-ring ds-tab-focus max-w-full shrink-0 px-4 py-2 text-sm font-medium flex items-center gap-2 border-b-2 transition-colors whitespace-normal break-words {fill
-          ? 'flex-1 justify-center'
-          : ''}"
+        class="ds-focus-ring ds-tab-focus max-w-full shrink-0 px-4 py-2 text-sm flex items-center gap-2 border-b-2 transition-colors whitespace-normal break-words {fill ? 'flex-1 justify-center' : ''}"
         class:border-transparent={activeTab !== tab.id}
         style="{activeTab === tab.id
           ? 'border-color: var(--ds-interactive); color: var(--ds-text-link);'

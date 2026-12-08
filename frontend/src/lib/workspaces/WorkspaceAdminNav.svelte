@@ -24,7 +24,7 @@
       {@const active = $currentRoute.view === item.view}
       <a
         href={workspaceSettingsRoute(workspaceId, item.id)}
-        class="ws-nav-item w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 workspace-nav-item no-underline"
+        class="ws-nav-item w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm flex items-center gap-2 workspace-nav-item no-underline"
         class:active={active}
         class:danger={item.danger}
         data-testid="workspace-admin-nav-{item.id}"

@@ -28,7 +28,7 @@
   onclick={ontoggle}
 >
   <div class="flex items-center gap-2">
-    <Text variant="subtle" size="xs" weight="semibold" class="uppercase tracking-wider">{title}</Text>
+    <Text variant="subtle" size="xs" weight="medium" class="uppercase tracking-wider">{title}</Text>
     {#if count > 0}
       <span
         class="text-xs px-1.5 py-0.5 rounded"

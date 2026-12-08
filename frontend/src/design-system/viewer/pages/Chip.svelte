@@ -21,7 +21,7 @@
 
 <div class="space-y-8">
   <div>
-    <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Chip</h1>
+    <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Chip</h1>
     <p style="color: var(--ds-text-subtle);">
       Metadata container with optional icon and remove button.
       Use for tags, labels, filters, and removable metadata items.
@@ -30,7 +30,7 @@
 
   <!-- Colors -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Colors</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Colors</h2>
     <div class="flex flex-wrap gap-2">
       <Chip color="blue">Blue</Chip>
       <Chip color="green">Green</Chip>
@@ -55,7 +55,7 @@
 
   <!-- With Icons -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Icons</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Icons</h2>
     <div class="flex flex-wrap gap-2">
       <Chip color="blue" icon={Tag}>Label</Chip>
       <Chip color="green" icon={User}>Assignee</Chip>
@@ -72,7 +72,7 @@
 
   <!-- Metadata -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Card metadata</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Card metadata</h2>
     <p class="mb-3 text-sm" style="color: var(--ds-text-subtle);">
       Use the quieter metadata appearance for compact, read-only fields. Reserve color for a small identifying dot.
     </p>
@@ -85,7 +85,7 @@
 
   <!-- Removable -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Removable Chips</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Removable Chips</h2>
     <div class="flex flex-wrap gap-2 items-center">
       {#each chips as chip}
         <Chip color="blue" removable onRemove={() => removeChip(chip)}>{chip}</Chip>
@@ -107,7 +107,7 @@
 
   <!-- Use Cases -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Common Use Cases</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Common Use Cases</h2>
     <div class="space-y-4">
       <div>
         <p class="text-sm mb-2" style="color: var(--ds-text-subtle);">Tags/Labels:</p>
@@ -138,7 +138,7 @@
 
   <!-- Props -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props</h2>
     <div class="overflow-x-auto">
       <table class="w-full text-sm" style="color: var(--ds-text);">
         <thead>

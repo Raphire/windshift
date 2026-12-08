@@ -74,6 +74,7 @@
 
   .tab.active {
     color: var(--ds-interactive);
+    font-weight: var(--ds-weight-medium);
   }
 
   .icon-wrap {
@@ -97,7 +98,7 @@
     background-color: var(--ds-danger, #e5484d);
     color: #fff;
     font-size: 0.625rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     line-height: 16px;
     text-align: center;
   }

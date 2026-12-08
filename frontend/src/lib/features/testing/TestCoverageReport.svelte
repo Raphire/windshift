@@ -84,7 +84,7 @@
       width: '120px',
       html: true,
       render: (item) =>
-        `<a href="${workspaceTestBase}/${item.item_id}" style="color: var(--ds-text-link);" class="hover:underline font-medium">${escapeHtml(item.workspace_key)}-${escapeHtml(item.workspace_item_number)}</a>`
+        `<a href="${workspaceTestBase}/${item.item_id}" style="color: var(--ds-text-link);" class="hover:underline">${escapeHtml(item.workspace_key)}-${escapeHtml(item.workspace_item_number)}</a>`
     },
     {
       key: 'title',
@@ -97,7 +97,7 @@
       width: '140px',
       html: true,
       render: (item) =>
-        `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium" style="background-color: ${escapeHtml(item.item_type_color)}20; color: ${escapeHtml(item.item_type_color)};">${escapeHtml(objectDisplayName({ id: item.item_type_id, name: item.item_type_name }, 'item_type'))}</span>`
+        `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs" style="background-color: ${escapeHtml(item.item_type_color)}20; color: ${escapeHtml(item.item_type_color)};">${escapeHtml(objectDisplayName({ id: item.item_type_id, name: item.item_type_name }, 'item_type'))}</span>`
     },
     {
       key: 'status_name',
@@ -113,8 +113,8 @@
       html: true,
       render: (item) =>
         item.is_covered
-          ? `<span class="inline-flex items-center gap-1 text-xs font-medium" style="color: var(--ds-status-success-solid);"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>${t('testing.covered')}</span>`
-          : `<span class="inline-flex items-center gap-1 text-xs font-medium" style="color: var(--ds-status-danger-solid);"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>${t('testing.notCovered')}</span>`
+          ? `<span class="inline-flex items-center gap-1 text-xs" style="color: var(--ds-status-success-solid);"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>${t('testing.covered')}</span>`
+          : `<span class="inline-flex items-center gap-1 text-xs" style="color: var(--ds-status-danger-solid);"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>${t('testing.notCovered')}</span>`
     },
     {
       key: 'linked_test_count',
@@ -450,7 +450,7 @@
 
   .pie-section :global(.pie-percent) {
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: var(--ds-weight-semibold);
     fill: var(--ds-text);
     text-anchor: middle;
     dominant-baseline: central;
@@ -503,7 +503,7 @@
 
   .type-name {
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
     color: var(--ds-text);
     text-align: center;
   }

@@ -124,7 +124,7 @@
 </script>
 
 <section class="space-y-3 border-t border-ds-border pt-4" data-testid="portal-board-placements">
-  <h4 class="font-semibold">Content / Navigation — boards</h4>
+  <h4 class="font-medium">Content / Navigation — boards</h4>
   <DescriptionText>
     Link an existing publication without cloning its collection. Portal admission, the board
     audience, and this placement audience must all allow the visitor. Linking never changes
@@ -137,7 +137,7 @@
       data-testid={`portal-board-placement-${placement.id}`}
     >
       <div>
-        <p class="font-medium">{placement.label}</p>
+        <p>{placement.label}</p>
         <p class="text-sm text-ds-text-subtle">
           {placement.source_name || `Board ${placement.collection_id}`} · {placement.workspace_name ||
             'Global'} · {placement.owner_name || 'Unknown owner'}
@@ -197,7 +197,7 @@
       {#if !draft.id}
         <div class="flex flex-wrap items-center justify-between gap-2" data-testid="portal-board-selection">
           <div>
-            <p class="font-medium">{selected?.name || `Board ${draft.collection_id}`}</p>
+            <p>{selected?.name || `Board ${draft.collection_id}`}</p>
             <p class="text-sm text-ds-text-subtle">
               {selected?.workspace_name || 'Global'} · {selected?.owner_name || 'Unknown owner'}
             </p>

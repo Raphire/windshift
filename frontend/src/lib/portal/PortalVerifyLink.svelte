@@ -73,7 +73,7 @@
       <div class="w-16 h-16 mx-auto mb-6 rounded-full flex items-center justify-center" style="background-color: var(--ds-background-neutral);">
         <Loader2 class="w-8 h-8 animate-spin" style="color: var(--ds-icon-brand);" />
       </div>
-      <h2 class="text-xl font-semibold mb-2" style="color: var(--ds-text);">
+      <h2 class="text-xl font-medium mb-2" style="color: var(--ds-text);">
         {t('portal.verifying') || 'Verifying your link...'}
       </h2>
       <p style="color: var(--ds-text-subtle);">
@@ -85,7 +85,7 @@
       <div class="w-16 h-16 mx-auto mb-6 rounded-full flex items-center justify-center" style="background-color: var(--ds-background-success-subtle);">
         <CheckCircle class="w-8 h-8" style="color: var(--ds-icon-success);" />
       </div>
-      <h2 class="text-xl font-semibold mb-2" style="color: var(--ds-text);">
+      <h2 class="text-xl font-medium mb-2" style="color: var(--ds-text);">
         {t('portal.signInSuccess') || 'Successfully signed in!'}
       </h2>
       <p style="color: var(--ds-text-subtle);">
@@ -97,7 +97,7 @@
       <div class="w-16 h-16 mx-auto mb-6 rounded-full flex items-center justify-center" style="background-color: var(--ds-background-danger-subtle);">
         <XCircle class="w-8 h-8" style="color: var(--ds-icon-danger);" />
       </div>
-      <h2 class="text-xl font-semibold mb-2" style="color: var(--ds-text);">
+      <h2 class="text-xl font-medium mb-2" style="color: var(--ds-text);">
         {t('portal.verificationFailed') || 'Sign in failed'}
       </h2>
       <p class="mb-6" style="color: var(--ds-text-subtle);">
@@ -105,7 +105,7 @@
       </p>
       <a
         href="/portal/{slug}"
-        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg transition-colors"
         style="background-color: var(--ds-background-brand-bold); color: var(--ds-text-inverse);"
       >
         {t('portal.backToPortal') || 'Back to Portal'}

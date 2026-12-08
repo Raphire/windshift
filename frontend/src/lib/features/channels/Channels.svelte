@@ -482,7 +482,7 @@
       <div class="space-y-4">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <h1 class="text-2xl font-semibold text-ds-text">{pageHeading}</h1>
+            <h1 class="text-2xl font-medium text-ds-text">{pageHeading}</h1>
             <p class="mt-1 text-sm text-ds-text-subtle">
               {filteredChannels().length} channel{filteredChannels().length !== 1 ? 's' : ''}
             </p>
@@ -559,7 +559,7 @@
     {:else}
       <div class="flex items-center justify-between gap-4 mb-6">
         <div>
-          <h1 class="text-2xl font-semibold text-ds-text">{pageHeading}</h1>
+          <h1 class="text-2xl font-medium text-ds-text">{pageHeading}</h1>
           <p class="mt-1 text-sm text-ds-text-subtle">
             {filteredChannels().length} channel{filteredChannels().length !== 1 ? 's' : ''}
           </p>
@@ -605,7 +605,7 @@
     <StateDisplay type="loading" />
   {:else if error}
     <div class="text-center py-16">
-      <div class="text-ds-text-danger text-sm font-medium mb-2">{error}</div>
+      <div class="text-ds-text-danger text-sm mb-2">{error}</div>
       <Button onclick={loadChannels} variant="default" size="small">
         {t('common.retry')}
       </Button>
@@ -627,7 +627,7 @@
         <div class="flex items-center gap-3">
           <ChannelIcon class="w-4 h-4 flex-shrink-0" style="color: var(--ds-text-subtle);" />
           <div>
-            <div class="font-medium" style="color: var(--ds-text);">{item.name}</div>
+            <div style="color: var(--ds-text);">{item.name}</div>
             {#if item.description}
               <div class="text-xs" style="color: var(--ds-text-subtle);">{item.description}</div>
             {/if}
@@ -700,7 +700,7 @@
                 : 'border-color: var(--ds-border); background: var(--ds-surface);'}
             >
               <option.icon class="w-4 h-4 flex-shrink-0" style="color: {option.formColor};" />
-              <span class="text-sm font-medium" style="color: var(--ds-text);">{t(`channels.${option.id}`, option.id)}</span>
+              <span class="text-sm" style="color: var(--ds-text);">{t(`channels.${option.id}`, option.id)}</span>
             </button>
           {/each}
         </div>

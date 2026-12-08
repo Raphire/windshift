@@ -125,7 +125,7 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 1.5rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
   }
 

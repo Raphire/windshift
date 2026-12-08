@@ -48,7 +48,7 @@
 </script>
 
 <div class="space-y-2">
-  <span class="block text-xs font-medium text-ds-text">
+  <span class="block text-xs text-ds-text">
     {t('settings.themeManager.brandPreview', 'Sidebar preview')}
   </span>
   <div class="grid grid-cols-2 gap-3">
@@ -76,7 +76,7 @@
               : 'max-w-6 max-h-6 object-contain flex-shrink-0'}
           />
           {#if variant.lockup.showText}
-            <span class="ml-2 truncate text-xs font-semibold">{variant.lockup.text}</span>
+            <span class="ml-2 truncate text-xs font-medium">{variant.lockup.text}</span>
           {/if}
         </div>
       </div>

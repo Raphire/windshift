@@ -427,13 +427,13 @@
         <RequestTypeIcon class="w-[18px] h-[18px]" />
       </div>
       <div class="min-w-0 flex-1 pr-8">
-        <h2 class="text-lg font-semibold leading-6" style="color: {hasPortalVisual ? '#ffffff' : 'var(--ds-text)'};">{requestType?.name}</h2>
+        <h2 class="text-lg font-medium leading-6" style="color: {hasPortalVisual ? '#ffffff' : 'var(--ds-text)'};">{requestType?.name}</h2>
         {#if requestType?.description}
           <p class="mt-1 text-sm leading-5" style="color: {hasPortalVisual ? 'rgba(255,255,255,0.82)' : 'var(--ds-text-subtle)'};">{requestType.description}</p>
         {/if}
         {#if totalSteps > 1}
           <div class="mt-3 flex items-center gap-3">
-            <span class="text-xs font-medium" style="color: {hasPortalVisual ? 'rgba(255,255,255,0.82)' : 'var(--ds-text-subtle)'};">
+            <span class="text-xs" style="color: {hasPortalVisual ? 'rgba(255,255,255,0.82)' : 'var(--ds-text-subtle)'};">
               Step {steps.indexOf(currentStep) + 1} of {totalSteps}
             </span>
             <div class="h-1 flex-1 max-w-32 rounded-full overflow-hidden" style="background-color: {hasPortalVisual ? 'rgba(255,255,255,0.28)' : 'var(--ds-background-neutral)'};">
@@ -487,7 +487,7 @@
             <button
               type="button"
               onclick={startFreshFromDraft}
-              class="text-sm font-medium hover:underline whitespace-nowrap"
+              class="text-sm hover:underline whitespace-nowrap"
               style="color: var(--ds-text-link);"
             >
               {t('portal.draftStartFresh')}

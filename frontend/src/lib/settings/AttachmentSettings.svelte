@@ -235,10 +235,10 @@
             <div class="flex items-center gap-3">
               {#if status.enabled}
                 <CheckCircle class="w-5 h-5" style="color: var(--ds-accent-green);" />
-                <span class="text-sm font-medium" style="color: var(--ds-accent-green-bolder);">{t('settings.attachments.attachmentsEnabled')}</span>
+                <span class="text-sm" style="color: var(--ds-accent-green-bolder);">{t('settings.attachments.attachmentsEnabled')}</span>
               {:else}
                 <AlertCircle class="w-5 h-5" style="color: var(--ds-accent-red);" />
-                <span class="text-sm font-medium" style="color: var(--ds-accent-red-bolder);">{t('settings.attachments.attachmentsDisabled')}</span>
+                <span class="text-sm" style="color: var(--ds-accent-red-bolder);">{t('settings.attachments.attachmentsDisabled')}</span>
               {/if}
             </div>
 
@@ -253,10 +253,10 @@
             <div class="flex items-center gap-3">
               {#if status.writable}
                 <CheckCircle class="w-5 h-5" style="color: var(--ds-accent-green);" />
-                <span class="text-sm font-medium" style="color: var(--ds-accent-green-bolder);">{t('settings.attachments.pathWritable')}</span>
+                <span class="text-sm" style="color: var(--ds-accent-green-bolder);">{t('settings.attachments.pathWritable')}</span>
               {:else}
                 <AlertCircle class="w-5 h-5" style="color: var(--ds-accent-yellow);" />
-                <span class="text-sm font-medium" style="color: var(--ds-accent-yellow-bolder);">{t('settings.attachments.pathStatusUnknown')}</span>
+                <span class="text-sm" style="color: var(--ds-accent-yellow-bolder);">{t('settings.attachments.pathStatusUnknown')}</span>
               {/if}
             </div>
           </div>
@@ -294,7 +294,7 @@
             <!-- Enable/Disable Toggle -->
             <div class="flex items-center justify-between">
               <div>
-                <span class="text-sm font-medium" style="color: var(--ds-text);">
+                <span class="text-sm" style="color: var(--ds-text);">
                   {t('settings.attachments.enableAttachments')}
                 </span>
                 <p class="text-xs" style="color: var(--ds-text-subtle);">{t('settings.attachments.enableAttachmentsDesc')}</p>
@@ -332,7 +332,7 @@
 
           <!-- Quick Add Presets -->
           <div class="mb-4">
-            <span class="block font-medium text-sm mb-2" style="color: var(--ds-text);">{t('settings.attachments.quickAddCommonTypes')}</span>
+            <span class="block text-sm mb-2" style="color: var(--ds-text);">{t('settings.attachments.quickAddCommonTypes')}</span>
             <div class="flex flex-wrap gap-2">
               {#each mimeTypePresets as preset}
                 <Button
@@ -387,7 +387,7 @@
           <!-- Current MIME Types -->
           {#if allowedMimeTypes.length > 0}
             <div data-testid="attachment-mime-types">
-              <span class="block font-medium text-sm mb-2" style="color: var(--ds-text);">{t('settings.attachments.allowedMimeTypes')} ({allowedMimeTypes.length}):</span>
+              <span class="block text-sm mb-2" style="color: var(--ds-text);">{t('settings.attachments.allowedMimeTypes')} ({allowedMimeTypes.length}):</span>
               <div class="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-1">
                 {#each allowedMimeTypes as mimeType, index}
                   <Lozenge

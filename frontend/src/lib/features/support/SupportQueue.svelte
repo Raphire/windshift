@@ -160,7 +160,7 @@
   function queueTabStyle(isActive) {
     const base = `${styles.glassStyle(12)} ${styles.glassTextStyle}`;
     return isActive
-      ? `${base} font-weight: 500; background-image: linear-gradient(var(--ctx-active-bg, transparent), var(--ctx-active-bg, transparent));`
+      ? `${base} font-weight: var(--ds-weight-medium); background-image: linear-gradient(var(--ctx-active-bg, transparent), var(--ctx-active-bg, transparent));`
       : base;
   }
 
@@ -988,10 +988,10 @@
   maxWidth="max-w-2xl"
 >
   <div class="p-6" data-testid="support-queue-editor">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
       {editorQueueId ? t('supportQueue.edit') : t('supportQueue.add')}
     </h2>
-    <label class="block text-sm font-medium mb-1" for="queue-editor-name" style="color: var(--ds-text-subtle);">
+    <label class="block text-sm mb-1" for="queue-editor-name" style="color: var(--ds-text-subtle);">
       {t('supportQueue.nameLabel')}
     </label>
     <Input
@@ -1001,7 +1001,7 @@
       placeholder={t('supportQueue.namePlaceholder')}
       class="mb-4"
     />
-    <span class="block text-sm font-medium mb-1" style="color: var(--ds-text-subtle);">
+    <span class="block text-sm mb-1" style="color: var(--ds-text-subtle);">
       {t('supportQueue.filterLabel')}
     </span>
     <QlFilterBuilder

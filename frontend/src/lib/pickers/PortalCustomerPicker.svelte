@@ -32,7 +32,7 @@
 {#snippet customerRow({ item })}
   <User class="w-4 h-4 flex-shrink-0" />
   <div class="flex flex-col min-w-0">
-    <span class="font-medium truncate">{item?.name || ''}</span>
+    <span class="truncate">{item?.name || ''}</span>
     {#if item?.email}
       <span class="text-xs truncate" style="color: var(--ds-text-subtle);">{item.email}</span>
     {/if}

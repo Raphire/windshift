@@ -284,7 +284,7 @@
             {/if}
           </button>
         {/if}
-        <h4 class="min-w-0 flex-1 break-words text-sm font-medium leading-5" dir="auto" style={textStyle}>
+        <h4 class="min-w-0 flex-1 break-words text-sm leading-5" dir="auto" style={textStyle}>
           {item.title}
         </h4>
         {#if showMoveMenu}
@@ -389,7 +389,7 @@
             {/each}
             {#if hiddenCardUsers.length > 0}
               <span
-                class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ds-background-neutral text-[9px] font-medium text-ds-text-subtle"
+                class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ds-background-neutral text-[9px] text-ds-text-subtle"
                 title={hiddenCardUsers.map(customFieldUserName).join(', ')}
                 data-testid={`board-card-avatar-overflow-${item.id}`}
               >

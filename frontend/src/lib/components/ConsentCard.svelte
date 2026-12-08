@@ -129,7 +129,7 @@
 				</div>
 			{/if}
 			<div>
-				<h1 class="text-lg font-semibold text-ds-text">
+				<h1 class="text-lg font-medium text-ds-text">
 					{title}
 				</h1>
 				{#if subtitleSnippet}
@@ -166,7 +166,7 @@
 								</span>
 								{#each actionSummary as action}
 									<span
-										class="rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide {actionClass(action)}"
+										class="rounded px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide {actionClass(action)}"
 									>
 										{action}
 									</span>
@@ -175,7 +175,7 @@
 						</div>
 						<button
 							type="button"
-							class="shrink-0 rounded px-2 py-1 text-xs font-medium text-ds-text-link underline-offset-2 hover:underline"
+							class="shrink-0 rounded px-2 py-1 text-xs text-ds-text-link underline-offset-2 hover:underline"
 							onclick={() => (detailOverride = !detailOpen)}
 							aria-expanded={detailOpen}
 							aria-controls="consent-scope-detail"
@@ -191,7 +191,7 @@
 								<div class="flex justify-end px-1 pb-1">
 									<button
 										type="button"
-										class="rounded px-2 py-0.5 text-xs font-medium text-ds-text-link underline-offset-2 hover:underline"
+										class="rounded px-2 py-0.5 text-xs text-ds-text-link underline-offset-2 hover:underline"
 										onclick={toggleAllGroups}
 										aria-expanded={allGroupsOpen}
 										data-testid="consent-scope-expand-all"
@@ -216,14 +216,14 @@
 												class="shrink-0 transition-transform"
 												style={groupOpen(group.key) ? 'transform: rotate(90deg);' : ''}
 											/>
-											<span class="min-w-0 truncate text-sm font-medium text-ds-text">
+											<span class="min-w-0 truncate text-sm text-ds-text">
 												{group.label}
 											</span>
 											<span class="text-xs text-ds-text-subtle">{group.count}</span>
 											<span class="ml-auto flex flex-wrap justify-end gap-1">
 												{#each group.actions as action}
 													<span
-														class="rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide {actionClass(
+														class="rounded px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide {actionClass(
 															action
 														)}"
 													>

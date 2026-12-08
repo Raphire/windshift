@@ -23,14 +23,14 @@ function recoveryResponse() {
     <meta name="theme-color" content="#ffffff" />
     <title>Windshift — Connection problem</title>
     <style>
-      :root { color-scheme: light dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      :root { color-scheme: light dark; font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
       * { box-sizing: border-box; }
       body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: #fff; color: #172b4d; }
       main { width: min(100% - 2rem, 28rem); padding: 2rem; text-align: center; }
       .mark { width: 3.5rem; height: 3.5rem; margin: 0 auto 1.25rem; border: 4px solid #dfe1e6; border-top-color: #0c66e4; border-radius: 50%; animation: spin 1s linear infinite; }
       h1 { margin: 0 0 .75rem; font-size: 1.25rem; }
       p { margin: 0 0 1.5rem; line-height: 1.5; color: #44546f; }
-      button { min-height: 2.75rem; padding: .65rem 1.25rem; border: 0; border-radius: .5rem; background: #0c66e4; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+      button { min-height: 2.75rem; padding: .65rem 1.25rem; border: 0; border-radius: .5rem; background: #0c66e4; color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
       @keyframes spin { to { transform: rotate(360deg); } }
       @media (prefers-color-scheme: dark) {
         body { background: #1d2125; color: #f7f8f9; }

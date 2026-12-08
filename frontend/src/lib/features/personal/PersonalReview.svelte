@@ -15,6 +15,7 @@
   import FileEdit from '@lucide/svelte/icons/file-edit';
   import EmptyState from '../../components/EmptyState.svelte';
   import Card from '../../components/Card.svelte';
+  import Spinner from '../../components/Spinner.svelte';
   import WorkItemRow from '../items/WorkItemRow.svelte';
   import PageHeader from '../../layout/PageHeader.svelte';
   import MilkdownEditor from '../../editors/LazyMilkdownEditor.svelte';
@@ -404,7 +405,7 @@ ${t('personal.placeholderImprovements')}`;
         <!-- Review Type Toggle -->
         <div class="flex rounded p-1" style="background-color: var(--ds-surface-raised);">
           <button
-            class="px-3 py-1 text-sm font-medium rounded-md transition-colors"
+            class="px-3 py-1 text-sm rounded-md transition-colors"
             class:active={reviewType === 'daily'}
             style="background-color: {reviewType === 'daily' ? 'var(--ds-surface)' : 'transparent'}; color: var(--ds-text);"
             onclick={() => { reviewType = 'daily'; handleTypeChange(); }}
@@ -412,7 +413,7 @@ ${t('personal.placeholderImprovements')}`;
             {t('personal.daily')}
           </button>
           <button
-            class="px-3 py-1 text-sm font-medium rounded-md transition-colors"
+            class="px-3 py-1 text-sm rounded-md transition-colors"
             class:active={reviewType === 'weekly'}
             style="background-color: {reviewType === 'weekly' ? 'var(--ds-surface)' : 'transparent'}; color: var(--ds-text);"
             onclick={() => { reviewType = 'weekly'; handleTypeChange(); }}
@@ -438,7 +439,7 @@ ${t('personal.placeholderImprovements')}`;
             >
               <div class="flex items-center space-x-3 mb-4">
                 <Clock class="w-4 h-4" style="color: var(--ds-text-subtle);" />
-                <h3 class="text-sm font-medium" style="color: var(--ds-text);">{t('personal.recentReviews')}</h3>
+                <h3 class="text-sm" style="color: var(--ds-text);">{t('personal.recentReviews')}</h3>
               </div>
 
               {#if reviewHistory.length === 0}
@@ -454,7 +455,7 @@ ${t('personal.placeholderImprovements')}`;
                         showHistory = false;
                       }}
                     >
-                      <div class="font-medium" style="color: var(--ds-text);">
+                      <div style="color: var(--ds-text);">
                         {formatDateSimple(historyItem.review_date)}
                       </div>
                       <div class="text-xs capitalize mt-1" style="color: var(--ds-text-subtle);">
@@ -493,7 +494,7 @@ ${t('personal.placeholderImprovements')}`;
           <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background-color: var(--ds-accent-purple);">
             <BookOpenCheck class="w-4 h-4" style="color: white;" />
           </div>
-          <h2 class="text-xl font-light" style="color: var(--ds-text);">
+          <h2 class="text-xl font-medium" style="color: var(--ds-text);">
             {reviewType === 'daily' ? t('personal.completedToday') : t('personal.completedThisWeek')}
           </h2>
           <span class="text-sm" style="color: var(--ds-text-subtle);">
@@ -503,7 +504,7 @@ ${t('personal.placeholderImprovements')}`;
 
         {#if loading}
           <div class="text-center py-8">
-            <div class="animate-spin w-6 h-6 border-2 border-t-transparent rounded-full mx-auto" style="border-color: var(--ds-background-brand); border-top-color: transparent;"></div>
+            <div class="mx-auto w-fit"><Spinner size="md" /></div>
             <p class="mt-2" style="color: var(--ds-text-subtle);">{t('personal.loadingCompletedItems')}</p>
           </div>
         {:else if completedItems.length === 0}
@@ -526,10 +527,10 @@ ${t('personal.placeholderImprovements')}`;
           <div class="w-7 h-7 rounded-md flex items-center justify-center" style="background-color: var(--ds-accent-teal);">
             <Lightbulb class="w-4 h-4" style="color: white;" />
           </div>
-          <h2 class="text-xl font-light" style="color: var(--ds-text);">{t('personal.reflection')}</h2>
+          <h2 class="text-xl font-medium" style="color: var(--ds-text);">{t('personal.reflection')}</h2>
           {#if saving}
             <div class="flex items-center space-x-2 text-sm" style="color: var(--ds-text-subtle);">
-              <div class="animate-spin w-4 h-4 border-2 border-t-transparent rounded-full" style="border-color: var(--ds-text-subtle); border-top-color: transparent;"></div>
+              <Spinner size="sm" />
               <span>{t('common.saving')}</span>
             </div>
           {/if}

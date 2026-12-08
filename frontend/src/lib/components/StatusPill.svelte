@@ -31,7 +31,7 @@
     border-radius: var(--radius-sm, 4px);
     padding: 1px 8px;
     font-size: 0.75rem;
-    font-weight: var(--font-medium, 500);
+    font-weight: var(--ds-weight-regular);
     white-space: nowrap;
     background-color: var(--ds-background-neutral);
     color: var(--ds-text-subtle);

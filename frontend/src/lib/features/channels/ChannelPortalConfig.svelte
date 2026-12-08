@@ -70,7 +70,7 @@
 </script>
 
 <div class="pt-6 border-t" style="border-color: var(--ds-border);">
-  <h4 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('channel.portalConfiguration')}</h4>
+  <h4 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('channel.portalConfiguration')}</h4>
 
   <div class="space-y-4">
     <SelectField id="portal-presentation" label="Presentation" value={formData.presentation || 'classic'} options={[{ value: 'classic', label: 'Existing portal layout' }, { value: 'compact', label: 'Compact — content first' }]} onchange={value => formData.presentation = value} />
@@ -80,7 +80,7 @@
     {#if channelId}<PortalBoardPlacements {channelId} />{/if}
     <div>
       {#snippet portalSlugLabel()}
-        {t('channel.portalSlug')} <span class="text-xs font-normal" style="color: var(--ds-text-subtle);">({t('channel.portalSlugHelp')})</span>
+        {t('channel.portalSlug')} <span class="text-xs" style="color: var(--ds-text-subtle);">({t('channel.portalSlugHelp')})</span>
       {/snippet}
       <TextField
         labelSnippet={portalSlugLabel}
@@ -116,7 +116,7 @@
     </div>
 
     <div class="pt-4 mt-4 border-t" style="border-color: var(--ds-border);">
-      <h5 class="text-sm font-semibold mb-3" style="color: var(--ds-text);">
+      <h5 class="text-sm font-medium mb-3" style="color: var(--ds-text);">
         {t('channel.portalConnectedMailboxes', 'Connected Intake Mailboxes')}
       </h5>
       <div data-testid="portal-connected-mailboxes">
@@ -132,7 +132,7 @@
                 class="p-3 rounded text-sm flex items-center justify-between gap-3"
                 style="background: var(--ds-surface-raised); color: var(--ds-text);"
               >
-                <span class="font-medium truncate">{mailbox.name}</span>
+                <span class="truncate">{mailbox.name}</span>
                 <Lozenge color={mailbox.status === 'enabled' ? 'green' : 'gray'} dataTestid="portal-connected-mailbox-status-{mailbox.id}">
                   {mailbox.status === 'enabled'
                     ? t('channel.portalMailboxEnabled', 'Enabled')
@@ -149,7 +149,7 @@
     </div>
 
     <div class="pt-4 mt-4 border-t" style="border-color: var(--ds-border);">
-      <h5 class="text-sm font-semibold mb-3" style="color: var(--ds-text);">
+      <h5 class="text-sm font-medium mb-3" style="color: var(--ds-text);">
         {t('channel.portalRegistration', 'Customer Access')}
       </h5>
 
@@ -191,7 +191,7 @@
 
     <div class="flex items-center justify-between">
       <div>
-        <div class="text-sm font-medium" style="color: var(--ds-text);">
+        <div class="text-sm" style="color: var(--ds-text);">
           {t('channel.enablePortal')}
         </div>
         <div class="text-xs mt-1" style="color: var(--ds-text-subtle);">

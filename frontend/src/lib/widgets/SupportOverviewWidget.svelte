@@ -147,7 +147,7 @@
     >
       <LifeBuoy class="h-7 w-7 opacity-60" />
       <div>
-        <p class="text-sm font-medium" style="color: var(--ds-text);">
+        <p class="text-sm" style="color: var(--ds-text);">
           {t('dashboard.states.supportOverviewSetupTitle')}
         </p>
         <p class="mt-1 text-xs">{t('dashboard.states.supportOverviewSetupSubtitle')}</p>

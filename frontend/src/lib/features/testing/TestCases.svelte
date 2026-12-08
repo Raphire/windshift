@@ -927,7 +927,7 @@
           <button
             data-testid="test-folder-all"
             onclick={() => selectFolder(null)}
-            class="folder-btn w-full flex items-center py-2 pr-3 text-sm font-medium transition-all cursor-pointer rounded-lg"
+            class="folder-btn w-full flex items-center py-2 pr-3 text-sm transition-all cursor-pointer rounded-lg"
             class:active={selectedFolder === null}
             style="padding-left: 12px;"
           >
@@ -947,7 +947,7 @@
             <button
               data-testid={`test-folder-${folder.id}`}
               onclick={() => selectFolder(folder.id)}
-              class="folder-btn w-full flex items-center py-2 pr-3 text-sm font-medium transition-all cursor-pointer rounded-lg"
+              class="folder-btn w-full flex items-center py-2 pr-3 text-sm transition-all cursor-pointer rounded-lg"
               class:active={isFolderActive}
               style={`padding-left: ${getFolderIndent(depth)};`}
               use:makeDropTarget={{ folderId: folder.id }}
@@ -1056,9 +1056,9 @@
       <thead style="border-bottom: 1px solid var(--ds-border);">
             <tr>
               <th class="px-2 py-3 w-10"></th>
-              <th class="px-4 py-3 text-left text-xs font-semibold tracking-wide" style="color: var(--ds-text);">{t('common.title')}</th>
-              <th class="px-4 py-3 text-left text-xs font-semibold tracking-wide" style="color: var(--ds-text);">{t('common.labels')}</th>
-              <th class="px-4 py-3 text-right text-xs font-semibold tracking-wide" style="color: var(--ds-text);">{t('common.actions')}</th>
+              <th class="px-4 py-3 text-left text-xs font-medium tracking-wide" style="color: var(--ds-text);">{t('common.title')}</th>
+              <th class="px-4 py-3 text-left text-xs font-medium tracking-wide" style="color: var(--ds-text);">{t('common.labels')}</th>
+              <th class="px-4 py-3 text-right text-xs font-medium tracking-wide" style="color: var(--ds-text);">{t('common.actions')}</th>
             </tr>
           </thead>
           <tbody>
@@ -1076,7 +1076,7 @@
                     <IconGripVertical size="16" />
                   </div>
                 </td>
-                <td class="px-4 py-3 text-sm font-medium" style="color: {testCase.status === 'inactive' ? 'var(--ds-text-disabled)' : 'var(--ds-text)'};">
+                <td class="px-4 py-3 text-sm" style="color: {testCase.status === 'inactive' ? 'var(--ds-text-disabled)' : 'var(--ds-text)'};">
                   <div class="flex items-center gap-2">
                     <!-- Priority badge -->
                     <Lozenge customBg={getPriorityColor(testCase.priority || 'medium')} text={testCase.priority || 'medium'} />
@@ -1114,14 +1114,14 @@
                     <a
                       href={`/workspaces/${workspaceId}/tests/cases/${testCase.id}/steps`}
                       data-testid={`test-case-steps-${testCase.id}`}
-                      class="steps-chip inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded transition-colors"
+                      class="steps-chip inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded transition-colors"
                     >
                       {t('testing.steps')}
                       <kbd
                         data-testid={`test-case-steps-shortcut-${testCase.id}`}
                         class="px-1 py-0.5 text-[10px] rounded"
                         style={stepsShortcutMode
-                          ? 'background-color: var(--ds-interactive); border: 1px solid var(--ds-interactive); color: var(--ds-text-inverse); font-weight: 600;'
+                          ? 'background-color: var(--ds-interactive); border: 1px solid var(--ds-interactive); color: var(--ds-text-inverse); font-weight: var(--ds-weight-medium);'
                           : 'background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border); color: var(--ds-text-subtle);'}
                       >
                         {stepsShortcutMode ? stepsShortcutCodes[index] : 'S'}
@@ -1395,7 +1395,7 @@
           <!-- Create New Label Form -->
           {#if showCreateLabelForm}
             <Panel padding="default" rounded="md">
-              <h4 class="font-medium mb-3" style="color: var(--ds-text);">{t('testing.createNewLabel')}</h4>
+              <h4 class="mb-3" style="color: var(--ds-text);">{t('testing.createNewLabel')}</h4>
               <form onsubmit={(e) => { e.preventDefault(); handleCreateLabel(); }} class="space-y-3">
                 <TextField
                   label={t('common.name')}
@@ -1408,7 +1408,7 @@
                 />
                 <div class="flex gap-3">
                   <div class="flex-1">
-                    <Label class="block text-xs font-medium mb-1">{t('common.color')}</Label>
+                    <Label class="block text-xs mb-1">{t('common.color')}</Label>
                     <div class="flex items-center gap-3">
                       <!-- Color Preview Circle -->
                       <div
@@ -1437,7 +1437,7 @@
                             style="border-color: var(--ds-border);"
                             aria-label={t('testing.customColorPicker')}
                           />
-                          <div class="w-6 h-6 rounded-full border-2 cursor-pointer flex items-center justify-center text-xs font-bold" style="border-color: var(--ds-border); color: var(--ds-text-subtle); background: linear-gradient(45deg, #ff0000 25%, #ffff00 25%, #ffff00 50%, #00ff00 50%, #00ff00 75%, #0000ff 75%);">
+                          <div class="w-6 h-6 rounded-full border-2 cursor-pointer flex items-center justify-center text-xs font-semibold" style="border-color: var(--ds-border); color: var(--ds-text-subtle); background: linear-gradient(45deg, #ff0000 25%, #ffff00 25%, #ffff00 50%, #00ff00 50%, #00ff00 75%, #0000ff 75%);">
                             +
                           </div>
                         </div>
@@ -1496,7 +1496,7 @@
                       style="background-color: {label.color};"
                     ></div>
                     <div class="flex-1 text-left">
-                      <div class="font-medium" style="color: var(--ds-text);">{label.name}</div>
+                      <div style="color: var(--ds-text);">{label.name}</div>
                       {#if label.description}
                         <DescriptionText as="div">{label.description}</DescriptionText>
                       {/if}
@@ -1558,6 +1558,7 @@
   .folder-btn.active {
     background: var(--ds-background-selected);
     color: var(--ds-text);
+    font-weight: var(--ds-weight-medium);
   }
 
   .folder-action-edit {

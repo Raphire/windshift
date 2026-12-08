@@ -73,9 +73,9 @@
             title={t('hub.inbox', 'Inbox')}
             class="relative"
           >
-            <span class="font-medium">{t('hub.inbox', 'Inbox')}</span>
+            <span>{t('hub.inbox', 'Inbox')}</span>
             {#if hubStore.openRequestCount > 0}
-              <span class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[11px] font-bold leading-none text-white bg-ds-background-danger-bold rounded-full">
+              <span class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[11px] font-semibold leading-none text-white bg-ds-background-danger-bold rounded-full">
                 {hubStore.openRequestCount}
               </span>
             {/if}
@@ -89,7 +89,7 @@
               onclick={() => hubStore.showCustomizePanel = !hubStore.showCustomizePanel}
               title={t('portal.customizeButton')}
             >
-              <span class="font-medium">{t('portal.customizeButton')}</span>
+              <span>{t('portal.customizeButton')}</span>
             </GlassButton>
           {/if}
         </div>
@@ -116,11 +116,11 @@
           type="text"
           value={hubStore.editableTitle}
           oninput={(e) => hubStore.editableTitle = e.currentTarget.value}
-          class="text-3xl font-bold mb-4 text-white bg-transparent text-center w-full focus:outline-none"
+          class="text-3xl font-semibold mb-4 text-white bg-transparent text-center w-full focus:outline-none"
           placeholder="Hub Title"
         />
       {:else}
-        <h1 class="text-3xl font-bold mb-4 text-white">
+        <h1 class="text-3xl font-semibold mb-4 text-white">
           {hubStore.editableTitle || 'Portal Hub'}
         </h1>
       {/if}
@@ -178,7 +178,7 @@
                       >
                         <div class="w-8 h-8 rounded flex-shrink-0" style="background: {gradients[portal.gradient || 0].value};"></div>
                         <div class="flex-1 min-w-0">
-                          <div class="font-medium text-sm truncate" style="color: var(--ds-text, #111827);">{portal.name}</div>
+                          <div class="text-sm truncate" style="color: var(--ds-text, #111827);">{portal.name}</div>
                           {#if portal.description}
                             <div class="text-xs truncate" style="color: var(--ds-text-subtle, #6b7280);">{portal.description}</div>
                           {/if}
@@ -210,7 +210,7 @@
                           {/if}
                         </div>
                         <div class="flex-1 min-w-0">
-                          <div class="font-medium text-sm truncate" style="color: var(--ds-text, #111827);">{rt.name}</div>
+                          <div class="text-sm truncate" style="color: var(--ds-text, #111827);">{rt.name}</div>
                           <div class="text-xs truncate" style="color: var(--ds-text-subtle, #6b7280);">{rt.portal_name}</div>
                         </div>
                         <ExternalLink class="w-4 h-4 flex-shrink-0 opacity-50" style="color: var(--ds-text-subtle, #6b7280);" />

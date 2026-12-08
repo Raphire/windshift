@@ -188,7 +188,7 @@
   {#if !compact}
     <div class="flex items-center gap-3 text-xs" style="color: var(--ds-text-subtle);">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="font-medium shrink-0">{t('collections.query')}:</span>
+        <span class="shrink-0">{t('collections.query')}:</span>
         <code
           class="font-mono truncate"
           title={query || t('collections.noQuery')}
@@ -214,7 +214,7 @@
 
   {#if mode === 'raw'}
     <div class={compact ? "relative" : "mt-3 p-3 rounded-lg border"} style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
-      <label for="ql-editor" class={compact ? "sr-only" : "block text-xs font-medium mb-2"} style="color: var(--ds-text-subtle);">
+      <label for="ql-editor" class={compact ? "sr-only" : "block text-xs mb-2"} style="color: var(--ds-text-subtle);">
         {t('collections.queryLanguage')}
       </label>
       <Textarea

@@ -14,7 +14,7 @@
       data-testid="{testid}-button"
       onclick={() => collectionStore.loadMoreItems()}
       disabled={collectionStore.itemsLoadingMore}
-      class="px-4 py-2 text-sm font-medium rounded-lg border transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      class="px-4 py-2 text-sm rounded-lg border transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       style="border-color: var(--ctx-border, var(--ds-border));"
     >
       {collectionStore.itemsLoadingMore ? t('common.loading') : t('common.loadMore')}

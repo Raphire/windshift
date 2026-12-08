@@ -231,7 +231,7 @@
     flex: 1;
     text-align: center;
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
   }
 
@@ -267,7 +267,7 @@
   .weekday {
     padding: 0.25rem 0;
     font-size: 0.6875rem;
-    font-weight: 500;
+    font-weight: var(--ds-weight-medium);
     text-transform: uppercase;
     letter-spacing: 0.03em;
     color: var(--ds-text-subtle);
@@ -303,7 +303,7 @@
   .day-cell[data-selected] .day-inner {
     background-color: var(--ds-interactive);
     color: var(--ds-text-inverse);
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
   }
 
   .day-cell[data-outside-month] .day-inner {

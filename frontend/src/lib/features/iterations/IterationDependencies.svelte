@@ -15,6 +15,7 @@
   import { navigate } from '../../router.js';
   import PageHeader from '../../layout/PageHeader.svelte';
   import Card from '../../components/Card.svelte';
+  import Spinner from '../../components/Spinner.svelte';
   import Button from '../../components/Button.svelte';
   import BackButton from '../../components/BackButton.svelte';
   import Select from '../../components/Select.svelte';
@@ -221,7 +222,7 @@
       <!-- Loading state -->
       <Card variant="raised" padding="default">
         <div class="flex flex-col items-center py-8 gap-3">
-          <div class="animate-spin rounded-full h-8 w-8 border-2 border-t-transparent" style="border-color: var(--ds-border); border-top-color: transparent;"></div>
+          <Spinner size="md" />
           <p class="text-sm" style="color: var(--ds-text-subtle);">Analyzing dependencies...</p>
         </div>
       </Card>
@@ -245,7 +246,7 @@
           <div class="rounded-full p-3" style="background-color: color-mix(in srgb, var(--ds-icon-success) 15%, transparent);">
             <IconCircleCheck size={28} style="color: var(--ds-icon-success);" />
           </div>
-          <p class="text-sm font-medium" style="color: var(--ds-text);">
+          <p class="text-sm" style="color: var(--ds-text);">
             Created {acceptResult?.created || 0} dependency link{acceptResult?.created !== 1 ? 's' : ''}
             {#if acceptResult?.skipped > 0}
               <span style="color: var(--ds-text-subtle);"> ({acceptResult.skipped} already existed)</span>
@@ -269,8 +270,8 @@
       <Card variant="raised" padding="default">
         <div class="text-sm space-y-1" style="color: var(--ds-text-subtle);">
           <p>
-            <span class="font-medium" style="color: var(--ds-text);">{result.items_analyzed}</span> items analyzed
-            across <span class="font-medium" style="color: var(--ds-text);">{result.workspaces_included?.length || 0}</span> workspace{result.workspaces_included?.length !== 1 ? 's' : ''}
+            <span style="color: var(--ds-text);">{result.items_analyzed}</span> items analyzed
+            across <span style="color: var(--ds-text);">{result.workspaces_included?.length || 0}</span> workspace{result.workspaces_included?.length !== 1 ? 's' : ''}
           </p>
           {#if result.existing_links_filtered > 0}
             <p>{result.existing_links_filtered} existing link{result.existing_links_filtered !== 1 ? 's' : ''} filtered</p>
@@ -285,7 +286,7 @@
         <!-- Select all bar -->
         <div class="flex items-center gap-2 pb-2 border-b" style="border-color: var(--ds-border);">
           <button
-            class="inline-flex items-center gap-2 text-xs font-medium transition-colors"
+            class="inline-flex items-center gap-2 text-xs transition-colors"
             style="color: var(--ds-text-subtle);"
             onclick={toggleAll}
           >
@@ -324,7 +325,7 @@
                   <!-- Source item -->
                   <div class="flex items-center gap-2 flex-wrap">
                     <ItemKey itemKey={suggestion.source_item_key} variant="badge" />
-                    <span class="text-sm font-medium truncate" style="color: var(--ds-text);">
+                    <span class="text-sm truncate" style="color: var(--ds-text);">
                       {suggestion.source_item_title}
                     </span>
                   </div>
@@ -340,7 +341,7 @@
                   <!-- Target item -->
                   <div class="flex items-center gap-2 flex-wrap">
                     <ItemKey itemKey={suggestion.target_item_key} variant="badge" />
-                    <span class="text-sm font-medium truncate" style="color: var(--ds-text);">
+                    <span class="text-sm truncate" style="color: var(--ds-text);">
                       {suggestion.target_item_title}
                     </span>
                   </div>

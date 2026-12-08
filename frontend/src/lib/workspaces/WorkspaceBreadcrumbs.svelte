@@ -46,7 +46,7 @@
           aria-current="page"
           data-testid="workspace-breadcrumb-current"
           title={workspace.name}
-          class="truncate rounded px-2 py-1.5 font-medium hover:bg-[var(--ds-background-neutral-hovered)]"
+          class="truncate rounded px-2 py-1.5 hover:bg-[var(--ds-background-neutral-hovered)]"
         >{workspace.name}</a>
       </li>
     {/if}

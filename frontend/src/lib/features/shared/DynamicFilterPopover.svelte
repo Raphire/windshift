@@ -57,7 +57,7 @@
   >
     <span>{t('common.filter')}</span>
     {#if activeFilterCount > 0}
-      <span class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 text-xs font-semibold rounded-full bg-white/25">
+      <span class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 text-xs font-medium rounded-full bg-white/25">
         {activeFilterCount}
       </span>
     {/if}

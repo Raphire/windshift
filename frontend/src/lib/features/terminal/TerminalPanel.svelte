@@ -597,7 +597,7 @@
   >
     {#if isDropTarget}
       <div class="drop-overlay absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
-        <div class="drop-text px-4 py-2 rounded-lg text-sm font-medium" style="background-color: rgba(122, 162, 247, 0.2); color: #7aa2f7; border: 1px solid #7aa2f7;">
+        <div class="drop-text px-4 py-2 rounded-lg text-sm" style="background-color: rgba(122, 162, 247, 0.2); color: #7aa2f7; border: 1px solid #7aa2f7;">
           Drop to create prompt
         </div>
       </div>
@@ -617,7 +617,7 @@
           Set a project folder for <strong style="color: #7aa2f7;">{workspace?.name || 'this workspace'}</strong>
         </p>
         <button
-          class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition-colors"
+          class="flex items-center gap-2 px-4 py-2 rounded-lg text-sm cursor-pointer transition-colors"
           style="background-color: #7aa2f7; color: #1a1b26;"
           onclick={() => pickFolder(store.activeTabId)}
         >
@@ -660,6 +660,7 @@
   .terminal-tab.active {
     background-color: #1a1b26;
     color: #c0caf5;
+    font-weight: var(--ds-weight-medium);
   }
 
   .terminal-tab:not(.active):hover {

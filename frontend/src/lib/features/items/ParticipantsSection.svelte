@@ -94,7 +94,7 @@
   <div class="flex items-center justify-between gap-2 group">
     <div class="flex items-center gap-2">
       <Users class="w-3.5 h-3.5 flex-shrink-0" style="color: var(--ds-text-subtle);" />
-      <Text variant="subtle" size="xs" weight="semibold" class="uppercase tracking-wider">
+      <Text variant="subtle" size="xs" weight="medium" class="uppercase tracking-wider">
         {t('items.participants')}
       </Text>
     </div>

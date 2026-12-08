@@ -48,7 +48,7 @@
             <span class="text-xs text-ds-text-subtle">{props.label}</span>
           {/if}
           <div class="flex items-baseline justify-between gap-2">
-            <span class="text-2xl font-semibold tabular-nums text-ds-text">{percent}%</span>
+            <span class="text-2xl font-medium tabular-nums text-ds-text">{percent}%</span>
             <span class="text-xs tabular-nums text-ds-text-subtle">
               {completedCount}/{totalCount}
             </span>

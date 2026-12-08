@@ -11,12 +11,11 @@
     { name: '--text-4xl', size: '2.25rem', px: '36px' },
   ]
 
-  // Font weights
   const fontWeights = [
-    { name: '--font-normal', weight: '400', label: 'Normal' },
-    { name: '--font-medium', weight: '500', label: 'Medium' },
-    { name: '--font-semibold', weight: '600', label: 'Semibold' },
-    { name: '--font-bold', weight: '700', label: 'Bold' },
+    { name: '--ds-weight-regular', weight: '400', label: 'Regular', usage: 'Everyday labels, rows, card titles, body text' },
+    { name: '--ds-weight-medium', weight: '500', label: 'Medium', usage: 'Section headers, selected navigation and tabs, uppercase captions' },
+    { name: '--ds-weight-semibold', weight: '600', label: 'Semibold', usage: 'Page titles, dialog titles, authored bold' },
+    { name: '--ds-weight-bold', weight: '700', label: 'Bold', usage: 'Reserved for genuine emphasis; avoid in app chrome' },
   ]
 
   // Line heights
@@ -31,24 +30,25 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Typography</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Typography</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Typography tokens for consistent text styling.
   </p>
   <section class="mb-10 space-y-3">
     <h2 class="ds-text-heading text-ds-text">Semantic text roles</h2>
     <p class="ds-text-body">Body · 13px / 1.5 · 400. The application and Text share this default.</p>
-    <p class="ds-text-label">Label · 14px / 20px · 500.</p>
+    <p class="ds-text-label">Label · 14px / 20px · 400. Form labels and field captions.</p>
     <p class="ds-text-helper">Helper · 12px / 18px · 400. Field guidance and validation.</p>
-    <p class="ds-text-metadata">Metadata · 12px / 16px · 500. Chips, timestamps and compact section captions.</p>
-    <p class="ds-text-heading">Heading · 20px / 28px · 600.</p>
-    <p class="ds-text-compact">Compact · 11px / 16px · 500. Opt-in dense visualizations, never a hidden inline override.</p>
+    <p class="ds-text-metadata">Metadata · 12px / 16px · 400. Chips, timestamps and compact metadata.</p>
+    <p class="ds-text-section">Section · 13px / 1.5 · 500. Group captions, column headers and selected rows.</p>
+    <p class="ds-text-heading">Heading · 20px / 28px · 600. Page and dialog titles only.</p>
+    <p class="ds-text-compact">Compact · 11px / 16px · 400. Opt-in dense visualizations, never a hidden inline override.</p>
     <p class="ds-text-helper text-ds-text-subtle">Roles use rem sizes and the shared Inter/system font stack. Utility size/weight overrides remain explicit. These roles do not imply that small text alone is a WCAG failure.</p>
   </section>
 
   <!-- Font Family -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Font Family</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Font Family</h2>
     <div
       class="p-6 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -69,7 +69,7 @@
 
   <!-- Font Sizes -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Font Sizes</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Font Sizes</h2>
     <div class="space-y-3">
       {#each fontSizes as size}
         <div
@@ -92,7 +92,7 @@
 
   <!-- Font Weights -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Font Weights</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Font Weights</h2>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
       {#each fontWeights as weight}
         <div
@@ -106,7 +106,7 @@
             {weight.name}
           </code>
           <p class="text-xs mt-1" style="color: var(--ds-text-subtle);">
-            {weight.weight}
+            {weight.weight} · {weight.usage}
           </p>
         </div>
       {/each}
@@ -115,7 +115,7 @@
 
   <!-- Line Heights -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Line Heights</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Line Heights</h2>
     <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
       {#each lineHeights as leading}
         <div
@@ -138,19 +138,19 @@
 
   <!-- Type Hierarchy Example -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Type Hierarchy</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Type Hierarchy</h2>
     <div
       class="p-6 rounded-lg space-y-4"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h1 style="font-size: var(--text-4xl); font-weight: var(--font-bold); line-height: var(--leading-tight); color: var(--ds-text);">
-        Page Title (4xl, bold)
+      <h1 style="font-size: var(--text-4xl); font-weight: var(--ds-weight-semibold); line-height: var(--leading-tight); color: var(--ds-text);">
+        Page Title (4xl, semibold)
       </h1>
-      <h2 style="font-size: var(--text-2xl); font-weight: var(--font-semibold); line-height: var(--leading-snug); color: var(--ds-text);">
-        Section Heading (2xl, semibold)
+      <h2 style="font-size: var(--text-2xl); font-weight: var(--ds-weight-medium); line-height: var(--leading-snug); color: var(--ds-text);">
+        Section Heading (2xl, medium)
       </h2>
-      <h3 style="font-size: var(--text-xl); font-weight: var(--font-semibold); line-height: var(--leading-snug); color: var(--ds-text);">
-        Subsection Heading (xl, semibold)
+      <h3 style="font-size: var(--text-xl); font-weight: var(--ds-weight-medium); line-height: var(--leading-snug); color: var(--ds-text);">
+        Subsection Heading (xl, medium)
       </h3>
       <p style="font-size: var(--text-base); line-height: var(--leading-normal); color: var(--ds-text);">
         Body text uses the base size with normal line height. This is the default for most content.

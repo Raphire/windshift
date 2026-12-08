@@ -1,4 +1,5 @@
 <script>
+  import CirclePlus from '@lucide/svelte/icons/circle-plus';
   import { onDestroy } from 'svelte';
   import Settings from '@lucide/svelte/icons/settings';
   import Button from '../components/Button.svelte';
@@ -193,7 +194,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- Available Fields (Left Panel) -->
       <div class="rounded-xl p-4 border" style="background-color: var(--ds-surface); border-color: var(--ds-border);">
-        <h4 class="text-sm font-semibold mb-3" style="color: var(--ds-text);">{t('editors.availableFields')}</h4>
+        <h4 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('editors.availableFields')}</h4>
         <p class="text-xs mb-3" style="color: var(--ds-text-subtle);">{t('editors.dragFieldsToAdd')}</p>
 
         <Input
@@ -204,7 +205,7 @@
 
         <div class="space-y-1 min-h-48 max-h-[50vh] overflow-y-auto" style="overscroll-behavior: contain;">
           {#each Object.entries(groupedFields) as [category, fields]}
-            <div class="text-xs font-semibold uppercase tracking-wider mt-3 mb-2 first:mt-0" style="color: var(--ds-text-subtlest);">
+            <div class="text-xs font-medium uppercase tracking-wider mt-3 mb-2 first:mt-0" style="color: var(--ds-text-subtlest);">
               {category}
             </div>
 
@@ -221,7 +222,7 @@
                 </div>
 
                 <div class="flex-1 min-w-0">
-                  <div class="font-medium text-sm truncate" style="color: var(--ds-text);">{field.name}</div>
+                  <div class="text-sm truncate" style="color: var(--ds-text);">{field.name}</div>
                   {#if field.fieldType || field.description}
                     <div class="text-xs truncate" style="color: var(--ds-text-subtle);">
                       {field.fieldType || ''}{field.fieldType && field.description ? ' - ' : ''}{field.description || ''}
@@ -250,7 +251,7 @@
 
       <!-- Selected Fields (Right Panel) -->
       <div class="rounded-xl p-4 border" style="background-color: var(--ds-surface); border-color: var(--ds-border);">
-        <h4 class="text-sm font-semibold mb-3" style="color: var(--ds-text);">{t('editors.selectedFields')} ({selectedFields.length})</h4>
+        <h4 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('editors.selectedFields')} ({selectedFields.length})</h4>
         <p class="text-xs mb-3" style="color: var(--ds-text-subtle);">{t('editors.dragToReorderOrDrop')}</p>
 
         <div
@@ -260,9 +261,7 @@
         >
           {#if selectedFields.length === 0}
             <div class="text-center py-8">
-              <svg class="w-10 h-10 mx-auto mb-3" style="color: var(--ds-text-subtlest);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-              </svg>
+              <CirclePlus class="w-10 h-10 mx-auto mb-3" />
               <p class="text-sm" style="color: var(--ds-text-subtle);">{t('editors.dropFieldsHere')}</p>
             </div>
           {:else}
@@ -277,7 +276,7 @@
                 handleClass="w-4 h-4 group-hover:text-ds-interactive"
               >
                 <div class="flex-1 min-w-0">
-                  <div class="font-medium text-sm flex items-center gap-2" style="color: var(--ds-text);">
+                  <div class="text-sm flex items-center gap-2" style="color: var(--ds-text);">
                     <span class="truncate">{getFieldDisplayName(field)}</span>
                     {#if showTypeLabels && field.field_type}
                       <span class="text-xs px-1.5 py-0.5 rounded flex-shrink-0" style="color: var(--ds-text-subtle); background: var(--ds-surface);">

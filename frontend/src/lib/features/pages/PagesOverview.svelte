@@ -51,7 +51,7 @@
   data-testid="pages-overview"
 >
   <header>
-    <h1 class="m-0 text-xl font-semibold text-ds-text">{t('pages.overviewHeading')}</h1>
+    <h1 class="m-0 text-xl font-medium text-ds-text">{t('pages.overviewHeading')}</h1>
     <p class="mt-1 mb-0 text-[0.875rem] text-ds-text-subtle">
       {t('pages.overviewDescription')}
     </p>
@@ -99,7 +99,7 @@
               {:else}
                 <FileText size={20} class="text-ds-text-subtle" aria-hidden="true" />
               {/if}
-              <h2 class="m-0 line-clamp-2 text-[1.0625rem] font-semibold text-ds-text">
+              <h2 class="m-0 line-clamp-2 text-[1.0625rem] font-medium text-ds-text">
                 {page.title || t('pages.untitled')}
               </h2>
               {#if page.excerpt}

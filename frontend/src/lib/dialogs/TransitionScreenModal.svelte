@@ -170,7 +170,7 @@
     data-testid="transition-screen-modal"
   >
     <div class="px-5 py-4 border-b" style="border-color: var(--ds-border);">
-      <h2 id="{dialogId}-title" class="text-lg font-semibold">
+      <h2 id="{dialogId}-title" class="text-lg font-medium">
         {screen?.name || t('transitionScreen.title')}
       </h2>
       {#if targetStatusName}

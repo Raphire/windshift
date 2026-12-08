@@ -253,7 +253,7 @@
       type="button"
       class="text-left"
       onclick={() => openEditor(tmpl)}
-      style="color: var(--ds-text); font-weight: 500;"
+      style="color: var(--ds-text); font-weight: var(--ds-weight-regular);"
     >
       {templateLabel(tmpl.name)}
       <div class="text-xs font-mono" style="color: var(--ds-text-subtle);">{tmpl.name}</div>
@@ -355,7 +355,7 @@
       class="lg:col-span-1 rounded-lg p-4"
       style="background: var(--ds-surface-subtle); border: 1px solid var(--ds-border);"
     >
-      <h3 class="text-sm font-semibold mb-3" style="color: var(--ds-text);">
+      <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text);">
         {t('settings.emailTemplates.availableVariables')}
       </h3>
       <ul class="flex flex-col gap-3">
@@ -414,7 +414,7 @@
       style="width: 100%; height: 600px; border: 1px solid var(--ds-border); border-radius: 8px; background: #f4f5f7;"
     ></iframe>
     <details class="mt-4">
-      <summary class="cursor-pointer text-sm font-medium" style="color: var(--ds-text);">
+      <summary class="cursor-pointer text-sm" style="color: var(--ds-text);">
         {t('settings.emailTemplates.plainTextVersion')}
       </summary>
       <pre

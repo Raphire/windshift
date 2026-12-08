@@ -45,7 +45,7 @@ export function buildWorkItemColumns({ itemUrl, lastColumn, allStatuses, statusC
           },
           'status'
         );
-        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap" style="${getStatusInlineStyle(item.status_name, allStatuses, statusCategories)}">${escapeHtml(label)}</span>`;
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs whitespace-nowrap" style="${getStatusInlineStyle(item.status_name, allStatuses, statusCategories)}">${escapeHtml(label)}</span>`;
       },
     },
     {
@@ -63,7 +63,7 @@ export function buildWorkItemColumns({ itemUrl, lastColumn, allStatuses, statusC
           },
           'priority'
         );
-        return `<span class="text-sm font-medium capitalize whitespace-nowrap" style="color: ${escapeHtml(item.priority_color) || 'var(--ds-text-subtle)'}">${escapeHtml(label)}</span>`;
+        return `<span class="text-sm capitalize whitespace-nowrap" style="color: ${escapeHtml(item.priority_color) || 'var(--ds-text-subtle)'}">${escapeHtml(label)}</span>`;
       },
     },
     lastColumn,

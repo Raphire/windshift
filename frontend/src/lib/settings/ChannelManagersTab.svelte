@@ -89,7 +89,7 @@
   <!-- Header with Add Button -->
   <div class="flex items-center justify-between">
     <div>
-      <h3 class="text-lg font-semibold" style="color: var(--ds-text);">
+      <h3 class="text-lg font-medium" style="color: var(--ds-text);">
         {t('settings.channelManagers.title')}
       </h3>
       <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
@@ -122,7 +122,7 @@
       class="p-4 rounded border"
       style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);"
     >
-      <h4 class="text-sm font-medium mb-4" style="color: var(--ds-text);">
+      <h4 class="text-sm mb-4" style="color: var(--ds-text);">
         {t('settings.channelManagers.addChannelManager')}
       </h4>
 
@@ -154,7 +154,7 @@
             <Users class="w-12 h-12" style="color: var(--ds-text-subtle);" />
           {/if}
         </div>
-        <p class="text-sm font-medium" style="color: var(--ds-text);">
+        <p class="text-sm" style="color: var(--ds-text);">
           {isDefault ? t('settings.channelManagers.systemAdminsCanManage') : t('settings.channelManagers.noManagersAssigned')}
         </p>
         <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
@@ -182,11 +182,11 @@
           <!-- Manager Info -->
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-2">
-              <h4 class="text-sm font-medium" style="color: var(--ds-text);">
+              <h4 class="text-sm" style="color: var(--ds-text);">
                 {manager.manager_name}
               </h4>
               <span
-                class="px-2 py-0.5 text-xs font-medium rounded"
+                class="px-2 py-0.5 text-xs rounded"
                 style="background-color: {manager.manager_type === 'user' ? 'var(--ds-interactive-subtle)' : 'var(--ds-surface)'}; color: {manager.manager_type === 'user' ? 'var(--ds-interactive-pressed)' : 'var(--ds-text-subtle)'};"
               >
                 {manager.manager_type === 'user' ? t('settings.channelManagers.user') : t('settings.channelManagers.group')}

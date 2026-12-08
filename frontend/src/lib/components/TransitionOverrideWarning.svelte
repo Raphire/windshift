@@ -57,7 +57,7 @@
   >
     <AlertTriangle class="w-5 h-5 flex-shrink-0 mt-0.5" />
     <div class="flex-1 min-w-0 text-sm">
-      <div class="font-semibold mb-1">
+      <div class="font-medium mb-1">
         {perspective === 'approval'
           ? t('approvalSets.overrideWarningTitle')
           : t('approvalSets.overrideWarningCondReverseTitle')}
@@ -71,7 +71,7 @@
         <ul class="list-disc list-inside space-y-1">
           {#each conditionTouches as ct (ct.condition_set_id)}
             <li>
-              <span class="font-medium">{ct.condition_set_name}</span>
+              <span>{ct.condition_set_name}</span>
               <span style="opacity: 0.8;"> · {ct.condition_count} rule{ct.condition_count === 1 ? '' : 's'}</span>
             </li>
           {/each}
@@ -81,7 +81,7 @@
         <ul class="list-disc list-inside space-y-1">
           {#each approvalDrivers as ad (ad.approval_set_status_id + '-' + ad.role)}
             <li>
-              <span class="font-medium">{ad.approval_set_name}</span>
+              <span>{ad.approval_set_name}</span>
               <span style="opacity: 0.8;"> · drives this transition as {ad.role === 'approve_transition_id' ? 'approve' : 'deny'}</span>
             </li>
           {/each}

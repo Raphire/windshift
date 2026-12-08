@@ -347,8 +347,8 @@
             value={item.title}
             editable={true}
             oncommit={commitTitle}
-            displayClass="block text-lg font-semibold cursor-pointer hover:opacity-70 truncate text-left {isTaskCompleted() ? 'line-through opacity-60' : ''}"
-            inputClass="w-full text-lg font-semibold border-b-2 focus:outline-none min-w-0"
+            displayClass="block text-lg font-medium cursor-pointer hover:opacity-70 truncate text-left {isTaskCompleted() ? 'line-through opacity-60' : ''}"
+            inputClass="w-full text-lg font-medium border-b-2 focus:outline-none min-w-0"
           />
         </div>
       </div>
@@ -397,7 +397,7 @@
 
       <!-- Comments Section -->
       <div class="border-b mb-4 pb-2" style="border-color: var(--ds-border);">
-        <div class="flex items-center gap-1.5 text-sm font-medium" style="color: var(--ds-text-subtle);">
+        <div class="flex items-center gap-1.5 text-sm" style="color: var(--ds-text-subtle);">
           <MessageSquare class="w-4 h-4" />
           {t('personal.comments')}
           {#if commentCount > 0}

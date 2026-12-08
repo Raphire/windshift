@@ -59,19 +59,19 @@
   <div class="px-6 py-4">
     <form onsubmit={(e) => { e.preventDefault(); save(); }} class="space-y-4">
       <div>
-        <label for="schedule-name" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="schedule-name" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.oncall.name')}
         </label>
         <Input id="schedule-name" bind:value={formData.name} required />
       </div>
       <div>
-        <label for="schedule-description" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="schedule-description" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.descriptionOptional')}
         </label>
         <Textarea id="schedule-description" bind:value={formData.description} rows={2} />
       </div>
       <div>
-        <label for="schedule-timezone" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="schedule-timezone" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.oncall.timezone')}
         </label>
         <TimezonePicker

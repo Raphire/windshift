@@ -231,7 +231,7 @@
   class="border rounded-lg p-6 mb-4"
   style="border-color: var(--ds-border); background-color: var(--ds-surface-raised);"
 >
-  <h3 class="text-base font-medium mb-3" style="color: var(--ds-text);">{t('users.agents.createTitle')}</h3>
+  <h3 class="text-base mb-3" style="color: var(--ds-text);">{t('users.agents.createTitle')}</h3>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
     <Input placeholder={t('common.username')} bind:value={newAgent.username} />
     <Input type="email" placeholder={t('common.email')} bind:value={newAgent.email} />
@@ -256,7 +256,7 @@
   class="border rounded-lg p-6"
   style="border-color: var(--ds-border); background-color: var(--ds-surface-raised);"
 >
-  <h3 class="text-base font-medium mb-3" style="color: var(--ds-text);">{t('users.agents.yourAgents')}</h3>
+  <h3 class="text-base mb-3" style="color: var(--ds-text);">{t('users.agents.yourAgents')}</h3>
   {#if loading}
     <p class="text-sm" style="color: var(--ds-text-subtle);">{t('common.loading')}</p>
   {:else if agents.length === 0}
@@ -267,7 +267,7 @@
         <li data-testid={`agent-row-${agent.id}`} class="py-3">
           <div class="flex items-center justify-between">
             <div>
-              <div class="font-medium" style="color: var(--ds-text);">
+              <div style="color: var(--ds-text);">
                 {agent.full_name || `${agent.first_name} ${agent.last_name}`}
               </div>
               <div class="text-sm" style="color: var(--ds-text-subtle);">
@@ -298,7 +298,7 @@
                   class="p-4 rounded mb-4"
                   style="background-color: var(--ds-background-success-subtle); border: 1px solid var(--ds-border-success);"
                 >
-                  <h5 class="text-sm font-semibold mb-2" style="color: var(--ds-text-success);">
+                  <h5 class="text-sm font-medium mb-2" style="color: var(--ds-text-success);">
                     {t('security.tokenCreated')}
                   </h5>
                   <p class="text-sm mb-3" style="color: var(--ds-text);">{t('security.tokenWarning')}</p>
@@ -320,7 +320,7 @@
               {/if}
 
               <div class="mb-4">
-                <h5 class="text-sm font-medium mb-2" style="color: var(--ds-text);">{t('security.createToken')}</h5>
+                <h5 class="text-sm mb-2" style="color: var(--ds-text);">{t('security.createToken')}</h5>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-2">
                   <Input placeholder={t('security.tokenName')} bind:value={mintState[agent.id].name} />
                   <Input type="date" bind:value={mintState[agent.id].expiresAt} />
@@ -341,7 +341,7 @@
                 </div>
               </div>
 
-              <h5 class="text-sm font-medium mb-2" style="color: var(--ds-text);">{t('users.agents.existingTokens')}</h5>
+              <h5 class="text-sm mb-2" style="color: var(--ds-text);">{t('users.agents.existingTokens')}</h5>
               <div class="space-y-2">
                 {#each tokensByAgent[agent.id] || [] as token (token.id)}
                   <div
@@ -352,7 +352,7 @@
                     <div class="flex items-center space-x-3">
                       <Code class="h-5 w-5" style="color: var(--ds-icon-subtle);" />
                       <div>
-                        <div class="font-medium text-sm" style="color: var(--ds-text);">{token.name}</div>
+                        <div class="text-sm" style="color: var(--ds-text);">{token.name}</div>
                         <div class="text-xs" style="color: var(--ds-text-subtle);">
                           {t('users.agents.tokenDates', {
                             created: formatAuthenticatedInstant(token.created_at, { year: 'numeric', month: 'short', day: 'numeric' }) || '-',
@@ -392,7 +392,7 @@
 >
   <ModalHeader title={t('users.agents.rename')} onClose={closeRename} />
   <div class="px-6 py-4">
-    <label for="agent-display-name" class="block text-sm font-medium mb-1" style="color: var(--ds-text);">
+    <label for="agent-display-name" class="block text-sm mb-1" style="color: var(--ds-text);">
       {t('users.displayName')}
     </label>
     <Input id="agent-display-name" bind:value={editingName} maxlength={100} />

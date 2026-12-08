@@ -129,7 +129,7 @@
   .dot { flex-shrink: 0; margin-top: 6px; width: 8px; height: 8px; border-radius: var(--radius-full, 9999px); background-color: var(--ds-interactive); }
 
   .n-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .n-title { font-size: 0.9375rem; font-weight: var(--font-medium, 500); color: var(--ds-text); }
+  .n-title { font-size: 0.9375rem; font-weight: var(--ds-weight-regular); color: var(--ds-text); }
   .n-msg { font-size: 0.8125rem; color: var(--ds-text-subtle); }
   .n-time { font-size: 0.6875rem; color: var(--ds-text-subtlest, var(--ds-text-subtle)); margin-top: 2px; }
 
@@ -142,7 +142,7 @@
     width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
     min-height: 44px; border: 1px solid var(--ds-interactive); border-radius: var(--radius-lg, 8px);
     background-color: var(--ds-interactive); color: var(--ds-text-inverse, #fff);
-    font-size: 0.875rem; font-weight: var(--font-semibold, 600); cursor: pointer;
+    font-size: 0.875rem; font-weight: var(--ds-weight-medium); cursor: pointer;
   }
   .pb-btn.on { background-color: var(--ds-surface); color: var(--ds-interactive); }
   .pb-btn:disabled { opacity: 0.6; }

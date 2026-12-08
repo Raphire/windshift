@@ -147,13 +147,13 @@
             {#if formData.is_global}
               <Globe class="w-5 h-5" style="color: var(--ds-interactive);" />
               <div>
-                <p class="font-medium text-sm" style="color: var(--ds-text);">{t('iterations.globalIteration')}</p>
+                <p class="text-sm" style="color: var(--ds-text);">{t('iterations.globalIteration')}</p>
                 <p class="text-xs" style="color: var(--ds-text-subtle);">{t('iterations.globalIterationDescription')}</p>
               </div>
             {:else}
               <Building2 class="w-5 h-5" style="color: var(--ds-interactive);" />
               <div>
-                <p class="font-medium text-sm" style="color: var(--ds-text);">{t('iterations.localIteration')}</p>
+                <p class="text-sm" style="color: var(--ds-text);">{t('iterations.localIteration')}</p>
                 <p class="text-xs" style="color: var(--ds-text-subtle);">{t('iterations.localIterationDescription')}</p>
               </div>
             {/if}

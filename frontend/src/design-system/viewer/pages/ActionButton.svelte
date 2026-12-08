@@ -16,7 +16,7 @@
 
 <div class="space-y-8">
   <div>
-    <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">ActionButton</h1>
+    <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">ActionButton</h1>
     <p style="color: var(--ds-text-subtle);">
       Small action button with icon and optional label.
       Use in toolbars, action groups, and compact UI areas.
@@ -25,7 +25,7 @@
 
   <!-- Variants -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Variants</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Variants</h2>
     <div class="flex flex-wrap gap-3">
       <ActionButton icon={Edit} label="Ghost" variant="ghost" />
       <ActionButton icon={Edit} label="Subtle" variant="subtle" />
@@ -40,7 +40,7 @@
 
   <!-- Sizes -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Sizes</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Sizes</h2>
     <div class="flex items-center gap-3">
       <ActionButton icon={Edit} label="Extra Small" size="xs" />
       <ActionButton icon={Edit} label="Small" size="sm" />
@@ -53,7 +53,7 @@
 
   <!-- Icon Only -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Icon Only</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Icon Only</h2>
     <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">
       Use without label or with <code class="px-1 py-0.5 rounded" style="background-color: var(--ds-background-neutral);">showLabel={false}</code> for compact toolbars.
     </p>
@@ -73,7 +73,7 @@
 
   <!-- Toolbar Example -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Toolbar Example</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Toolbar Example</h2>
     <div class="p-4 rounded border flex items-center gap-1" style="border-color: var(--ds-border); background-color: var(--ds-surface);">
       <ActionButton icon={Plus} label="Add" />
       <ActionButton icon={Edit} label="Edit" />
@@ -100,7 +100,7 @@
 
   <!-- States -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">States</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">States</h2>
     <div class="flex flex-wrap gap-3">
       <ActionButton icon={Edit} label="Normal" />
       <ActionButton icon={Edit} label="Disabled" disabled />
@@ -115,7 +115,7 @@
 
   <!-- Toggle Example -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Toggle Patterns</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Toggle Patterns</h2>
     <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">
       Use variant="subtle" for toggleable actions in "on" state.
     </p>
@@ -130,7 +130,7 @@
 
   <!-- Props -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props</h2>
     <div class="overflow-x-auto">
       <table class="w-full text-sm" style="color: var(--ds-text);">
         <thead>

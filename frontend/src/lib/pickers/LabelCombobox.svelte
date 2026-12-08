@@ -84,7 +84,7 @@
       </div>
 
       <!-- Label name -->
-      <span class="font-medium truncate">{label.name}</span>
+      <span class="truncate">{label.name}</span>
     </div>
   {/snippet}
 </BasePicker>

@@ -97,7 +97,7 @@
     align-items: center;
     justify-content: center;
     font-size: 10px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: white;
     padding: 2px 8px;
     border-radius: 10px;

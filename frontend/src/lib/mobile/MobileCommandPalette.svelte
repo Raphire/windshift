@@ -315,7 +315,7 @@
   .bucket {
     padding: 0.6rem 0.875rem 0.25rem;
     font-size: 0.7rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--ds-text-subtle);
@@ -340,7 +340,7 @@
   }
   .cmd-label {
     font-size: 0.9375rem;
-    font-weight: var(--font-medium, 500);
+    font-weight: var(--ds-weight-regular);
     color: var(--ds-text);
     overflow: hidden;
     text-overflow: ellipsis;

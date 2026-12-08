@@ -669,7 +669,7 @@
 <!-- Dropdown row for the skill attach-picker in the modal. -->
 {#snippet skillOption({ item: skill })}
   <div class="flex flex-col min-w-0">
-    <span class="font-medium truncate">{skillLabel(skill)}</span>
+    <span class="truncate">{skillLabel(skill)}</span>
     {#if skill.description}
       <span class="text-xs truncate" style="color: var(--ds-text-subtle);">{skill.description}</span>
     {/if}
@@ -999,7 +999,7 @@
             <Label for="binding-instructions">Custom instructions (optional persona — "You are our release manager…")</Label>
             <button
               type="button"
-              class="inline-flex items-center gap-1 text-xs font-medium hover:underline focus:outline-none focus:ring-2 rounded"
+              class="inline-flex items-center gap-1 text-xs hover:underline focus:outline-none focus:ring-2 rounded"
               style="color: var(--ds-text-link);"
               aria-expanded={standardPromptOpen}
               onclick={toggleStandardPrompt}

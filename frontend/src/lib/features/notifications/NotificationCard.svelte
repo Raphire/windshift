@@ -79,7 +79,7 @@
     <!-- Avatar or Icon -->
     <div class="flex-shrink-0">
       {#if notification.avatar}
-        <div class="w-8 h-8 text-white rounded-full flex items-center justify-center text-sm font-medium" style="background-color: var(--ds-background-brand-bold);">
+        <div class="w-8 h-8 text-white rounded-full flex items-center justify-center text-sm" style="background-color: var(--ds-background-brand-bold);">
           {notification.avatar}
         </div>
       {:else}
@@ -94,7 +94,7 @@
     <div class="flex-1 min-w-0">
       <div class="flex items-start justify-between gap-2">
         <div class="flex-1 min-w-0">
-          <h4 class="text-sm font-medium mb-1 line-clamp-1" style="color: var(--ds-text);">
+          <h4 class="text-sm mb-1 line-clamp-1" style="color: var(--ds-text);">
             {notification.title}
           </h4>
           <p class="text-sm line-clamp-2 leading-relaxed" style="color: var(--ds-text-subtle);">

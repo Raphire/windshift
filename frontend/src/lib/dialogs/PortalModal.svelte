@@ -51,7 +51,7 @@
           {:else}
             <div>
               {#if title}
-                <h2 id={titleId} class="text-lg font-semibold">
+                <h2 id={titleId} class="text-lg font-medium">
                   {title}
                 </h2>
               {/if}

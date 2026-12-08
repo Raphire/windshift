@@ -271,7 +271,7 @@
                 {#if customer.deactivated_at}
                   <span
                     data-testid="customer-deactivated-badge"
-                    class="inline-flex items-center mt-1 px-2 py-0.5 rounded-full text-xs font-medium"
+                    class="inline-flex items-center mt-1 px-2 py-0.5 rounded-full text-xs"
                     style="background-color: var(--ds-surface-raised); color: var(--ds-text-subtle); border: 1px solid var(--ds-border);"
                   >
                     {t('workspaces.customers.deactivated')}
@@ -334,7 +334,7 @@
           {@const href = ticketHref(item)}
           {#if href}
             <a href={href} class="block no-underline" style="color: inherit;">
-              <div class="font-medium truncate text-sm" style="color: var(--ds-text);">
+              <div class="truncate text-sm" style="color: var(--ds-text);">
                 {item.title}
               </div>
               <div class="text-xs">
@@ -342,7 +342,7 @@
               </div>
             </a>
           {:else}
-            <div class="font-medium truncate text-sm" style="color: var(--ds-text);">
+            <div class="truncate text-sm" style="color: var(--ds-text);">
               {item.title}
             </div>
             <div class="text-xs">
@@ -365,7 +365,7 @@
         {#snippet status(item)}
           {#if item.status_name}
             <span
-              class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium"
+              class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs"
               style="background-color: {item.status_color}20; color: {item.status_color};"
             >
               {item.status_name}

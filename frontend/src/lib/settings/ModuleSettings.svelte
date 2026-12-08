@@ -362,7 +362,7 @@
 
     <!-- Plugin Management Section -->
     <div class="mt-8">
-      <h2 class="text-xl font-semibold mb-4 flex items-center gap-2" style="color: var(--ds-text);">
+      <h2 class="text-xl font-medium mb-4 flex items-center gap-2" style="color: var(--ds-text);">
         <Package class="w-5 h-5" />
         {t('settings.modules.plugins')}
       </h2>
@@ -381,7 +381,7 @@
         >
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p class="text-sm font-medium" style="color: var(--ds-text);">
+              <p class="text-sm" style="color: var(--ds-text);">
                 {t('settings.modules.instanceId')}
               </p>
               <p class="mt-0.5 text-xs" style="color: var(--ds-text-subtle);">
@@ -465,7 +465,7 @@
             {#if selectedFile && selectedFile.name.endsWith('.wasm')}
               <div class="mt-4">
                 <AlertBox type="warning">
-                  <p class="text-sm mb-2 font-medium">
+                  <p class="text-sm mb-2">
                     {t('settings.modules.wasmManifestRequired')}
                   </p>
                   <p class="text-xs mb-3">
@@ -519,7 +519,7 @@
               <div class="py-4 first:pt-0 last:pb-0" style="border-color: var(--ds-border);">
                 <div class="flex items-start justify-between">
                   <div class="flex-1">
-                    <h4 class="font-medium" style="color: var(--ds-text);">
+                    <h4 style="color: var(--ds-text);">
                       {plugin.name} <span class="text-sm" style="color: var(--ds-text-subtle);">v{plugin.version}</span>
                     </h4>
                     {#if plugin.description}
@@ -531,11 +531,11 @@
 
                     {#if plugin.routes && plugin.routes.length > 0}
                       <div class="mt-3">
-                        <p class="text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.modules.registeredRoutes')}:</p>
+                        <p class="text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.modules.registeredRoutes')}:</p>
                         <div class="space-y-1">
                           {#each plugin.routes as route, routeIndex}
                             <div class="text-xs font-mono rounded px-2 py-1" style="background-color: var(--ds-interactive-subtle); color: var(--ds-text);">
-                              <span class="font-semibold">{route.method || 'ANY'}</span> /api/plugins/{plugin.name}{route.path}
+                              <span class="font-medium">{route.method || 'ANY'}</span> /api/plugins/{plugin.name}{route.path}
                               {#if route.auth}
                                 <span
                                   class="ml-2 px-1.5 py-0.5 rounded text-[10px] font-sans font-medium uppercase align-middle"
@@ -559,7 +559,7 @@
 
                     {#if plugin.requested_permissions && plugin.requested_permissions.length > 0}
                       <div class="mt-3">
-                        <p class="text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.modules.hostFunctionPermissions')}:</p>
+                        <p class="text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.modules.hostFunctionPermissions')}:</p>
                         <div class="flex flex-wrap gap-1">
                           {#each plugin.requested_permissions as permission, permissionIndex}
                             {@const granted = (plugin.effective_permissions || []).includes(permission)}

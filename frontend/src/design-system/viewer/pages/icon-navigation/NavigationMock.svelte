@@ -63,7 +63,7 @@
   function mainStyle(id) {
     if (activeMain !== id) return 'color: var(--ds-text-subtle);'
     if (candidate.refined) {
-      return 'background: color-mix(in srgb, var(--ds-background-selected) 58%, transparent); color: var(--ds-text); box-shadow: inset 2px 0 0 #0c66e4; font-weight: 550;'
+      return 'background: color-mix(in srgb, var(--ds-background-selected) 58%, transparent); color: var(--ds-text); box-shadow: inset 2px 0 0 #0c66e4; font-weight: 500;'
     }
     return 'background: var(--ds-background-selected); color: var(--ds-text-selected);'
   }
@@ -71,7 +71,7 @@
   function adminStyle(id) {
     if (activeAdmin !== id) return 'color: var(--ds-text-subtle);'
     if (candidate.refined) {
-      return 'background: color-mix(in srgb, var(--ds-background-selected) 58%, transparent); color: var(--ds-text); font-weight: 550;'
+      return 'background: color-mix(in srgb, var(--ds-background-selected) 58%, transparent); color: var(--ds-text); font-weight: 500;'
     }
     return 'background: var(--ds-background-selected); color: var(--ds-text-selected);'
   }
@@ -82,7 +82,7 @@
     <div>
       <div class="mb-2 flex items-center gap-2">
         <span
-          class="rounded-full bg-ds-accent-blue-subtle px-2.5 py-1 text-xs font-semibold text-ds-text-accent-blue"
+          class="rounded-full bg-ds-accent-blue-subtle px-2.5 py-1 text-xs font-medium text-ds-text-accent-blue"
           data-testid="icon-navigation-active-candidate"
         >
           {candidate.label}
@@ -94,7 +94,7 @@
       <p class="max-w-2xl text-sm" style="color: var(--ds-text-subtle);">{candidate.description}</p>
     </div>
     <button
-      class="rounded-md border px-3 py-2 text-sm font-medium"
+      class="rounded-md border px-3 py-2 text-sm"
       style="border-color: var(--ds-border); color: var(--ds-text); background: var(--ds-surface-raised);"
       data-testid="icon-navigation-density"
       onclick={() => (mainExpanded = !mainExpanded)}
@@ -106,7 +106,7 @@
   <div class="grid gap-6 2xl:grid-cols-2">
     <article>
       <div class="mb-2 flex items-center justify-between">
-        <h2 class="text-sm font-semibold" style="color: var(--ds-text);">Main navigation</h2>
+        <h2 class="text-sm font-medium" style="color: var(--ds-text);">Main navigation</h2>
         <span class="text-xs" style="color: var(--ds-text-subtlest);">{candidate.mainSize}px icons · 40px rows</span>
       </div>
       <div class="flex h-[760px] overflow-hidden rounded-xl border shadow-sm" style="border-color: var(--ds-border); background: var(--ds-surface);">
@@ -117,8 +117,8 @@
           style="border-color: var(--ds-border); background: var(--ds-surface-raised);"
         >
           <div class="mb-6 flex h-10 items-center gap-3 px-3.5">
-            <div class="grid size-8 shrink-0 place-items-center rounded-lg bg-ds-accent-blue text-sm font-bold text-white">W</div>
-            {#if mainExpanded}<span class="text-sm font-semibold" style="color: var(--ds-text);">Windshift</span>{/if}
+            <div class="grid size-8 shrink-0 place-items-center rounded-lg bg-ds-accent-blue text-sm font-semibold text-white">W</div>
+            {#if mainExpanded}<span class="text-sm font-medium" style="color: var(--ds-text);">Windshift</span>{/if}
           </div>
 
           <nav class="flex flex-1 flex-col gap-1 px-2.5" aria-label="Mock main navigation">
@@ -188,7 +188,7 @@
 
             <div class="my-2 border-t" style="border-color: var(--ds-border);"></div>
             <button
-              class="flex h-10 items-center bg-ds-interactive text-sm font-medium text-white shadow-sm"
+              class="flex h-10 items-center bg-ds-interactive text-sm text-white shadow-sm"
               class:gap-2.5={candidate.refined}
               class:gap-3={!candidate.refined}
               class:rounded-lg={candidate.refined}
@@ -244,7 +244,7 @@
               </button>
             {/each}
             <div class="flex h-10 items-center gap-3 px-2.5" class:justify-center={!mainExpanded}>
-              <div class="grid size-7 shrink-0 place-items-center rounded-full bg-ds-accent-purple text-[10px] font-semibold text-white">SE</div>
+              <div class="grid size-7 shrink-0 place-items-center rounded-full bg-ds-accent-purple text-[10px] font-medium text-white">SE</div>
               {#if mainExpanded}<span class="text-sm" style="color: var(--ds-text);">Stefan Ernst</span>{/if}
             </div>
           </div>
@@ -252,12 +252,12 @@
 
         <div class="min-w-0 flex-1 p-6">
           <p class="text-xs font-medium uppercase tracking-wide" style="color: var(--ds-text-subtlest);">Collections</p>
-          <h3 class="mt-1 text-xl font-semibold" style="color: var(--ds-text);">Product launch</h3>
+          <h3 class="mt-1 text-xl font-medium" style="color: var(--ds-text);">Product launch</h3>
           <div class="mt-5 grid gap-3 sm:grid-cols-2">
             {#each ['Open work', 'Due this week', 'Recently updated', 'Team capacity'] as card, index}
               <div class="rounded-lg border p-4" style="border-color: var(--ds-border); background: var(--ds-surface-raised);">
                 <div class="mb-5 h-2 w-16 rounded bg-ds-accent-blue-subtle"></div>
-                <div class="text-2xl font-semibold" style="color: var(--ds-text);">{[24, 7, 13, 82][index]}{index === 3 ? '%' : ''}</div>
+                <div class="text-2xl font-medium" style="color: var(--ds-text);">{[24, 7, 13, 82][index]}{index === 3 ? '%' : ''}</div>
                 <div class="mt-1 text-xs" style="color: var(--ds-text-subtle);">{card}</div>
               </div>
             {/each}
@@ -268,12 +268,12 @@
 
     <article>
       <div class="mb-2 flex items-center justify-between">
-        <h2 class="text-sm font-semibold" style="color: var(--ds-text);">Administration navigation</h2>
+        <h2 class="text-sm font-medium" style="color: var(--ds-text);">Administration navigation</h2>
         <span class="text-xs" style="color: var(--ds-text-subtlest);">{candidate.adminSize}px icons · dense hierarchy</span>
       </div>
       <div class="flex h-[760px] overflow-hidden rounded-xl border shadow-sm" style="border-color: var(--ds-border); background: var(--ds-surface);">
         <aside class="w-[292px] shrink-0 overflow-y-auto border-r p-4" style="border-color: var(--ds-border); background: var(--ds-surface-raised);">
-          <h3 class="text-lg font-semibold" style="color: var(--ds-text);">Administration</h3>
+          <h3 class="text-lg font-medium" style="color: var(--ds-text);">Administration</h3>
           <label
             class="mt-4 flex h-9 items-center gap-2 border px-3"
             class:rounded-lg={candidate.refined}
@@ -288,7 +288,7 @@
           <nav class="mt-5 space-y-5" aria-label="Mock administration navigation">
             {#each adminGroups as group}
               <div>
-                <h4 class="mb-1 px-2 text-[11px] font-semibold uppercase tracking-wide" style="color: var(--ds-text-subtlest);">{group.label}</h4>
+                <h4 class="mb-1 px-2 text-[11px] font-medium uppercase tracking-wide" style="color: var(--ds-text-subtlest);">{group.label}</h4>
                 <div class="space-y-0.5">
                   {#each group.items as item (item.id)}
                     {@const key = item.iconKey ?? item.id}
@@ -340,13 +340,13 @@
           >
             <Glyph icon={iconFor('customFields')} mode={candidate.mode} size={candidate.refined ? 21 : 24} selected={true} />
           </div>
-          <h3 class="mt-4 text-xl font-semibold" style="color: var(--ds-text);">Custom fields</h3>
+          <h3 class="mt-4 text-xl font-medium" style="color: var(--ds-text);">Custom fields</h3>
           <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">Define reusable fields for work items and assets.</p>
           <div class="mt-6 space-y-3">
             {#each ['Customer impact', 'Target release', 'Risk assessment', 'Service owner'] as field}
               <div class="flex items-center justify-between rounded-lg border p-3" style="border-color: var(--ds-border); background: var(--ds-surface-raised);">
                 <div>
-                  <div class="text-sm font-medium" style="color: var(--ds-text);">{field}</div>
+                  <div class="text-sm" style="color: var(--ds-text);">{field}</div>
                   <div class="mt-0.5 text-xs" style="color: var(--ds-text-subtlest);">Available in 3 item types</div>
                 </div>
                 <Glyph icon={iconFor('mail')} mode={candidate.mode} size={candidate.adminSize} selected={false} />

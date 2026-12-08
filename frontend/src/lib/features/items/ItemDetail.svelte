@@ -1387,7 +1387,7 @@ import NativeSelect from '../../components/NativeSelect.svelte';
       {#if workspaceId}
         <button
           type="button"
-          class="font-medium underline"
+          class="underline"
           style="color: var(--ds-interactive);"
           onclick={() => navigate(`/workspaces/${workspaceId}/items/${mergedInto}`)}
           data-testid="item-merged-banner-link"
@@ -1520,7 +1520,7 @@ import NativeSelect from '../../components/NativeSelect.svelte';
           <!-- Modal Header -->
           <div class="flex items-center justify-between p-4 border-b" style="border-color: var(--ds-border); background-color: var(--ds-surface);">
             <div class="flex items-center gap-3">
-              <h1 class="text-lg font-semibold" style="color: var(--ds-text);">{t('items.workItemDetails')}</h1>
+              <h1 class="text-lg font-medium" style="color: var(--ds-text);">{t('items.workItemDetails')}</h1>
               <span class="px-2 py-1 text-sm font-mono rounded" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                 {itemDetailStore.item.workspace_key || itemDetailStore.workspace.key}-{itemDetailStore.item.workspace_item_number}
               </span>
@@ -1623,7 +1623,7 @@ import NativeSelect from '../../components/NativeSelect.svelte';
   <Modal isOpen={showTypeChangeModal} maxWidth="max-w-lg" onclose={closeTypeChangeModal}>
     <div class="p-6 space-y-5" style="background-color: var(--ds-surface); color: var(--ds-text);">
       <div>
-        <h2 class="text-lg font-semibold">Map status for item type change</h2>
+        <h2 class="text-lg font-medium">Map status for item type change</h2>
         <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
           Changing from {objectDisplayName({ id: typeChangeAnalysis.current_item_type_id, name: typeChangeAnalysis.current_item_type_name }, 'item_type') || 'current type'} to {objectDisplayName({ id: typeChangeAnalysis.target_item_type_id, name: typeChangeAnalysis.target_item_type_name }, 'item_type')} requires choosing a status in the target workflow.
         </p>
@@ -1637,9 +1637,9 @@ import NativeSelect from '../../components/NativeSelect.svelte';
 
       <div class="rounded p-3" style="background-color: var(--ds-surface-raised);">
         <div class="text-sm mb-2" style="color: var(--ds-text-subtle);">
-          Current status: <span class="font-medium" style="color: var(--ds-text);">{objectDisplayName({ id: typeChangeAnalysis.current_status_id, name: typeChangeAnalysis.current_status_name }, 'status') || 'None'}</span>
+          Current status: <span style="color: var(--ds-text);">{objectDisplayName({ id: typeChangeAnalysis.current_status_id, name: typeChangeAnalysis.current_status_name }, 'status') || 'None'}</span>
         </div>
-        <label class="block text-sm font-medium mb-1" for="type-change-status">Target status</label>
+        <label class="block text-sm mb-1" for="type-change-status">Target status</label>
         <NativeSelect
           id="type-change-status"
           bind:value={selectedTypeChangeStatusId}

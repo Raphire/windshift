@@ -332,7 +332,7 @@
       <div class="space-y-4">
         <!-- Mode selector -->
         <div>
-          <div class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+          <div class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
             {t('portal.runMode')}
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -343,7 +343,7 @@
               onclick={() => formData.run_mode = 'direct'}
               disabled={bindingLocked}
             >
-              <div class="font-medium">{t('portal.runModeDirect')}</div>
+              <div>{t('portal.runModeDirect')}</div>
               <div class="text-xs opacity-75">{t('portal.runModeDirectHint')}</div>
             </button>
             <button
@@ -353,14 +353,14 @@
               onclick={() => formData.run_mode = 'form'}
               disabled={bindingLocked}
             >
-              <div class="font-medium">{t('portal.runModeForm')}</div>
+              <div>{t('portal.runModeForm')}</div>
               <div class="text-xs opacity-75">{t('portal.runModeFormHint')}</div>
             </button>
           </div>
         </div>
 
         <div>
-          <label for="ar-name" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+          <label for="ar-name" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
             {t('common.name')} <span class="text-ds-text-danger">*</span>
           </label>
           <Input
@@ -374,7 +374,7 @@
         </div>
 
         <div>
-          <label for="ar-description" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+          <label for="ar-description" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
             {t('portal.descriptionOptional')}
           </label>
           <Textarea
@@ -397,7 +397,7 @@
         </div>
 
         <div>
-          <label for="ar-assetset" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+          <label for="ar-assetset" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
             {t('portal.assetSet')} <span class="text-ds-text-danger">*</span>
           </label>
           <BasePicker
@@ -413,7 +413,7 @@
         </div>
 
         <div>
-          <label for="ar-cql" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+          <label for="ar-cql" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
             {t('portal.qlQuery')} <span class="text-ds-text-danger">*</span>
           </label>
           <Textarea
@@ -436,13 +436,13 @@
 
         {#if formData.run_mode === 'form'}
           <div class="pt-4 border-t" style="border-color: {isDarkMode ? '#334155' : '#e5e7eb'};">
-            <h3 class="text-sm font-semibold mb-3" style="color: {isDarkMode ? '#e2e8f0' : '#111827'};">
+            <h3 class="text-sm font-medium mb-3" style="color: {isDarkMode ? '#e2e8f0' : '#111827'};">
               {t('portal.formConfiguration')}
             </h3>
 
             <div class="space-y-4">
               <div>
-                <label for="ar-itemtype" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+                <label for="ar-itemtype" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
                   {t('portal.itemType')} <span class="text-ds-text-danger">*</span>
                 </label>
                 <BasePicker
@@ -463,7 +463,7 @@
               </div>
 
               <div>
-                <label for="ar-workspace" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+                <label for="ar-workspace" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
                   {t('common.workspace')} <span class="text-ds-text-danger">*</span>
                 </label>
                 <BasePicker
@@ -485,7 +485,7 @@
               </div>
 
               <div>
-                <label for="ar-submit" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+                <label for="ar-submit" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
                   {t('portal.submitButtonLabel')}
                 </label>
                 <Input
@@ -498,7 +498,7 @@
               </div>
 
               <div>
-                <label for="ar-success" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+                <label for="ar-success" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
                   {t('portal.successMessage')}
                 </label>
                 <Textarea
@@ -526,12 +526,12 @@
              opens a request type with one field prefilled from that asset. -->
         <div class="pt-4 border-t" style="border-color: {isDarkMode ? '#334155' : '#e5e7eb'};">
           <div class="flex items-center justify-between mb-1">
-            <h3 class="text-sm font-semibold" style="color: {isDarkMode ? '#e2e8f0' : '#111827'};">
+            <h3 class="text-sm font-medium" style="color: {isDarkMode ? '#e2e8f0' : '#111827'};">
               {t('portal.rowActions')}
             </h3>
             <button
               type="button"
-              class="text-sm font-medium hover:underline"
+              class="text-sm hover:underline"
               style="color: var(--ds-text-link);"
               data-testid="asset-report-add-row-action"
               onclick={addRowAction}
@@ -559,7 +559,7 @@
                     <div class="flex-1">
                       <label
                         for={`ar-row-action-label-${action.id}`}
-                        class="block text-sm font-medium mb-1"
+                        class="block text-sm mb-1"
                         style="color: {isDarkMode ? '#9ca3af' : '#374151'};"
                       >
                         {t('portal.rowActionLabel')}
@@ -587,7 +587,7 @@
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <div class="block text-sm font-medium mb-1" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+                      <div class="block text-sm mb-1" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
                         {t('portal.rowActionRequestType')}
                       </div>
                       <BasePicker
@@ -601,7 +601,7 @@
                       />
                     </div>
                     <div>
-                      <div class="block text-sm font-medium mb-1" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+                      <div class="block text-sm mb-1" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
                         {t('portal.rowActionTargetField')}
                       </div>
                       <BasePicker
@@ -619,7 +619,7 @@
                   <div>
                     <label
                       for={`ar-row-action-source-${action.id}`}
-                      class="block text-sm font-medium mb-1"
+                      class="block text-sm mb-1"
                       style="color: {isDarkMode ? '#9ca3af' : '#374151'};"
                     >
                       {t('portal.rowActionSource')}

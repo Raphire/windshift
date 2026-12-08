@@ -238,7 +238,7 @@
       {#snippet header()}
       <div class="flex items-center gap-2">
         <IconTrendingUp class="w-5 h-5" style="color: var(--ds-text-subtle);" />
-        <h3 class="font-semibold" style="color: var(--ds-text);">
+        <h3 class="font-medium" style="color: var(--ds-text);">
           {t('testing.passRateTrend', { days })}
         </h3>
       </div>
@@ -274,7 +274,7 @@
         <div class="flex items-center gap-2">
           <IconCircleX class="w-5 h-5" style="color: var(--ds-text-subtle);" />
           <div>
-            <h3 class="text-lg font-semibold" style="color: var(--ds-text);">{t('testing.recentFailures')}</h3>
+            <h3 class="text-lg font-medium" style="color: var(--ds-text);">{t('testing.recentFailures')}</h3>
             <p class="text-sm" style="color: var(--ds-text-subtle);">
               {t('testing.recentFailuresSubtitle', { days })}
             </p>
@@ -311,7 +311,7 @@
         <div class="flex items-center gap-2">
           <IconAlertTriangle class="w-5 h-5" style="color: var(--ds-text-subtle);" />
           <div>
-            <h3 class="text-lg font-semibold" style="color: var(--ds-text);">{t('testing.blockedTests')}</h3>
+            <h3 class="text-lg font-medium" style="color: var(--ds-text);">{t('testing.blockedTests')}</h3>
             <p class="text-sm" style="color: var(--ds-text-subtle);">
               {t('testing.blockedTestsSubtitle', { days })}
             </p>

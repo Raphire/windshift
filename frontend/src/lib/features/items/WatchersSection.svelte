@@ -110,7 +110,7 @@
       data-testid="item-watchers-toggle"
       onclick={toggleExpanded}
     >
-      <Text variant="subtle" size="xs" weight="semibold" class="uppercase tracking-wider">
+      <Text variant="subtle" size="xs" weight="medium" class="uppercase tracking-wider">
         {t('items.watchers')}
       </Text>
       <span

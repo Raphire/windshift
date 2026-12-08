@@ -212,7 +212,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
   }
   .icon-btn {
     background: transparent;
@@ -267,7 +267,7 @@
   .rev-header:hover { background: var(--ds-surface-hovered, #f3f4f6); }
   .rev-number {
     font-variant-numeric: tabular-nums;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text-subtle, #6b7280);
     min-width: 2.5em;
   }
@@ -285,7 +285,7 @@
     padding: 0 12px 12px;
   }
   .rev-title {
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     margin-bottom: 8px;
   }
   .rev-preview {

@@ -8,14 +8,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Pagination</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Pagination</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Pagination component for navigating through large datasets with page size controls.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -31,7 +31,7 @@
 
   <!-- Many Pages -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Many Pages</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Many Pages</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       When there are many pages, the component shows ellipsis for better navigation.
     </p>
@@ -50,7 +50,7 @@
 
   <!-- With Page Size Options -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Page Size Options</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Page Size Options</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -74,7 +74,7 @@
 
   <!-- Compact Mode -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Compact Mode</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Compact Mode</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -90,7 +90,7 @@
 
   <!-- Max Items Limit -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Max Items Limit</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Max Items Limit</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Shows a warning when total items exceeds the max limit.
     </p>
@@ -109,7 +109,7 @@
 
   <!-- On Gradient Background -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">On Gradient Background</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">On Gradient Background</h2>
     <div
       class="p-6 rounded-lg"
       style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"
@@ -125,7 +125,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -133,9 +133,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -186,7 +186,7 @@
 
   <!-- Events Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Events Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Events Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -194,8 +194,8 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Event</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Detail</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Event</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Detail</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

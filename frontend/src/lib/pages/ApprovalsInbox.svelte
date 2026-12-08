@@ -79,7 +79,7 @@
             <div class="flex items-center justify-between gap-3">
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="text-sm font-medium" style="color: var(--ds-text);">
+                  <span class="text-sm" style="color: var(--ds-text);">
                     Approval #{req.id}
                   </span>
                   <Badge size="sm" variant={req.status === 'pending' ? 'warning' : 'neutral'}>

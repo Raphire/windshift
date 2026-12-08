@@ -405,7 +405,7 @@
     <div class="text-center py-12" style="color: var(--ds-text-subtle);">{t('common.loading')}</div>
   {:else}
     <div class="mb-6">
-      <h1 class="text-2xl font-semibold mb-1" style="color: var(--ds-text);">
+      <h1 class="text-2xl font-medium mb-1" style="color: var(--ds-text);">
         {isNewMode ? t('approvalSets.new') : formData.name || '…'}
       </h1>
       <p class="text-sm" style="color: var(--ds-text-subtle);">{t('approvalSets.detailDesc')}</p>
@@ -490,7 +490,7 @@
                     onclick={() => toggleStatusExpand(idx)}>
               <div class="flex items-center gap-3 min-w-0">
                 {#if isExpanded}<ChevronUp class="w-4 h-4" />{:else}<ChevronDown class="w-4 h-4" />{/if}
-                <div class="font-medium" style="color: var(--ds-text);">
+                <div style="color: var(--ds-text);">
                   {ass.status_id ? statusName(ass.status_id) : 'Unconfigured status'}
                 </div>
                 <div class="text-xs" style="color: var(--ds-text-subtle);">
@@ -584,7 +584,7 @@
                              style="border-color: {ass.step_mode === mode.id ? 'var(--ds-border-bold)' : 'var(--ds-border)'};">
                         <Radio bind:groupValue={ass.step_mode} value={mode.id} class="mt-0.5" />
                         <div>
-                          <div class="font-medium" style="color: var(--ds-text);">{mode.name}</div>
+                          <div style="color: var(--ds-text);">{mode.name}</div>
                           <div class="text-xs" style="color: var(--ds-text-subtle);">
                             {mode.id === 'sequential' ? t('approvalSets.stepModeSequentialDesc') : t('approvalSets.stepModeParallelDesc')}
                           </div>
@@ -613,7 +613,7 @@
                                 onclick={() => toggleStepExpand(idx, sIdx)}>
                           <div class="flex items-center gap-2 min-w-0">
                             {#if stepExpanded}<ChevronUp class="w-4 h-4" />{:else}<ChevronDown class="w-4 h-4" />{/if}
-                            <span class="font-medium" style="color: var(--ds-text);">
+                            <span style="color: var(--ds-text);">
                               {sIdx + 1}. {step.name || '(unnamed)'}
                             </span>
                             <span class="text-xs" style="color: var(--ds-text-subtle);">
@@ -754,7 +754,7 @@
                                  of waiting for the timer. -->
                             <div class="border rounded-md p-3" style="border-color: var(--ds-border); background: var(--ds-background-neutral);">
                               <div class="mb-3">
-                                <div class="text-sm font-semibold" style="color: var(--ds-text);">
+                                <div class="text-sm font-medium" style="color: var(--ds-text);">
                                   {t('approvalSets.fallbackTitle')}
                                 </div>
                                 <p class="text-xs mt-1" style="color: var(--ds-text-subtle);">
@@ -773,7 +773,7 @@
                                            style="border-color: {step.on_leave_strategy === ol.id ? 'var(--ds-border-bold)' : 'var(--ds-border)'}; background: var(--ds-surface);">
                                       <Radio bind:groupValue={step.on_leave_strategy} value={ol.id} class="mt-0.5" />
                                       <div class="flex-1 min-w-0">
-                                        <div class="font-medium" style="color: var(--ds-text);">{ol.name}</div>
+                                        <div style="color: var(--ds-text);">{ol.name}</div>
                                         {#if ol.id === 'use_substitute'}
                                           <div class="text-xs" style="color: var(--ds-text-subtle);">{t('approvalSets.onLeaveUseSubstituteDesc')}</div>
                                         {:else if ol.id === 'skip'}
@@ -800,7 +800,7 @@
                                       <Radio bind:groupValue={step.escalation_action} value={a.id}
                                              onchange={() => syncEscalationFields(step)} class="mt-0.5" />
                                       <div class="flex-1 min-w-0">
-                                        <div class="font-medium" style="color: var(--ds-text);">{a.name}</div>
+                                        <div style="color: var(--ds-text);">{a.name}</div>
                                         {#if a.id === ''}
                                           <div class="text-xs" style="color: var(--ds-text-subtle);">{t('approvalSets.escalationDisabledDesc')}</div>
                                         {:else if a.id === 'reassign'}

@@ -563,7 +563,7 @@
 
 <div class="relative {className}">
   {#if label}
-    <label use:melt={$labelEl} class="block text-sm font-medium mb-1" style="color: var(--ds-text);">
+    <label use:melt={$labelEl} class="block text-sm mb-1" style="color: var(--ds-text);">
       {label}
     </label>
   {/if}
@@ -615,7 +615,7 @@
           {#if chipSnippet}
             {@render chipSnippet({ item })}
           {:else}
-            <span class="font-medium truncate max-w-[150px]" dir="auto">{labelFor(item)}</span>
+            <span class="truncate max-w-[150px]" dir="auto">{labelFor(item)}</span>
           {/if}
           <Tooltip content={t('pickers.removeSelection', { label: labelFor(item) })}>
             <button type="button" onclick={(e) => removeItem(e, itemValue(item))}
@@ -691,7 +691,7 @@
         <div role="listbox" data-testid={scrollTestid || 'picker-option-list'} class="min-h-0 max-h-60 overflow-y-auto overscroll-contain">
           {#each groupedVisibleOptions as group (group.key)}
             {#if group.label}
-              <div class="px-3 py-2 text-xs font-semibold uppercase tracking-wide" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">
+              <div class="px-3 py-2 text-xs font-medium uppercase tracking-wide" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                 {group.label}
               </div>
             {/if}
@@ -709,13 +709,13 @@
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-3 flex-1 min-w-0">
                     {#if opt.isUnassigned}
-                      <span class="font-medium truncate" style="color: var(--ds-text-subtle);">{resolvedUnassignedLabel}</span>
+                      <span class="truncate" style="color: var(--ds-text-subtle);">{resolvedUnassignedLabel}</span>
                     {:else if itemSnippet}
                       {@render itemSnippet({ item: opt.item, isSelected: itemSelected })}
                     {:else}
                       {#if iconSnippet}{@render iconSnippet({ item: opt.item })}{/if}
                       <div class="flex flex-col min-w-0">
-                        <span class="font-medium truncate" dir="auto">{opt.label}</span>
+                        <span class="truncate" dir="auto">{opt.label}</span>
                       </div>
                     {/if}
                   </div>

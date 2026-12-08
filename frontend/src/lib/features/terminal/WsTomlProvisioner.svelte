@@ -58,7 +58,7 @@
   <div class="provisioner-card w-96 rounded-lg p-5" style="background-color: #1f2335; border: 1px solid #292e42;">
     <!-- Header -->
     <div class="flex items-center justify-between mb-4">
-      <h3 class="text-sm font-semibold" style="color: #c0caf5;">Configure ws.toml</h3>
+      <h3 class="text-sm font-medium" style="color: #c0caf5;">Configure ws.toml</h3>
       <button
         class="p-1 rounded hover:bg-white/10 cursor-pointer"
         onclick={() => onCancel?.()}
@@ -97,7 +97,7 @@
           style="background-color: #16161e; color: #c0caf5; border: 1px solid #292e42;"
         />
         <button
-          class="flex items-center gap-1 px-3 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors"
+          class="flex items-center gap-1 px-3 py-1.5 rounded text-xs cursor-pointer transition-colors"
           style="background-color: #292e42; color: #7aa2f7;"
           onclick={generateToken}
           disabled={generating}
@@ -128,7 +128,7 @@
         Cancel
       </button>
       <button
-        class="flex items-center gap-1.5 px-4 py-1.5 rounded text-xs font-medium cursor-pointer transition-colors"
+        class="flex items-center gap-1.5 px-4 py-1.5 rounded text-xs cursor-pointer transition-colors"
         style="background-color: #9ece6a; color: #1a1b26;"
         onclick={createWsToml}
         disabled={writing || !token.trim()}

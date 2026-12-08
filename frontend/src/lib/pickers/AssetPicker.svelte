@@ -153,7 +153,7 @@
         <Box size={16} style="color: var(--ds-text-subtle);" />
       </div>
       <div class="flex flex-col min-w-0 flex-1">
-        <span class="font-medium truncate">{asset.title}</span>
+        <span class="truncate">{asset.title}</span>
         <span class="text-xs truncate" style="color: var(--ds-text-subtle);">
           {asset.asset_tag || t('pickers.noTag')}
           {#if asset.asset_type_name} · {asset.asset_type_name}{/if}

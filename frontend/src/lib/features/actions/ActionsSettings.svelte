@@ -393,11 +393,11 @@
 >
   {#snippet children(submitHint)}
   <div class="p-6">
-    <h2 class="text-lg font-semibold mb-4 modal-title">{t('actions.create')}</h2>
+    <h2 class="text-lg font-medium mb-4 modal-title">{t('actions.create')}</h2>
 
     <div class="space-y-4">
       <div>
-        <label for="action-name" class="block text-sm font-medium mb-1 modal-label">{t('common.name')}</label>
+        <label for="action-name" class="block text-sm mb-1 modal-label">{t('common.name')}</label>
         <Input
           id="action-name"
           type="text"
@@ -408,7 +408,7 @@
       </div>
 
       <div>
-        <label for="action-description" class="block text-sm font-medium mb-1 modal-label">{t('common.description')}</label>
+        <label for="action-description" class="block text-sm mb-1 modal-label">{t('common.description')}</label>
         <Textarea
           id="action-description"
           rows={2}

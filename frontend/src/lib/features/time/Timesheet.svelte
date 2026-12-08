@@ -414,7 +414,7 @@
     >
       {#snippet itemSnippet({ item: project })}
         <div class="flex flex-col min-w-0">
-          <span class="font-medium text-sm">{project.name}</span>
+          <span class="text-sm">{project.name}</span>
           {#if project.subtitle}
             <span class="text-xs" style="color: var(--ds-text-subtle);">{project.subtitle}</span>
           {/if}
@@ -438,18 +438,18 @@
       <table class="w-full border-collapse">
         <thead>
           <tr style="background-color: var(--ds-surface-raised);">
-            <th class="text-left text-xs font-semibold px-4 py-3 border-b min-w-[220px]" style="color: var(--ds-text-subtle); border-color: var(--ds-border);">
+            <th class="text-left text-xs font-medium px-4 py-3 border-b min-w-[220px]" style="color: var(--ds-text-subtle); border-color: var(--ds-border);">
               {t('time.timesheet.projectItem')}
             </th>
             {#each weekDays as day}
               <th
-                class="text-center text-xs font-semibold px-3 py-3 border-b min-w-[100px]"
+                class="text-center text-xs font-medium px-3 py-3 border-b min-w-[100px]"
                 style="color: var(--ds-text-subtle); border-color: var(--ds-border); {isToday(day) ? 'background-color: var(--ds-surface-selected);' : ''}"
               >
                 {formatDayHeader(day)}
               </th>
             {/each}
-            <th class="text-center text-xs font-semibold px-4 py-3 border-b min-w-[80px]" style="color: var(--ds-text-subtle); border-color: var(--ds-border);">
+            <th class="text-center text-xs font-medium px-4 py-3 border-b min-w-[80px]" style="color: var(--ds-text-subtle); border-color: var(--ds-border);">
               {t('time.timesheet.total')}
             </th>
           </tr>
@@ -493,13 +493,13 @@
                   tabindex="0"
                   onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleCellClick(row.projectId, row.itemId, day); } }}
                 >
-                  <span class="text-sm font-mono {minutes ? 'font-medium' : ''}" style="color: {minutes ? 'var(--ds-text)' : 'var(--ds-text-disabled)'};">
+                  <span class="text-sm font-mono {minutes ? 'font-normal' : ''}" style="color: {minutes ? 'var(--ds-text)' : 'var(--ds-text-disabled)'};">
                     {minutes ? formatDuration(minutes) : '—'}
                   </span>
                 </td>
               {/each}
               <td class="text-center px-4 py-2.5 border-b" style="border-color: var(--ds-border); background-color: var(--ds-surface-raised);">
-                <span class="text-sm font-mono font-semibold" style="color: {getRowTotal(row) ? 'var(--ds-text)' : 'var(--ds-text-disabled)'};">
+                <span class="text-sm font-mono font-medium" style="color: {getRowTotal(row) ? 'var(--ds-text)' : 'var(--ds-text-disabled)'};">
                   {getRowTotal(row) ? formatDuration(getRowTotal(row)) : '—'}
                 </span>
               </td>
@@ -508,19 +508,19 @@
         </tbody>
         <tfoot>
           <tr style="background-color: var(--ds-background-neutral);">
-            <td class="px-4 py-3 text-sm font-semibold" style="color: var(--ds-text);">
+            <td class="px-4 py-3 text-sm font-medium" style="color: var(--ds-text);">
               {t('time.timesheet.total')}
             </td>
             {#each weekDays as day}
               {@const dayTotal = dailyTotals.get(day) || 0}
               <td class="text-center px-3 py-3" style="{isToday(day) ? 'background-color: var(--ds-surface-selected);' : ''}">
-                <span class="text-sm font-mono font-semibold" style="color: {dayTotal ? 'var(--ds-text)' : 'var(--ds-text-disabled)'};">
+                <span class="text-sm font-mono font-medium" style="color: {dayTotal ? 'var(--ds-text)' : 'var(--ds-text-disabled)'};">
                   {dayTotal ? formatDuration(dayTotal) : '—'}
                 </span>
               </td>
             {/each}
             <td class="text-center px-4 py-3" style="background-color: var(--ds-surface-raised);">
-              <span class="text-sm font-mono font-bold" style="color: var(--ds-text);">
+              <span class="text-sm font-mono font-semibold" style="color: var(--ds-text);">
                 {grandTotal ? formatDuration(grandTotal) : '—'}
               </span>
             </td>

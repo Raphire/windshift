@@ -9,7 +9,7 @@
     style="background-color: {label.color || '#3B82F6'};"
     aria-hidden="true"
   ></span>
-  <span class="font-medium text-sm" style="color: var(--ds-text);">
+  <span class="text-sm" style="color: var(--ds-text);">
     {label.name}
   </span>
 </div>

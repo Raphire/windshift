@@ -276,7 +276,7 @@
       class="p-1"
     />
     <div>
-      <h1 class="text-xl font-semibold" style="color: var(--ds-text);">
+      <h1 class="text-xl font-medium" style="color: var(--ds-text);">
         {loading ? t('common.loading') : permissionSet?.name || t('settings.permissionSets.title')}
       </h1>
       <p class="text-sm mt-0.5" style="color: var(--ds-text-subtle);">
@@ -296,7 +296,7 @@
       <div class="max-w-5xl mx-auto space-y-6">
       <!-- Basic Information Section -->
       <div class="rounded-lg border p-6" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
-        <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">{t('settings.permissionSets.basicInfo')}</h2>
+        <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">{t('settings.permissionSets.basicInfo')}</h2>
         <div class="space-y-4">
           <div>
             <TextField
@@ -333,13 +333,13 @@
 
       <!-- Permission Assignments Section -->
       <div class="rounded-lg border p-6" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
-        <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">{t('settings.permissionSets.permissionAssignments')}</h2>
+        <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">{t('settings.permissionSets.permissionAssignments')}</h2>
           <div class="space-y-3">
           {#each permissionsWithAssignments as permission (permission.id)}
             <div class="border rounded p-4 transition-colors" style="border-color: var(--ds-border);">
               <div class="flex items-start justify-between">
                 <div class="flex-1">
-                  <div class="font-medium text-sm" style="color: var(--ds-text);">{permission.permission_name}</div>
+                  <div class="text-sm" style="color: var(--ds-text);">{permission.permission_name}</div>
                   <div class="text-xs mt-0.5" style="color: var(--ds-text-subtle);">{permission.description}</div>
                   <div class="text-xs mt-0.5 font-mono" style="color: var(--ds-text-subtlest);">{permission.permission_key}</div>
 
@@ -392,7 +392,7 @@
   }}
 >
   <div class="p-6">
-    <h3 class="text-lg font-semibold mb-2" style="color: var(--ds-text);">{t('settings.permissionSets.addAssignment')}</h3>
+    <h3 class="text-lg font-medium mb-2" style="color: var(--ds-text);">{t('settings.permissionSets.addAssignment')}</h3>
     <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">
       {t('settings.permissionSets.addAssignmentDesc')}
     </p>

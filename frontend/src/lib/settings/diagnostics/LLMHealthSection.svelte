@@ -153,7 +153,7 @@
         <div class="flex items-start gap-3 p-4" data-testid="llm-health-drift">
           <IconAlertTriangle class="w-6 h-6 flex-shrink-0 mt-0.5" style="color: var(--ds-accent-orange);" />
           <div class="flex-1">
-            <div class="font-semibold" style="color: var(--ds-text);">Model drift detected</div>
+            <div class="font-medium" style="color: var(--ds-text);">Model drift detected</div>
             <div class="text-sm mt-1 mb-2" style="color: var(--ds-text-subtle);">
               {driftRows.length} enabled connection{driftRows.length === 1 ? '' : 's'} reference a model that is no longer in the provider's refreshed catalog. Update the connection or refresh the catalog.
             </div>
@@ -172,7 +172,7 @@
     {/if}
 
     <div>
-      <h4 class="text-sm font-semibold mb-3 flex items-center gap-1.5" style="color: var(--ds-text);">
+      <h4 class="text-sm font-medium mb-3 flex items-center gap-1.5" style="color: var(--ds-text);">
         <IconCloud class="w-4 h-4" />
         Provider model catalogs
       </h4>
@@ -182,7 +182,7 @@
             <div class="flex items-center gap-4 p-3">
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="font-semibold" style="color: var(--ds-text);">{p.name}</span>
+                  <span class="font-medium" style="color: var(--ds-text);">{p.name}</span>
                   <span class="text-xs px-1.5 py-0.5 rounded" style="background-color: var(--ds-surface-raised); color: var(--ds-text-subtle);">{p.type}</span>
                   {#if !p.has_dynamic_models}
                     <span class="text-xs" style="color: var(--ds-text-subtle);">static catalog</span>
@@ -223,7 +223,7 @@
     </div>
 
     <div data-testid="briefing-health">
-      <h4 class="text-sm font-semibold mb-3 flex items-center gap-1.5" style="color: var(--ds-text);">
+      <h4 class="text-sm font-medium mb-3 flex items-center gap-1.5" style="color: var(--ds-text);">
         <IconSun class="w-4 h-4" />
         Daily briefing generation
       </h4>
@@ -232,7 +232,7 @@
         <Card>
           <div class="p-3 space-y-2">
             <div class="flex flex-wrap items-center gap-2 text-sm">
-              <span class="font-semibold" style="color: var(--ds-text);">Feature</span>
+              <span class="font-medium" style="color: var(--ds-text);">Feature</span>
               <span class="text-xs px-1.5 py-0.5 rounded" style="background-color: var(--ds-surface-raised); color: var(--ds-text-subtle);">{featureModeLabel}</span>
               <span class="text-xs px-1.5 py-0.5 rounded" style="background-color: var(--ds-surface-raised); color: var(--ds-text-subtle);">schedule: {briefingFeature.schedule}</span>
               {#if briefingFeature.model}
@@ -317,7 +317,7 @@
       </p>
     {:else}
       <div>
-        <h4 class="text-sm font-semibold mb-2 flex items-center gap-1.5" style="color: var(--ds-text);">
+        <h4 class="text-sm font-medium mb-2 flex items-center gap-1.5" style="color: var(--ds-text);">
           <IconDatabase class="w-4 h-4" />
           Recent failure details
         </h4>

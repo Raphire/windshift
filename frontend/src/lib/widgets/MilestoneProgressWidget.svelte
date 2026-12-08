@@ -71,13 +71,13 @@
                 <Flag size={16} style={`color: ${milestone.category_color || 'var(--ds-icon-accent)'};`} />
               </div>
               <div class="flex min-w-0 flex-col gap-1">
-                <p class="text-sm leading-snug font-semibold wrap-anywhere text-ds-text">{milestone.milestone_name}</p>
+                <p class="text-sm leading-snug font-medium wrap-anywhere text-ds-text">{milestone.milestone_name}</p>
                 {#if milestone.target_date}
                   <p class="text-xs text-ds-text-subtle">{t('widgets.milestoneProgress.due')} {formatDate(milestone.target_date)}</p>
                 {/if}
               </div>
             </div>
-            <div class="shrink-0 rounded bg-(--ds-background-neutral) px-2 py-1 text-xs font-semibold tabular-nums text-ds-text">
+            <div class="shrink-0 rounded bg-(--ds-background-neutral) px-2 py-1 text-xs font-medium tabular-nums text-ds-text">
               {formatPercent(milestone.percent_complete)}%
             </div>
           </div>
@@ -87,7 +87,7 @@
               {#if milestone.total_items > 0}
                 <svg class="size-24 overflow-visible" viewBox="0 0 140 140" role="img" aria-label={t('widgets.milestoneProgress.chartAria')}>
                   <PieChartSegments {segments} {radius} strokeWidth={10} />
-                  <text text-anchor="middle" class="fill-ds-text text-[1.75rem] font-semibold tabular-nums" x="70" y="68">{milestone.total_items || 0}</text>
+                  <text text-anchor="middle" class="fill-ds-text text-[1.75rem] font-medium tabular-nums" x="70" y="68">{milestone.total_items || 0}</text>
                   <text text-anchor="middle" class="fill-ds-text-subtle text-sm" x="70" y="84">{t('widgets.milestoneProgress.items')}</text>
                 </svg>
               {:else}
@@ -98,7 +98,7 @@
             </div>
 
             <div class="flex flex-col gap-1 wrap-anywhere">
-              <p class="text-sm font-medium tabular-nums text-ds-text">
+              <p class="text-sm tabular-nums text-ds-text">
                 {milestone.completed_items || 0}/{milestone.total_items || 0} {t('widgets.milestoneProgress.done')}
               </p>
               <p class="text-xs text-ds-text-subtle capitalize">

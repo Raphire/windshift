@@ -193,7 +193,7 @@
 
 {#snippet statusNameCell(status)}
   <div class="flex items-center gap-3">
-    <h3 class="font-medium" style="color: var(--ds-text);">{getStatusDisplayValue(status, 'name')}</h3>
+    <h3 style="color: var(--ds-text);">{getStatusDisplayValue(status, 'name')}</h3>
     {#if status.is_default}
       <Lozenge color="green" text={t('common.default')} />
     {/if}
@@ -206,7 +206,7 @@
       color={getCategoryColor(status.category_id)}
       class="w-4 h-4 border border-[var(--ds-border)]"
     />
-    <span class="font-medium" style="color: var(--ds-text);">{getCategoryName(status.category_id)}</span>
+    <span style="color: var(--ds-text);">{getCategoryName(status.category_id)}</span>
   </div>
 {/snippet}
 

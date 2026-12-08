@@ -44,7 +44,7 @@
         </div>
       </div>
       <div class="flex flex-col min-w-0">
-        <span class="font-medium truncate">{cs.name}</span>
+        <span class="truncate">{cs.name}</span>
         {#if cs.description}
           <span class="text-xs truncate" style="color: var(--ds-text-subtle);">{cs.description}</span>
         {/if}

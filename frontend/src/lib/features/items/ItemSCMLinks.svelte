@@ -363,7 +363,7 @@
           href={safeHref(link.external_url)}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-sm font-medium hover:underline truncate"
+          class="text-sm hover:underline truncate"
           style="color: var(--ds-text);"
           title={link.title || link.external_id}
         >

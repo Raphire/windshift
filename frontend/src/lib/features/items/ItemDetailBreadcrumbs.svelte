@@ -332,7 +332,7 @@
       >
         <!-- Header -->
         <div class="flex items-center justify-between p-3 border-b" style="border-color: var(--ds-border);">
-          <h3 class="font-medium" style="color: var(--ds-text);">
+          <h3 style="color: var(--ds-text);">
             {parentHierarchy.length > 0 ? t('items.changeParent') : t('items.setParent')}
           </h3>
           <button
@@ -393,7 +393,7 @@
               <div class="flex items-start gap-2">
                 <AlertTriangle class="mt-0.5 h-4 w-4 flex-shrink-0" style="color: var(--ds-icon-warning);" />
                 <div class="min-w-0">
-                  <p class="text-xs font-medium" style="color: var(--ds-text);">
+                  <p class="text-xs" style="color: var(--ds-text);">
                     {t('items.parentPickerMismatchTitle')}
                   </p>
                   <p class="mt-1 text-xs" style="color: var(--ds-text-subtle);">
@@ -408,7 +408,7 @@
                     type="button"
                     data-testid="item-parent-change-type"
                     onclick={openCompatibleItemTypes}
-                    class="mt-2 text-xs font-medium underline underline-offset-2"
+                    class="mt-2 text-xs underline underline-offset-2"
                     style="color: var(--ds-link);"
                   >
                     {t('items.chooseCompatibleType')}
@@ -506,7 +506,7 @@
             style="background-color: var(--ds-surface-raised); border-color: var(--ds-border); backdrop-filter: blur(8px);"
           >
             <div class="flex items-center justify-between p-3 border-b" style="border-color: var(--ds-border);">
-              <h3 class="font-medium" style="color: var(--ds-text);">Change item type</h3>
+              <h3 style="color: var(--ds-text);">Change item type</h3>
               <button
                 type="button"
                 onclick={closeItemTypeSelector}
@@ -557,7 +557,7 @@
                   {#if hasHierarchyMismatch && fitsCurrentParent}
                     <span
                       data-testid={`item-type-compatible-${type.id}`}
-                      class="flex flex-shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
+                      class="flex flex-shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs"
                       style="background: var(--ds-background-success); color: var(--ds-text-success);"
                     >
                       <Check class="h-3 w-3" />
@@ -597,7 +597,7 @@
   >
     <AlertTriangle class="mt-0.5 h-5 w-5 flex-shrink-0" style="color: var(--ds-icon-warning);" />
     <div class="min-w-0 flex-1">
-      <p class="text-sm font-medium" style="color: var(--ds-text);">
+      <p class="text-sm" style="color: var(--ds-text);">
         {t('items.hierarchyMismatchTitle')}
       </p>
       <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
@@ -614,7 +614,7 @@
       type="button"
       data-testid="item-hierarchy-change-type"
       onclick={openCompatibleItemTypes}
-      class="flex-shrink-0 rounded-md px-3 py-1.5 text-sm font-medium transition-colors"
+      class="flex-shrink-0 rounded-md px-3 py-1.5 text-sm transition-colors"
       style="background: var(--ds-background-neutral); color: var(--ds-text);"
     >
       {t('items.chooseCompatibleType')}

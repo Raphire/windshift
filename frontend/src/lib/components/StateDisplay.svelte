@@ -125,17 +125,17 @@
 
     {#if title}
       <h3
-        class="text-base font-medium mb-1"
+        class="text-base mb-1"
         style="color: {titleColor};"
       >
         {title}
       </h3>
     {:else if type === 'error'}
-      <h3 class="text-base font-medium mb-1" style="color: {titleColor};">
+      <h3 class="text-base mb-1" style="color: {titleColor};">
         {t('components.errorState.title')}
       </h3>
     {:else if type === 'empty'}
-      <h3 class="text-base font-medium mb-1" style="color: {titleColor};">
+      <h3 class="text-base mb-1" style="color: {titleColor};">
         {t('common.noData')}
       </h3>
     {/if}

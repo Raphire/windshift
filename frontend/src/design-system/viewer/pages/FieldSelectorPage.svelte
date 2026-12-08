@@ -10,14 +10,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">FieldSelector</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">FieldSelector</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     A dropdown selector for standard and custom fields, grouped by category with type badges. Used in configuration forms like filters, sorting, and column selection.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Click to open the dropdown. Fields are grouped by category with searchable list.
     </p>
@@ -35,7 +35,7 @@
 
   <!-- With Selection -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Selection</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Selection</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Shows the selected field with type badge and clear button.
     </p>
@@ -48,7 +48,7 @@
 
   <!-- Disabled State -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Disabled State</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Disabled State</h2>
     <div class="w-80">
       <FieldSelector
         selectedField={{ id: 'title', name: 'Title', type: 'text', description: 'Item title' }}
@@ -59,7 +59,7 @@
 
   <!-- In Context -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">In Context: Sort Configuration</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">In Context: Sort Configuration</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Example of FieldSelector used in a sort configuration form.
     </p>
@@ -67,7 +67,7 @@
       class="p-6 rounded-lg max-w-md"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h3 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Sort Items By</h3>
+      <h3 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Sort Items By</h3>
 
       <div class="space-y-4">
         <div>
@@ -93,7 +93,7 @@
 
       <div class="mt-6 pt-4 border-t flex gap-2" style="border-color: var(--ds-border);">
         <button
-          class="px-4 py-2 rounded text-sm font-medium text-white"
+          class="px-4 py-2 rounded text-sm text-white"
           style="background-color: var(--ds-background-brand-bold);"
         >
           Apply Sort
@@ -110,42 +110,42 @@
 
   <!-- Field Categories -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Standard Field Categories</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Standard Field Categories</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
       <div class="space-y-3 text-sm">
         <div>
-          <span class="font-medium" style="color: var(--ds-text);">Basic:</span>
+          <span style="color: var(--ds-text);">Basic:</span>
           <span style="color: var(--ds-text-subtle);"> Title, Description, Key, ID</span>
         </div>
         <div>
-          <span class="font-medium" style="color: var(--ds-text);">Status & Priority:</span>
+          <span style="color: var(--ds-text);">Status & Priority:</span>
           <span style="color: var(--ds-text-subtle);"> Status, Priority</span>
         </div>
         <div>
-          <span class="font-medium" style="color: var(--ds-text);">Assignments:</span>
+          <span style="color: var(--ds-text);">Assignments:</span>
           <span style="color: var(--ds-text-subtle);"> Assignee, Creator</span>
         </div>
         <div>
-          <span class="font-medium" style="color: var(--ds-text);">Projects & Milestones:</span>
+          <span style="color: var(--ds-text);">Projects & Milestones:</span>
           <span style="color: var(--ds-text-subtle);"> Milestone, Project, Item Type</span>
         </div>
         <div>
-          <span class="font-medium" style="color: var(--ds-text);">Dates:</span>
+          <span style="color: var(--ds-text);">Dates:</span>
           <span style="color: var(--ds-text-subtle);"> Created Date, Updated Date</span>
         </div>
         <div>
-          <span class="font-medium" style="color: var(--ds-text);">Hierarchy:</span>
+          <span style="color: var(--ds-text);">Hierarchy:</span>
           <span style="color: var(--ds-text-subtle);"> Parent ID, Is Task</span>
         </div>
         <div>
-          <span class="font-medium" style="color: var(--ds-text);">Workspace:</span>
+          <span style="color: var(--ds-text);">Workspace:</span>
           <span style="color: var(--ds-text-subtle);"> Workspace Name, Workspace ID, Workspace Key</span>
         </div>
         <div>
-          <span class="font-medium" style="color: var(--ds-text);">Custom Fields:</span>
+          <span style="color: var(--ds-text);">Custom Fields:</span>
           <span style="color: var(--ds-text-subtle);"> (loaded from API with "Custom" badge)</span>
         </div>
       </div>
@@ -154,7 +154,7 @@
 
   <!-- Field Type Badges -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Field Type Badges</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Field Type Badges</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Each field displays a colored badge indicating its type.
     </p>
@@ -172,7 +172,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -180,9 +180,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -208,7 +208,7 @@
 
   <!-- Events Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Events</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Events</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -216,8 +216,8 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Event</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Description</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Event</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Description</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

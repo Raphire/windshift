@@ -185,7 +185,7 @@
   <!-- Validation Errors -->
   {#if store.validationErrors.length > 0}
     <AlertBox variant="error">
-      <p class="font-medium mb-1">{t('createModal.fillRequiredFields')}</p>
+      <p class="mb-1">{t('createModal.fillRequiredFields')}</p>
       <ul class="list-disc list-inside">
         {#each store.validationErrors as error}
           <li>{error}</li>
@@ -622,7 +622,7 @@
   <!-- Additional Fields (inline, shown on toggle) -->
   {#if showAdditionalFields && (store.nonRequiredFullSystemFields.length > 0 || store.nonRequiredCustomFields.length > 0)}
     <div class="space-y-3 pt-3 border-t" style="border-color: var(--ds-border);">
-      <div class="text-xs font-medium" style="color: var(--ds-text-subtle);">
+      <div class="text-xs" style="color: var(--ds-text-subtle);">
         {t('createModal.additionalFields')}
       </div>
       {#each store.nonRequiredFullSystemFields as field}

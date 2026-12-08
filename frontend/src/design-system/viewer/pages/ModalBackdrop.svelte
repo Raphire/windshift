@@ -9,7 +9,7 @@
 </script>
 
 <div class="p-8 max-w-4xl text-ds-text">
-  <h1 class="text-2xl font-bold mb-4">ModalBackdrop</h1>
+  <h1 class="text-2xl font-semibold mb-4">ModalBackdrop</h1>
   <p class="mb-4">Bare overlay mechanics: positioning, scrim, optional portal, unique dialog naming, active-scope focus containment, background isolation and non-scrolling focus restoration. No panel or submission policy.</p>
   <Button onclick={() => open = true}>Open container-focused overlay</Button>
   <ModalBackdrop bind:show={open} portal initialFocus={false} dataTestid="ds-backdrop">
@@ -28,7 +28,7 @@
       </div>
     </ModalBackdrop>
   </ModalBackdrop>
-  <h2 class="text-lg font-semibold mt-8 mb-3">Focus and integration APIs</h2>
+  <h2 class="text-lg font-medium mt-8 mb-3">Focus and integration APIs</h2>
   <ul class="list-disc pl-5 space-y-2 text-ds-text-subtle">
     <li><code>initialFocus</code>: preferred CSS selector; false means container-only. <code>focusOnOpen=false</code> suppresses automatic initial focus, not containment, isolation or restoration.</li>
     <li><code>ariaLabelledBy</code>, then <code>ariaLabel</code>, then a registered/existing heading supply the name. Heading references are emitted only when their targets exist.</li>

@@ -717,7 +717,7 @@
           >
             {#snippet itemSnippet({ item })}
               <item.icon size={16} style="color: var(--ds-text-subtle);" />
-              <span class="font-medium">{item.label}</span>
+              <span>{item.label}</span>
             {/snippet}
           </ChipPicker>
           <ChevronRight size={14} style="color: var(--ds-text-subtle);" />
@@ -757,7 +757,7 @@
                   <Building size={10} style="color: #fff;" />
                 </div>
               {/if}
-              <span class="font-medium truncate">{item.name}</span>
+              <span class="truncate">{item.name}</span>
               {#if item.key}
                 <span
                   class="text-xs px-1.5 py-0.5 rounded flex-shrink-0"
@@ -786,7 +786,7 @@
           >
             {#snippet itemSnippet({ item })}
               {#if item.id === NO_PARENT}
-                <span class="font-medium">{item.title}</span>
+                <span>{item.title}</span>
               {:else}
                 {@const itemType = workItemFormStore.itemTypes.find((ty) => ty.id === item.item_type_id)}
                 {#if itemType}<ItemTypeIcon {itemType} />{/if}
@@ -796,7 +796,7 @@
             {/snippet}
           </ChipPicker>
         {:else}
-          <span data-testid="create-modal-heading" class="font-medium" style="color: var(--ds-text);">
+          <span data-testid="create-modal-heading" style="color: var(--ds-text);">
             {#if workItemFormStore.parentItem}
               {t('createModal.newChildItem')}
             {:else}

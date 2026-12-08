@@ -289,7 +289,7 @@
 				<div class="flex items-start gap-3">
 					<AlertTriangle class="w-6 h-6 flex-shrink-0 mt-0.5" style="color: var(--ds-text-warning-inverse);" />
 					<div>
-						<h3 class="font-semibold" style="color: var(--ds-text-warning-inverse);">
+						<h3 class="font-medium" style="color: var(--ds-text-warning-inverse);">
 							Passkey Enrollment Required
 						</h3>
 						<p class="text-sm mt-1" style="color: var(--ds-text-warning-inverse); opacity: 0.9;">
@@ -353,7 +353,7 @@
 					<div class="flex items-center space-x-3">
 						<CredIcon class="h-6 w-6" style="color: var(--ds-icon-subtle);" />
 						<div>
-							<div class="font-medium" style="color: var(--ds-text);" data-testid="security-credential-name">{getCredentialName(credential)}</div>
+							<div style="color: var(--ds-text);" data-testid="security-credential-name">{getCredentialName(credential)}</div>
 							<div class="text-sm" style="color: var(--ds-text-subtle);">
 								{getCredentialTypeName(credential.credential_type)} • Added {formatAuthenticatedInstant(credential.created_at, { year: 'numeric', month: 'short', day: 'numeric' }) || '-'}
 							</div>
@@ -386,7 +386,7 @@
 		<div class="space-y-4">
 			<div class="flex items-center justify-between">
 				<div>
-					<div class="font-medium" style="color: var(--ds-text);">Password</div>
+					<div style="color: var(--ds-text);">Password</div>
 					<div class="text-sm" style="color: var(--ds-text-subtle);">Last updated: Unknown</div>
 				</div>
 				<Button variant="link" onclick={() => securityStore.showChangePassword = true}>
@@ -456,7 +456,7 @@
 					<div class="flex items-center space-x-3">
 						<Code class="h-6 w-6" style="color: var(--ds-icon-subtle);" />
 						<div>
-							<div class="font-medium" style="color: var(--ds-text);">{token.name}</div>
+							<div style="color: var(--ds-text);">{token.name}</div>
 							<div class="text-sm" style="color: var(--ds-text-subtle);">
 								Created {formatAuthenticatedInstant(token.created_at, { year: 'numeric', month: 'short', day: 'numeric' }) || '-'} • Expires {formatAuthenticatedInstant(token.expires_at, { year: 'numeric', month: 'short', day: 'numeric' }) || 'Never expires'}
 							</div>
@@ -562,7 +562,7 @@
 <!-- Add Credential Modal -->
 <Modal isOpen={showAddCredential} onclose={() => securityStore.resetCredentialForm()} maxWidth="max-w-lg" dataTestid="security-credential-modal">
 	<div class="p-6">
-		<h3 class="text-xl font-semibold mb-6" style="color: var(--ds-text);">
+		<h3 class="text-xl font-medium mb-6" style="color: var(--ds-text);">
 			Add Security Credential
 		</h3>
 
@@ -664,7 +664,7 @@
 <!-- Create Token Modal -->
 <Modal isOpen={showAddToken} onclose={() => securityStore.resetTokenForm()} maxWidth="max-w-2xl">
 	<div class="p-6">
-		<h3 class="text-xl font-semibold mb-6" style="color: var(--ds-text);">
+		<h3 class="text-xl font-medium mb-6" style="color: var(--ds-text);">
 			{t('security.createToken')}
 		</h3>
 
@@ -697,7 +697,7 @@
 				<div class="mt-3 rounded border overflow-hidden" style="border-color: var(--ds-border);" data-testid="token-scope-picker">
 					{#each scopeGroups as group (group.resource)}
 						<div class="border-t first:border-t-0 px-3 py-2" style="border-color: var(--ds-border);">
-							<div class="text-sm font-medium" style="color: var(--ds-text);">{group.label}</div>
+							<div class="text-sm" style="color: var(--ds-text);">{group.label}</div>
 							<div class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
 								{#each group.scopes as info (info.scope)}
 									<Checkbox
@@ -720,7 +720,7 @@
 						<div class="mt-2 rounded border overflow-hidden" style="border-color: var(--ds-border);" data-testid="token-admin-scope-picker">
 							{#each adminScopeGroups as group (group.resource)}
 								<div class="border-t first:border-t-0 px-3 py-2" style="border-color: var(--ds-border);">
-									<div class="text-sm font-medium" style="color: var(--ds-text);">{group.label}</div>
+									<div class="text-sm" style="color: var(--ds-text);">{group.label}</div>
 									<div class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
 										{#each group.scopes as info (info.scope)}
 											<Checkbox

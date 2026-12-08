@@ -636,7 +636,7 @@
 <Modal isOpen={showWorkspaceAssociationModal} onclose={closeAssociateWorkspaceModal} maxWidth="max-w-2xl">
   <div>
     <div class="px-8 py-6 border-b" style="border-color: var(--ds-border);">
-      <h2 class="text-xl font-semibold" style="color: var(--ds-text);">
+      <h2 class="text-xl font-medium" style="color: var(--ds-text);">
         {associatedWorkspace ? t('collections.changeWorkspaceAssociation') : t('collections.associateWithWorkspace')}
       </h2>
       <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">

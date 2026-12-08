@@ -70,7 +70,7 @@
 
       <!-- Workflow Info -->
       <div class="flex flex-col min-w-0">
-        <span class="font-medium truncate">{getWorkflowDisplayValue(workflow, 'name')}</span>
+        <span class="truncate">{getWorkflowDisplayValue(workflow, 'name')}</span>
         {#if getWorkflowDisplayValue(workflow, 'description')}
           <span class="text-xs truncate" style="color: var(--ds-text-subtle);">{getWorkflowDisplayValue(workflow, 'description')}</span>
         {/if}

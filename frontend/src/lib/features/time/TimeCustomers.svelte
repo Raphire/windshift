@@ -222,7 +222,7 @@
           rounded="md"
         />
         <div>
-          <Text size="sm" weight="semibold">{customer.name}</Text>
+          <Text size="sm" weight="medium">{customer.name}</Text>
           {#if customer.description}
             <Text as="div" size="sm" variant="subtle" class="mt-1">{customer.description}</Text>
           {/if}

@@ -3,14 +3,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Link</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Link</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Semantic link component that uses native anchor tags for proper accessibility and browser behavior.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <div class="space-y-4">
       <p style="color: var(--ds-text);">
         Check out our
@@ -27,7 +27,7 @@
 
   <!-- Link Styles -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Link Styles</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Link Styles</h2>
     <div class="space-y-4">
       <div>
         <p class="text-sm mb-2" style="color: var(--ds-text-subtle);">Default link</p>
@@ -43,7 +43,7 @@
       </div>
       <div>
         <p class="text-sm mb-2" style="color: var(--ds-text-subtle);">Bold link</p>
-        <Link href="#" style="color: var(--ds-link);" class="font-semibold hover:underline">
+        <Link href="#" style="color: var(--ds-link);" class="font-medium hover:underline">
           Important link
         </Link>
       </div>
@@ -52,12 +52,12 @@
 
   <!-- Active State -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Active State</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Active State</h2>
     <div class="flex gap-4">
       <Link href="#" style="color: var(--ds-link);" class="px-3 py-2 rounded">
         Inactive Link
       </Link>
-      <Link href="#" active style="background: var(--ds-background-selected); color: var(--ds-text-selected);" class="px-3 py-2 rounded font-medium">
+      <Link href="#" active style="background: var(--ds-background-selected); color: var(--ds-text-selected);" class="px-3 py-2 rounded">
         Active Link
       </Link>
     </div>
@@ -65,7 +65,7 @@
 
   <!-- Disabled State -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Disabled State</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Disabled State</h2>
     <div class="flex gap-4">
       <Link href="#" style="color: var(--ds-link);" class="hover:underline">
         Enabled Link
@@ -78,7 +78,7 @@
 
   <!-- With Custom Click Handler -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Custom Click Handler</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Custom Click Handler</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Use the <code>onClick</code> prop for custom behavior like opening modals while preserving link semantics.
     </p>
@@ -97,12 +97,12 @@
 
   <!-- In Navigation -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">In Navigation</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">In Navigation</h2>
     <nav
       class="flex gap-1 p-2 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <Link href="#" style="background: var(--ds-background-selected); color: var(--ds-text-selected);" class="px-4 py-2 rounded-md font-medium">
+      <Link href="#" style="background: var(--ds-background-selected); color: var(--ds-text-selected);" class="px-4 py-2 rounded-md">
         Dashboard
       </Link>
       <Link href="#" style="color: var(--ds-text-subtle);" class="px-4 py-2 rounded-md">
@@ -119,7 +119,7 @@
 
   <!-- Benefits -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Benefits</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Benefits</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -136,7 +136,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -144,9 +144,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

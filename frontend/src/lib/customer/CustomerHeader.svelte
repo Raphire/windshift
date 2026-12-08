@@ -14,7 +14,7 @@
 <header class="flex flex-wrap items-center justify-between gap-3 border-b border-ds-border bg-ds-surface-raised px-4 py-3 sm:px-6" data-testid="customer-header">
   <div class="flex min-w-0 items-center gap-3">
     {#if logo}<img src={logo} alt="" class="h-7 w-7 object-contain" />{/if}
-    <div class="min-w-0"><h1 class="truncate text-lg font-semibold">{title}</h1>{#if description}<p class="text-sm text-ds-text-subtle">{description}</p>{/if}</div>
+    <div class="min-w-0"><h1 class="truncate text-lg font-medium">{title}</h1>{#if description}<p class="text-sm text-ds-text-subtle">{description}</p>{/if}</div>
   </div>
   {#if navigation.length > 1}
     <nav class="order-last flex w-full gap-2 overflow-x-auto sm:order-none sm:w-auto" aria-label={t('aria.portalSections')} data-testid="customer-module-navigation">

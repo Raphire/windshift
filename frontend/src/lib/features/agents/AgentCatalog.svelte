@@ -219,7 +219,7 @@
               />
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <h2 class="truncate text-base font-semibold" style="color: var(--ds-text);">
+                  <h2 class="truncate text-base font-medium" style="color: var(--ds-text);">
                     {agent.name || agent.handle}
                   </h2>
                   <Badge variant={availabilityVariant(agent.availability)}>

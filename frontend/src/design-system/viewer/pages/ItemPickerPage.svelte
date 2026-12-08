@@ -86,14 +86,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">ItemPicker</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">ItemPicker</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     A highly configurable generic picker component built on Melt UI. Serves as the foundation for many domain-specific pickers with support for icons, badges, metadata, and custom item rendering.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Simple picker with default configuration. Items need an <code>id</code> and <code>name</code> or <code>label</code>.
     </p>
@@ -109,7 +109,7 @@
 
   <!-- With Icon and Secondary Text -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Icon and Secondary Text</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Icon and Secondary Text</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Configure icons, secondary text, and badges via the <code>config</code> prop.
     </p>
@@ -126,7 +126,7 @@
 
   <!-- With Color Dots -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Color Dots</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Color Dots</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Use <code>icon.type: 'color-dot'</code> to show colored indicators.
     </p>
@@ -143,7 +143,7 @@
 
   <!-- With Date Range Metadata -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Date Range Metadata</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Date Range Metadata</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Display date ranges and additional metadata using the <code>metadata</code> config.
     </p>
@@ -160,7 +160,7 @@
 
   <!-- With Unassigned Option -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Unassigned Option</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Unassigned Option</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Enable <code>showUnassigned</code> to add a "None" option at the top.
     </p>
@@ -178,7 +178,7 @@
 
   <!-- States -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">States</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">States</h2>
     <div class="flex flex-wrap gap-4">
       <div class="w-64">
         <p class="text-xs mb-2" style="color: var(--ds-text-subtle);">Disabled</p>
@@ -201,7 +201,7 @@
 
   <!-- Config Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Config Object</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Config Object</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -254,7 +254,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -262,9 +262,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -330,7 +330,7 @@
 
   <!-- Events Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Events</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Events</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -338,8 +338,8 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Callback Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Description</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Callback Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Description</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

@@ -224,7 +224,7 @@
 <div class="flex flex-col min-h-0 flex-1 overflow-y-auto p-6 space-y-4">
   <div class="flex items-center gap-2 pb-2 border-b" style="border-color: var(--ds-border);">
     <Tag class="w-5 h-5" style="color: var(--ds-text-subtle);" />
-    <h2 class="text-base font-semibold" style="color: var(--ds-text);">Release Milestone</h2>
+    <h2 class="text-base font-medium" style="color: var(--ds-text);">Release Milestone</h2>
   </div>
 
   {#if hasExistingRelease}
@@ -242,7 +242,7 @@
     {#if connections.length > 0}
       <div>
         <FormField class="contents">
-        <Label>SCM Connection <span class="font-normal" style="color: var(--ds-text-subtle);">(optional)</span></Label>
+        <Label>SCM Connection <span style="color: var(--ds-text-subtle);">(optional)</span></Label>
         <BasePicker
           bind:value={selectedConnectionId}
           items={connections}
@@ -372,7 +372,7 @@
 
     <!-- Target Branch (optional) -->
     {#snippet targetBranchLabel()}
-      Target Branch / Commit <span class="font-normal" style="color: var(--ds-text-subtle);">(optional)</span>
+      Target Branch / Commit <span style="color: var(--ds-text-subtle);">(optional)</span>
     {/snippet}
     <TextField
       labelSnippet={targetBranchLabel}

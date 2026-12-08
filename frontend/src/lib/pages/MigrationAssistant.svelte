@@ -452,7 +452,7 @@
   <div data-testid="migration-assistant" class="max-h-[90vh] overflow-hidden flex flex-col">
     <div class="px-6 py-4 border-b" style="border-color: var(--ds-border);">
       <div class="flex items-center justify-between">
-        <h2 class="text-xl font-semibold" style="color: var(--ds-text);">
+        <h2 class="text-xl font-medium" style="color: var(--ds-text);">
           {comprehensive ? t('migrationAssistant.configSetMigration') : t('migrationAssistant.workflowMigration')}
         </h2>
         <Button
@@ -464,12 +464,12 @@
       </div>
       {#if comprehensive && migrationAnalysis}
         <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
-          {t('migrationAssistant.migratingFrom')} <span class="font-medium">{migrationAnalysis.old_config_set_name}</span>
-          {t('migrationAssistant.to')} <span class="font-medium">{migrationAnalysis.new_config_set_name}</span>
+          {t('migrationAssistant.migratingFrom')} <span>{migrationAnalysis.old_config_set_name}</span>
+          {t('migrationAssistant.to')} <span>{migrationAnalysis.new_config_set_name}</span>
         </p>
       {:else if configurationSet}
         <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
-          {t('migrationAssistant.configurationSet')}: <span class="font-medium">{configurationSet.name}</span>
+          {t('migrationAssistant.configurationSet')}: <span>{configurationSet.name}</span>
         </p>
       {/if}
     </div>
@@ -532,7 +532,7 @@
                                 {#if mapping.available_targets.length === 0}
                                   <div
                                     data-testid={`migration-item-type-no-target-${mapping.from_item_type_id ?? 'none'}`}
-                                    class="text-sm font-medium"
+                                    class="text-sm"
                                     style="color: var(--ds-text-danger);"
                                   >
                                     No item type is available at the same hierarchy level.
@@ -566,7 +566,7 @@
                             <p class="text-sm mt-2" style="color: var(--ds-text-subtle);">
                               {mapping.item_count} item{mapping.item_count !== 1 ? 's' : ''}
                               {#if mapping.requires_migration}
-                                <span class="text-ds-text-warning font-medium"> - {t('migrationAssistant.requiresMigration')}</span>
+                                <span class="text-ds-text-warning"> - {t('migrationAssistant.requiresMigration')}</span>
                               {/if}
                             </p>
                           </div>
@@ -591,7 +591,7 @@
                         <div class="flex items-center justify-between">
                           <div class="flex-1">
                             <div class="flex items-center space-x-3">
-                              <span class="font-medium" style="color: var(--ds-text);">{mapping.field_name}</span>
+                              <span style="color: var(--ds-text);">{mapping.field_name}</span>
                               <span class="text-xs px-2 py-0.5 rounded" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                                 {mapping.field_type}
                               </span>
@@ -643,7 +643,7 @@
                         <div class="flex items-center justify-between">
                           <div class="flex-1">
                             {#if mapping.item_type_name}
-                              <span class="text-xs font-medium mb-2 block" style="color: var(--ds-text-subtle);">
+                              <span class="text-xs mb-2 block" style="color: var(--ds-text-subtle);">
                                 {objectDisplayName({ id: mapping.item_type_id, name: mapping.item_type_name }, 'item_type')}
                               </span>
                             {/if}
@@ -678,7 +678,7 @@
                             <p class="text-sm mt-2" style="color: var(--ds-text-subtle);">
                               {mapping.item_count} item{mapping.item_count !== 1 ? 's' : ''}
                               {#if mapping.requires_migration}
-                                <span class="text-ds-text-warning font-medium"> - {t('migrationAssistant.requiresMigration')}</span>
+                                <span class="text-ds-text-warning"> - {t('migrationAssistant.requiresMigration')}</span>
                               {/if}
                             </p>
                           </div>
@@ -733,7 +733,7 @@
                             <p class="text-sm mt-2" style="color: var(--ds-text-subtle);">
                               {mapping.item_count} item{mapping.item_count !== 1 ? 's' : ''}
                               {#if mapping.requires_migration}
-                                <span class="text-ds-text-warning font-medium"> - {t('migrationAssistant.requiresMigration')}</span>
+                                <span class="text-ds-text-warning"> - {t('migrationAssistant.requiresMigration')}</span>
                               {/if}
                             </p>
                           </div>

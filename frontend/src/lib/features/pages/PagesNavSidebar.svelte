@@ -957,7 +957,7 @@
   .title-row h2 {
     margin: 0;
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--ds-text-subtle);
@@ -1130,7 +1130,7 @@
 
   .tree-item.active .page-button {
     background: var(--ds-surface-selected);
-    font-weight: 500;
+    font-weight: var(--ds-weight-medium);
   }
 
   /* Drop affordances: a thin line for sibling drops, full-row tint for child drops */

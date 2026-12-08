@@ -74,7 +74,7 @@
   }
 
   .node-title {
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text, #111);
     overflow: hidden;
     text-overflow: ellipsis;

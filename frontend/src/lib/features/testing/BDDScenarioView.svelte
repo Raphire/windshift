@@ -44,7 +44,7 @@
   {:else}
     {#if featureName}
       <div class="flex items-center gap-2 flex-wrap">
-        <span class="text-sm font-semibold" style="color: var(--ds-text-subtle);">
+        <span class="text-sm font-medium" style="color: var(--ds-text-subtle);">
           {t('testing.feature')}: {featureName}
         </span>
         {#each featureTags as tag (tag)}
@@ -55,12 +55,12 @@
 
     {#if background.length > 0}
       <div class="rounded-lg p-3" style="background-color: var(--ds-background-neutral);">
-        <p class="text-xs font-semibold uppercase tracking-wider mb-2" style="color: var(--ds-text-subtle);">
+        <p class="text-xs font-medium uppercase tracking-wider mb-2" style="color: var(--ds-text-subtle);">
           {t('testing.background')}
         </p>
         {#each background as step, i (i)}
           <p class="text-sm" style="color: var(--ds-text-subtle);">
-            <span class="font-semibold">{step.keyword || ''}</span>
+            <span class="font-medium">{step.keyword || ''}</span>
             {step.text || ''}
           </p>
         {/each}
@@ -68,7 +68,7 @@
     {/if}
 
     <div class="flex items-center gap-2 flex-wrap">
-      <h3 class="text-base font-semibold" style="color: var(--ds-text);">
+      <h3 class="text-base font-medium" style="color: var(--ds-text);">
         {scenarioKeyword}: {scenarioName}
       </h3>
       {#each scenarioTags as tag (tag)}
@@ -79,7 +79,7 @@
     <ol class="space-y-2" data-testid="bdd-steps">
       {#each steps as step, i (i)}
         <li class="flex items-start gap-2 text-sm">
-          <span class="font-semibold min-w-14" style="color: var(--ds-interactive);">
+          <span class="font-medium min-w-14" style="color: var(--ds-interactive);">
             {step.keyword || ''}
           </span>
           <span style="color: var(--ds-text);">
@@ -96,7 +96,7 @@
 
     {#each examples as block, blockIndex (blockIndex)}
       <div data-testid="bdd-examples-block">
-        <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color: var(--ds-text-subtle);">
+        <p class="text-xs font-medium uppercase tracking-wider mb-1" style="color: var(--ds-text-subtle);">
           {t('testing.examples')}{block.name ? `: ${block.name}` : ''}
         </p>
         <div class="overflow-x-auto">
@@ -105,7 +105,7 @@
               <tr>
                 {#each block.header as column (column)}
                   <th
-                    class="px-3 py-1.5 text-left font-semibold border"
+                    class="px-3 py-1.5 text-left font-medium border"
                     style="color: var(--ds-text-subtle); border-color: var(--ds-border);">{column}</th
                   >
                 {/each}

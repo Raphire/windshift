@@ -274,7 +274,7 @@
         {#if isBdd}
           <Card variant="raised" padding="none" rounded="xl" shadow class="overflow-hidden">
             {#snippet header()}
-              <h2 class="text-lg font-semibold flex items-center gap-2" style="color: var(--ds-text);">
+              <h2 class="text-lg font-medium flex items-center gap-2" style="color: var(--ds-text);">
                 <ListOrdered class="w-5 h-5" style="color: var(--ds-interactive);" />
                 {t('testing.scenario')}
               </h2>
@@ -302,7 +302,7 @@
         <!-- Test Steps Section -->
         <Card variant="raised" padding="none" rounded="xl" shadow class="overflow-hidden">
           {#snippet header()}
-            <h2 class="text-lg font-semibold flex items-center gap-2" style="color: var(--ds-text);">
+            <h2 class="text-lg font-medium flex items-center gap-2" style="color: var(--ds-text);">
               <ListOrdered class="w-5 h-5" style="color: var(--ds-interactive);" />
               {t('testCase.testSteps')} ({testSteps.length})
             </h2>
@@ -328,14 +328,14 @@
                   <Panel padding="default" rounded="lg" style="background-color: var(--ds-surface);">
                     <div class="flex items-start gap-4">
                       <div
-                        class="flex-shrink-0 w-10 h-10 rounded-full text-white font-semibold text-base flex items-center justify-center"
+                        class="flex-shrink-0 w-10 h-10 rounded-full text-white font-medium text-base flex items-center justify-center"
                         style="background-color: var(--ds-interactive);"
                       >
                         {step.step_number}
                       </div>
                       <div class="flex-1 space-y-4">
                         <div>
-                          <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color: var(--ds-interactive);">
+                          <p class="text-xs font-medium uppercase tracking-wider mb-1" style="color: var(--ds-interactive);">
                             {t('testCase.action')}
                           </p>
                           <p class="text-sm" style="color: var(--ds-text);">
@@ -346,7 +346,7 @@
                         {#if step.data}
                           <div>
                             <p
-                              class="text-xs font-semibold uppercase tracking-wider mb-1"
+                              class="text-xs font-medium uppercase tracking-wider mb-1"
                               style="color: var(--ds-icon-accent-purple);"
                             >
                               {t('testCase.data')}
@@ -359,7 +359,7 @@
 
                         <div>
                           <p
-                            class="text-xs font-semibold uppercase tracking-wider mb-1"
+                            class="text-xs font-medium uppercase tracking-wider mb-1"
                             style="color: var(--ds-icon-accent-green);"
                           >
                             {t('testCase.expectedResult')}
@@ -381,7 +381,7 @@
         <!-- Recent Executions Section -->
         <Card variant="raised" padding="none" rounded="xl" shadow class="overflow-hidden">
           {#snippet header()}
-            <h2 class="text-lg font-semibold flex items-center gap-2" style="color: var(--ds-text);">
+            <h2 class="text-lg font-medium flex items-center gap-2" style="color: var(--ds-text);">
               <Play class="w-5 h-5" style="color: var(--ds-icon-accent-green);" />
               {t('testCase.recentExecutions')} ({executions.length})
             </h2>
@@ -409,7 +409,7 @@
                       </div>
                       <div class="flex-1 min-w-0">
                       <div class="flex items-center justify-between gap-3 mb-1">
-                        <div class="font-semibold text-sm truncate" style="color: var(--ds-text);">
+                        <div class="font-medium text-sm truncate" style="color: var(--ds-text);">
                           {execution.run_name}
                         </div>
                         <Lozenge color={getStatusColor(execution.status)} text={execution.status || 'not_run'} />

@@ -1,5 +1,6 @@
 <script>
   import Modal from './Modal.svelte';
+  import Spinner from '../components/Spinner.svelte';
   import ModalHeader from './ModalHeader.svelte';
   import DialogFooter from './DialogFooter.svelte';
   import LinkItemSearchResult from './LinkItemSearchResult.svelte';
@@ -258,7 +259,7 @@
     <div class="space-y-4">
       <!-- Link Type Picker -->
       <div class="space-y-1">
-        <label for="link-type-picker" class="block text-sm font-medium" style="color: var(--ds-text-subtle);">
+        <label for="link-type-picker" class="block text-sm" style="color: var(--ds-text-subtle);">
           {t('items.linkType')}
         </label>
         <BasePicker
@@ -282,7 +283,7 @@
 
       <!-- Target Item Search -->
       <div>
-        <label for="link-target-search" class="block text-sm font-medium mb-1" style="color: var(--ds-text-subtle);">
+        <label for="link-target-search" class="block text-sm mb-1" style="color: var(--ds-text-subtle);">
           {isPageLinkTypeSelected ? t('items.targetPage') : t('items.targetItem')}
         </label>
 
@@ -299,7 +300,7 @@
                   {t('items.workItem')}
                 {/if}
               </div>
-              <div class="text-sm font-medium" style="color: var(--ds-text);">{formData.target_title}</div>
+              <div class="text-sm" style="color: var(--ds-text);">{formData.target_title}</div>
             </div>
             <button
               type="button"
@@ -341,7 +342,7 @@
 
             {#if searching}
               <div class="absolute right-3 top-2.5">
-                <div class="w-4 h-4 border-2 rounded-full animate-spin" style="border-color: var(--ds-border-focused); border-top-color: transparent;"></div>
+                <Spinner size="sm" />
               </div>
             {/if}
 

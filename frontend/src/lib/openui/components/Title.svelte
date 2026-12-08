@@ -3,9 +3,9 @@
   let { props } = $props();
 
   const classes = $derived({
-    1: 'text-lg font-semibold',
-    2: 'text-base font-semibold',
-    3: 'text-sm font-medium',
+    1: 'text-lg font-medium',
+    2: 'text-base font-medium',
+    3: 'text-sm font-normal',
   });
   const className = $derived(classes[props.level ?? '2'] ?? classes['2']);
 </script>

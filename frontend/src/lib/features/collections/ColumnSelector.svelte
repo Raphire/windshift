@@ -232,7 +232,7 @@
 {#if canConfigure}
   <button
     use:melt={$trigger}
-    class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--ds-text)] bg-[var(--ctx-surface,var(--ds-background-neutral))] hover:bg-[var(--ctx-hover-bg,var(--ds-surface-hovered))] transition-colors"
+    class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-[var(--ds-text)] bg-[var(--ctx-surface,var(--ds-background-neutral))] hover:bg-[var(--ctx-hover-bg,var(--ds-surface-hovered))] transition-colors"
     title="Configure columns"
     data-testid={testId}
   >
@@ -252,7 +252,7 @@
   >
     <!-- Header -->
     <div class="px-4 py-3 border-b shrink-0 flex items-center justify-between" style="border-color: var(--ds-border);">
-      <span class="font-medium text-sm" style="color: var(--ds-text);">Configure Columns</span>
+      <span class="text-sm" style="color: var(--ds-text);">Configure Columns</span>
       <button
         onclick={cancelChanges}
         class="p-1 rounded hover:bg-[var(--ds-background-neutral-hovered)] transition-colors"
@@ -264,7 +264,7 @@
 
     <!-- Column List -->
     <div data-testid="column-selector-scroll" class="p-2 min-h-0 max-h-80 overflow-y-auto overscroll-contain">
-      <div class="text-xs font-medium px-2 py-1 mb-1" style="color: var(--ds-text-subtle);">
+      <div class="text-xs px-2 py-1 mb-1" style="color: var(--ds-text-subtle);">
         Visible Columns
       </div>
 
@@ -330,7 +330,7 @@
       <!-- Add Column Section -->
       {#if availableSystemFields.length > 0 || availableCustomFields.length > 0}
         <div class="border-t mt-2 pt-2" style="border-color: var(--ds-border);">
-          <div class="text-xs font-medium px-2 py-1 mb-1" style="color: var(--ds-text-subtle);">
+          <div class="text-xs px-2 py-1 mb-1" style="color: var(--ds-text-subtle);">
             Add Column
           </div>
 

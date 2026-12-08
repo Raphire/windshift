@@ -59,7 +59,7 @@
     <span
       class="text-sm truncate"
       dir="auto"
-      style={unread ? 'color: var(--ds-text); font-weight: 500;' : 'color: var(--ds-text);'}
+      style={unread ? 'color: var(--ds-text); font-weight: var(--ds-weight-medium);' : 'color: var(--ds-text);'}
       >{title}</span
     >
   </div>
@@ -83,7 +83,7 @@
     {/if}
     {#if hasStatus}
       <span
-        class="dashboard-item-status inline-flex items-center rounded px-1.5 py-[1px] font-medium"
+        class="dashboard-item-status inline-flex items-center rounded px-1.5 py-[1px]"
         style={statusColor
           ? `background-color: ${statusColor}1f; color: ${statusColor};`
           : 'background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);'}

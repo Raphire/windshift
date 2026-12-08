@@ -149,7 +149,7 @@
 
   .kb-article__title {
     font-size: 1.5rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
     min-width: 0;
   }

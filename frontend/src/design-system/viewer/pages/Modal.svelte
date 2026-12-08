@@ -11,7 +11,7 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Modal</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Modal</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Dialog policy and panel chrome over ModalBackdrop's shared focus, portal and isolation mechanics.
     Pair with ModalHeader for a unique title association, or supply ariaLabelledBy / ariaLabel.
@@ -19,14 +19,14 @@
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <Button variant="primary" on:click={() => basicOpen = true}>
       Open Basic Modal
     </Button>
 
     <Modal bind:isOpen={basicOpen} onclose={() => basicOpen = false}>
       <div class="p-6">
-        <h3 class="text-lg font-semibold mb-2">Basic Modal</h3>
+        <h3 class="text-lg font-medium mb-2">Basic Modal</h3>
         <p class="text-ds-text-subtle mb-4">
           This is a basic modal with default settings. Click the X button or outside the modal to close.
         </p>
@@ -41,7 +41,7 @@
 
   <!-- Custom Width -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Custom Width</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Custom Width</h2>
     <div class="flex gap-2">
       <Button variant="secondary" on:click={() => customWidthOpen = true}>
         Open Wide Modal (max-w-2xl)
@@ -50,7 +50,7 @@
 
     <Modal bind:isOpen={customWidthOpen} maxWidth="max-w-2xl" onclose={() => customWidthOpen = false}>
       <div class="p-6">
-        <h3 class="text-lg font-semibold mb-2">Wide Modal</h3>
+        <h3 class="text-lg font-medium mb-2">Wide Modal</h3>
         <p class="text-ds-text-subtle mb-4">
           This modal uses <code>maxWidth="max-w-2xl"</code> for a wider content area.
           Available options include: <code>max-w-sm</code>, <code>max-w-md</code>, <code>max-w-lg</code>,
@@ -67,7 +67,7 @@
 
   <!-- Prevent Close -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Prevent Close</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Prevent Close</h2>
     <Button variant="secondary" on:click={() => preventCloseOpen = true}>
       Open Persistent Modal
     </Button>
@@ -77,7 +77,7 @@
       preventClose
     >
       <div class="p-6">
-        <h3 class="text-lg font-semibold mb-2">Persistent Modal</h3>
+        <h3 class="text-lg font-medium mb-2">Persistent Modal</h3>
         <p class="text-ds-text-subtle mb-4">
           This modal cannot be closed by clicking outside or pressing Escape.
           The user must explicitly click the button to close it.
@@ -93,7 +93,7 @@
 
   <!-- With Form -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Form Content</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Form Content</h2>
     <Button variant="primary" on:click={() => formOpen = true}>
       Open Form Modal
     </Button>
@@ -108,7 +108,7 @@
     >
       {#snippet children(submitHint)}
       <div class="p-6">
-        <h3 class="text-lg font-semibold mb-4">Create New Item</h3>
+        <h3 class="text-lg font-medium mb-4">Create New Item</h3>
 
         <FormField label="Name" required>
           <Input placeholder="Enter item name" />
@@ -133,7 +133,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -141,9 +141,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -199,7 +199,7 @@
 
   <!-- Events Reference -->
   <section class="mb-10 text-ds-text-subtle">
-    <h2 class="text-lg font-semibold mb-4 text-ds-text">Overlay and focus contract</h2>
+    <h2 class="text-lg font-medium mb-4 text-ds-text">Overlay and focus contract</h2>
     <ul class="list-disc pl-5 space-y-2">
       <li><code>ariaLabelledBy</code> references existing heading IDs; <code>ariaLabel</code> supplies an explicit name. Otherwise the registered ModalHeader or first custom heading names the dialog with an instance-unique ID.</li>
       <li><code>maxHeight</code> constrains the panel; <code>dataTestid</code> identifies the dialog root.</li>
@@ -213,7 +213,7 @@
   </section>
 
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Events</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Events</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -221,8 +221,8 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Event</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Description</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Event</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Description</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -237,7 +237,7 @@
 
   <!-- Slot Props -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Slot Props</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Slot Props</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"

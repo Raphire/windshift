@@ -82,7 +82,7 @@
                 <IconComponent class="w-5 h-5 text-white" />
               </div>
               <div class="flex-1 min-w-0">
-                <h3 class="text-sm font-medium" style="color: var(--ds-text);">{widget.name}</h3>
+                <h3 class="text-sm" style="color: var(--ds-text);">{widget.name}</h3>
                 <DescriptionText>{widget.description}</DescriptionText>
               </div>
               <div class="cursor-grab active:cursor-grabbing flex-shrink-0" style="color: var(--ds-text-subtlest);">
@@ -128,5 +128,6 @@
     background: var(--ds-surface-raised);
     color: var(--ds-text);
     box-shadow: var(--shadow-sm);
+    font-weight: var(--ds-weight-medium);
   }
 </style>

@@ -77,7 +77,7 @@
     <div class="flex items-center gap-4 p-4 rounded border" style="border-color: var(--ds-border); background-color: var(--ds-surface-raised);">
       <img src={avatarUrl} alt="Avatar" class="w-16 h-16 rounded object-cover" />
       <div class="flex-1">
-        <div class="text-sm font-medium" style="color: var(--ds-text);">{t('workspaceSettings.customAvatar')}</div>
+        <div class="text-sm" style="color: var(--ds-text);">{t('workspaceSettings.customAvatar')}</div>
         <div class="text-xs" style="color: var(--ds-text-subtle);">{t('workspaceSettings.imageUploadedSuccessfully')}</div>
       </div>
       <Button variant="default" size="sm" onclick={handleRemove} icon={Trash2}>
@@ -90,7 +90,7 @@
         <FallbackIcon size={32} color="white" />
       </div>
       <div class="flex-1">
-        <div class="text-sm font-medium" style="color: var(--ds-text);">{t('workspaceSettings.defaultIcon')}</div>
+        <div class="text-sm" style="color: var(--ds-text);">{t('workspaceSettings.defaultIcon')}</div>
         <div class="text-xs" style="color: var(--ds-text-subtle);">{t('workspaceSettings.usingSelectedIconColor')}</div>
       </div>
     </div>
@@ -119,7 +119,7 @@
         accept="image/*"
         onchange={(e) => handleFiles(e.currentTarget.files)}
         disabled={uploading}
-        class="block w-full text-sm text-ds-text-subtle file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-ds-background-neutral file:text-ds-text-link hover:file:bg-ds-background-neutral-hovered disabled:opacity-50"
+        class="block w-full text-sm text-ds-text-subtle file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-normal file:bg-ds-background-neutral file:text-ds-text-link hover:file:bg-ds-background-neutral-hovered disabled:opacity-50"
       />
       {#if uploading}
         <div class="mt-2 text-sm text-ds-interactive">{t('workspaceSettings.uploading')}</div>

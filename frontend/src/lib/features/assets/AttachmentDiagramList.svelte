@@ -132,7 +132,7 @@
         {:else if isPDF(attachment)}
           <button
             type="button"
-            class="flex-shrink-0 rounded border flex items-center justify-center text-[0.625rem] font-bold tracking-wider"
+            class="flex-shrink-0 rounded border flex items-center justify-center text-[0.625rem] font-semibold tracking-wider"
             style="border-color: var(--ds-border); width: 2.5rem; height: 2.5rem; background: var(--ds-surface); color: #d63b2a;"
             onclick={() => handlePreview(attachment)}
             title={t('assets.preview') || 'Preview'}

@@ -244,7 +244,7 @@
       <div data-testid="public-board-not-found" style="display: flex; align-items: center; justify-content: center; height: 60vh;">
         <div style="text-align: center;">
           <IconClipboardList class="w-10 h-10 mx-auto mb-4" style="color: var(--ds-icon-disabled);" />
-          <h2 style="font-size: 20px; font-weight: 600; margin: 0 0 8px;">Board not found</h2>
+          <h2 style="font-size: 20px; font-weight: var(--ds-weight-medium); margin: 0 0 8px;">Board not found</h2>
           <p style="color: var(--ds-text-subtle); font-size: 14px;">This board doesn't exist or is no longer public.</p>
         </div>
       </div>
@@ -252,7 +252,7 @@
       <div data-testid="public-board-denied" style="display: flex; align-items: center; justify-content: center; height: 60vh;">
         <div style="text-align: center; max-width: 360px;">
           <IconAlertTriangle class="w-10 h-10 mx-auto mb-4" style="color: var(--ds-icon-danger);" />
-          <h2 style="font-size: 20px; font-weight: 600; margin: 0 0 8px;">Access denied</h2>
+          <h2 style="font-size: 20px; font-weight: var(--ds-weight-medium); margin: 0 0 8px;">Access denied</h2>
           <p style="color: var(--ds-text-subtle); font-size: 14px;">Your account does not have access to this board.</p>
         </div>
       </div>
@@ -274,7 +274,7 @@
       <div data-testid="public-board-error" style="display: flex; align-items: center; justify-content: center; height: 60vh;">
         <div style="text-align: center;">
           <IconAlertTriangle class="w-10 h-10 mx-auto mb-4" style="color: var(--ds-icon-danger);" />
-          <h2 style="font-size: 20px; font-weight: 600; margin: 0 0 8px;">Something went wrong</h2>
+          <h2 style="font-size: 20px; font-weight: var(--ds-weight-medium); margin: 0 0 8px;">Something went wrong</h2>
           <p style="color: var(--ds-text-subtle); font-size: 14px;">Failed to load the board. Please try again later.</p>
         </div>
       </div>
@@ -300,13 +300,13 @@
         >
           <Card variant="flat" padding="compact" hoverable style="background-color: var(--ds-surface-raised);">
             {#if showField('key')}
-              <div style="font-size: 11px; font-weight: 500; color: var(--ds-text-subtle); margin-bottom: 4px; font-family: monospace;">{card.key}</div>
+              <div style="font-size: 11px; font-weight: var(--ds-weight-regular); color: var(--ds-text-subtle); margin-bottom: 4px; font-family: monospace;">{card.key}</div>
             {/if}
 
             {#if showField('title')}
               <div
                 data-testid="public-board-card-title"
-                style="font-size: 13px; font-weight: 500; line-height: 1.4; margin-bottom: 8px;"
+                style="font-size: 13px; font-weight: var(--ds-weight-regular); line-height: 1.4; margin-bottom: 8px;"
               >
                 {card.title}
               </div>
@@ -406,7 +406,7 @@
                 {#if lane.milestone?.category_color}
                   <span style="width: 8px; height: 8px; border-radius: 50%; background: {lane.milestone.category_color};"></span>
                 {/if}
-                <span style="font-size: 14px; font-weight: 600;">{lane.title}</span>
+                <span style="font-size: 14px; font-weight: var(--ds-weight-medium);">{lane.title}</span>
                 {#if lane.milestone?.target_date}
                   <span style="font-size: 12px; color: var(--ds-text-subtle);">{formatDateOnly(lane.milestone.target_date)}</span>
                 {/if}
@@ -491,7 +491,7 @@
 
   .column-name {
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     overflow-wrap: anywhere;
   }
 

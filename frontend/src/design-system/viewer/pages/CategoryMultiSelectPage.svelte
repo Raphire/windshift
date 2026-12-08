@@ -30,14 +30,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">CategoryMultiSelect</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">CategoryMultiSelect</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     A multi-select component for categories with color indicators and chip display. Selected items appear as colored chips above the dropdown trigger.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Click to open dropdown. Selected categories appear as colored chips. Click the X on a chip to remove it.
     </p>
@@ -56,7 +56,7 @@
 
   <!-- With Label -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Label</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Label</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Add a label using the <code>label</code> prop.
     </p>
@@ -72,7 +72,7 @@
 
   <!-- With Helper Text -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Helper Text</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Helper Text</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Add helper text below the component.
     </p>
@@ -89,7 +89,7 @@
 
   <!-- Hex Colors -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Hex Colors</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Hex Colors</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Categories can use either color names ('red', 'blue', etc.) or hex colors.
     </p>
@@ -104,7 +104,7 @@
 
   <!-- States -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">States</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">States</h2>
     <div class="space-y-4">
       <div>
         <p class="text-xs mb-2" style="color: var(--ds-text-subtle);">Disabled</p>
@@ -131,7 +131,7 @@
 
   <!-- In Context -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">In Context: Filter Form</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">In Context: Filter Form</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Example of CategoryMultiSelect in a filter panel.
     </p>
@@ -139,7 +139,7 @@
       class="p-6 rounded-lg max-w-md"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h3 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Filter Items</h3>
+      <h3 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Filter Items</h3>
 
       <div class="space-y-4">
         <CategoryMultiSelect
@@ -159,7 +159,7 @@
 
       <div class="mt-6 pt-4 border-t flex gap-2" style="border-color: var(--ds-border);">
         <button
-          class="px-4 py-2 rounded text-sm font-medium text-white"
+          class="px-4 py-2 rounded text-sm text-white"
           style="background-color: var(--ds-background-brand-bold);"
         >
           Apply Filters
@@ -177,7 +177,7 @@
 
   <!-- Color Names Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Supported Color Names</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Supported Color Names</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -200,7 +200,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -208,9 +208,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -251,7 +251,7 @@
 
   <!-- Callback Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Callbacks</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Callbacks</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -259,9 +259,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Signature</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Description</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Signature</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Description</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

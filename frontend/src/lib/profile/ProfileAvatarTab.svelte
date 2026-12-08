@@ -117,7 +117,7 @@
     {/if}
   </div>
   <div>
-    <h3 class="font-medium" style="color: var(--ds-text);">{t('users.currentProfilePicture')}</h3>
+    <h3 style="color: var(--ds-text);">{t('users.currentProfilePicture')}</h3>
     <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
       {user?.avatar_url ? t('users.customAvatarActive') : t('users.usingDefaultAvatar')}
     </p>
@@ -130,7 +130,7 @@
     class="border rounded p-4"
     style="background-color: var(--ds-surface-sunken); border-color: var(--ds-border);"
   >
-    <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text);">
+    <h3 class="text-sm mb-3" style="color: var(--ds-text);">
       {t('users.uploadNewAvatar')}
     </h3>
     <div class="mb-4">
@@ -138,7 +138,7 @@
         accept="image/*"
         onchange={(event) => upload(/** @type {HTMLInputElement} */ (event.target).files)}
         disabled={uploading}
-        class="block w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-ds-interactive file:text-white hover:file:bg-ds-interactive-hovered disabled:opacity-50"
+        class="block w-full text-sm file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-normal file:bg-ds-interactive file:text-white hover:file:bg-ds-interactive-hovered disabled:opacity-50"
         style="color: var(--ds-text-subtle);"
       />
       <p class="text-xs mt-2" style="color: var(--ds-text-subtlest);">{t('users.avatarFileHint')}</p>

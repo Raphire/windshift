@@ -37,7 +37,7 @@
       {/each}
     </div>
     <div class="flex flex-col min-w-0">
-      <span class="font-medium truncate">{labelFor(item)}</span>
+      <span class="truncate">{labelFor(item)}</span>
       <span class="text-xs" style="color: var(--ds-text-subtle);">
         {t('collectionHierarchy.levelN', { level: item.level })}
       </span>

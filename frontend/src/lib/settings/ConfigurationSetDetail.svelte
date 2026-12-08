@@ -361,7 +361,7 @@
               <!-- Basic Information -->
               <div class="space-y-6">
                 <div>
-                  <h3 class="text-base font-medium mb-4" style="color: var(--ds-text);">{t('settings.configSets.basicInfo')}</h3>
+                  <h3 class="text-base mb-4" style="color: var(--ds-text);">{t('settings.configSets.basicInfo')}</h3>
                   <div class="space-y-4">
                     {#if isNewMode}
                       <div>
@@ -409,7 +409,7 @@
 
                 <!-- Default Settings -->
                 <div class="border-t pt-6" style="border-color: var(--ds-border);">
-                  <h3 class="text-base font-medium mb-4" style="color: var(--ds-text);">{t('settings.configSets.defaultSettings')}</h3>
+                  <h3 class="text-base mb-4" style="color: var(--ds-text);">{t('settings.configSets.defaultSettings')}</h3>
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <FormField class="contents">
@@ -582,7 +582,7 @@
 
                 <div class="flex items-center justify-between mt-6 pt-4 border-t" style="border-color: var(--ds-border);">
                   <div>
-                    <p class="text-sm font-medium" style="color: var(--ds-text);">
+                    <p class="text-sm" style="color: var(--ds-text);">
                       {t('settings.configSets.configurePerItemType')}
                     </p>
                     <p class="text-sm" style="color: var(--ds-text-subtle);">

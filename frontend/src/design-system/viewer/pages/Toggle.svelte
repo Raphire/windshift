@@ -10,14 +10,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Toggle</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Toggle</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Toggle switch component for boolean settings. Uses design system colors for dark mode support.
   </p>
 
   <!-- Basic Toggle -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Toggle</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Toggle</h2>
     <div class="flex flex-col gap-4">
       <div class="flex items-center gap-3">
         <Toggle bind:checked={toggle1} />
@@ -30,7 +30,7 @@
 
   <!-- Toggle States -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">States</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">States</h2>
     <div class="flex flex-col gap-4">
       <div class="flex items-center gap-3">
         <Toggle checked={false} disabled />
@@ -45,7 +45,7 @@
 
   <!-- Sizes -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Sizes</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Sizes</h2>
     <div class="flex flex-col gap-4">
       <div class="flex items-center gap-3">
         <Toggle bind:checked={sizeSmall} size="small" />
@@ -64,7 +64,7 @@
 
   <!-- With Labels -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Labels</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Labels</h2>
     <div class="flex flex-col gap-4">
       <Toggle bind:checked={toggle2} label="Enable notifications" labelPosition="left" />
       <Toggle bind:checked={toggle3} label="Dark mode" />
@@ -73,7 +73,7 @@
 
   <!-- Usage Guidelines -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Usage Guidelines</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Usage Guidelines</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -89,7 +89,7 @@
 
   <!-- Code Example -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Code Example</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Code Example</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"

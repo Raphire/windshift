@@ -458,7 +458,7 @@
                           <span class="text-xs font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">{t('settings.configSets.workflow')}</span>
                         </div>
                         {#if configSet.workflow_id}
-                          <span class="text-sm font-medium" style="color: var(--ds-text);">{getWorkflowName(configSet.workflow_id)}</span>
+                          <span class="text-sm" style="color: var(--ds-text);">{getWorkflowName(configSet.workflow_id)}</span>
                         {:else}
                           <span class="text-sm italic" style="color: var(--ds-text-disabled);">{t('settings.configSets.noneAssigned')}</span>
                         {/if}
@@ -470,7 +470,7 @@
                           <span class="text-xs font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">{t('settings.configSets.notifications')}</span>
                         </div>
                         {#if configSet.notification_setting_id}
-                          <span class="text-sm font-medium" style="color: var(--ds-text);">{getNotificationSettingName(configSet.notification_setting_id)}</span>
+                          <span class="text-sm" style="color: var(--ds-text);">{getNotificationSettingName(configSet.notification_setting_id)}</span>
                         {:else}
                           <span class="text-sm italic" style="color: var(--ds-text-disabled);">{t('settings.configSets.noneAssigned')}</span>
                         {/if}
@@ -486,15 +486,15 @@
                       <div class="flex flex-wrap gap-4 text-sm">
                         <div>
                           <span class="text-xs" style="color: var(--ds-text-subtle);">{t('settings.configSets.createScreen')}</span>
-                          <span class="ml-1 font-medium" style="color: var(--ds-text);">{getScreenDisplayName(configSet.create_screen_id, configSet.create_screen_name)}</span>
+                          <span class="ml-1" style="color: var(--ds-text);">{getScreenDisplayName(configSet.create_screen_id, configSet.create_screen_name)}</span>
                         </div>
                         <div>
                           <span class="text-xs" style="color: var(--ds-text-subtle);">{t('settings.configSets.editScreen')}</span>
-                          <span class="ml-1 font-medium" style="color: var(--ds-text);">{getScreenDisplayName(configSet.edit_screen_id, configSet.edit_screen_name)}</span>
+                          <span class="ml-1" style="color: var(--ds-text);">{getScreenDisplayName(configSet.edit_screen_id, configSet.edit_screen_name)}</span>
                         </div>
                         <div>
                           <span class="text-xs" style="color: var(--ds-text-subtle);">{t('settings.configSets.viewScreen')}</span>
-                          <span class="ml-1 font-medium" style="color: var(--ds-text);">{getScreenDisplayName(configSet.view_screen_id, configSet.view_screen_name)}</span>
+                          <span class="ml-1" style="color: var(--ds-text);">{getScreenDisplayName(configSet.view_screen_id, configSet.view_screen_name)}</span>
                         </div>
                       </div>
                     </div>
@@ -612,7 +612,7 @@
         <li class="flex items-start gap-2 border rounded p-2" style="border-color: var(--ds-border);">
           <Lozenge color="red" text={ref.kind} size="sm" />
           <div class="flex-1">
-            <div class="font-medium">{unresolvedLabel(ref)}</div>
+            <div>{unresolvedLabel(ref)}</div>
             {#if ref.at}
               <div class="text-xs" style="color: var(--ds-text-subtle);">{t('settings.configSets.referenceLocation', { path: ref.at })}</div>
             {/if}

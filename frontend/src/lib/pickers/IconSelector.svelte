@@ -146,7 +146,7 @@
             <SelectedIcon size={16} color="white" />
           </div>
           <div class="compact-text">
-            <span class="font-medium text-sm" style="color: var(--ds-text);">{selectedIcon}</span>
+            <span class="text-sm" style="color: var(--ds-text);">{selectedIcon}</span>
             <span class="text-xs" style="color: var(--ds-text-subtle);">{selectedColor}</span>
           </div>
         </div>
@@ -248,7 +248,7 @@
           <PreviewIcon size={20} color="white" />
         </div>
         <div class="preview-text">
-          <div class="font-medium" style="color: var(--ds-text);">{selectedIcon}</div>
+          <div style="color: var(--ds-text);">{selectedIcon}</div>
           <div class="text-xs" style="color: var(--ds-text-subtle);">{selectedColor}</div>
         </div>
       </div>
@@ -256,7 +256,7 @@
       <!-- Icon Selection -->
       <div class="selection-section">
         <div class="section-header">
-          <h4 class="text-sm font-medium" style="color: var(--ds-text);">{t('pickers.icon')}</h4>
+          <h4 class="text-sm" style="color: var(--ds-text);">{t('pickers.icon')}</h4>
           <div class="search-box">
             <Search class="w-4 h-4 text-ds-icon-subtle" />
             <Input
@@ -289,7 +289,7 @@
     <!-- Color Selection -->
     <div class="selection-section">
       <div class="section-header">
-        <h4 class="text-sm font-medium" style="color: var(--ds-text);">{t('pickers.color')}</h4>
+        <h4 class="text-sm" style="color: var(--ds-text);">{t('pickers.color')}</h4>
         <input
           type="color"
           bind:value={selectedColor}
@@ -592,7 +592,7 @@
 
   .popover-section-header {
     font-size: 11px;
-    font-weight: 500;
+    font-weight: var(--ds-weight-medium);
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 8px;

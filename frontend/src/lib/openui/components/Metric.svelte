@@ -39,10 +39,10 @@
 <div class="flex flex-col gap-0.5" data-testid="openui-metric">
   <span class="text-xs" style="color: var(--ds-text-subtle);">{props.label}</span>
   {#if chart.source?.status === 'error'}
-    <span class="text-lg font-semibold" style="color: var(--ds-text-subtle);">—</span>
+    <span class="text-lg font-medium" style="color: var(--ds-text-subtle);">—</span>
   {:else if value === null}
     <span class="h-7 w-12 animate-pulse rounded" style="background-color: var(--ds-surface-raised);"></span>
   {:else}
-    <span class="text-xl font-semibold" style="color: var(--ds-text);">{value}</span>
+    <span class="text-xl font-medium" style="color: var(--ds-text);">{value}</span>
   {/if}
 </div>

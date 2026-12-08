@@ -4,7 +4,7 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">MentionPicker</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">MentionPicker</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     A specialized autocomplete picker for @mentions in text editors. Appears at cursor position when typing "@" and filters users as you type.
   </p>
@@ -16,7 +16,7 @@
   >
     <span style="color: var(--ds-icon-warning);">⚠️</span>
     <div>
-      <p class="font-medium" style="color: var(--ds-text-warning);">API-Dependent Component</p>
+      <p style="color: var(--ds-text-warning);">API-Dependent Component</p>
       <p class="text-sm" style="color: var(--ds-text-warning);">
         MentionPicker fetches users from the backend API. Live demos require a running server with user data.
       </p>
@@ -25,7 +25,7 @@
 
   <!-- Visual Example -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Visual Example</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Visual Example</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       The picker appears as a floating menu when triggered by "@" in a text editor.
     </p>
@@ -52,11 +52,11 @@
             class="w-full flex items-center gap-3 px-3 py-2 text-left transition-colors"
             style="background-color: {i === 0 ? 'var(--ds-background-neutral-hovered)' : 'transparent'};"
           >
-            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--ds-interactive); color: var(--ds-text-inverse);">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium" style="background: var(--ds-interactive); color: var(--ds-text-inverse);">
               {user.initials}
             </div>
             <div>
-              <div class="font-medium text-sm" style="color: var(--ds-text);">{user.name}</div>
+              <div class="text-sm" style="color: var(--ds-text);">{user.name}</div>
               <div class="text-xs" style="color: var(--ds-text-subtle);">@{user.username}</div>
             </div>
           </button>
@@ -67,7 +67,7 @@
 
   <!-- Features -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Features</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Features</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -103,7 +103,7 @@
 
   <!-- Usage Context -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Usage Context</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Usage Context</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       MentionPicker is used within the Milkdown rich text editor to enable @mentions. It's typically controlled by the editor's mention plugin.
     </p>
@@ -139,7 +139,7 @@
 
   <!-- Personal Workspace Warning -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Personal Workspace Warning</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Personal Workspace Warning</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       When <code>isPersonalWorkspace</code> is true, a warning banner appears at the bottom.
     </p>
@@ -151,11 +151,11 @@
         class="w-full flex items-center gap-3 px-3 py-2 text-left"
         style="background-color: var(--ds-background-neutral-hovered);"
       >
-        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold" style="background: var(--ds-interactive); color: var(--ds-text-inverse);">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium" style="background: var(--ds-interactive); color: var(--ds-text-inverse);">
           AJ
         </div>
         <div>
-          <div class="font-medium text-sm" style="color: var(--ds-text);">Alice Johnson</div>
+          <div class="text-sm" style="color: var(--ds-text);">Alice Johnson</div>
           <div class="text-xs" style="color: var(--ds-text-subtle);">@alice</div>
         </div>
       </button>
@@ -170,7 +170,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -178,9 +178,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -211,7 +211,7 @@
 
   <!-- Events Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Events</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Events</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -219,8 +219,8 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Event</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Description</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Event</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Description</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -239,7 +239,7 @@
 
   <!-- Keyboard Shortcuts -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Keyboard Shortcuts</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Keyboard Shortcuts</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -247,8 +247,8 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Key</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Action</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Key</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Action</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

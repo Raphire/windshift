@@ -161,7 +161,7 @@
         </p>
         {#if requireReason}
           <div>
-            <label for="confirm-reason-input" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+            <label for="confirm-reason-input" class="block text-sm mb-2" style="color: var(--ds-text);">
               {resolvedReasonLabel}
             </label>
             <Input

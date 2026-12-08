@@ -2,6 +2,7 @@
   import X from '@lucide/svelte/icons/x';
   import { t } from '../stores/i18n.svelte.js';
   import { createDialogHeading } from '../utils/overlayScope.js';
+  import { ICON_SIZE } from '../utils/iconDefaults.js';
   const dialogHeading = createDialogHeading();
 
   let {
@@ -23,7 +24,7 @@
       <Icon class="w-6 h-6" style="color: var(--ds-interactive);" />
     {/if}
     <div>
-      <h3 id={headingId} use:dialogHeading data-dialog-title class="text-lg font-semibold" dir="auto" style="color: var(--ds-text);">{title}</h3>
+      <h3 id={headingId} use:dialogHeading data-dialog-title class="text-lg font-medium" dir="auto" style="color: var(--ds-text);">{title}</h3>
       {#if subtitle}
         <p class="text-sm mt-0.5" dir="auto" style="color: var(--ds-text-subtle);">{subtitle}</p>
       {/if}
@@ -42,7 +43,7 @@
       onblur={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
       aria-label={t('aria.close')}
     >
-      <X size={16} />
+      <X size={ICON_SIZE.inline} />
     </button>
   {/if}
 </div>

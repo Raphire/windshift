@@ -396,7 +396,7 @@
     type="button"
     use:melt={$trigger}
     data-testid="dynamic-filter-toggle"
-    class="inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-sm font-medium transition-colors"
+    class="inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-sm transition-colors"
     style={hasActiveFilter
       ? 'color: var(--ds-text); background-color: var(--ctx-surface-raised, var(--ds-surface-raised));'
       : 'color: var(--ds-text); background-color: var(--ctx-surface, var(--ds-background-neutral));'}
@@ -405,7 +405,7 @@
     <Filter class="h-4 w-4" />
     <span>{t('common.filter')}</span>
     {#if hasActiveFilter}
-      <span class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 text-xs font-semibold rounded-full" style="background-color: var(--ds-interactive-subtle, var(--ds-background-neutral)); color: var(--ds-text);">
+      <span class="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 text-xs font-medium rounded-full" style="background-color: var(--ds-interactive-subtle, var(--ds-background-neutral)); color: var(--ds-text);">
         {activeRows.filter(isFilterRowActive).length || 1}
       </span>
     {/if}
@@ -424,13 +424,13 @@
     {#if hasActiveFilter}
       <section class="mb-3" data-testid="filter-menu-active">
         <div class="mb-1.5 flex items-center justify-between gap-2">
-          <h4 class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-ds-text-subtle">
+          <h4 class="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-ds-text-subtle">
             <Filter class="h-3.5 w-3.5" />
             {t('common.active')}
           </h4>
           <button
             type="button"
-            class="rounded px-1.5 py-0.5 text-xs font-medium text-ds-interactive"
+            class="rounded px-1.5 py-0.5 text-xs text-ds-interactive"
             data-testid="filter-menu-clear"
             onclick={() => onclear()}
           >
@@ -455,7 +455,7 @@
 
     <!-- Shared -->
     <section>
-      <h4 class="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide" style="color: var(--ds-text-subtle);">
+      <h4 class="mb-1.5 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">
         <Users class="h-3.5 w-3.5" />
         {t('collections.sharedFilters')}
       </h4>
@@ -568,7 +568,7 @@
 
     <!-- Personal -->
     <section class="mt-3 border-t pt-3" style="border-color: var(--ds-border);">
-      <h4 class="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide" style="color: var(--ds-text-subtle);">
+      <h4 class="mb-1.5 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">
         <Bookmark class="h-3.5 w-3.5" />
         {t('collections.myFilters')}
       </h4>
@@ -671,7 +671,7 @@
     <div class="mt-3 flex flex-col gap-1 border-t pt-2" style="border-color: var(--ds-border);">
       <button
         type="button"
-        class="flex items-center gap-2 rounded px-2 py-1.5 text-left text-sm font-medium"
+        class="flex items-center gap-2 rounded px-2 py-1.5 text-left text-sm"
         style="color: var(--ds-text);"
         data-testid="filter-menu-add"
         onclick={() => openBuilder(false)}
@@ -682,7 +682,7 @@
       {#if hasActiveFilter}
         <button
           type="button"
-          class="flex items-center gap-2 rounded px-2 py-1.5 text-left text-sm font-medium"
+          class="flex items-center gap-2 rounded px-2 py-1.5 text-left text-sm"
           style="color: var(--ds-text);"
           data-testid="filter-menu-save"
           onclick={() => openBuilder(true)}

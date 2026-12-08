@@ -48,7 +48,7 @@
 
 <div class="w-72 border-l border-ds-border overflow-y-auto bg-ds-surface-raised">
   <div class="p-4">
-    <h4 class="text-sm font-semibold mb-3 text-ds-text">{t('forms.builder.availableFields')}</h4>
+    <h4 class="text-sm font-medium mb-3 text-ds-text">{t('forms.builder.availableFields')}</h4>
 
     <!-- Search -->
     <div class="relative mb-3">
@@ -64,7 +64,7 @@
     <!-- Field Groups -->
     {#each Object.entries(groupedFields()) as [category, categoryFields]}
       <div class="mb-4">
-        <h5 class="text-xs font-semibold uppercase tracking-wider mb-2 text-ds-text-subtle">
+        <h5 class="text-xs font-medium uppercase tracking-wider mb-2 text-ds-text-subtle">
           {category}
         </h5>
         <div class="space-y-1">

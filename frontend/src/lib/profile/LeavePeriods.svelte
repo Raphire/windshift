@@ -268,20 +268,20 @@
     {/if}
     <div class="grid grid-cols-2 gap-3">
       <div>
-        <label for="leave-start" class="block text-sm font-medium mb-1" style="color: var(--ds-text)">
+        <label for="leave-start" class="block text-sm mb-1" style="color: var(--ds-text)">
           {t('profile.leave.startDate')}
         </label>
         <Input id="leave-start" type="date" bind:value={formData.start_date} required />
       </div>
       <div>
-        <label for="leave-end" class="block text-sm font-medium mb-1" style="color: var(--ds-text)">
+        <label for="leave-end" class="block text-sm mb-1" style="color: var(--ds-text)">
           {t('profile.leave.endDate')}
         </label>
         <Input id="leave-end" type="date" bind:value={formData.end_date} required />
       </div>
     </div>
     <div>
-      <div class="block text-sm font-medium mb-1" style="color: var(--ds-text)">
+      <div class="block text-sm mb-1" style="color: var(--ds-text)">
         {t('profile.leave.substituteOptional')}
       </div>
       <UserPicker
@@ -293,7 +293,7 @@
       />
     </div>
     <div>
-      <label for="leave-reason" class="block text-sm font-medium mb-1" style="color: var(--ds-text)">
+      <label for="leave-reason" class="block text-sm mb-1" style="color: var(--ds-text)">
         {t('profile.leave.reasonOptional')}
       </label>
       <Textarea id="leave-reason" bind:value={formData.reason} rows={2} />

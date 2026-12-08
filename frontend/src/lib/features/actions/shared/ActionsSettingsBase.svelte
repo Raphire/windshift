@@ -155,11 +155,11 @@
 >
   {#snippet children(submitHint)}
     <div class="p-6">
-      <h2 class="text-lg font-semibold mb-4 modal-title">{modalTitle}</h2>
+      <h2 class="text-lg font-medium mb-4 modal-title">{modalTitle}</h2>
 
       <div class="space-y-4">
         <div>
-          <label for="action-name" class="block text-sm font-medium mb-1 modal-label">Name</label>
+          <label for="action-name" class="block text-sm mb-1 modal-label">Name</label>
           <Input
             id="action-name"
             type="text"
@@ -170,7 +170,7 @@
         </div>
 
         <div>
-          <label for="action-description" class="block text-sm font-medium mb-1 modal-label">Description</label>
+          <label for="action-description" class="block text-sm mb-1 modal-label">Description</label>
           <Textarea
             id="action-description"
             rows={2}

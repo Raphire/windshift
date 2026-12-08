@@ -77,7 +77,7 @@
         <FileText size={14} style="color: var(--ds-text-subtle);" />
       </div>
       <div class="flex flex-col min-w-0 flex-1">
-        <span class="font-medium truncate">{page.title || t('pages.untitled')}</span>
+        <span class="truncate">{page.title || t('pages.untitled')}</span>
       </div>
     </div>
   {/snippet}

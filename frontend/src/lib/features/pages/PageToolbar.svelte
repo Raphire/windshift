@@ -60,7 +60,7 @@
     <textarea
       id="page-title-input"
       bind:this={titleInputEl}
-      class="block w-full min-w-0 flex-1 resize-none overflow-hidden bg-transparent p-0 text-[1.75rem] leading-[1.2] font-bold text-ds-text outline-none [overflow-wrap:anywhere]"
+      class="block w-full min-w-0 flex-1 resize-none overflow-hidden bg-transparent p-0 text-[1.75rem] leading-[1.2] font-semibold text-ds-text outline-none [overflow-wrap:anywhere]"
       rows={1}
       value={title}
       oninput={onTitleInput}

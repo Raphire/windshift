@@ -1,4 +1,5 @@
 <script>
+  import { ICON_STROKE } from '../../utils/iconDefaults.js';
   import IconInbox from '@tabler/icons-svelte-runes/icons/inbox';
   import IconMailExclamation from '@tabler/icons-svelte-runes/icons/mail-exclamation';
   import Badge from '../../components/Badge.svelte';
@@ -64,9 +65,9 @@
     <Card>
       <div class="flex items-center justify-between gap-4 flex-wrap">
         <div class="flex items-center gap-3">
-          <IconInbox size={20} stroke={1.75} style="color: var(--ds-icon-subtle);" />
+          <IconInbox size={20} stroke={ICON_STROKE.tabler} style="color: var(--ds-icon-subtle);" />
           <div>
-            <div class="text-sm font-medium" style="color: var(--ds-text);">
+            <div class="text-sm" style="color: var(--ds-text);">
               {total} held or skipped message{total === 1 ? '' : 's'}
             </div>
             <div class="text-xs" style="color: var(--ds-text-subtle);">
@@ -142,7 +143,7 @@
                   </td>
                   <td class="py-2 pr-4" style="color: var(--ds-text);">
                     {#if message.from_name}
-                      <span class="font-medium">{message.from_name}</span>
+                      <span>{message.from_name}</span>
                       <span style="color: var(--ds-text-subtle);">&lt;{message.from_email}&gt;</span>
                     {:else}
                       {message.from_email}
@@ -162,7 +163,7 @@
       {#if view.counts.some((entry) => entry.category === 'delivery_failure')}
         <Card variant="outlined">
           <div class="flex items-start gap-3" data-testid="email-intake-delivery-hint">
-            <IconMailExclamation size={18} stroke={1.75} style="flex-shrink: 0; margin-top: 2px; color: var(--ds-text-danger);" />
+            <IconMailExclamation size={18} stroke={ICON_STROKE.tabler} style="flex-shrink: 0; margin-top: 2px; color: var(--ds-text-danger);" />
             <p class="text-sm" style="color: var(--ds-text-subtle);">
               Delivery failures usually point at an outbound configuration problem (SPF, DKIM, or DMARC).
               Check the bounce details in the mailbox before they are marked read or deleted.

@@ -125,7 +125,7 @@
           </p>
 
           <div class="space-y-3">
-            <p class="text-sm font-medium" style="color: var(--ds-text);">
+            <p class="text-sm" style="color: var(--ds-text);">
               {t('iterations.incompleteItemsAction')}
             </p>
 

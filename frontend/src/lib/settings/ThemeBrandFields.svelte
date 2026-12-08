@@ -36,7 +36,7 @@
 
 <div class="space-y-4">
   <div>
-    <span class="block text-xs font-medium mb-1.5 text-ds-text">
+    <span class="block text-xs mb-1.5 text-ds-text">
       {t('settings.themeManager.brandLayout', 'Sidebar brand')}
     </span>
     <ButtonGroup

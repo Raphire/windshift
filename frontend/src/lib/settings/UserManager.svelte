@@ -654,7 +654,7 @@
 					<div class="flex items-start gap-3 p-3 bg-ds-warning-subtle rounded-lg text-ds-text-warning border border-ds-status-warning-border">
 						<AlertTriangle class="w-5 h-5 flex-shrink-0 mt-0.5" />
 						<div>
-							<p class="text-sm font-medium">Email could not be sent.</p>
+							<p class="text-sm">Email could not be sent.</p>
 							<p class="text-xs mt-1">SMTP might not be configured. You can manually share the link below with the user.</p>
 						</div>
 					</div>
@@ -753,7 +753,7 @@
 					<div class="rounded p-4 border" style="background-color: var(--ds-surface); border-color: var(--ds-border)">
 						<div class="flex items-center gap-2 mb-2">
 							<Key class="w-4 h-4" style="color: var(--ds-text-subtle)" />
-							<span class="text-sm font-medium" style="color: var(--ds-text)">{t('common.password')}</span>
+							<span class="text-sm" style="color: var(--ds-text)">{t('common.password')}</span>
 						</div>
 						<div class="flex items-center gap-2">
 							<code class="flex-1 border rounded px-3 py-2 text-sm font-mono select-all" style="background-color: var(--ds-surface); border-color: var(--ds-border); color: var(--ds-text)">
@@ -798,7 +798,7 @@
 						size="lg"
 					/>
 					<div class="ml-4">
-						<div class="text-sm font-medium flex items-center gap-2" style="color: var(--ds-text)">
+						<div class="text-sm flex items-center gap-2" style="color: var(--ds-text)">
 							{user.full_name}
 							{#if user.is_agent}
 								<Lozenge
@@ -866,7 +866,7 @@
 							{#each existingTokens as token (token.id)}
 								<li class="flex items-center justify-between gap-3 px-3 py-2" data-testid={`agent-token-${token.id}`}>
 									<div class="min-w-0">
-										<div class="text-sm font-medium truncate text-ds-text">
+										<div class="text-sm truncate text-ds-text">
 											{token.name}
 											<!-- token_prefix already ends in an ellipsis (auth.GetTokenPrefix), so
 											     it is rendered verbatim. -->

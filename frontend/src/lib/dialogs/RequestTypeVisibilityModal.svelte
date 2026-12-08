@@ -142,7 +142,7 @@
           <Shield class="w-5 h-5 text-white" />
         </div>
         <div>
-          <div class="font-medium" style="color: var(--ds-text);">{requestType?.name || 'Request Type'}</div>
+          <div style="color: var(--ds-text);">{requestType?.name || 'Request Type'}</div>
           <div class="text-sm" style="color: var(--ds-text-subtle);">{t('portal.visibility.configureAccess')}</div>
         </div>
       </div>
@@ -162,7 +162,7 @@
             {/if}
           </div>
           <div class="flex-1">
-            <div class="font-medium" style="color: var(--ds-text);">{t('portal.visibility.everyone')}</div>
+            <div style="color: var(--ds-text);">{t('portal.visibility.everyone')}</div>
             <div class="text-sm" style="color: var(--ds-text-subtle);">{t('portal.visibility.everyoneDesc')}</div>
           </div>
         </button>
@@ -180,7 +180,7 @@
             {/if}
           </div>
           <div class="flex-1">
-            <div class="font-medium" style="color: var(--ds-text);">{t('portal.visibility.restricted')}</div>
+            <div style="color: var(--ds-text);">{t('portal.visibility.restricted')}</div>
             <div class="text-sm" style="color: var(--ds-text-subtle);">{t('portal.visibility.restrictedDesc')}</div>
           </div>
         </button>
@@ -199,7 +199,7 @@
           <div>
             <div class="flex items-center gap-2 mb-2">
               <Users class="w-4 h-4" style="color: var(--ds-text-subtle);" />
-              <span class="text-sm font-medium" style="color: var(--ds-text);">{t('portal.visibility.internalGroups')}</span>
+              <span class="text-sm" style="color: var(--ds-text);">{t('portal.visibility.internalGroups')}</span>
             </div>
             {#if groups.length === 0}
               <div class="text-sm p-3 rounded" style="color: var(--ds-text-subtle); background-color: var(--ds-surface-raised);">
@@ -232,7 +232,7 @@
           <div>
             <div class="flex items-center gap-2 mb-2">
               <Building2 class="w-4 h-4" style="color: var(--ds-text-subtle);" />
-              <span class="text-sm font-medium" style="color: var(--ds-text);">{t('portal.visibility.organizations')}</span>
+              <span class="text-sm" style="color: var(--ds-text);">{t('portal.visibility.organizations')}</span>
             </div>
             {#if organisations.length === 0}
               <div class="text-sm p-3 rounded" style="color: var(--ds-text-subtle); background-color: var(--ds-surface-raised);">
@@ -268,7 +268,7 @@
         <button
           type="button"
           onclick={() => onclose()}
-          class="px-4 py-2 rounded text-sm font-medium transition-all"
+          class="px-4 py-2 rounded text-sm transition-all"
           style="color: var(--ds-text); background-color: var(--ds-surface-raised);"
           disabled={saving}
         >
@@ -277,7 +277,7 @@
         <button
           type="button"
           onclick={handleSave}
-          class="px-4 py-2 rounded text-sm font-medium text-white transition-all flex items-center gap-2"
+          class="px-4 py-2 rounded text-sm text-white transition-all flex items-center gap-2"
           style="background-color: var(--ds-interactive, #2563eb);"
           disabled={saving}
         >

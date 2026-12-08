@@ -25,7 +25,7 @@
       <div class="flex items-center gap-4">
         <BackButton onclick={onBack} tooltip={backTooltip} class="p-1" />
         <div>
-          <h1 class="text-xl font-semibold" style="color: var(--ds-text);">{title}</h1>
+          <h1 class="text-xl font-medium" style="color: var(--ds-text);">{title}</h1>
           <p class="text-sm mt-0.5" style="color: var(--ds-text-subtle);">{description}</p>
         </div>
       </div>

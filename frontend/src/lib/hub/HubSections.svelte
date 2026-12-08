@@ -72,7 +72,7 @@
                 type="text"
                 value={section.title}
                 oninput={(e) => hubStore.updateSection(section.id, 'title', e.currentTarget.value)}
-                class="text-lg font-semibold"
+                class="text-lg font-medium"
                 size="small"
                 placeholder="Section title"
               />
@@ -86,7 +86,7 @@
               />
             {:else}
               {#if section.title}
-                <h2 class="text-lg font-semibold" style="color: var(--ds-text);">
+                <h2 class="text-lg font-medium" style="color: var(--ds-text);">
                   {section.title}
                 </h2>
               {/if}
@@ -158,7 +158,7 @@
       {@const unassigned = hubStore.getUnassignedPortals()}
       {#if unassigned.length > 0}
         <div class="mt-6 pt-6 border-t" style="border-color: var(--ds-border);">
-          <h3 class="text-base font-semibold mb-3" style="color: var(--ds-text);">
+          <h3 class="text-base font-medium mb-3" style="color: var(--ds-text);">
             {t('hub.unassignedPortals', 'Unassigned Portals')}
           </h3>
           <p class="text-sm mb-3" style="color: var(--ds-text-subtle);">

@@ -3,7 +3,7 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">ItemKey</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">ItemKey</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Standard display component for work item keys. Shows the workspace key with the item number in a consistent format.
     Accepts an <code>item</code> object or a pre-formatted <code>itemKey</code> string.
@@ -14,7 +14,7 @@
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <div class="flex items-center gap-4">
       <ItemKey
         item={{ workspace_item_number: 42 }}
@@ -33,7 +33,7 @@
 
   <!-- Without Workspace -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Without Workspace</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Without Workspace</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       When no workspace is provided, falls back to "ITEM-" prefix.
     </p>
@@ -45,7 +45,7 @@
 
   <!-- As Link -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">As Link</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">As Link</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       When <code>href</code> is provided, renders as a clickable link with hover:underline.
     </p>
@@ -65,7 +65,7 @@
 
   <!-- Badge Variant -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Badge Variant</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Badge Variant</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Use <code>variant="badge"</code> for the neutral metadata chip in ticket lists and card rows.
     </p>
@@ -79,7 +79,7 @@
 
   <!-- With onClick (Button) -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With onClick (Button)</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With onClick (Button)</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       When <code>onClick</code> is provided without <code>href</code>, renders as a <code>&lt;button&gt;</code> with hover:underline.
     </p>
@@ -92,7 +92,7 @@
 
   <!-- Custom Style Override -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Custom Style Override</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Custom Style Override</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Use the <code>style</code> prop to override the default color (e.g. for gradient backgrounds).
     </p>
@@ -113,7 +113,7 @@
 
   <!-- In Context -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">In Context</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">In Context</h2>
     <div
       class="p-4 rounded-lg space-y-3"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -136,7 +136,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -144,9 +144,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -197,7 +197,7 @@
 
   <!-- Format Examples -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Format Examples</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Format Examples</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"

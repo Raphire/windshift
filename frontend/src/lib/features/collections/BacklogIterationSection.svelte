@@ -102,7 +102,7 @@
     </span>
 
     <!-- Section name -->
-    <span class="font-semibold text-sm" style="color: var(--ctx-text, var(--ds-text));">
+    <span class="font-medium text-sm" style="color: var(--ctx-text, var(--ds-text));">
       {sectionName}
     </span>
 
@@ -127,7 +127,7 @@
     {#if canStart}
       <button
         type="button"
-        class="ml-2 px-2 py-0.5 text-xs font-medium rounded border transition-colors iteration-action-btn iteration-action-start"
+        class="ml-2 px-2 py-0.5 text-xs rounded border transition-colors iteration-action-btn iteration-action-start"
         onclick={(e) => { e.stopPropagation(); onStartIteration?.(iteration); }}
         title={t('iterations.startIteration')}
       >
@@ -141,7 +141,7 @@
     {#if canComplete}
       <button
         type="button"
-        class="ml-2 px-2 py-0.5 text-xs font-medium rounded border transition-colors iteration-action-btn iteration-action-complete"
+        class="ml-2 px-2 py-0.5 text-xs rounded border transition-colors iteration-action-btn iteration-action-complete"
         onclick={(e) => { e.stopPropagation(); onCompleteIteration?.(iteration); }}
         title={t('iterations.completeIteration')}
       >

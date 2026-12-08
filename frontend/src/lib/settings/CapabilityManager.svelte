@@ -381,7 +381,7 @@
 </EntityManagerPage>
 
 {#snippet capabilityNameCell(cap)}
-  <span class="font-medium" style="color: var(--ds-text);">{cap.name}</span>
+  <span style="color: var(--ds-text);">{cap.name}</span>
 {/snippet}
 
 {#snippet capabilityTypeCell(cap)}
@@ -395,7 +395,7 @@
 {#snippet capabilityForm()}
   <!-- Name -->
   <div>
-    <label for="cap-name" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.name')}</label>
+    <label for="cap-name" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.name')}</label>
     <Input
       id="cap-name"
       type="text"
@@ -406,7 +406,7 @@
 
   <!-- Capability Type -->
   <div>
-    <label for="cap-type" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.capabilityType')}</label>
+    <label for="cap-type" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.capabilityType')}</label>
     {#if editingCapability}
       <div class="px-3 py-2 text-sm rounded-md border" style="border-color: var(--ds-border); background: var(--ds-surface-sunken); color: var(--ds-text-subtle);">
         {typeLabel(form.capability_type)}
@@ -426,7 +426,7 @@
 
   <!-- Scope: applies to all workspaces vs. specific allowlist -->
   <div class="space-y-2 pt-2 border-t" style="border-color: var(--ds-border);">
-    <div class="block text-xs font-medium" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCapabilities.workspaceScope')}</div>
+    <div class="block text-xs" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCapabilities.workspaceScope')}</div>
     <label class="flex items-start gap-2 text-sm cursor-pointer" style="color: var(--ds-text);">
       <Radio
         name="cap-scope"
@@ -480,7 +480,7 @@
   <div class="space-y-3 pt-2 border-t" style="border-color: var(--ds-border);">
     <!-- Image -->
     <div>
-      <label for="docker-image" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.image')}</label>
+      <label for="docker-image" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.image')}</label>
       <Input
         id="docker-image"
         type="text"
@@ -493,7 +493,7 @@
     <!-- Resource Limits -->
     <div class="grid grid-cols-2 gap-3">
       <div>
-        <label for="docker-memory" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.memory')}</label>
+        <label for="docker-memory" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.memory')}</label>
         <Input
           id="docker-memory"
           type="text"
@@ -503,7 +503,7 @@
         />
       </div>
       <div>
-        <label for="docker-cpus" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.cpus')}</label>
+        <label for="docker-cpus" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.cpus')}</label>
         <Input
           id="docker-cpus"
           type="text"
@@ -516,7 +516,7 @@
 
     <!-- Network Mode -->
     <div>
-      <label for="docker-network" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.networkMode')}</label>
+      <label for="docker-network" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.networkMode')}</label>
       <Select
         id="docker-network"
         bind:value={form.docker_network_mode}
@@ -527,7 +527,7 @@
     <!-- Environment Variables -->
     <div>
       <div class="flex items-center justify-between mb-1">
-        <div class="block text-xs font-medium" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.envVars')}</div>
+        <div class="block text-xs" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.envVars')}</div>
         <!-- shortcut-guard-exempt: inline add-row affordance inside a capability form; no global create shortcut owns it -->
         <Button variant="link" size="small" onclick={addEnvVar}>{t('settings.actionCapabilities.docker.addEnvVar')}</Button>
       </div>
@@ -558,7 +558,7 @@
 
     <!-- Health Check -->
     <div>
-      <div class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.healthCheck')}</div>
+      <div class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.docker.healthCheck')}</div>
       <div class="space-y-2">
         <Input
           type="text"
@@ -596,7 +596,7 @@
     <!-- Allowed URL Patterns -->
     <div>
       <div class="flex items-center justify-between mb-1">
-        <div class="block text-xs font-medium" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.http.allowedPatterns')}</div>
+        <div class="block text-xs" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.http.allowedPatterns')}</div>
         <!-- shortcut-guard-exempt: inline add-row affordance inside a capability form; no global create shortcut owns it -->
         <Button variant="link" size="small" onclick={addPattern}>{t('settings.actionCapabilities.http.addPattern')}</Button>
       </div>
@@ -621,7 +621,7 @@
     <!-- Default Headers (non-sensitive literals only) -->
     <div>
       <div class="flex items-center justify-between mb-1">
-        <div class="block text-xs font-medium" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.http.defaultHeaders')}</div>
+        <div class="block text-xs" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.http.defaultHeaders')}</div>
         <!-- shortcut-guard-exempt: inline add-row affordance inside a capability form; no global create shortcut owns it -->
         <Button variant="link" size="small" onclick={addHeader}>{t('settings.actionCapabilities.http.addHeader')}</Button>
       </div>
@@ -659,7 +659,7 @@
       {#if form.http_auth_enabled}
         <div class="space-y-2 mt-2">
           <div>
-            <div class="text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCapabilities.credential')}</div>
+            <div class="text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCapabilities.credential')}</div>
             <CredentialPicker
               workspaceId={form.applies_to_all_workspaces ? 0 : form.workspace_ids[0] || 0}
               bind:value={form.http_auth_credential_id}
@@ -675,7 +675,7 @@
           </div>
           <div class="grid grid-cols-2 gap-2">
             <label class="block">
-              <span class="text-xs font-medium" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCapabilities.headerName')}</span>
+              <span class="text-xs" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCapabilities.headerName')}</span>
               <Input
                 type="text"
                 bind:value={form.http_auth_header_name}
@@ -685,7 +685,7 @@
               />
             </label>
             <label class="block">
-              <span class="text-xs font-medium" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCapabilities.scheme')}</span>
+              <span class="text-xs" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCapabilities.scheme')}</span>
               <Input
                 type="text"
                 bind:value={form.http_auth_scheme}
@@ -702,7 +702,7 @@
     <!-- Secret header refs (APIs that need multiple secret headers) -->
     <div>
       <div class="flex items-center justify-between mb-1">
-        <div class="block text-xs font-medium" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCapabilities.additionalHeaders')}</div>
+        <div class="block text-xs" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.actionCapabilities.additionalHeaders')}</div>
         <!-- shortcut-guard-exempt: inline add-row affordance inside a capability form; no global create shortcut owns it -->
         <Button variant="link" size="small" onclick={addSecretHeaderRef}>{t('settings.adminOperations.actionCapabilities.addSecretHeader')}</Button>
       </div>
@@ -735,7 +735,7 @@
 
     <!-- Timeout -->
     <div>
-      <label for="http-timeout" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.http.timeout')}</label>
+      <label for="http-timeout" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.http.timeout')}</label>
       <Input
         id="http-timeout"
         type="number"
@@ -753,7 +753,7 @@
       <p class="text-sm" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.llm.noConnections')}</p>
     {:else}
       <div>
-        <label for="llm-conn" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.llm.connection')}</label>
+        <label for="llm-conn" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.actionCapabilities.llm.connection')}</label>
         <Select
           id="llm-conn"
           bind:value={form.llm_connection_id}

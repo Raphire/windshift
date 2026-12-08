@@ -361,7 +361,7 @@
         <!-- Category Filter -->
         {#if categories.length > 0}
           {@const selectedCategory = selectedCategoryId !== null ? categories.find(c => c.id === selectedCategoryId) : null}
-          <div class="flex items-center gap-2 px-4 py-2 rounded text-sm font-medium border cursor-pointer" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
+          <div class="flex items-center gap-2 px-4 py-2 rounded text-sm border cursor-pointer" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
             {#if selectedCategory}
               <ColorDot size="md" color={selectedCategory.color} />
             {/if}

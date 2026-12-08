@@ -41,7 +41,7 @@
 <div class="cm-panel">
   <div>
     <div class="flex items-center gap-1 mb-1">
-      <label for="cm-upsert-key" class="block text-xs font-medium">Upsert key (required)</label>
+      <label for="cm-upsert-key" class="block text-xs">Upsert key (required)</label>
       <button
         onclick={() => (showPlaceholderModal = true)}
         class="text-[var(--ds-text-subtlest)] hover:text-[var(--ds-interactive)] transition-colors"
@@ -63,7 +63,7 @@
   </div>
 
   <div>
-    <label for="cm-name" class="block text-xs font-medium mb-1">Milestone name template</label>
+    <label for="cm-name" class="block text-xs mb-1">Milestone name template</label>
     <Input
       id="cm-name"
       type="text"
@@ -76,7 +76,7 @@
 
   <div class="cm-grid">
     <div>
-      <label for="cm-status-branch" class="block text-xs font-medium mb-1">Status on branch event</label>
+      <label for="cm-status-branch" class="block text-xs mb-1">Status on branch event</label>
       <Select
         id="cm-status-branch"
         options={statusOptions}
@@ -86,7 +86,7 @@
       />
     </div>
     <div>
-      <label for="cm-status-tag" class="block text-xs font-medium mb-1">Status on tag event</label>
+      <label for="cm-status-tag" class="block text-xs mb-1">Status on tag event</label>
       <Select
         id="cm-status-tag"
         options={statusOptions}
@@ -112,7 +112,7 @@
   />
 
   <div>
-    <label for="cm-description" class="block text-xs font-medium mb-1">Description template (insert only)</label>
+    <label for="cm-description" class="block text-xs mb-1">Description template (insert only)</label>
     <Textarea
       id="cm-description"
       rows={3}

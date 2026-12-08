@@ -53,14 +53,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Spacing</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Spacing</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Spacing, radius, shadow, and z-index tokens for consistent layouts.
   </p>
 
   <!-- Spacing Scale -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-2" style="color: var(--ds-text);">Spacing Scale</h2>
+    <h2 class="text-lg font-medium mb-2" style="color: var(--ds-text);">Spacing Scale</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Based on a 4px grid (0.25rem base unit)
     </p>
@@ -89,7 +89,7 @@
 
   <!-- Border Radius -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Border Radius</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Border Radius</h2>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
       {#each radiusScale as radius}
         <div
@@ -109,7 +109,7 @@
 
   <!-- Shadows -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Shadows</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Shadows</h2>
     <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
       {#each shadowScale as shadow}
         <div class="text-center">
@@ -126,7 +126,7 @@
 
   <!-- Z-Index -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Z-Index Scale</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Z-Index Scale</h2>
     <div class="space-y-2">
       {#each zIndexScale as z}
         <div
@@ -145,12 +145,12 @@
 
   <!-- Spacing Usage Examples -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Usage Examples</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Usage Examples</h2>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       <!-- Padding Example -->
       <div>
-        <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text-subtle);">Padding</h3>
+        <h3 class="text-sm mb-3" style="color: var(--ds-text-subtle);">Padding</h3>
         <div class="flex gap-3 flex-wrap">
           {#each ['2', '4', '6', '8'] as space}
             <div
@@ -169,7 +169,7 @@
 
       <!-- Gap Example -->
       <div>
-        <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text-subtle);">Gap</h3>
+        <h3 class="text-sm mb-3" style="color: var(--ds-text-subtle);">Gap</h3>
         <div class="flex gap-6">
           {#each ['1', '2', '4'] as space}
             <div>

@@ -29,7 +29,7 @@
 {#snippet configSetRow({ item })}
   <Settings class="w-4 h-4 flex-shrink-0" />
   <div class="flex flex-col min-w-0">
-    <span class="font-medium truncate">{getConfigurationDisplayValue(item, 'name')}</span>
+    <span class="truncate">{getConfigurationDisplayValue(item, 'name')}</span>
     {#if getConfigurationDisplayValue(item, 'description')}
       <span class="text-xs truncate" style="color: var(--ds-text-subtle);">{getConfigurationDisplayValue(item, 'description')}</span>
     {/if}

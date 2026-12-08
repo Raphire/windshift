@@ -98,12 +98,12 @@
   .briefing-content :global(.milkdown-editor .ProseMirror h1),
   .briefing-content :global(.milkdown-editor .ProseMirror h2) {
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-semibold);
     margin: 1.125rem 0 0.5rem;
   }
   .briefing-content :global(.milkdown-editor .ProseMirror h3) {
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-semibold);
     margin: 1rem 0 0.375rem;
   }
   .briefing-content :global(.milkdown-editor .ProseMirror > h1:first-child),
@@ -130,7 +130,7 @@
     padding-left: 1.25rem;
   }
   .briefing-content :global(strong) {
-    font-weight: 600;
+    font-weight: var(--ds-weight-semibold);
   }
   .briefing-content :global(a) {
     color: var(--ds-link);

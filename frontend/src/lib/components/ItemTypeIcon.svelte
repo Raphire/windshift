@@ -1,5 +1,6 @@
 <script>
   import { itemTypeIconMap } from '../utils/icons.js';
+  import { ICON_SIZE, ICON_STROKE } from '../utils/iconDefaults.js';
   import { objectDisplayName } from '../utils/systemLabels.js';
 
   let {
@@ -26,7 +27,7 @@
   aria-hidden={ariaLabel ? undefined : 'true'}
   data-testid={testId}
 >
-  <ResolvedIcon size={16} strokeWidth={2} />
+  <ResolvedIcon size={ICON_SIZE.inline} strokeWidth={ICON_STROKE.lucide} />
 </span>
 
 <style>
@@ -34,8 +35,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
+    width: var(--ds-icon-size-inline);
+    height: var(--ds-icon-size-inline);
     flex-shrink: 0;
     line-height: 0;
   }

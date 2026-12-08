@@ -101,7 +101,7 @@
         class="w-2 h-2 rounded border flex-shrink-0 status-dot"
         style="background-color: {data.category_color};"
       ></div>
-      <div class="font-medium text-xs truncate status-label" title={label} style="font-size: 8px;">
+      <div class="text-xs truncate status-label" title={label} style="font-size: 8px;">
         {label}
       </div>
     </div>

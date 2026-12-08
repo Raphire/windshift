@@ -110,7 +110,7 @@
     white-space: nowrap;
     text-align: center;
     font-size: 1.0625rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
   }
   .bar-btn {
@@ -131,7 +131,7 @@
   }
   .bar-btn.save {
     color: var(--ds-interactive);
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
   }
   .bar-btn.save:disabled {
     opacity: 0.45;

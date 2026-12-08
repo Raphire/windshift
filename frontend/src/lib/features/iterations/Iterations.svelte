@@ -326,13 +326,13 @@
         {:else}
           <IconBuilding class="w-4 h-4" style="color: var(--ds-text-subtle); min-width: 16px;" />
         {/if}
-        <span class="font-medium hover:underline cursor-pointer" dir="auto" style="color: var(--ds-text);" data-testid={`iteration-name-${item.id}`}>{item.name}</span>
+        <span class="hover:underline cursor-pointer" dir="auto" style="color: var(--ds-text);" data-testid={`iteration-name-${item.id}`}>{item.name}</span>
       {/snippet}
 
       {#snippet typeCell(item)}
         {#if item.type_name}
           <span
-            class="inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-1 rounded text-xs font-medium"
+            class="inline-flex items-center gap-1.5 whitespace-nowrap px-2 py-1 rounded text-xs"
             style="background-color: {item.type_color || '#6b7280'}20; color: {item.type_color || '#6b7280'};"
           >
             <ColorDot color={item.type_color || '#6b7280'} />
@@ -407,7 +407,7 @@
               <div class="flex items-center gap-3 mb-3">
                 <IconBuilding class="w-5 h-5" style="color: var(--ds-interactive);" />
                 <div>
-                  <p class="font-semibold text-base" style="color: var(--ds-text);">{t('iterations.localIterations')}</p>
+                  <p class="font-medium text-base" style="color: var(--ds-text);">{t('iterations.localIterations')}</p>
                   <p class="text-sm" style="color: var(--ds-text-subtle);">{t('iterations.localIterationDescription')}</p>
                 </div>
               </div>
@@ -434,7 +434,7 @@
                 <IconWorld class="w-5 h-5" style="color: var(--ds-interactive);" />
 
                 <div>
-                  <p class="font-semibold text-base" style="color: var(--ds-text);">{t('iterations.globalIterations')}</p>
+                  <p class="font-medium text-base" style="color: var(--ds-text);">{t('iterations.globalIterations')}</p>
                   <p class="text-sm" style="color: var(--ds-text-subtle);">{t('iterations.globalIterationDescription')}</p>
                 </div>
               </div>

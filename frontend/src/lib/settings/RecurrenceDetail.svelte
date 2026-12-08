@@ -201,7 +201,7 @@
       {:else if activeTab === 'instances'}
         <div class="space-y-4" data-testid="recurrence-instances-panel">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-medium" style="color: var(--ds-text-subtle);">
+            <h3 class="text-sm" style="color: var(--ds-text-subtle);">
               {t('recurrence.instances')}
             </h3>
             <Button

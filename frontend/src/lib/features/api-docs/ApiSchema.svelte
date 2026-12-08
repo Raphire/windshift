@@ -194,7 +194,7 @@
   }
   .schema-required {
     font-size: 10.5px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     letter-spacing: 0.03em;
     color: var(--ds-text-danger);
     text-transform: uppercase;

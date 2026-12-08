@@ -204,7 +204,7 @@
   }
   .option.selected {
     color: var(--ds-interactive);
-    font-weight: var(--font-medium, 500);
+    font-weight: var(--ds-weight-medium);
   }
   .option .label {
     min-width: 0;
@@ -232,7 +232,7 @@
     background: var(--ds-interactive);
     color: var(--ds-text-inverse, #fff);
     font-size: 1rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     cursor: pointer;
   }
 

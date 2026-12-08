@@ -234,7 +234,7 @@
 >
   {#snippet triggerConfig(selectedNode, store)}
     <div>
-      <label for="trigger-type" class="block text-xs font-medium mb-1">Trigger Type</label>
+      <label for="trigger-type" class="block text-xs mb-1">Trigger Type</label>
       <Select
         id="trigger-type"
         options={triggerTypes}
@@ -249,7 +249,7 @@
 
     {#if store.triggerType === 'asset_status_changed'}
       <div>
-        <label for="asset-trigger-from-status" class="block text-xs font-medium mb-1">From Status (optional)</label>
+        <label for="asset-trigger-from-status" class="block text-xs mb-1">From Status (optional)</label>
         <Select
           id="asset-trigger-from-status"
           options={[{ value: '', label: 'Any status' }, ...assetStatuses.map(status => ({ value: status.id, label: status.name }))]}
@@ -261,7 +261,7 @@
         />
       </div>
       <div>
-        <label for="asset-trigger-to-status" class="block text-xs font-medium mb-1">To Status (optional)</label>
+        <label for="asset-trigger-to-status" class="block text-xs mb-1">To Status (optional)</label>
         <Select
           id="asset-trigger-to-status"
           options={[{ value: '', label: 'Any status' }, ...assetStatuses.map(status => ({ value: status.id, label: status.name }))]}
@@ -275,7 +275,7 @@
     {/if}
 
     <div>
-      <label for="asset-trigger-type-filter" class="block text-xs font-medium mb-1">
+      <label for="asset-trigger-type-filter" class="block text-xs mb-1">
         Asset Type {store.triggerType === 'manual' ? '(field scope)' : '(optional filter)'}
       </label>
       <Select
@@ -296,7 +296,7 @@
       <Button variant="ghost" size="small" onclick={handleDeleteNode}>Delete Node</Button>
     {:else if selectedNode.type === 'set_field'}
       <div>
-        <div class="block text-xs font-medium mb-1">Field</div>
+        <div class="block text-xs mb-1">Field</div>
         <FieldSelector
           fieldGroups={assetFieldGroups}
           customFieldItems={assetCustomFields}
@@ -316,7 +316,7 @@
         />
       </div>
       <div>
-        <div class="block text-xs font-medium mb-1">Value</div>
+        <div class="block text-xs mb-1">Value</div>
         <Input
           type="text"
           value={selectedNode.data?.config?.value || ''}
@@ -328,7 +328,7 @@
       <Button variant="ghost" size="small" onclick={handleDeleteNode}>Delete Node</Button>
     {:else if selectedNode.type === 'set_status'}
       <div>
-        <label for="asset-action-set-status" class="block text-xs font-medium mb-1">Status</label>
+        <label for="asset-action-set-status" class="block text-xs mb-1">Status</label>
         <Select
           id="asset-action-set-status"
           options={[{ value: '', label: 'Select status' }, ...assetStatuses.map(status => ({ value: status.id, label: status.name }))]}
@@ -351,7 +351,7 @@
     {:else if selectedNode.type === 'notify_user'}
       {@const recipientIds = specificRecipientIds(selectedNode.data?.config)}
       <div>
-        <span class="block text-xs font-medium mb-1">Recipients</span>
+        <span class="block text-xs mb-1">Recipients</span>
         {#if recipientIds.length > 0}
           <div class="flex flex-wrap gap-1.5 mb-2">
             {#each recipientIds as id (id)}
@@ -385,7 +385,7 @@
         </p>
       </div>
       <div>
-        <div class="block text-xs font-medium mb-1">Message</div>
+        <div class="block text-xs mb-1">Message</div>
         <Textarea
           rows={3}
           value={selectedNode.data?.config?.message || ''}
@@ -399,7 +399,7 @@
   {/snippet}
 
   {#snippet sidebarExtra()}
-    <h4 class="text-xs font-medium sidebar-subtitle mb-2 mt-4">Variables</h4>
+    <h4 class="text-xs sidebar-subtitle mb-2 mt-4">Variables</h4>
     <ul class="text-xs space-y-1 sidebar-hints">
       <li><code>{'{{asset.title}}'}</code>, <code>{'{{asset.tag}}'}</code></li>
       <li><code>{'{{asset.type_name}}'}</code>, <code>{'{{asset.status_name}}'}</code></li>

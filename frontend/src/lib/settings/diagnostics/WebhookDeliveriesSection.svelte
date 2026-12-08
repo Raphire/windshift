@@ -98,7 +98,7 @@
     />
 
     <div>
-      <h4 class="text-sm font-semibold mb-2" style="color: var(--ds-text);">Dispatch pipeline</h4>
+      <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">Dispatch pipeline</h4>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
           icon={IconActivity}
@@ -135,7 +135,7 @@
     </div>
 
     <div>
-      <h4 class="text-sm font-semibold mb-2" style="color: var(--ds-text);">Per-channel summary</h4>
+      <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">Per-channel summary</h4>
       <DataTable
         columns={statsColumns}
         data={view.stats}
@@ -146,7 +146,7 @@
     </div>
 
     <div>
-      <h4 class="text-sm font-semibold mb-2" style="color: var(--ds-text);">Recent failures</h4>
+      <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">Recent failures</h4>
       <DiagnosticsFailuresTable
         columns={failureColumns}
         rows={failuresOnly}

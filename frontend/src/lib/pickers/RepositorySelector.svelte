@@ -173,7 +173,7 @@
     <!-- Header -->
     <div class="flex items-center justify-between px-6 py-4 border-b" style="border-color: var(--ds-border);">
       <div>
-        <h2 id="{dialogId}-title" class="text-lg font-semibold" style="color: var(--ds-text);">
+        <h2 id="{dialogId}-title" class="text-lg font-medium" style="color: var(--ds-text);">
           {t('pickers.linkRepositories')}
         </h2>
         <p class="text-sm" style="color: var(--ds-text-subtle);">
@@ -262,7 +262,7 @@
               <!-- Repo Info -->
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="font-medium truncate" style="color: var(--ds-text);">{repo.full_name}</span>
+                  <span class="truncate" style="color: var(--ds-text);">{repo.full_name}</span>
                   {#if repo.is_private}
                     <Lock class="w-3.5 h-3.5 flex-shrink-0" style="color: var(--ds-text-subtle);" />
                   {:else}

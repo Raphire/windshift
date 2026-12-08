@@ -50,7 +50,7 @@
 
       <!-- Group Info -->
       <div class="flex flex-col min-w-0">
-        <span class="font-medium truncate">{group.group_name || group.name}</span>
+        <span class="truncate">{group.group_name || group.name}</span>
         {#if group.description}
           <span class="text-sm truncate" style="color: var(--ds-text-subtle);">{group.description}</span>
         {/if}

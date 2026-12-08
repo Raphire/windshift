@@ -42,7 +42,7 @@
               transform="rotate(-90 70 70)"
             />
           {/each}
-          <text class="text-2xl font-bold" x="70" y="68" text-anchor="middle" fill="var(--ds-text)">
+          <text class="text-2xl font-semibold" x="70" y="68" text-anchor="middle" fill="var(--ds-text)">
             {percentComplete}%
           </text>
           <text class="text-xs uppercase" x="70" y="86" text-anchor="middle" fill="var(--ds-text-subtle)">
@@ -58,25 +58,25 @@
   </div>
 
   <div class="rounded-xl border p-6" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
-    <h3 class="text-sm font-medium mb-4" style="color: var(--ds-text-subtle);">{summaryLabel}</h3>
+    <h3 class="text-sm mb-4" style="color: var(--ds-text-subtle);">{summaryLabel}</h3>
     <div class="space-y-3">
       <div class="flex justify-between items-center">
         <span style="color: var(--ds-text-subtle);">{totalLabel}</span>
-        <span class="font-semibold" style="color: var(--ds-text);">{progress.total_items}</span>
+        <span class="font-medium" style="color: var(--ds-text);">{progress.total_items}</span>
       </div>
       <div class="flex justify-between items-center">
         <span style="color: var(--ds-text-subtle);">{completedLabel}</span>
-        <span class="font-semibold" style="color: var(--ds-text-success);">{progress.completed_items}</span>
+        <span class="font-medium" style="color: var(--ds-text-success);">{progress.completed_items}</span>
       </div>
       <div class="flex justify-between items-center">
         <span style="color: var(--ds-text-subtle);">{remainingLabel}</span>
-        <span class="font-semibold" style="color: var(--ds-text);">{progress.total_items - progress.completed_items}</span>
+        <span class="font-medium" style="color: var(--ds-text);">{progress.total_items - progress.completed_items}</span>
       </div>
     </div>
   </div>
 
   <div class="rounded-xl border p-6" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
-    <h3 class="text-sm font-medium mb-4" style="color: var(--ds-text-subtle);">{statusLabel}</h3>
+    <h3 class="text-sm mb-4" style="color: var(--ds-text-subtle);">{statusLabel}</h3>
     <div class="space-y-2">
       {#if progress.status_breakdown?.length > 0}
         {#each progress.status_breakdown as breakdown}
@@ -90,7 +90,7 @@
                 }, 'status_category')}
               </span>
             </div>
-            <span class="text-sm font-medium" style="color: var(--ds-text-subtle);">{breakdown.item_count}</span>
+            <span class="text-sm" style="color: var(--ds-text-subtle);">{breakdown.item_count}</span>
           </div>
         {/each}
       {:else}

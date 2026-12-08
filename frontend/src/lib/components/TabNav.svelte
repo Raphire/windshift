@@ -33,7 +33,7 @@
         onClick={event => { event.preventDefault(); navigate(tabPath(tab.id)); }}
         data-testid={tab.testid || `${testidPrefix}-${tab.id}`}
         active={isActive(tab)}
-        class="ds-focus-ring ds-tab-focus max-w-full flex-none whitespace-normal break-words py-4 px-1 border-b-2 font-medium text-sm transition-colors"
+        class="ds-focus-ring ds-tab-focus max-w-full flex-none whitespace-normal break-words py-4 px-1 border-b-2 text-sm transition-colors"
         style={isActive(tab)
           ? 'border-color: var(--ds-interactive); color: var(--ds-text-link);'
           : 'border-color: transparent; color: var(--ds-text-subtle);'}

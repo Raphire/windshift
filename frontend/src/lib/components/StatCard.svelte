@@ -53,8 +53,8 @@
     </div>
     <div class="ml-3 w-0 flex-1">
       <dl>
-        <dt class="text-xs font-medium truncate" style="color: var(--ds-text-subtle);">{label}</dt>
-        <dd data-testid={dataTestid} class="text-xl font-semibold truncate" style="color: var(--ds-text);" title={typeof value === 'string' ? value : undefined}>{value}</dd>
+        <dt class="text-xs truncate" style="color: var(--ds-text-subtle);">{label}</dt>
+        <dd data-testid={dataTestid} class="text-xl font-medium truncate" style="color: var(--ds-text);" title={typeof value === 'string' ? value : undefined}>{value}</dd>
       </dl>
     </div>
   </div>

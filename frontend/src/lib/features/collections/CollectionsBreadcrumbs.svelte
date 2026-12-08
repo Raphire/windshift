@@ -130,14 +130,14 @@
           type="text"
           value={collection.name}
           oninput={handleNameChange}
-          class="text-sm font-medium bg-transparent border-none p-0 focus:outline-none focus:ring-0"
+          class="text-sm bg-transparent border-none p-0 focus:outline-none focus:ring-0"
           style="background-color: transparent; border-color: transparent; color: var(--ds-text); min-width: 150px;"
           placeholder={t('collections.collectionName')}
         />
       {:else if collection}
-        <span style="color: var(--ds-text);" class="font-medium">{collection.name}</span>
+        <span style="color: var(--ds-text);">{collection.name}</span>
       {:else}
-        <span style="color: var(--ds-text);" class="font-medium">{t('collections.newCollection')}</span>
+        <span style="color: var(--ds-text);">{t('collections.newCollection')}</span>
       {/if}
     </div>
 

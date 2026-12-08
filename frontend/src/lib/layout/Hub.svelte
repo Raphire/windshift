@@ -70,14 +70,14 @@
             <div class="flex items-center justify-between">
               <!-- Left: Hub Name -->
               <div class="flex items-center gap-3">
-                <h1 class="text-lg font-semibold text-white">
+                <h1 class="text-lg font-medium text-white">
                   {hubStore.editableTitle || 'Portal Hub'}
                 </h1>
               </div>
 
               <!-- Right: Back to Hub Button -->
               <GlassButton size="small" icon={ArrowLeft} onclick={() => hubStore.toggleInbox()}>
-                <span class="font-medium">{t('hub.backToHub', 'Back to Hub')}</span>
+                <span>{t('hub.backToHub', 'Back to Hub')}</span>
               </GlassButton>
             </div>
           </div>

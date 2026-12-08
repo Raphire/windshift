@@ -350,7 +350,7 @@
     <div data-testid="public-form-success">
       <AlertBox variant="success">
         <div>
-          <p class="font-medium" style="color: var(--ds-text);">Response received</p>
+          <p style="color: var(--ds-text);">Response received</p>
           <p class="mt-0.5" style="color: var(--ds-text-subtle);">{successMessage}</p>
         </div>
       </AlertBox>
@@ -418,7 +418,7 @@
         <button
           type="button"
           data-testid="public-form-draft-start-fresh"
-          class="text-sm font-medium hover:underline"
+          class="text-sm hover:underline"
           style="color: var(--ds-text-link);"
           onclick={startFresh}
         >
@@ -434,7 +434,7 @@
 
       {#if totalSteps > 1}
         <div class="mb-6">
-          <div class="mb-2 flex items-center justify-between text-xs font-medium" style="color: var(--ds-text-subtle);">
+          <div class="mb-2 flex items-center justify-between text-xs" style="color: var(--ds-text-subtle);">
             <span>Step {steps.indexOf(currentStep) + 1} of {totalSteps}</span>
             <span>{Math.round(((steps.indexOf(currentStep) + 1) / totalSteps) * 100)}%</span>
           </div>

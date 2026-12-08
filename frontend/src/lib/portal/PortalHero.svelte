@@ -1,4 +1,5 @@
 <script>
+  import ExternalLink from '@lucide/svelte/icons/external-link';
   import Search from '@lucide/svelte/icons/search';
   import BookOpen from '@lucide/svelte/icons/book-open';
   import StateDisplay from '../components/StateDisplay.svelte';
@@ -136,7 +137,7 @@
                           <BookOpen class="w-5 h-5" style="color: var(--ds-text-link);" />
                         </div>
                         <div class="flex-1 min-w-0">
-                          <h3 class="font-medium mb-1" style="color: var(--ds-text);">
+                          <h3 class="mb-1" style="color: var(--ds-text);">
                             {result.title}
                           </h3>
                           {#if result.heading_path}
@@ -172,7 +173,7 @@
                           <BookOpen class="w-5 h-5" style="color: var(--ds-text-link);" />
                         </div>
                         <div class="flex-1 min-w-0">
-                          <h3 class="font-medium mb-1" style="color: var(--ds-text);">
+                          <h3 class="mb-1" style="color: var(--ds-text);">
                             {result.title}
                           </h3>
                           {#if result.highlight}
@@ -186,9 +187,7 @@
                           {/if}
                         </div>
                         <div class="flex-shrink-0">
-                          <svg class="w-5 h-5" style="color: var(--ds-text-subtle);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                          </svg>
+                          <ExternalLink class="w-5 h-5" />
                         </div>
                       </div>
                     </a>

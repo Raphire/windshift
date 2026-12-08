@@ -335,7 +335,7 @@
           <div class="flex items-center gap-4">
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2">
-                <h3 class="text-sm font-medium">{connection.name}</h3>
+                <h3 class="text-sm">{connection.name}</h3>
                 <Lozenge appearance={connection.enabled ? 'success' : 'default'}>
                   {connection.enabled ? t('common.enabled') : t('common.disabled')}
                 </Lozenge>
@@ -402,7 +402,7 @@
               ? 'border-color: var(--ds-border-focused); background: var(--ds-surface-selected);'
               : 'border-color: var(--ds-border);'}
           >
-            <div class="font-medium" style="color: var(--ds-text);">{t('zammad.apiToken')}</div>
+            <div style="color: var(--ds-text);">{t('zammad.apiToken')}</div>
             <p class="text-xs mt-1" style="color: var(--ds-text-subtle);">{t('zammad.apiTokenDescription')}</p>
           </button>
           <button
@@ -413,7 +413,7 @@
               ? 'border-color: var(--ds-border-focused); background: var(--ds-surface-selected);'
               : 'border-color: var(--ds-border);'}
           >
-            <div class="font-medium" style="color: var(--ds-text);">{t('zammad.oauth')}</div>
+            <div style="color: var(--ds-text);">{t('zammad.oauth')}</div>
             <p class="text-xs mt-1" style="color: var(--ds-text-subtle);">{t('zammad.oauthDescription')}</p>
           </button>
         </div>

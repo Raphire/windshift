@@ -82,7 +82,7 @@
     border-radius: 6px 6px 0 0;
     color: var(--_accent);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
   }
   .node-body { margin: 0; padding: 10px 12px; display: grid; gap: 6px; }
   .preview-row { font-size: 12px; line-height: 1.4; }
@@ -98,7 +98,7 @@
     border-radius: 2px;
   }
   .preview-value:focus-visible { outline: 2px solid var(--ds-border-focused); outline-offset: 2px; }
-  .branch-labels { position: absolute; inset: 0; pointer-events: none; font-size: 10px; font-weight: 500; }
+  .branch-labels { position: absolute; inset: 0; pointer-events: none; font-size: 10px; font-weight: var(--ds-weight-regular); }
   .branch-labels span { position: absolute; left: calc(100% + 12px); transform: translateY(-50%); white-space: nowrap; }
   .branch-labels.vertical span { top: calc(100% + 12px); transform: translateX(-50%); }
   .branch-true { color: var(--ds-success); }

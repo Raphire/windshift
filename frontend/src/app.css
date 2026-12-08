@@ -343,7 +343,7 @@ textarea {
 
 .html-content strong,
 .html-content b {
-  font-weight: 600;
+  font-weight: var(--ds-weight-semibold);
 }
 
 .html-content em,
@@ -407,7 +407,7 @@ a.link:hover {
 .html-content h5,
 .html-content h6 {
   margin: 1rem 0 0.5rem 0;
-  font-weight: 600;
+  font-weight: var(--ds-weight-semibold);
   line-height: 1.25;
   letter-spacing: var(--tracking-tight);
 }
@@ -666,4 +666,14 @@ a.link:hover {
 .nav-link.active {
   background: var(--ds-surface-selected);
   color: var(--ds-text);
+}
+
+/* Selection stays one weight step above ordinary rows: navigation, tabs and
+   admin items keep medium while the rest of the surface sits at regular. */
+.nav-link.active,
+.themed-nav .nav-button.nav-button-selected,
+.admin-nav-item.active,
+.ds-tab-focus[aria-current="page"],
+.ds-tab-focus[aria-selected="true"] {
+  font-weight: var(--ds-weight-medium);
 }

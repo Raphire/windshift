@@ -373,18 +373,18 @@
 
       <!-- Light Mode Colors -->
       <div class="mb-4">
-        <h4 class="text-sm font-semibold mb-3 flex items-center gap-2" style="color: var(--ds-text);">
+        <h4 class="text-sm font-medium mb-3 flex items-center gap-2" style="color: var(--ds-text);">
           <span class="w-3 h-3 rounded-full bg-ds-warning"></span>
           {t('settings.lightMode')}
         </h4>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <span class="text-xs font-medium" style="color: var(--ds-text);">{t('settings.themeManager.background')}</span>
+            <span class="text-xs" style="color: var(--ds-text);">{t('settings.themeManager.background')}</span>
             <IconSelector bind:selectedColor={newTheme.nav_background_color_light} colorOnly compact />
           </div>
 
           <div>
-            <span class="text-xs font-medium" style="color: var(--ds-text);">{t('settings.themeManager.text')}</span>
+            <span class="text-xs" style="color: var(--ds-text);">{t('settings.themeManager.text')}</span>
             <IconSelector bind:selectedColor={newTheme.nav_text_color_light} colorOnly compact />
           </div>
         </div>
@@ -392,18 +392,18 @@
 
       <!-- Dark Mode Colors -->
       <div class="mb-4">
-        <h4 class="text-sm font-semibold mb-3 flex items-center gap-2" style="color: var(--ds-text);">
+        <h4 class="text-sm font-medium mb-3 flex items-center gap-2" style="color: var(--ds-text);">
           <span class="w-3 h-3 rounded-full bg-ds-text"></span>
           {t('settings.darkMode')}
         </h4>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <span class="text-xs font-medium" style="color: var(--ds-text);">{t('settings.themeManager.background')}</span>
+            <span class="text-xs" style="color: var(--ds-text);">{t('settings.themeManager.background')}</span>
             <IconSelector bind:selectedColor={newTheme.nav_background_color_dark} colorOnly compact />
           </div>
 
           <div>
-            <span class="text-xs font-medium" style="color: var(--ds-text);">{t('settings.themeManager.text')}</span>
+            <span class="text-xs" style="color: var(--ds-text);">{t('settings.themeManager.text')}</span>
             <IconSelector bind:selectedColor={newTheme.nav_text_color_dark} colorOnly compact />
           </div>
         </div>
@@ -441,7 +441,7 @@
                   <Palette class="w-4 h-4" />
                 {/if}
                 {#if theme.brand_layout !== 'full_logo' && theme.brand_layout !== 'mark_only'}
-                  <span class="font-medium text-sm truncate">{brandStore.siteTitle}</span>
+                  <span class="text-sm truncate">{brandStore.siteTitle}</span>
                 {/if}
               </div>
             </div>
@@ -458,7 +458,7 @@
                   <Palette class="w-4 h-4" />
                 {/if}
                 {#if theme.brand_layout !== 'full_logo' && theme.brand_layout !== 'mark_only'}
-                  <span class="font-medium text-sm truncate">{brandStore.siteTitle}</span>
+                  <span class="text-sm truncate">{brandStore.siteTitle}</span>
                 {/if}
               </div>
             </div>
@@ -535,7 +535,7 @@
 
                 <!-- Light Mode Colors -->
                 <div class="mb-3">
-                  <h5 class="text-xs font-semibold mb-2 flex items-center gap-1" style="color: var(--ds-text-subtle);">
+                  <h5 class="text-xs font-medium mb-2 flex items-center gap-1" style="color: var(--ds-text-subtle);">
                     <span class="w-2 h-2 rounded-full bg-ds-warning"></span>
                     {t('settings.lightMode')}
                   </h5>
@@ -553,7 +553,7 @@
 
                 <!-- Dark Mode Colors -->
                 <div>
-                  <h5 class="text-xs font-semibold mb-2 flex items-center gap-1" style="color: var(--ds-text-subtle);">
+                  <h5 class="text-xs font-medium mb-2 flex items-center gap-1" style="color: var(--ds-text-subtle);">
                     <span class="w-2 h-2 rounded-full bg-ds-text"></span>
                     {t('settings.darkMode')}
                   </h5>
@@ -594,7 +594,7 @@
               <!-- Display Mode -->
               <div class="flex justify-between items-start mb-4">
                 <div>
-                  <h3 class="text-lg font-semibold flex items-center space-x-2" style="color: var(--ds-text);">
+                  <h3 class="text-lg font-medium flex items-center space-x-2" style="color: var(--ds-text);">
                     <span>{getThemeDisplayValue(theme, 'name')}</span>
                     {#if theme.is_default}
                       <span class="px-2 py-1 text-xs rounded" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">{t('common.default')}</span>
@@ -612,7 +612,7 @@
               <div class="grid grid-cols-2 gap-4 mb-4">
                 <!-- Light Mode Info -->
                 <div class="text-sm">
-                  <h5 class="text-xs font-semibold mb-1 flex items-center gap-1" style="color: var(--ds-text-subtle);">
+                  <h5 class="text-xs font-medium mb-1 flex items-center gap-1" style="color: var(--ds-text-subtle);">
                     <span class="w-2 h-2 rounded-full bg-ds-warning"></span>
                     {t('settings.lightMode')}
                   </h5>
@@ -629,7 +629,7 @@
                 </div>
                 <!-- Dark Mode Info -->
                 <div class="text-sm">
-                  <h5 class="text-xs font-semibold mb-1 flex items-center gap-1" style="color: var(--ds-text-subtle);">
+                  <h5 class="text-xs font-medium mb-1 flex items-center gap-1" style="color: var(--ds-text-subtle);">
                     <span class="w-2 h-2 rounded-full bg-ds-text"></span>
                     {t('settings.darkMode')}
                   </h5>

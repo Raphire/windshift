@@ -254,7 +254,7 @@
 
 {#snippet groupForm()}
   <div>
-    <label for="name" class="block text-sm font-medium" style="color: var(--ds-text)">
+    <label for="name" class="block text-sm" style="color: var(--ds-text)">
       {t('settings.groups.groupName')}
     </label>
     <Input
@@ -266,7 +266,7 @@
   </div>
 
   <div>
-    <label for="description" class="block text-sm font-medium" style="color: var(--ds-text)">
+    <label for="description" class="block text-sm" style="color: var(--ds-text)">
       {t('settings.groups.descriptionOptional')}
     </label>
     <Textarea
@@ -288,13 +288,13 @@
   <div class="px-6 py-4 space-y-6 max-h-[60vh] overflow-y-auto">
     {#if currentMembers.length > 0}
       <div>
-        <h4 class="text-sm font-medium mb-3" style="color: var(--ds-text)">{t('settings.groups.currentMembers')}</h4>
+        <h4 class="text-sm mb-3" style="color: var(--ds-text)">{t('settings.groups.currentMembers')}</h4>
         <div class="space-y-2">
           {#each currentMembers as member}
             <div class="flex items-center justify-between p-3 rounded border" style="background-color: var(--ds-surface); border-color: var(--ds-border)">
               <Avatar size="sm" variant="neutral" name={member.full_name || '?'} class="mr-3" />
               <div>
-                <div class="text-sm font-medium" style="color: var(--ds-text)">
+                <div class="text-sm" style="color: var(--ds-text)">
                   {member.full_name || t('settings.groups.unknownUser')}
                 </div>
                 <div class="text-xs" style="color: var(--ds-text-subtle)">
@@ -311,7 +311,7 @@
     {/if}
 
     <div>
-      <h4 class="text-sm font-medium mb-3" style="color: var(--ds-text)">{t('settings.groups.addMembers')}</h4>
+      <h4 class="text-sm mb-3" style="color: var(--ds-text)">{t('settings.groups.addMembers')}</h4>
       <div class="space-y-4">
         <div>
           <UserPicker
@@ -330,7 +330,7 @@
                   <div class="flex items-center">
                     <Avatar size="xs" variant="blue" firstName={user.first_name} lastName={user.last_name} class="mr-2" />
                     <div>
-                      <div class="text-sm font-medium" style="color: var(--ds-text)">
+                      <div class="text-sm" style="color: var(--ds-text)">
                         {user.first_name} {user.last_name}
                       </div>
                       <div class="text-xs" style="color: var(--ds-text-subtle)">

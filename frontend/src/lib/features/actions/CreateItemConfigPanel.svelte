@@ -54,7 +54,7 @@
 
 <div class="space-y-4">
   <div>
-    <div class="block text-xs font-medium mb-1">Workspace</div>
+    <div class="block text-xs mb-1">Workspace</div>
     <WorkspacePicker
       id="create-item-workspace"
       optionTestid={(option) => `create-item-workspace-${option.value}`}
@@ -66,7 +66,7 @@
   </div>
 
   <div>
-    <div class="block text-xs font-medium mb-1">Item Type</div>
+    <div class="block text-xs mb-1">Item Type</div>
     <ItemPicker
       id="create-item-type"
       optionTestid={(option) => `create-item-type-${option.value}`}
@@ -80,7 +80,7 @@
   </div>
 
   <div>
-    <label for="create-item-title" class="block text-xs font-medium mb-1">Title Template</label>
+    <label for="create-item-title" class="block text-xs mb-1">Title Template</label>
     <Input
       id="create-item-title"
       type="text"
@@ -92,7 +92,7 @@
   </div>
 
   <div>
-    <label for="create-item-description" class="block text-xs font-medium mb-1">Description Template</label>
+    <label for="create-item-description" class="block text-xs mb-1">Description Template</label>
     <Textarea
       id="create-item-description"
       rows={3}

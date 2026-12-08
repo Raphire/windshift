@@ -147,7 +147,7 @@
 <div class="space-y-8">
   <section class="space-y-3">
     <div class="flex items-center justify-between">
-      <h4 class="text-sm font-medium" style="color: var(--ds-text)">
+      <h4 class="text-sm" style="color: var(--ds-text)">
         {t('teams.directMembers')}
       </h4>
       {#if canEdit}
@@ -191,7 +191,7 @@
   </section>
 
   <section class="space-y-3">
-    <h4 class="text-sm font-medium" style="color: var(--ds-text)">
+    <h4 class="text-sm" style="color: var(--ds-text)">
       {t('teams.resolvedMembers')}
       <span class="ml-2 text-xs" style="color: var(--ds-text-subtle)">
         ({t('teams.resolvedMembersHint')})
@@ -230,7 +230,7 @@
   <ModalHeader title={t('teams.addMember')} onClose={closeAddModal} />
   <div class="px-6 py-4 space-y-4">
     <div>
-      <div class="block text-sm font-medium mb-1" style="color: var(--ds-text)">
+      <div class="block text-sm mb-1" style="color: var(--ds-text)">
         {t('teams.member')}
       </div>
       <UserPicker
@@ -240,7 +240,7 @@
       />
     </div>
     <div>
-      <label for="add-member-role" class="block text-sm font-medium mb-1" style="color: var(--ds-text)">
+      <label for="add-member-role" class="block text-sm mb-1" style="color: var(--ds-text)">
         {t('teams.role')}
       </label>
       <Select id="add-member-role" bind:value={pickerRole} options={roleOptions} />

@@ -31,7 +31,7 @@
     <div class="flex items-center">
       <div class="flex items-center gap-2">
         <div
-          class="{sizeConfig.circle} rounded-full flex items-center justify-center font-medium transition-colors"
+          class="{sizeConfig.circle} rounded-full flex items-center justify-center transition-colors"
           style="background: {status !== 'pending' ? 'var(--ds-interactive)' : 'var(--ds-background-neutral)'};
                  color: {status !== 'pending' ? 'white' : 'var(--ds-text-subtle)'};"
         >
@@ -42,7 +42,7 @@
           {/if}
         </div>
         {#if showLabels && label}
-          <span class="{size === 'small' ? 'text-xs' : 'text-sm'} font-medium whitespace-nowrap" style="color: {status === 'current' ? 'var(--ds-text)' : 'var(--ds-text-subtle)'};">
+          <span class="{size === 'small' ? 'text-xs' : 'text-sm'} whitespace-nowrap" style="color: {status === 'current' ? 'var(--ds-text)' : 'var(--ds-text-subtle)'};">
             {label}
           </span>
         {/if}

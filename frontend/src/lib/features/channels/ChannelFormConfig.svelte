@@ -96,7 +96,7 @@
 </script>
 
 <div class="pt-6 border-t" style="border-color: var(--ds-border);">
-  <h4 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('channel.formConfiguration')}</h4>
+  <h4 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('channel.formConfiguration')}</h4>
   <DescriptionText>
     Set the shared public URL and optional appearance for this channel.
   </DescriptionText>
@@ -104,7 +104,7 @@
   <div class="mt-4 space-y-4">
     <div>
       {#snippet formSlugLabel()}
-        {t('channel.formSlug')} <span class="text-xs font-normal" style="color: var(--ds-text-subtle);">({t('channel.formSlugHelp')})</span>
+        {t('channel.formSlug')} <span class="text-xs" style="color: var(--ds-text-subtle);">({t('channel.formSlugHelp')})</span>
       {/snippet}
       <TextField
         labelSnippet={formSlugLabel}
@@ -127,7 +127,7 @@
         {#each themes as theme}
           <button
             type="button"
-            class="px-4 py-2 rounded-lg text-sm font-medium border transition-colors"
+            class="px-4 py-2 rounded-lg text-sm border transition-colors"
             style="background-color: {formData.theme === theme.value ? 'var(--ds-background-selected)' : 'var(--ds-surface)'}; border-color: {formData.theme === theme.value ? 'var(--ds-border-selected)' : 'var(--ds-border)'}; color: var(--ds-text);"
             onclick={() => formData.theme = theme.value}
           >

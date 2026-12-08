@@ -15,7 +15,7 @@
       <Icon class="w-8 h-8 flex-shrink-0" style="color: var(--ds-interactive);" />
     {/if}
     <div class="min-w-0">
-      <h1 class="text-xl font-semibold truncate" style="color: var(--ds-text);">
+      <h1 class="text-xl font-medium truncate" style="color: var(--ds-text);">
         {title}
       </h1>
       {#if description}

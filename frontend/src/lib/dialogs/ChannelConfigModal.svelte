@@ -505,7 +505,7 @@
         <div class="flex items-center gap-3">
           <ChannelTypeIcon class="w-6 h-6" style="color: var(--ds-text);" />
           <div>
-            <h3 class="text-lg font-semibold" style="color: var(--ds-text);">
+            <h3 class="text-lg font-medium" style="color: var(--ds-text);">
               {channel.name}
             </h3>
             <div class="flex items-center gap-2 mt-1">
@@ -562,7 +562,7 @@
         {#if activeTab === 'configuration'}
           <!-- Basic Info Section -->
           <div class="mb-8">
-            <h4 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('channel.basicInformation')}</h4>
+            <h4 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('channel.basicInformation')}</h4>
             <div class="space-y-4">
               <div class="grid grid-cols-2 gap-4">
                 <div>

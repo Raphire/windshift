@@ -125,7 +125,7 @@
 		>
 			<div class="flex items-center gap-3 mb-4">
 				<AlertTriangle size={22} style="color: var(--ds-text-subtle);" />
-				<h1 class="text-lg font-semibold" style="color: var(--ds-text);">
+				<h1 class="text-lg font-medium" style="color: var(--ds-text);">
 					Cannot authorize this request
 				</h1>
 			</div>
@@ -156,7 +156,7 @@
 			<div class="text-xs uppercase tracking-wide mb-2" style="color: var(--ds-text-subtle);">
 				You are signing in as
 			</div>
-			<div class="text-sm font-medium" style="color: var(--ds-text);">
+			<div class="text-sm" style="color: var(--ds-text);">
 				{authStore.currentUser?.full_name || authStore.currentUser?.username || '—'}
 			</div>
 			<div class="text-xs mt-1" style="color: var(--ds-text-subtle);">

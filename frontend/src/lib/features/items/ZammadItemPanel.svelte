@@ -695,7 +695,7 @@
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
         <TicketCheck class="w-4 h-4" style="color: var(--ds-text-subtle);" />
-        <Text variant="subtle" size="xs" weight="semibold" class="uppercase tracking-wider">{t('zammad.tickets')}</Text>
+        <Text variant="subtle" size="xs" weight="medium" class="uppercase tracking-wider">{t('zammad.tickets')}</Text>
       </div>
       {#if usableConnections.length > 0 && canEdit}
         <div class="flex items-center gap-1">
@@ -768,7 +768,7 @@
         </div>
         <div class="mt-3 border-t pt-2" style="border-color: var(--ds-border);">
           <button
-            class="inline-flex items-center gap-1 text-xs font-medium hover:underline"
+            class="inline-flex items-center gap-1 text-xs hover:underline"
             onclick={toggleTimeline}
             aria-expanded={showTimeline}
             aria-controls={`zammad-timeline-${itemId}`}
@@ -795,7 +795,7 @@
                     <li class="flex items-start gap-2 text-xs">
                       <TicketCheck class="mt-0.5 h-3.5 w-3.5 flex-shrink-0" style="color: var(--ds-text-subtle);" aria-hidden="true" />
                       <div>
-                        <span class="font-medium" style="color: var(--ds-text);">{t('zammad.ticketNumber', { number: event.ticket_number })}</span>
+                        <span style="color: var(--ds-text);">{t('zammad.ticketNumber', { number: event.ticket_number })}</span>
                         <p style="color: var(--ds-text);">{timelineChangeLabel(event)}</p>
                         <time datetime={event.observed_at} style="color: var(--ds-text-subtle);">{formatDateTimeLocale(event.observed_at, timezone)}</time>
                       </div>

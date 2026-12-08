@@ -55,15 +55,15 @@
   <div class="grid grid-cols-3 gap-4">
     <div class="p-4 rounded-lg border" style="border-color: var(--ds-border); background: var(--ds-background-input);">
       <p class="text-xs font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">Total Rows</p>
-      <p class="text-2xl font-semibold mt-1" style="color: var(--ds-text);">{upload.totalRows}</p>
+      <p class="text-2xl font-medium mt-1" style="color: var(--ds-text);">{upload.totalRows}</p>
     </div>
     <div class="p-4 rounded-lg border" style="border-color: var(--ds-border); background: var(--ds-background-input);">
       <p class="text-xs font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">Asset Type</p>
-      <p class="text-sm font-medium mt-2" style="color: var(--ds-text);">{typeName}</p>
+      <p class="text-sm mt-2" style="color: var(--ds-text);">{typeName}</p>
     </div>
     <div class="p-4 rounded-lg border" style="border-color: var(--ds-border); background: var(--ds-background-input);">
       <p class="text-xs font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">Fields Mapped</p>
-      <p class="text-2xl font-semibold mt-1" style="color: var(--ds-text);">
+      <p class="text-2xl font-medium mt-1" style="color: var(--ds-text);">
         {[mapping.title, mapping.description, mapping.assetTag, mapping.categoryId, mapping.statusId].filter(v => v >= 0).length + Object.values(mapping.customFields).filter(v => v >= 0).length}
       </p>
     </div>
@@ -89,7 +89,7 @@
   <!-- Mapped data preview -->
   {#if preview.length > 0}
     <div>
-      <p class="text-sm font-medium mb-2" style="color: var(--ds-text);">Mapped Data Preview (first {preview.length} rows)</p>
+      <p class="text-sm mb-2" style="color: var(--ds-text);">Mapped Data Preview (first {preview.length} rows)</p>
       <div class="overflow-x-auto rounded border" style="border-color: var(--ds-border);">
         <table class="w-full text-xs">
           <thead>

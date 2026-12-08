@@ -87,7 +87,7 @@
           class="block no-underline"
           style="color: inherit;"
         >
-          <div class="font-medium text-sm" dir="auto" style="color: var(--ds-text);">{item.title}</div>
+          <div class="text-sm" dir="auto" style="color: var(--ds-text);">{item.title}</div>
           <div class="text-xs">
             <ItemKey item={item} clickable={false} />
           </div>
@@ -99,7 +99,7 @@
           href={portalUrl(item.portal_slug)}
           target="_blank"
           rel="noopener"
-          class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium transition-colors hover:opacity-80 no-underline"
+          class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs transition-colors hover:opacity-80 no-underline"
           style="background-color: var(--ds-background-neutral); color: var(--ds-text);"
         >
           {item.portal_name}
@@ -120,7 +120,7 @@
 
       {#snippet status(item)}
         <span
-          class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium"
+          class="inline-flex items-center px-1.5 py-0.5 rounded-full text-xs"
           style="background-color: {item.status_color}20; color: {item.status_color};"
         >
           {objectDisplayName({ id: item.status_id, name: item.status_name }, 'status')}

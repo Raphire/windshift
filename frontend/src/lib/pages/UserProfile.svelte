@@ -99,20 +99,20 @@
 		{#if user}
 			<div class="grid grid-cols-2 gap-4">
 				<div>
-					<span class="block text-sm font-medium" style="color: var(--ds-text-subtle);">
+					<span class="block text-sm" style="color: var(--ds-text-subtle);">
 						{t('users.fullName')}
 					</span>
 					<p class="mt-1 text-sm" style="color: var(--ds-text);">{user.full_name}</p>
 				</div>
 				<div>
-					<span class="block text-sm font-medium" style="color: var(--ds-text-subtle);">
+					<span class="block text-sm" style="color: var(--ds-text-subtle);">
 						{t('common.email')}
 					</span>
 					<p class="mt-1 text-sm" style="color: var(--ds-text);">{user.email}</p>
 				</div>
 				{#if user.requires_password_reset}
 					<div>
-						<span class="block text-sm font-medium" style="color: var(--ds-text-subtle);">
+						<span class="block text-sm" style="color: var(--ds-text-subtle);">
 							{t('common.status')}
 						</span>
 						<Badge variant="warning" class="mt-1">{t('users.passwordResetRequired')}</Badge>

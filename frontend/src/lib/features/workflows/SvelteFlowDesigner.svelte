@@ -655,7 +655,7 @@
 
     {#if showTransitionHints}
       <div class="mb-4 p-3 sidebar-hint border rounded-md" data-testid="workflow-transition-hints">
-        <div class="text-xs font-medium hint-heading">{t('workflows.transitionHintTitle')}</div>
+        <div class="text-xs hint-heading">{t('workflows.transitionHintTitle')}</div>
         <div class="text-xs hint-body">
           {t('workflows.transitionHint1')}<br/>
           {t('workflows.transitionHint2')}<br/>
@@ -688,7 +688,7 @@
               style="background-color: {status.category_color};"
             ></div>
             <div class="flex-1">
-              <div class="font-medium text-sm status-title">{objectDisplayName(status, 'status')}</div>
+              <div class="text-sm status-title">{objectDisplayName(status, 'status')}</div>
               <div class="text-xs status-subtitle">{status.category_name}</div>
             </div>
           </div>
@@ -783,7 +783,7 @@
     <!-- Save/Cancel buttons overlay -->
     <div class="absolute top-4 right-4 flex gap-2 z-10">
       <button
-        class="px-4 py-2 text-sm font-medium border rounded-md workflow-button-secondary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ds-border-focused"
+        class="px-4 py-2 text-sm border rounded-md workflow-button-secondary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ds-border-focused"
         onclick={onCancel}
         disabled={savingTransitions}
       >
@@ -791,7 +791,7 @@
       </button>
       <button
         data-testid="workflow-save"
-        class="px-4 py-2 text-sm font-medium text-white bg-ds-interactive border border-transparent rounded-md hover:bg-ds-interactive-hovered focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ds-border-focused disabled:opacity-50"
+        class="px-4 py-2 text-sm text-white bg-ds-interactive border border-transparent rounded-md hover:bg-ds-interactive-hovered focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ds-border-focused disabled:opacity-50"
         onclick={saveWorkflowDesign}
         disabled={savingTransitions || nodes.length === 0}
       >

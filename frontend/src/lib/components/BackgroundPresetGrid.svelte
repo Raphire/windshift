@@ -28,7 +28,7 @@
   {#each backgroundCategories as category}
     <button
       type="button"
-      class="category-tab px-3 py-1.5 text-sm font-medium rounded-md transition-colors"
+      class="category-tab px-3 py-1.5 text-sm rounded-md transition-colors"
       class:category-tab-selected={localSelectedCategory === category.id}
       onclick={() => selectCategory(category.id)}
       data-testid={`${testIdPrefix}-category-${category.id}`}
@@ -61,7 +61,7 @@
       />
       <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></div>
       <div class="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/60 to-transparent">
-        <span class="text-xs text-white font-medium">{preset.name}</span>
+        <span class="text-xs text-white">{preset.name}</span>
       </div>
     </button>
   {/each}

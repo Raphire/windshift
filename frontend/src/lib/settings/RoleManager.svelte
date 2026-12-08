@@ -224,13 +224,13 @@
       </div>
     {/if}
     {#if selectedRole?.permissions_enabled}
-      <h4 class="font-medium mb-3" style="color: var(--ds-text);">{t('roles.permissions')}</h4>
+      <h4 class="mb-3" style="color: var(--ds-text);">{t('roles.permissions')}</h4>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-96 overflow-y-auto">
         {#each rolePermissions as permission}
           <div class="flex items-start space-x-2 p-3 rounded-md" style="background-color: var(--ds-interactive-subtle);">
             <CheckCircle class="w-5 h-5 mt-0.5 flex-shrink-0" style="color: var(--ds-text-success);" />
             <div>
-              <div class="font-medium text-sm" style="color: var(--ds-text);">{systemPermissionName(permission)}</div>
+              <div class="text-sm" style="color: var(--ds-text);">{systemPermissionName(permission)}</div>
               <div class="text-xs" style="color: var(--ds-text-subtle);">{systemPermissionDescription(permission)}</div>
               <div class="text-xs mt-0.5" style="color: var(--ds-text-subtlest);">{permission.permission_key}</div>
             </div>

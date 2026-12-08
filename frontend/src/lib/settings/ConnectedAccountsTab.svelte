@@ -199,7 +199,7 @@
 					<!-- Provider Info -->
 					<div class="flex-1 min-w-0">
 						<div class="flex items-center gap-2">
-							<h3 class="text-base font-medium" style="color: var(--ds-text);">
+							<h3 class="text-base" style="color: var(--ds-text);">
 								{provider.name}
 							</h3>
 							{#if provider.is_connected}
@@ -283,7 +283,7 @@
 	<!-- Integration Connections Section -->
 	{#if !intLoading && intAvailable.length > 0}
 		<div class="mt-8">
-			<h3 class="text-base font-medium mb-4" style="color: var(--ds-text);">
+			<h3 class="text-base mb-4" style="color: var(--ds-text);">
 				{t('integrations.title')}
 			</h3>
 
@@ -316,7 +316,7 @@
 
 						<div class="flex-1 min-w-0">
 							<div class="flex items-center gap-2">
-								<h3 class="text-base font-medium" style="color: var(--ds-text);">
+								<h3 class="text-base" style="color: var(--ds-text);">
 									{provider.name}
 								</h3>
 								{#if connection && connection.invalidated_at}

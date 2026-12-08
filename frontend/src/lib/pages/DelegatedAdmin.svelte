@@ -1,4 +1,5 @@
 <script>
+  import { ICON_STROKE } from '../utils/iconDefaults.js';
   import { untrack } from 'svelte';
   import { currentRoute, navigate } from '../router.js';
   import LinkComponent from '../components/Link.svelte';
@@ -81,11 +82,9 @@
             id="delegated-admin-nav-{item.id}"
             href={item.href}
             active={isActive}
-            class="delegated-admin-nav-item flex w-full flex-shrink-0 items-center whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-all cursor-pointer {isActive
-              ? 'active'
-              : ''}"
+            class="delegated-admin-nav-item flex w-full flex-shrink-0 items-center whitespace-nowrap rounded-lg px-3 py-2 text-sm transition-all cursor-pointer {isActive ? 'active' : ''}"
           >
-            <Icon size={16} stroke={1.5} class="-ml-1 mr-3 flex-shrink-0" aria-hidden="true" />
+            <Icon size={16} stroke={ICON_STROKE.tabler} class="-ml-1 mr-3 flex-shrink-0" aria-hidden="true" />
             <span>{t(item.labelKey)}</span>
           </LinkComponent>
         {/each}

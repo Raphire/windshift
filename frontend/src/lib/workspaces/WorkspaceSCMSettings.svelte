@@ -344,7 +344,7 @@
     <!-- Available Providers Section -->
     {#if availableProviders.length > 0}
       <div class="rounded-lg border border-ds-border bg-ds-surface p-4">
-        <h4 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('scmSettings.availableProviders')}</h4>
+        <h4 class="text-sm mb-3" style="color: var(--ds-text);">{t('scmSettings.availableProviders')}</h4>
         <div class="flex flex-wrap gap-2">
           {#each availableProviders as provider (provider.id)}
             <div
@@ -384,7 +384,7 @@
     <!-- Connected Providers & Repositories -->
     {#if connections.length > 0}
       <div class="space-y-3">
-        <h4 class="text-sm font-medium" style="color: var(--ds-text);">{t('scmSettings.connectedProviders')}</h4>
+        <h4 class="text-sm" style="color: var(--ds-text);">{t('scmSettings.connectedProviders')}</h4>
 
         {#each connections as conn (conn.id)}
           <div data-testid={`scm-connection-${conn.id}`} class="rounded-lg border overflow-hidden" style="border-color: var(--ds-border); background-color: var(--ds-surface-raised);">
@@ -403,7 +403,7 @@
                 {:else}
                   <ChevronRight class="w-4 h-4" style="color: var(--ds-text-subtle);" />
                 {/if}
-                <span class="font-medium" style="color: var(--ds-text);">{conn.provider_name}</span>
+                <span style="color: var(--ds-text);">{conn.provider_name}</span>
                 <span class="text-xs px-1.5 py-0.5 rounded" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                   {t('scmSettings.repositoryCount', { count: conn.repository_count })}
                 </span>
@@ -442,7 +442,7 @@
                     <div class="mt-3 flex items-start gap-2 p-2 rounded text-xs" style="background-color: var(--ds-background-warning, #fff7e6); color: var(--ds-text-warning, #b35900); border: 1px solid var(--ds-border-warning, #f0b64d);">
                       <AlertTriangle class="w-4 h-4 flex-shrink-0 mt-0.5" />
                       <div>
-                        <div class="font-medium">{t('scm.smartCommitsWarningTitle')}</div>
+                        <div>{t('scm.smartCommitsWarningTitle')}</div>
                         <div class="mt-0.5">{t('scm.smartCommitsWarningBody')}</div>
                       </div>
                     </div>
@@ -532,7 +532,7 @@
                             </p>
                             <div class="grid grid-cols-2 gap-3">
                               <div>
-                                <label for="ws-scm-tag-pattern-{repo.id}" class="block text-xs font-medium mb-1">{t('scmSettings.tagPattern')}</label>
+                                <label for="ws-scm-tag-pattern-{repo.id}" class="block text-xs mb-1">{t('scmSettings.tagPattern')}</label>
                                 <Input
                                   id="ws-scm-tag-pattern-{repo.id}"
                                   type="text"
@@ -542,7 +542,7 @@
                                 />
                               </div>
                               <div>
-                                <label for="ws-scm-branch-pattern-{repo.id}" class="block text-xs font-medium mb-1">{t('scmSettings.branchPattern')}</label>
+                                <label for="ws-scm-branch-pattern-{repo.id}" class="block text-xs mb-1">{t('scmSettings.branchPattern')}</label>
                                 <Input
                                   id="ws-scm-branch-pattern-{repo.id}"
                                   type="text"
@@ -562,7 +562,7 @@
                           {@const webhookConfig = webhookConfigs[repo.id]}
                           <div class="px-3 py-3 border-t space-y-3" style="border-color: var(--ds-border);">
                             <div>
-                              <p class="text-sm font-medium" style="color: var(--ds-text);">{webhookLabel(conn.provider_type)}</p>
+                              <p class="text-sm" style="color: var(--ds-text);">{webhookLabel(conn.provider_type)}</p>
                               <p class="text-xs" style="color: var(--ds-text-subtle);">{webhookHelpText(conn.provider_type)}</p>
                             </div>
                             {#if webhookConfig.configured}

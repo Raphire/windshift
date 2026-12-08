@@ -104,7 +104,7 @@
     </svg>
     {#if showLabel}
       <span
-        class="absolute text-xs font-medium"
+        class="absolute text-xs"
         style="color: var(--ds-text);"
       >
         {Math.round(percentage)}%

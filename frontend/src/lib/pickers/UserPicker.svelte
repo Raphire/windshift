@@ -182,7 +182,7 @@
     <div class="flex items-center gap-3 flex-1 min-w-0">
       <Avatar src={user.avatar_url} firstName={user.first_name} lastName={user.last_name} size="sm" />
       <div class="flex flex-col min-w-0 flex-1">
-        <span class="font-medium truncate flex items-center gap-1.5" style="color: var(--ds-text);">
+        <span class="truncate flex items-center gap-1.5" style="color: var(--ds-text);">
           {user.first_name} {user.last_name}
           {#if user.agent_presence}
             {@const presence = presenceMeta(user.agent_presence)}

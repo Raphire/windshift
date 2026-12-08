@@ -107,7 +107,7 @@
 
 <div class="space-y-3">
   <div class="flex items-center justify-between">
-    <h4 class="text-sm font-medium" style="color: var(--ds-text)">
+    <h4 class="text-sm" style="color: var(--ds-text)">
       {t('teams.mappedGroups')}
     </h4>
     {#if canEdit}
@@ -140,7 +140,7 @@
 <Modal isOpen={showAddModal} onclose={closeAddModal} onSubmit={commitAdd} submitDisabled={busy || !pickedGroup} maxWidth="max-w-lg">
   <ModalHeader title={t('teams.attachGroup')} onClose={closeAddModal} />
   <div class="px-6 py-4">
-    <div class="block text-sm font-medium mb-1" style="color: var(--ds-text)">
+    <div class="block text-sm mb-1" style="color: var(--ds-text)">
       {t('teams.group')}
     </div>
     <GroupPicker

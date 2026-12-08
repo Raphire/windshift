@@ -41,7 +41,7 @@
   const variantClasses = $derived({
     default: defaultSizeClasses,
     round: 'w-10 h-10 rounded-full flex items-center justify-center text-white transition-all shadow-lg',
-    cta: 'px-8 py-3 rounded-xl font-semibold text-lg text-white transition-all duration-200 shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98]'
+    cta: 'px-8 py-3 rounded-xl font-medium text-lg text-white transition-all duration-200 shadow-xl hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98]'
   }[variant]);
 
   const allClasses = $derived(cn('glass-btn', variantClasses, className));

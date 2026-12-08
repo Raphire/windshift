@@ -28,7 +28,7 @@
           href={tab.href}
           aria-current={activeTab === tab.id ? 'page' : undefined}
           data-testid={tab.testid}
-          class="ds-focus-ring ds-tab-focus tab-trigger flex flex-none items-center gap-2 px-4 py-3 text-sm font-medium transition-all relative border-b-2 no-underline {tab.className || ''}"
+          class="ds-focus-ring ds-tab-focus tab-trigger flex flex-none items-center gap-2 px-4 py-3 text-sm transition-all relative border-b-2 no-underline {tab.className || ''}"
           class:active={activeTab === tab.id}
           onclick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -53,7 +53,7 @@
           aria-controls={navigation ? undefined : `${instanceId}-panel`}
           tabindex={navigation || activeTab === tab.id ? 0 : -1}
           data-testid={tab.testid}
-          class="ds-focus-ring ds-tab-focus tab-trigger flex flex-none items-center gap-2 px-4 py-3 text-sm font-medium transition-all relative border-b-2 {tab.className || ''}"
+          class="ds-focus-ring ds-tab-focus tab-trigger flex flex-none items-center gap-2 px-4 py-3 text-sm transition-all relative border-b-2 {tab.className || ''}"
           class:active={activeTab === tab.id}
           onclick={() => switchTab(tab.id)}
           onkeydown={event => { if (!navigation) moveTabFocus(event, tabs, tab.id, switchTab); }}

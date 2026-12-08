@@ -197,7 +197,7 @@
 <div class="pt-2">
   {#if label}
     <div class="mb-1.5" data-testid="item-description-label">
-      <Text weight="semibold" size="sm">{label}</Text>
+      <Text weight="medium" size="sm">{label}</Text>
     </div>
   {/if}
   {#if editingDescription}

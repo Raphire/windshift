@@ -36,7 +36,7 @@
 
 <section class="p-6 lg:p-8" data-testid="icon-navigation-lab">
   <header class="mb-5">
-    <h1 class="text-2xl font-semibold" style="color: var(--ds-text);">Icon navigation lab</h1>
+    <h1 class="text-2xl font-medium" style="color: var(--ds-text);">Icon navigation lab</h1>
     <p class="mt-1 max-w-3xl text-sm" style="color: var(--ds-text-subtle);">
       Compare icon families against the same interactive main and administration navigation. Candidate modules are lazy-loaded and belong only to the standalone design-system build.
     </p>
@@ -45,7 +45,7 @@
   <div class="mb-6 flex flex-wrap gap-2" role="group" aria-label="Icon family">
     {#each candidates as option}
       <button
-        class="rounded-full border px-3 py-1.5 text-sm font-medium transition-colors"
+        class="rounded-full border px-3 py-1.5 text-sm transition-colors"
         style={selectedId === option.id
           ? 'border-color: #0c66e4; background: #0c66e4; color: white;'
           : 'border-color: var(--ds-border); background: var(--ds-surface-raised); color: var(--ds-text-subtle);'}

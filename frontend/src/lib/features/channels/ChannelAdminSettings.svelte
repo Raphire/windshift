@@ -20,7 +20,7 @@
 
 <div class="px-16 py-8 max-w-3xl">
   <div class="mb-8">
-    <h4 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('channel.basicInformation')}</h4>
+    <h4 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('channel.basicInformation')}</h4>
     <div class="space-y-4">
       <div class="grid grid-cols-2 gap-4">
         <div>

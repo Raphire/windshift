@@ -721,7 +721,7 @@
       <div class="p-6 border-b" style="border-color: var(--ds-border);">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-lg font-semibold flex items-center gap-2" style="color: var(--ds-text);">
+            <h3 class="text-lg font-medium flex items-center gap-2" style="color: var(--ds-text);">
               <CheckSquare class="w-5 h-5" style="color: var(--ds-accent-orange);" />
               {t('time.calendar.myWorkItems')}
             </h3>
@@ -814,10 +814,10 @@
                       {item.workspace_key}-{item.workspace_item_number || item.id}
                     </button>
                     <div class="flex items-center justify-between gap-2 mt-1">
-                      <span class="text-xs px-1.5 py-0.5 rounded text-[10px] font-medium" style="background-color: var(--ds-accent-blue-subtler); color: var(--ds-accent-blue);">
+                      <span class="text-xs px-1.5 py-0.5 rounded text-[10px]" style="background-color: var(--ds-accent-blue-subtler); color: var(--ds-accent-blue);">
                         {item.workspace_name}
                       </span>
-                      <span class="text-xs px-1.5 py-0.5 rounded font-medium" style={getStatusStyleFromStatuses(getStatusName(item.status_id), availableStatuses)}>
+                      <span class="text-xs px-1.5 py-0.5 rounded" style={getStatusStyleFromStatuses(getStatusName(item.status_id), availableStatuses)}>
                         {getStatusName(item.status_id)}
                       </span>
                     </div>
@@ -891,7 +891,7 @@
             <div class="flex gap-3 items-center">
               <button
                 onclick={() => showTasksSidebar = true}
-                class="px-4 py-2 border rounded transition-colors text-sm font-medium flex items-center gap-2"
+                class="px-4 py-2 border rounded transition-colors text-sm flex items-center gap-2"
                 style="background-color: var(--ds-surface-raised); color: var(--ds-text); border-color: var(--ds-border);"
               >
                 <CheckSquare class="w-4 h-4" />
@@ -917,8 +917,8 @@
         <div class="w-16 flex-shrink-0">
           <!-- Spacer to match day headers -->
           <div class="p-2 text-center border-b mb-2 invisible" style="border-color: var(--ds-border);">
-            <span class="text-xs font-medium">X</span>
-            <span class="block text-lg font-bold">0</span>
+            <span class="text-xs">X</span>
+            <span class="block text-lg font-semibold">0</span>
           </div>
           <!-- Time labels -->
           <div class="relative" style="height: {GRID_HEIGHT}px;">
@@ -939,8 +939,8 @@
             <div class="flex flex-col">
               <!-- Day Header -->
               <div class="p-2 text-center border-b mb-2" data-testid="calendar-day-header" data-date={day.dateKey} style="border-color: var(--ds-border);">
-                <span class="text-xs font-medium" style="color: var(--ds-text-subtle);">{day.dayName}</span>
-                <span class="block text-lg font-bold" style="color: {day.isToday ? 'var(--ds-accent-orange)' : 'var(--ds-text)'};">
+                <span class="text-xs" style="color: var(--ds-text-subtle);">{day.dayName}</span>
+                <span class="block text-lg font-semibold" style="color: {day.isToday ? 'var(--ds-accent-orange)' : 'var(--ds-text)'};">
                   {day.dayNumber}
                 </span>
               </div>
@@ -1073,7 +1073,7 @@
                             <div class="flex-1 min-w-0">
                               <button
                                 onclick={(e) => { e.stopPropagation(); openWorkItem(workItem); }}
-                                class="text-xs font-medium truncate block w-full text-left cursor-pointer hover:underline"
+                                class="text-xs truncate block w-full text-left cursor-pointer hover:underline"
                                 style="color: var(--ds-text);{isPersonalTaskCompleted(workItem) ? ' text-decoration: line-through;' : ''}"
                               >
                                 {workItem.title}
@@ -1136,7 +1136,7 @@
                           <div class="flex items-center justify-between gap-1">
                             <button
                               onclick={(e) => { e.stopPropagation(); openWorkItem(workItem); }}
-                              class="text-xs font-medium truncate flex-1 text-left cursor-pointer hover:underline"
+                              class="text-xs truncate flex-1 text-left cursor-pointer hover:underline"
                               style="color: var(--ds-text);{isPersonalTaskCompleted(workItem) ? ' text-decoration: line-through;' : ''}"
                             >
                               {workItem.title}
@@ -1181,7 +1181,7 @@
                         type="text"
                         bind:value={newTaskTitle}
                         placeholder={t('time.calendar.newTaskPlaceholder')}
-                        class="w-full text-xs font-medium border-0 outline-none p-0"
+                        class="w-full text-xs border-0 outline-none p-0"
                         style="background: transparent; color: var(--ds-text);"
                         autofocus
                         onkeydown={handleInlineTaskKeydown}

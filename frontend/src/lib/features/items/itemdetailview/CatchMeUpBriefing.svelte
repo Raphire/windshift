@@ -7,7 +7,7 @@
 
 <div class="space-y-3">
   <div class="flex items-center justify-between">
-    <span class="text-xs font-medium px-2 py-1 rounded" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">
+    <span class="text-xs px-2 py-1 rounded" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">
       {itemKey}
     </span>
     <CopyButton getText={() => briefing} label="Copy" copiedLabel="Copied" size="sm" title="Copy briefing" />

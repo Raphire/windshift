@@ -26,7 +26,7 @@
     <div class="flex items-center justify-center gap-3 rounded-xl border border-dashed border-ds-status-danger-border px-4 py-4 text-sm text-ds-text-danger">
       <AlertCircle class="w-5 h-5" />
       <div class="text-left">
-        <p class="font-medium">{error}</p>
+        <p>{error}</p>
         {#if onRetry}
           <button
             class="text-xs text-ds-text-link hover:text-ds-text-link-hovered underline"
@@ -42,7 +42,7 @@
       {#if EmptyIcon}
         <EmptyIcon class="h-10 w-10 mb-2 opacity-30" />
       {/if}
-      <p class="text-sm font-medium text-ds-text">{emptyTitle || t('items.noItems')}</p>
+      <p class="text-sm text-ds-text">{emptyTitle || t('items.noItems')}</p>
       {#if emptySubtitle}
         <p class="text-xs text-ds-text-subtlest">{emptySubtitle}</p>
       {/if}

@@ -9,14 +9,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Lozenge</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Lozenge</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Colored badge component for status indicators, tags, and labels. Supports 19 color variants.
   </p>
 
   <!-- All Colors -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">All Colors</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">All Colors</h2>
     <div class="flex flex-wrap gap-2">
       {#each colors as color}
         <Lozenge {color} text={color} />
@@ -26,10 +26,10 @@
 
   <!-- Rounded Variants -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Rounded Variants</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Rounded Variants</h2>
     <div class="flex flex-wrap gap-4">
       <div class="space-y-2">
-        <p class="text-xs font-medium" style="color: var(--ds-text-subtle);">rounded-md (default)</p>
+        <p class="text-xs" style="color: var(--ds-text-subtle);">rounded-md (default)</p>
         <div class="flex gap-2">
           <Lozenge color="blue" text="Default" rounded="rounded-md" />
           <Lozenge color="green" text="Active" rounded="rounded-md" />
@@ -37,7 +37,7 @@
         </div>
       </div>
       <div class="space-y-2">
-        <p class="text-xs font-medium" style="color: var(--ds-text-subtle);">rounded</p>
+        <p class="text-xs" style="color: var(--ds-text-subtle);">rounded</p>
         <div class="flex gap-2">
           <Lozenge color="blue" text="Default" rounded="rounded" />
           <Lozenge color="green" text="Active" rounded="rounded" />
@@ -49,11 +49,11 @@
 
   <!-- Common Use Cases -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Common Use Cases</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Common Use Cases</h2>
     <div class="space-y-6">
       <!-- Status indicators -->
       <div>
-        <h3 class="text-sm font-medium mb-2" style="color: var(--ds-text-subtle);">Status Indicators</h3>
+        <h3 class="text-sm mb-2" style="color: var(--ds-text-subtle);">Status Indicators</h3>
         <div class="flex gap-2">
           <Lozenge color="green" text="Active" />
           <Lozenge color="yellow" text="Pending" />
@@ -64,7 +64,7 @@
 
       <!-- Priority levels -->
       <div>
-        <h3 class="text-sm font-medium mb-2" style="color: var(--ds-text-subtle);">Priority Levels</h3>
+        <h3 class="text-sm mb-2" style="color: var(--ds-text-subtle);">Priority Levels</h3>
         <div class="flex gap-2">
           <Lozenge color="red" text="Critical" />
           <Lozenge color="orange" text="High" />
@@ -75,7 +75,7 @@
 
       <!-- Categories -->
       <div>
-        <h3 class="text-sm font-medium mb-2" style="color: var(--ds-text-subtle);">Categories</h3>
+        <h3 class="text-sm mb-2" style="color: var(--ds-text-subtle);">Categories</h3>
         <div class="flex gap-2">
           <Lozenge color="purple" text="Feature" />
           <Lozenge color="red" text="Bug" />
@@ -86,7 +86,7 @@
 
       <!-- Workflow states -->
       <div>
-        <h3 class="text-sm font-medium mb-2" style="color: var(--ds-text-subtle);">Workflow States</h3>
+        <h3 class="text-sm mb-2" style="color: var(--ds-text-subtle);">Workflow States</h3>
         <div class="flex gap-2">
           <Lozenge color="zinc" text="Backlog" />
           <Lozenge color="blue" text="In Progress" />
@@ -99,7 +99,7 @@
 
   <!-- In Context -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">In Context</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">In Context</h2>
     <div
       class="p-4 rounded-lg space-y-3"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -122,7 +122,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -130,9 +130,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -158,7 +158,7 @@
 
   <!-- Color Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Available Colors</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Available Colors</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"

@@ -41,7 +41,7 @@
 </script>
 
 <section class="space-y-3 border-t border-ds-border pt-4" data-testid="customer-policy-editor">
-  <h3 class="font-medium">Customer access</h3>
+  <h3>Customer access</h3>
   <p class="text-sm text-ds-text-subtle">Restrict admission independently of request types and content visibility. Backend sign-in does not grant customer access.</p>
   {#if error}<AlertBox variant="error" message={error} />{/if}
   {#if !loading}

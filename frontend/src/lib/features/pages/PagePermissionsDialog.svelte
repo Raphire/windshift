@@ -303,7 +303,7 @@
   .acl h3 {
     margin: 0 0 0.5rem 0;
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     text-transform: uppercase;
     color: var(--ds-text-subtle, #6b7280);
   }

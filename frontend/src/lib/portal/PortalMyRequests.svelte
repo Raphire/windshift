@@ -29,7 +29,7 @@
     <button
       type="button"
       onclick={() => portalRequestsStore.closeDetail()}
-      class="inline-flex items-center gap-2 text-sm font-medium mb-7 hover:underline"
+      class="inline-flex items-center gap-2 text-sm mb-7 hover:underline"
       style="color: var(--ds-text-link);"
       data-testid="portal-request-detail-back"
     >
@@ -61,7 +61,7 @@
             <div class="min-w-0">
               <h1
                 data-testid="portal-request-detail-title"
-                class="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight"
+                class="text-3xl sm:text-4xl font-medium tracking-tight leading-tight"
                 style="color: var(--ds-text);"
               >
                 {request.title}
@@ -90,7 +90,7 @@
 
         <section class="request-activity">
           <div class="flex items-center justify-between gap-3 mb-5">
-            <h2 class="text-lg font-semibold" style="color: var(--ds-text);">Activity</h2>
+            <h2 class="text-lg font-medium" style="color: var(--ds-text);">Activity</h2>
             {#if portalRequestsStore.comments.length > 0}
               <Badge variant="neutral" size="sm">{portalRequestsStore.comments.length}</Badge>
             {/if}
@@ -107,7 +107,7 @@
                   </div>
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                      <div class="font-medium text-sm" style="color: var(--ds-text);">
+                      <div class="text-sm" style="color: var(--ds-text);">
                         {comment.author_name}
                       </div>
                       <time class="text-xs" style="color: var(--ds-text-subtle);">
@@ -129,7 +129,7 @@
 
             {#if portalRequestsStore.attachments.length > 0}
               <div class="request-attachments mb-7" data-testid="portal-request-attachments">
-                <h3 class="text-sm font-medium mb-2" style="color: var(--ds-text);">Attachments</h3>
+                <h3 class="text-sm mb-2" style="color: var(--ds-text);">Attachments</h3>
                 <ul class="space-y-1.5">
                   {#each portalRequestsStore.attachments as attachment (attachment.id)}
                     <li>
@@ -153,7 +153,7 @@
             {/if}
 
             <div class="request-comment-form">
-              <label class="block text-sm font-medium mb-2" style="color: var(--ds-text);" for="portal-request-comment">
+              <label class="block text-sm mb-2" style="color: var(--ds-text);" for="portal-request-comment">
                 Add a comment
               </label>
               <Textarea
@@ -205,7 +205,7 @@
         <div class="request-details-card">
           <div class="flex items-center gap-2 pb-4 border-b" style="border-color: var(--ds-border);">
             <Info class="w-4 h-4" style="color: var(--ds-icon-subtle);" />
-            <h2 class="text-base font-semibold" style="color: var(--ds-text);">Request details</h2>
+            <h2 class="text-base font-medium" style="color: var(--ds-text);">Request details</h2>
           </div>
 
           <dl class="space-y-5 pt-5">
@@ -221,28 +221,28 @@
 
             <div data-testid="portal-request-detail-type">
               <dt class="text-sm mb-1.5" style="color: var(--ds-text-subtle);">Request type</dt>
-              <dd class="text-sm font-semibold" style="color: var(--ds-text);">
+              <dd class="text-sm font-medium" style="color: var(--ds-text);">
                 {request.request_type_name || 'Not specified'}
               </dd>
             </div>
 
             <div data-testid="portal-request-detail-service">
               <dt class="text-sm mb-1.5" style="color: var(--ds-text-subtle);">Service</dt>
-              <dd class="text-sm font-semibold" style="color: var(--ds-text);">
+              <dd class="text-sm font-medium" style="color: var(--ds-text);">
                 {request.workspace_name || request.workspace_key || 'Not specified'}
               </dd>
             </div>
 
             <div data-testid="portal-request-detail-priority">
               <dt class="text-sm mb-1.5" style="color: var(--ds-text-subtle);">Priority</dt>
-              <dd class="text-sm font-semibold" style="color: {request.priority ? 'var(--ds-text)' : 'var(--ds-text-subtle)'};">
+              <dd class="text-sm font-medium" style="color: {request.priority ? 'var(--ds-text)' : 'var(--ds-text-subtle)'};">
                 {request.priority || 'Not specified'}
               </dd>
             </div>
 
             <div data-testid="portal-request-detail-created">
               <dt class="text-sm mb-1.5" style="color: var(--ds-text-subtle);">Created</dt>
-              <dd class="text-sm font-semibold" style="color: var(--ds-text);">
+              <dd class="text-sm font-medium" style="color: var(--ds-text);">
                 {formatDateSimple(request.created_at)}
               </dd>
             </div>
@@ -268,7 +268,7 @@
         <div class="flex items-start gap-3">
           <List class="w-5 h-5 mt-0.5" style="color: var(--ds-text-subtle);" />
           <div>
-            <h2 class="text-base font-medium" style="color: var(--ds-text);">No requests yet</h2>
+            <h2 class="text-base" style="color: var(--ds-text);">No requests yet</h2>
             <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
               Requests submitted through this portal will appear here.
             </p>
@@ -297,7 +297,7 @@
                   </span>
                   <StatusBadge status={{ label: request.status, categoryColor: request.status_category_color }} />
                 </div>
-                <h2 class="font-semibold" dir="auto" style="color: var(--ds-text);">{request.title}</h2>
+                <h2 class="font-medium" dir="auto" style="color: var(--ds-text);">{request.title}</h2>
                 {#if request.description}
                   <p class="text-sm mt-1 line-clamp-2" dir="auto" style="color: var(--ds-text-subtle);">
                     {request.description}
@@ -445,7 +445,7 @@
     background-color: var(--ds-interactive-subtle);
     color: var(--ds-interactive);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
   }
 
   .request-empty-activity {

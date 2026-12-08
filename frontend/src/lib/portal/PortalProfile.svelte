@@ -197,7 +197,7 @@
     class="pt-7 mt-7 border-t"
     style="border-color: var(--ds-border);"
   >
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
       {t('portal.profileSection') || 'Account'}
     </h2>
     {#if $portalAuthStore.customer}
@@ -223,7 +223,7 @@
     class="pt-8 mt-8 border-t"
     style="border-color: var(--ds-border);"
   >
-    <h2 class="text-lg font-semibold flex items-center gap-2 mb-1" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium flex items-center gap-2 mb-1" style="color: var(--ds-text);">
       <Globe class="w-5 h-5" />
       {t('portal.languageTitle') || 'Language'}
     </h2>
@@ -272,7 +272,7 @@
   >
     <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-1">
       <div>
-        <h2 class="text-lg font-semibold flex items-center gap-2" style="color: var(--ds-text);">
+        <h2 class="text-lg font-medium flex items-center gap-2" style="color: var(--ds-text);">
           <ShieldCheck class="w-5 h-5" />
           {t('portal.passkeysTitle') || 'Passkeys'}
         </h2>
@@ -318,7 +318,7 @@
       <div class="mt-6 py-5 flex items-start gap-3">
         <KeyRound class="w-5 h-5 mt-0.5" style="color: var(--ds-text-subtle);" />
         <div>
-          <h3 class="font-medium" style="color: var(--ds-text);">No passkeys yet</h3>
+          <h3 style="color: var(--ds-text);">No passkeys yet</h3>
           <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
             Add a passkey to sign in without waiting for an email link.
           </p>
@@ -329,7 +329,7 @@
         {#each credentials as cred (cred.id)}
           <li class="py-3 flex items-center justify-between gap-4">
             <div class="min-w-0">
-              <div class="font-medium truncate" style="color: var(--ds-text);">
+              <div class="truncate" style="color: var(--ds-text);">
                 {cred.credential_name}
               </div>
               <div class="text-xs" style="color: var(--ds-text-subtle);">
@@ -379,7 +379,7 @@
       <X class="w-4 h-4" style="color: var(--ds-text);" />
     </button>
     <form onsubmit={handleRegister} class="p-6">
-      <h3 class="text-lg font-semibold mb-1" style="color: var(--ds-text);">
+      <h3 class="text-lg font-medium mb-1" style="color: var(--ds-text);">
         {t('portal.addPasskeyTitle') || 'Add a passkey'}
       </h3>
       <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">
@@ -391,7 +391,7 @@
         <AlertBox variant="error" class="mb-4" message={actionError} />
       {/if}
 
-      <label for="passkey-name" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+      <label for="passkey-name" class="block text-sm mb-2" style="color: var(--ds-text);">
         {t('portal.passkeyName') || 'Passkey name'}
       </label>
       <Input

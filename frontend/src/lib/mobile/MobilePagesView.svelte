@@ -196,7 +196,7 @@
   .ws-name {
     padding: 0.75rem 0.875rem 0.3rem;
     font-size: 0.75rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--ds-text-subtle);
@@ -236,7 +236,7 @@
     align-items: center;
     gap: 0.3rem;
     font-size: 0.9375rem;
-    font-weight: var(--font-medium, 500);
+    font-weight: var(--ds-weight-regular);
     color: var(--ds-text);
     overflow: hidden;
     text-overflow: ellipsis;

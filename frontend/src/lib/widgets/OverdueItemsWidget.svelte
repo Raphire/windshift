@@ -143,12 +143,12 @@
                 <p class="text-sm truncate" dir="auto" style="color: var(--ds-text);">{item.title}</p>
                 <div class="flex flex-wrap items-center gap-3 text-xs mt-1" style="color: var(--ds-text-subtle);">
                   <ItemKey itemKey={getItemKey(item)} />
-                  <span class="font-medium" style="color: var(--ds-text-danger);">{formatDueDate(item.due_date)}</span>
+                  <span style="color: var(--ds-text-danger);">{formatDueDate(item.due_date)}</span>
                 </div>
               </div>
             </div>
             {#if overdueDays > 0}
-              <span class="text-xs font-semibold whitespace-nowrap" style="color: var(--ds-text-danger);">{t('widgets.overdueItems.daysOverdue', { days: overdueDays })}</span>
+              <span class="text-xs font-medium whitespace-nowrap" style="color: var(--ds-text-danger);">{t('widgets.overdueItems.daysOverdue', { days: overdueDays })}</span>
             {/if}
           </div>
         {/each}

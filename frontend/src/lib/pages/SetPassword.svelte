@@ -110,7 +110,7 @@
           <div class="w-16 h-16 bg-[var(--ds-danger-subtle)] rounded-full flex items-center justify-center mb-6 text-[var(--ds-text-danger)]">
             <AlertCircle class="w-10 h-10" />
           </div>
-          <h1 class="text-2xl font-bold text-[var(--ds-text)] mb-2">Invalid Invitation</h1>
+          <h1 class="text-2xl font-semibold text-[var(--ds-text)] mb-2">Invalid Invitation</h1>
           <p class="text-[var(--ds-text-subtle)] mb-8">{error}</p>
           <Button variant="primary" dataTestid="invitation-back-to-login" onclick={() => navigate('/')}>
             Back to Login
@@ -121,7 +121,7 @@
           <div class="w-16 h-16 bg-[var(--ds-success-subtle)] rounded-full flex items-center justify-center mb-6 text-[var(--ds-text-success)]">
             <CheckCircle class="w-10 h-10" />
           </div>
-          <h1 class="text-2xl font-bold text-[var(--ds-text)] mb-2">Password Set!</h1>
+          <h1 class="text-2xl font-semibold text-[var(--ds-text)] mb-2">Password Set!</h1>
           <p class="text-[var(--ds-text-subtle)] mb-8">Your account has been activated. Redirecting you to the login page...</p>
           <Button variant="primary" dataTestid="invitation-login-now" onclick={() => navigate('/')}>
             Login Now
@@ -129,7 +129,7 @@
         </div>
       {:else}
         <div class="w-full">
-          <h1 class="text-2xl font-bold text-[var(--ds-text)] mb-2 text-center">Welcome, {user.first_name}!</h1>
+          <h1 class="text-2xl font-semibold text-[var(--ds-text)] mb-2 text-center">Welcome, {user.first_name}!</h1>
           <p class="text-[var(--ds-text-subtle)] mb-8 text-center">Please set a password for your account to get started.</p>
 
           <form onsubmit={handleSubmit} class="space-y-6">

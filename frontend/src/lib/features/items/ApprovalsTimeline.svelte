@@ -192,7 +192,7 @@
           <div class="flex items-center gap-3 min-w-0">
             {#if expanded}<ChevronUp class="w-4 h-4" />{:else}<ChevronDown class="w-4 h-4" />{/if}
             <div>
-              <div class="text-sm font-medium" style="color: var(--ds-text);">
+              <div class="text-sm" style="color: var(--ds-text);">
                 {t('items.approvals.requestNumber', { id: req.id })}
               </div>
               <div class="text-xs" style="color: var(--ds-text-subtle);">
@@ -220,7 +220,7 @@
                   </div>
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2">
-                      <span class="text-sm font-medium" style="color: var(--ds-text);">
+                      <span class="text-sm" style="color: var(--ds-text);">
                         {t('items.approvals.stepNumber', { number: si.display_order + 1 })}
                       </span>
                       <Badge size="xs" variant={statusBadge(si.status).variant}>{statusBadge(si.status).label}</Badge>
@@ -243,7 +243,7 @@
                       >
                         <AlertCircle class="w-3.5 h-3.5 mt-0.5 shrink-0" />
                         <div>
-                          <div class="font-medium">{t('items.approvals.noEligibleApprovers')}</div>
+                          <div>{t('items.approvals.noEligibleApprovers')}</div>
                           {#if req.triggered_by_user_id === authStore.currentUser?.id}
                             <div class="mt-0.5">
                               {t('items.approvals.selfApprovalHint')}
@@ -269,7 +269,7 @@
             <!-- Decision actions for the active pool -->
             {#if req.status === 'pending' && myStep}
               <div class="border-t pt-4 space-y-3" style="border-color: var(--ds-border);">
-                <div class="text-sm font-medium" style="color: var(--ds-text);">
+                <div class="text-sm" style="color: var(--ds-text);">
                   {t('items.approvals.decisionRequired')}
                 </div>
                 <div class="flex flex-wrap gap-2">
@@ -315,7 +315,7 @@
             <!-- Audit log -->
             {#if req.decisions?.length > 0}
               <div class="border-t pt-4" style="border-color: var(--ds-border);">
-                <div class="text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('items.approvals.auditLog')}</div>
+                <div class="text-xs mb-2" style="color: var(--ds-text-subtle);">{t('items.approvals.auditLog')}</div>
                 <ul class="space-y-1 text-xs">
                   {#each req.decisions as d (d.id)}
                     <li style="color: var(--ds-text-subtle);">

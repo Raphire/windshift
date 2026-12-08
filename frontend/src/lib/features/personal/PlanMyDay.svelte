@@ -12,6 +12,7 @@
   import { navigate } from '../../router.js';
   import PageHeader from '../../layout/PageHeader.svelte';
   import Card from '../../components/Card.svelte';
+  import Spinner from '../../components/Spinner.svelte';
   import Button from '../../components/Button.svelte';
   import Select from '../../components/Select.svelte';
   import DescriptionText from '../../components/DescriptionText.svelte';
@@ -154,7 +155,7 @@
       <!-- Loading state -->
       <Card variant="raised" padding="default">
         <div class="flex flex-col items-center py-8 gap-3">
-          <div class="animate-spin rounded-full h-8 w-8 border-2 border-t-transparent" style="border-color: var(--ds-border); border-top-color: transparent;"></div>
+          <Spinner size="md" />
           <p class="text-sm" style="color: var(--ds-text-subtle);">Generating your daily plan...</p>
         </div>
       </Card>
@@ -171,7 +172,7 @@
 
     {#if scheduleErrors.length > 0}
       <Card variant="outlined" padding="default">
-        <p class="text-sm font-medium mb-2" style="color: var(--ds-text-danger);">Some items failed to schedule:</p>
+        <p class="text-sm mb-2" style="color: var(--ds-text-danger);">Some items failed to schedule:</p>
         <ul class="text-sm space-y-1" style="color: var(--ds-text-danger);">
           {#each scheduleErrors as err}
             <li>• {err}</li>
@@ -198,7 +199,7 @@
               >
                 <!-- Time badge -->
                 <div class="flex flex-col items-center flex-shrink-0 pt-0.5" style="min-width: 56px;">
-                  <span class="text-sm font-mono font-semibold" style="color: var(--ds-text);">{activity.time}</span>
+                  <span class="text-sm font-mono font-medium" style="color: var(--ds-text);">{activity.time}</span>
                   <span class="text-xs" style="color: var(--ds-text-subtle);">{formatDuration(activity.duration_minutes)}</span>
                 </div>
 
@@ -214,7 +215,7 @@
                 <div class="flex-1 min-w-0 pb-1">
                   <div class="flex items-center gap-2 flex-wrap">
                     <ItemKey itemKey={activity.item_key} variant="badge" />
-                    <span class="text-sm font-medium truncate" style="color: var(--ds-text);">{activity.title}</span>
+                    <span class="text-sm truncate" style="color: var(--ds-text);">{activity.title}</span>
                   </div>
                   {#if activity.reason}
                     <DescriptionText variant="subtlest">{activity.reason}</DescriptionText>
@@ -263,7 +264,7 @@
           <div class="rounded-full p-3" style="background-color: color-mix(in srgb, var(--ds-icon-success) 15%, transparent);">
             <CheckCircle size={28} style="color: var(--ds-icon-success);" />
           </div>
-          <p class="text-sm font-medium" style="color: var(--ds-text);">
+          <p class="text-sm" style="color: var(--ds-text);">
             {scheduleErrors.length > 0
               ? `Scheduled ${plan.activities.length - scheduleErrors.length} of ${plan.activities.length} items`
               : 'All items have been added to your calendar'}

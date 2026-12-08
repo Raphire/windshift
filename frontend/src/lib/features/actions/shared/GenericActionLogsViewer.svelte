@@ -135,7 +135,7 @@
 
   .header h3 {
     font-size: 16px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
     margin: 0;
   }
@@ -145,7 +145,7 @@
     align-items: center;
     gap: 4px;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
     text-transform: capitalize;
   }
 

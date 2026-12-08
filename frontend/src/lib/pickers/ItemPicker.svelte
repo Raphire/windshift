@@ -186,7 +186,7 @@
         {/if}
       {/if}
 
-      <span class="font-medium" style="color: var(--ds-text);">{finalConfig.primary.text(listItem)}</span>
+      <span style="color: var(--ds-text);">{finalConfig.primary.text(listItem)}</span>
 
       {#each finalConfig.badges as badge}
         {@const badgeText = badge.text(listItem)}
@@ -217,7 +217,7 @@
         {@const badgeText = meta.text(listItem)}
         {#if badgeText}
           <div class="flex items-center gap-2">
-            <span class="inline-block px-2 py-0.5 rounded text-xs font-medium" style="background-color: {meta.bgColor ? meta.bgColor(listItem) : 'var(--ds-background-neutral)'}; color: {meta.textColor ? meta.textColor(listItem) : 'var(--ds-text)'};">{badgeText}</span>
+            <span class="inline-block px-2 py-0.5 rounded text-xs" style="background-color: {meta.bgColor ? meta.bgColor(listItem) : 'var(--ds-background-neutral)'}; color: {meta.textColor ? meta.textColor(listItem) : 'var(--ds-text)'};">{badgeText}</span>
           </div>
         {/if}
       {:else if meta.type === 'text'}

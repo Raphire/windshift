@@ -328,7 +328,7 @@
 
     <div>
       <div class="flex items-center justify-between mb-4">
-        <h4 class="text-sm font-medium" style="color: var(--ds-text)">{t('settings.notifications.eventRules')}</h4>
+        <h4 class="text-sm" style="color: var(--ds-text)">{t('settings.notifications.eventRules')}</h4>
         <!-- shortcut-guard-exempt: contextual in-form action; the page-level create button owns the shortcut. -->
         <Button variant="primary" size="sm" icon={Plus} onclick={addEventRule}>
           {t('settings.notifications.addRule')}

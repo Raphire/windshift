@@ -106,7 +106,7 @@
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <Siren size={16} style="color: var(--ds-text-danger, #ef4444);" />
-        <Text weight="semibold" size="sm">{t('items.incident')}</Text>
+        <Text weight="medium" size="sm">{t('items.incident')}</Text>
         <Lozenge color={statusAppearance.color} dataTestid="item-incident-status">{statusAppearance.label}</Lozenge>
         {#if incident.urgency === 'low'}
           <Lozenge color="gray">{t('items.incidentLowUrgency')}</Lozenge>

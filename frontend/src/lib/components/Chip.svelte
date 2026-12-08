@@ -71,7 +71,7 @@
 </script>
 
 <span
-  class="inline-flex items-center font-medium {appearanceClasses} {className}"
+  class="inline-flex items-center font-normal {appearanceClasses} {className}"
   style={appearanceStyles}
   dir="auto"
   {title}

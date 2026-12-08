@@ -532,7 +532,7 @@ import { parseScenarioSpec, flattenExamples } from './bddSpec.js';
               class="p-1"
             />
             <div class="min-w-0">
-              <h2 class="font-semibold text-sm truncate" style="color: var(--ds-text);">{t('testing.testExecution')}</h2>
+              <h2 class="font-medium text-sm truncate" style="color: var(--ds-text);">{t('testing.testExecution')}</h2>
               <div class="text-xs truncate" style="color: var(--ds-text-subtle);">
                 {testRun.name}
               </div>
@@ -570,7 +570,7 @@ import { parseScenarioSpec, flattenExamples } from './bddSpec.js';
                   class="h-6 rounded-full transition-all duration-300"
                   style="width: {progress.percent}%; background-color: var(--ds-progress-fill);"
                 ></div>
-                <span class="absolute inset-0 flex items-center justify-center text-xs font-medium" style="color: var(--ds-text);">
+                <span class="absolute inset-0 flex items-center justify-center text-xs" style="color: var(--ds-text);">
                   {index + 1}
                 </span>
               </div>
@@ -586,7 +586,7 @@ import { parseScenarioSpec, flattenExamples } from './bddSpec.js';
               class:active={isExpandedActive}
               onclick={() => goToCase(index)}
             >
-              <div class="font-medium text-sm mb-1 truncate" style="color: var(--ds-text);">
+              <div class="text-sm mb-1 truncate" style="color: var(--ds-text);">
                 {testCase.title}
               </div>
               <div class="text-xs mb-2" style="color: var(--ds-text-subtle);">
@@ -633,7 +633,7 @@ import { parseScenarioSpec, flattenExamples } from './bddSpec.js';
       <div class="p-6 border-b" style="border-color: var(--ds-border);">
         <div class="flex items-center justify-between gap-6 mb-4">
           <div class="min-w-0 flex-1 [overflow-wrap:anywhere]">
-            <h1 class="text-xl font-semibold" style="color: var(--ds-text);">
+            <h1 class="text-xl font-medium" style="color: var(--ds-text);">
               {currentCase.title}
             </h1>
             {#if currentCase.preconditions}
@@ -723,7 +723,7 @@ import { parseScenarioSpec, flattenExamples } from './bddSpec.js';
             <!-- Step Details -->
             <div class="grid grid-cols-3 gap-6 mb-8">
               <div>
-                <h3 class="font-medium mb-2" style="color: var(--ds-status-info-text);">{t('testing.action')}</h3>
+                <h3 class="mb-2" style="color: var(--ds-status-info-text);">{t('testing.action')}</h3>
                 <!-- svelte-ignore a11y_click_events_have_key_events -->
                 <!-- svelte-ignore a11y_no_static_element_interactions -->
                 <Panel padding="default" rounded="md" class="test-step-rendered" onclick={handleRenderedContentClick}>
@@ -732,7 +732,7 @@ import { parseScenarioSpec, flattenExamples } from './bddSpec.js';
               </div>
 
               <div>
-                <h3 class="font-medium mb-2" style="color: var(--ds-accent-purple);">{t('testing.data')}</h3>
+                <h3 class="mb-2" style="color: var(--ds-accent-purple);">{t('testing.data')}</h3>
                 <!-- svelte-ignore a11y_click_events_have_key_events -->
                 <!-- svelte-ignore a11y_no_static_element_interactions -->
                 <Panel padding="default" rounded="md" class="test-step-rendered" onclick={handleRenderedContentClick}>
@@ -741,7 +741,7 @@ import { parseScenarioSpec, flattenExamples } from './bddSpec.js';
               </div>
 
               <div>
-                <h3 class="font-medium mb-2" style="color: var(--ds-status-success-text);">{t('testing.expected')}</h3>
+                <h3 class="mb-2" style="color: var(--ds-status-success-text);">{t('testing.expected')}</h3>
                 <!-- svelte-ignore a11y_click_events_have_key_events -->
                 <!-- svelte-ignore a11y_no_static_element_interactions -->
                 <Panel padding="default" rounded="md" class="test-step-rendered" onclick={handleRenderedContentClick}>
@@ -752,7 +752,7 @@ import { parseScenarioSpec, flattenExamples } from './bddSpec.js';
 
             <!-- Result Recording -->
             <Card variant="raised" padding="spacious" shadow class="mb-6">
-              <h3 class="font-medium mb-4" style="color: var(--ds-text);">{t('testing.recordResult')}</h3>
+              <h3 class="mb-4" style="color: var(--ds-text);">{t('testing.recordResult')}</h3>
 
               {#if canExecuteTests}
               <!-- Status Buttons -->
@@ -863,7 +863,7 @@ import { parseScenarioSpec, flattenExamples } from './bddSpec.js';
                 <AlertBox variant="error" class="mb-4">
                   <div class="w-full">
                   <div class="flex items-center gap-2 mb-3">
-                    <h4 class="font-medium" style="color: var(--ds-status-danger-text);">{t('testing.linkIssue')}</h4>
+                    <h4 style="color: var(--ds-status-danger-text);">{t('testing.linkIssue')}</h4>
                   </div>
 
                   {#if stepResults[currentStep.id]?.item_id}
@@ -874,7 +874,7 @@ import { parseScenarioSpec, flattenExamples } from './bddSpec.js';
                           <a
                             href={`/workspaces/${workspaceId}/items/${stepResults[currentStep.id].item_id}`}
                             data-testid="test-execution-linked-item"
-                            class="font-medium text-sm hover:underline"
+                            class="text-sm hover:underline"
                             style="color: var(--ds-text-link);"
                           >
                             {linkedItem?.name || linkedItem?.title || t('testing.unknownItem')}
@@ -894,7 +894,7 @@ import { parseScenarioSpec, flattenExamples } from './bddSpec.js';
 
                       <!-- Link existing item -->
                       <div>
-                        <span class="block text-sm font-medium mb-1" style="color: var(--ds-status-danger-text);">{t('testing.linkExistingItem')}</span>
+                        <span class="block text-sm mb-1" style="color: var(--ds-status-danger-text);">{t('testing.linkExistingItem')}</span>
                         <ItemPicker
                           items={workspaceItems}
                           placeholder={t('testing.searchItemsToLink')}

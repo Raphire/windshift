@@ -209,7 +209,7 @@
                 <Mail class="w-4 h-4" />
               </div>
               <div>
-                <h2 id="{dialogId}-title" class="text-xl font-semibold" style="color: {hasVisual ? '#ffffff' : 'var(--ds-text)'};">{t('portal.checkYourEmail')}</h2>
+                <h2 id="{dialogId}-title" class="text-xl font-medium" style="color: {hasVisual ? '#ffffff' : 'var(--ds-text)'};">{t('portal.checkYourEmail')}</h2>
                 <p class="text-sm mt-1" style="color: {hasVisual ? 'rgba(255,255,255,0.82)' : 'var(--ds-text-subtle)'};">{t('portal.magicLinkSent')}</p>
               </div>
             </div>
@@ -222,7 +222,7 @@
           </p>
           <button
             onclick={() => { emailSent = false; email = ''; }}
-            class="text-sm font-medium hover:underline"
+            class="text-sm hover:underline"
             style="color: var(--ds-text-link);"
           >
             {t('portal.useAnotherEmail')}
@@ -235,7 +235,7 @@
             style="{headerStyle} border-color: {hasVisual ? 'rgba(255,255,255,0.18)' : 'var(--ds-border)'};"
           >
             <div>
-              <h2 id="{dialogId}-title" class="text-xl font-semibold" style="color: {hasVisual ? '#ffffff' : 'var(--ds-text)'};">{t('portal.signInTitle')}</h2>
+              <h2 id="{dialogId}-title" class="text-xl font-medium" style="color: {hasVisual ? '#ffffff' : 'var(--ds-text)'};">{t('portal.signInTitle')}</h2>
               <p class="text-sm mt-1 leading-relaxed" style="color: {hasVisual ? 'rgba(255,255,255,0.82)' : 'var(--ds-text-subtle)'};">{t('portal.signInDescription')}</p>
             </div>
             <button type="button" onclick={closeModal} class="modal-close" style="color: {hasVisual ? 'rgba(255,255,255,0.88)' : 'var(--ds-text-subtle)'};" aria-label={t('aria.close')}>
@@ -250,7 +250,7 @@
           <div class="space-y-3 mb-4"><CustomerGitHubButtons {kind} {slug} {providers} /></div>
           <form onsubmit={handleMagicLinkSubmit} class="space-y-4">
             <div>
-              <label for="email" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+              <label for="email" class="block text-sm mb-2" style="color: var(--ds-text);">
                 {t('common.email')}
               </label>
               <div class="relative">
@@ -329,8 +329,8 @@
             style="{headerStyle} border-color: {hasVisual ? 'rgba(255,255,255,0.18)' : 'var(--ds-border)'};"
           >
             <div>
-              <div class="text-xs font-semibold uppercase tracking-[0.14em] mb-2" style="color: {hasVisual ? 'rgba(255,255,255,0.72)' : 'var(--ds-text-subtle)'};">Windshift staff</div>
-              <h2 id="{dialogId}-title" class="text-xl font-semibold" style="color: {hasVisual ? '#ffffff' : 'var(--ds-text)'};">{t('portal.internalSignIn')}</h2>
+              <div class="text-xs font-medium uppercase tracking-[0.14em] mb-2" style="color: {hasVisual ? 'rgba(255,255,255,0.72)' : 'var(--ds-text-subtle)'};">Windshift staff</div>
+              <h2 id="{dialogId}-title" class="text-xl font-medium" style="color: {hasVisual ? '#ffffff' : 'var(--ds-text)'};">{t('portal.internalSignIn')}</h2>
             </div>
             <button type="button" onclick={closeModal} class="modal-close" style="color: {hasVisual ? 'rgba(255,255,255,0.88)' : 'var(--ds-text-subtle)'};" aria-label={t('aria.close')}>
               <X class="w-5 h-5" />
@@ -343,7 +343,7 @@
 
           <form onsubmit={handleInternalSubmit} class="space-y-4">
             <div>
-              <label for="internal-email" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+              <label for="internal-email" class="block text-sm mb-2" style="color: var(--ds-text);">
                 {t('common.email')}
               </label>
               <div class="relative">
@@ -365,7 +365,7 @@
             </div>
 
             <div>
-              <label for="password" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+              <label for="password" class="block text-sm mb-2" style="color: var(--ds-text);">
                 {t('portal.password')}
               </label>
               <div class="relative">

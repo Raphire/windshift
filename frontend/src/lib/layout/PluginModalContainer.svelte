@@ -19,7 +19,7 @@
 			maxWidth="max-w-md"
 		>
 			<div class="p-6">
-				<h3 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+				<h3 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
 					{modal.title}
 				</h3>
 				<p class="mb-6" style="color: var(--ds-text);">

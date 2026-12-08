@@ -1,4 +1,5 @@
 <script>
+  import { ICON_STROKE } from '../../utils/iconDefaults.js';
   import IconArchive from '@tabler/icons-svelte-runes/icons/archive';
   import IconHistory from '@tabler/icons-svelte-runes/icons/history';
   import IconLayoutSidebar from '@tabler/icons-svelte-runes/icons/layout-sidebar';
@@ -264,8 +265,8 @@
       onpointerdown={(event) => { if (floating) onfloatdragstart(event); }}
     >
       <div class="flex min-w-0 items-center gap-2">
-        <IconMessageChatbot size={20} stroke={1.5} class="shrink-0 text-ds-text-subtle" />
-        <h2 id="agent-chat-heading" class="truncate text-sm font-semibold">{t('nav.aiChat')}</h2>
+        <IconMessageChatbot size={20} stroke={ICON_STROKE.tabler} class="shrink-0 text-ds-text-subtle" />
+        <h2 id="agent-chat-heading" class="truncate text-sm font-medium">{t('nav.aiChat')}</h2>
       </div>
       <div class="flex shrink-0 items-center gap-0.5">
         <Button
@@ -315,7 +316,7 @@
     {#if historyOpen}
       <section id="agent-chat-history" aria-labelledby="agent-chat-history-heading"
         class="history-drawer chat-divider shrink-0 overflow-y-auto border-b px-3 py-2">
-        <h3 id="agent-chat-history-heading" class="px-2 py-1 text-xs font-semibold">{t('aiChat.history')}</h3>
+        <h3 id="agent-chat-history-heading" class="px-2 py-1 text-xs font-medium">{t('aiChat.history')}</h3>
         {#each historyOptions as option (option.value)}
           <Button
             variant="ghost"
@@ -334,7 +335,7 @@
     {/if}
 
     <div class="chat-divider flex shrink-0 items-center gap-1 border-b px-3 py-2">
-      <span class="min-w-0 flex-1 truncate text-xs font-medium" data-testid="agent-chat-conversation-title">
+      <span class="min-w-0 flex-1 truncate text-xs" data-testid="agent-chat-conversation-title">
         {activeConversation?.label || 'Standard agent chat'}
       </span>
       {#if chatStore.sessionType === 'general' || canUseStandard}
@@ -453,7 +454,7 @@
                       disabled={busy}
                       class="retry-btn mt-1.5 flex items-center gap-1 text-xs px-2 py-1 rounded transition-colors"
                     >
-                      <IconRefresh size={12} stroke={1.5} />
+                      <IconRefresh size={12} stroke={ICON_STROKE.tabler} />
                       Retry
                     </button>
                   {/if}

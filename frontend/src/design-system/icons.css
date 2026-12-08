@@ -1,0 +1,30 @@
+/* =================================================================
+   ICON OUTLINE ROLES
+   Two outline families share one optical treatment. Lucide draws on a
+   24px grid at stroke 2; Tabler's 24px grid carries slightly more ink
+   per stroke, so it takes a lighter value at the same rendered size.
+   Keep Inter and the existing families: only the outline weight changes.
+   ================================================================= */
+
+/* Tokens live in tokens/primitives.css so the isolated form embed, which
+   imports the primitives but not this file's base rules, still resolves the
+   family stroke and size roles. */
+
+/* Both libraries emit a family class and keep the outline weight in a
+   stroke-width presentation attribute. Presentation attributes lose to any
+   author rule, so matching the library default (2) restrokes icons that
+   inherit the family default while leaving authored per-instance values
+   (emphasis checks, chart geometry, workflow connectors) untouched.
+   Component-scoped CSS and inline styles still win over this base layer. */
+@layer base {
+  svg.lucide-icon[stroke-width="2"] {
+    stroke-width: var(--ds-icon-stroke);
+  }
+
+  svg.tabler-icon[stroke-width="2"] {
+    stroke-width: var(--ds-icon-stroke-tabler);
+  }
+
+  /* Tabler's filled glyphs (`icons/*-filled`) carry no stroke-width at all,
+     so they are never restroked and keep their solid state fill. */
+}

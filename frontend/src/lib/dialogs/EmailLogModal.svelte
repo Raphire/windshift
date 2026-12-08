@@ -339,7 +339,7 @@
       {:else if data}
         <!-- Sync Status Banner -->
         <div class="rounded-lg border p-4 mb-6" style="border-color: var(--ds-border); background: var(--ds-surface-sunken, var(--ds-surface));">
-          <div class="text-sm font-medium mb-2" style="color: var(--ds-text);">
+          <div class="text-sm mb-2" style="color: var(--ds-text);">
             {t('channel.emailLog.syncStatus')}
           </div>
           <div class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
@@ -369,7 +369,7 @@
                   style="color: var(--ds-text-subtle);"
                   data-testid="email-log-intake-{intake.intake_id}"
                 >
-                  <span class="font-medium" style="color: var(--ds-text);">{intake.folder}</span>
+                  <span style="color: var(--ds-text);">{intake.folder}</span>
                   <span>{t('channel.emailLog.intakeLastUID', { uid: intake.last_uid })}</span>
                   <span>
                     {t('channel.emailLog.intakeLastPolled', {
@@ -424,7 +424,7 @@
         {:else}
           <DataTable columns={messageColumns} data={data.messages} keyField="id">
             {#snippet from(msg)}
-              <div class="font-medium truncate max-w-48" style="color: var(--ds-text);">{msg.from_name || msg.from_email}</div>
+              <div class="truncate max-w-48" style="color: var(--ds-text);">{msg.from_name || msg.from_email}</div>
               {#if msg.from_name}
                 <div class="text-xs truncate max-w-48" style="color: var(--ds-text-subtle);">{msg.from_email}</div>
               {/if}
@@ -434,14 +434,14 @@
             {/snippet}
             {#snippet result(msg)}
               {#if msg.rate_limited_at}
-                <span class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full" style="background: var(--ds-surface-warning, rgba(234, 88, 12, 0.12)); color: var(--ds-text-warning, var(--ds-text));" data-testid="email-log-rate-limited-badge">
+                <span class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full" style="background: var(--ds-surface-warning, rgba(234, 88, 12, 0.12)); color: var(--ds-text-warning, var(--ds-text));" data-testid="email-log-rate-limited-badge">
                   <AlertTriangle class="w-3 h-3" />
                   {t('channel.emailLog.rateLimited')}
                 </span>
               {:else if msg.skipped_reason}
                 <!-- inline-style-guard-exempt: held-mail badge mirrors the rate-limited badge's warning surface. -->
                 <span
-                  class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full"
+                  class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full"
                   style="background: var(--ds-surface-warning, rgba(234, 88, 12, 0.12)); color: var(--ds-text-warning, var(--ds-text));"
                   title={msg.skipped_reason}
                   data-testid="email-log-skipped-badge"
@@ -453,7 +453,7 @@
                 </span>
               {:else if msg.item_id}
                 {@const href = getItemHref(msg)}
-                <svelte:element this={href ? 'a' : 'span'} href={href} class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full {href ? 'hover:opacity-80' : ''}" style="background: var(--ds-surface-selected, rgba(59, 130, 246, 0.1)); color: var(--ds-text-accent, var(--ds-text)); {href ? 'text-decoration: none;' : ''}">
+                <svelte:element this={href ? 'a' : 'span'} href={href} class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full {href ? 'hover:opacity-80' : ''}" style="background: var(--ds-surface-selected, rgba(59, 130, 246, 0.1)); color: var(--ds-text-accent, var(--ds-text)); {href ? 'text-decoration: none;' : ''}">
                   {#if msg.comment_id}
                     <MessageSquare class="w-3 h-3" />
                   {:else}
@@ -551,7 +551,7 @@
         {:else}
           <DataTable columns={outboxColumns} data={outboxData.replies} keyField="id">
             {#snippet to(reply)}
-              <div class="font-medium truncate max-w-44" style="color: var(--ds-text);">{reply.to_name || reply.to_email}</div>
+              <div class="truncate max-w-44" style="color: var(--ds-text);">{reply.to_name || reply.to_email}</div>
               {#if reply.to_name}
                 <div class="text-xs truncate max-w-44" style="color: var(--ds-text-subtle);">{reply.to_email}</div>
               {/if}
@@ -566,7 +566,7 @@
             {/snippet}
             {#snippet outboxStatus(reply)}
             <span
-              class="inline-flex items-center text-xs font-medium px-2 py-0.5 rounded-full"
+              class="inline-flex items-center text-xs px-2 py-0.5 rounded-full"
               style={replyStatus(reply) === 'failed'
                 ? 'background: var(--ds-surface-warning, rgba(234, 88, 12, 0.12)); color: var(--ds-text-warning, var(--ds-text));'
                 : 'background: var(--ds-background-neutral, rgba(0,0,0,0.05)); color: var(--ds-text-subtle);'}

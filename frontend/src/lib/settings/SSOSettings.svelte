@@ -442,7 +442,7 @@
               {/if}
             </div>
             <div>
-              <Text as="h3" size="lg" weight="semibold">{provider.name}</Text>
+              <Text as="h3" size="lg" weight="medium">{provider.name}</Text>
               <Text as="p" size="sm" variant="subtle">/{provider.slug}</Text>
             </div>
               {#if provider.enabled}
@@ -717,7 +717,7 @@
       <!-- Attribute mapping (advanced) -->
       <details class="rounded-lg border border-ds-border" data-testid="sso-attribute-mapping">
         <summary
-          class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium text-ds-text"
+          class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm text-ds-text"
         >
           {t('settings.sso.attributeMapping')}
           <ChevronDown class="h-4 w-4" />

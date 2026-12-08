@@ -206,10 +206,10 @@
   <Card variant="flat" padding="compact" dataTestid="recurrence-editor-summary">
     <div class="flex items-center justify-between gap-4">
       <div class="min-w-0">
-        <div class="text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">
+        <div class="text-xs mb-1" style="color: var(--ds-text-subtle);">
           {t('recurrence.rule')}
         </div>
-        <div class="text-sm font-medium truncate" style="color: var(--ds-text);">{summary}</div>
+        <div class="text-sm truncate" style="color: var(--ds-text);">{summary}</div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <span class="text-sm" style="color: var(--ds-text-subtle);">{t('recurrence.active')}</span>
@@ -330,7 +330,7 @@
   {#if !compact}
     <Card variant="outlined" padding="default">
       <div class="flex items-center justify-between gap-3 mb-3">
-        <div class="text-sm font-medium" style="color: var(--ds-text);">{t('recurrence.preview')}</div>
+        <div class="text-sm" style="color: var(--ds-text);">{t('recurrence.preview')}</div>
         <Button variant="default" size="small" icon={Eye} onclick={loadPreview} disabled={previewLoading}>
           {previewLoading ? t('recurrence.previewLoading') : t('recurrence.preview')}
         </Button>
@@ -352,7 +352,7 @@
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <Card variant="outlined" padding="default">
-        <div class="text-sm font-medium mb-3" style="color: var(--ds-text);">
+        <div class="text-sm mb-3" style="color: var(--ds-text);">
           {t('recurrence.copySettings')}
         </div>
         <div class="space-y-3">

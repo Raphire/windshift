@@ -122,7 +122,7 @@
     />
 
     <div>
-      <h4 class="text-sm font-semibold mb-2" style="color: var(--ds-text);">Per-scheduler summary</h4>
+      <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">Per-scheduler summary</h4>
       <DataTable
         columns={statsColumns}
         data={orderedStats}
@@ -137,7 +137,7 @@
     </div>
 
     <div>
-      <h4 class="text-sm font-semibold mb-2" style="color: var(--ds-text);">Recent failures</h4>
+      <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">Recent failures</h4>
       <DiagnosticsFailuresTable
         columns={failureColumns}
         rows={failuresOnly}

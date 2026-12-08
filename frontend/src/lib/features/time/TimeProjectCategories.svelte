@@ -162,7 +162,7 @@
 <!-- Header -->
 <div class="mb-6 flex justify-between items-start">
   <div>
-    <h2 class="text-lg font-semibold" style="color: var(--ds-text);">{t('time.categories.title')}</h2>
+    <h2 class="text-lg font-medium" style="color: var(--ds-text);">{t('time.categories.title')}</h2>
     <DescriptionText as="div">
       {t('time.categories.subtitle')}
     </DescriptionText>
@@ -214,7 +214,7 @@
 
         <!-- Category Info -->
         <div class="flex-1 min-w-0">
-          <div class="text-sm font-medium" style="color: var(--ds-text);">
+          <div class="text-sm" style="color: var(--ds-text);">
             {category.name}
           </div>
           {#if category.description}

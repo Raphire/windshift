@@ -282,7 +282,7 @@
 
       <fieldset class="mb-6" data-testid="sla-calendar-weekly">
         <legend class="mb-3">
-          <Text as="span" weight="semibold">{t('workspaceSettings.serviceLevels.weeklyHours')}</Text>
+          <Text as="span" weight="medium">{t('workspaceSettings.serviceLevels.weeklyHours')}</Text>
         </legend>
         <div class="space-y-3">
           {#each weekdays as day (day)}
@@ -344,7 +344,7 @@
 
       <fieldset class="mb-6" data-testid="sla-calendar-holidays">
         <legend class="mb-3">
-          <Text as="span" weight="semibold">{t('workspaceSettings.serviceLevels.holidays')}</Text>
+          <Text as="span" weight="medium">{t('workspaceSettings.serviceLevels.holidays')}</Text>
         </legend>
         {#each formData.holidays as holiday, index}
           <div class="flex flex-wrap items-center gap-2 py-1">

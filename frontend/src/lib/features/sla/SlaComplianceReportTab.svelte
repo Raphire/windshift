@@ -194,7 +194,7 @@
 </DataTable>
 
 {#if report?.coverage && report.coverage.reference !== 'none'}
-  <h4 class="mt-6 mb-2 text-sm font-semibold" style="color: var(--ds-text)">
+  <h4 class="mt-6 mb-2 text-sm font-medium" style="color: var(--ds-text)">
     {t('workspaceSettings.serviceLevels.reportCoverage')}
   </h4>
   <div
@@ -235,7 +235,7 @@
 {/if}
 
 {#if (report?.breached_items ?? []).length > 0}
-  <h4 class="mt-6 mb-2 text-sm font-semibold" style="color: var(--ds-text)">
+  <h4 class="mt-6 mb-2 text-sm font-medium" style="color: var(--ds-text)">
     {t('workspaceSettings.serviceLevels.breachedItems')}
   </h4>
   <DataTable

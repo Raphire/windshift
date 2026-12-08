@@ -42,7 +42,7 @@
         <img src={currentLogoUrl} alt="Current logo" class="object-contain" style="max-height: {maxHeight}; max-width: 150px;" />
       </div>
       <div class="flex-1 min-w-0">
-        <div class="text-sm font-medium" style="color: var(--ds-text);">{t('lookAndFeel.currentLogo', 'Current Logo')}</div>
+        <div class="text-sm" style="color: var(--ds-text);">{t('lookAndFeel.currentLogo', 'Current Logo')}</div>
         <div class="text-xs truncate" style="color: var(--ds-text-subtle);">{currentLogoUrl}</div>
       </div>
       <Button

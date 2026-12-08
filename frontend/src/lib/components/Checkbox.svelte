@@ -114,7 +114,7 @@
   }
 
   .checkbox-label {
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
     color: var(--ds-text);
     white-space: nowrap;
   }

@@ -112,7 +112,7 @@
 </script>
 
 <div class="pt-6 border-t" style="border-color: var(--ds-border);">
-  <h4 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('channel.smtpConfiguration')}</h4>
+  <h4 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('channel.smtpConfiguration')}</h4>
 
   <div class="space-y-6">
     <!-- Server Settings -->
@@ -163,7 +163,7 @@
       {:else}
         <div class="flex items-start justify-between gap-4">
           <div>
-            <div class="text-sm font-medium" style="color: var(--ds-text);">
+            <div class="text-sm" style="color: var(--ds-text);">
               {t('channel.smtpSkipTlsVerify')}
             </div>
             <DescriptionText>{t('channel.smtpSkipTlsVerifyDescription')}</DescriptionText>
@@ -176,7 +176,7 @@
     <!-- Authentication -->
     {#if formData.encryption !== 'none'}
       <div class="pt-4 border-t" style="border-color: var(--ds-border);">
-        <h5 class="text-sm font-semibold mb-3" style="color: var(--ds-text);">{t('channel.authentication')}</h5>
+        <h5 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('channel.authentication')}</h5>
         <div class="space-y-4">
           <div>
             <SelectField
@@ -226,7 +226,7 @@
 
     <!-- Sender Settings -->
     <div class="pt-4 border-t" style="border-color: var(--ds-border);">
-      <h5 class="text-sm font-semibold mb-3" style="color: var(--ds-text);">{t('channel.senderSettings')}</h5>
+      <h5 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('channel.senderSettings')}</h5>
       <div class="space-y-4">
         <div>
           <TextField
@@ -252,7 +252,7 @@
 
     <div class="flex items-center justify-between pt-4 border-t" style="border-color: var(--ds-border);">
       <div>
-        <div class="text-sm font-medium" style="color: var(--ds-text);">
+        <div class="text-sm" style="color: var(--ds-text);">
           {t('channel.enableSmtp', 'Enable SMTP Channel')}
         </div>
         <div class="text-xs mt-1" style="color: var(--ds-text-subtle);">
@@ -268,7 +268,7 @@
   {#if $isSystemAdmin}
     <!-- Test SMTP Section -->
     <div class="mt-6 pt-6 border-t" style="border-color: var(--ds-border);">
-      <h5 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('channel.testSmtp')}</h5>
+      <h5 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('channel.testSmtp')}</h5>
       <div class="space-y-4">
         <div>
           <TextField

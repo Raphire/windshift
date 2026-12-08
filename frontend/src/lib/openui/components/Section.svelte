@@ -7,7 +7,7 @@
 
 <section class="space-y-2" data-testid="openui-section">
   {#if props.heading}
-    <h2 class="text-xs font-semibold uppercase tracking-wide" style="color: var(--ds-text-subtle);">
+    <h2 class="text-xs font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">
       {props.heading}
     </h2>
   {/if}

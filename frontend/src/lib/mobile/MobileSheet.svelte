@@ -224,7 +224,7 @@
   .sheet-title {
     margin: 0.25rem 0 0.5rem;
     font-size: 1rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
     text-align: center;
   }

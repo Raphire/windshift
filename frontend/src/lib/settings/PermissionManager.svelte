@@ -272,7 +272,7 @@
     <StateDisplay type="loading" size="lg" message={t('settings.permissions.loadingPermissions')} />
   {:else}
     <!-- Global Permissions Table -->
-    <h2 class="text-xl font-semibold mb-4" style="color: var(--ds-text);">{t('settings.permissions.globalPermissions')}</h2>
+    <h2 class="text-xl font-medium mb-4" style="color: var(--ds-text);">{t('settings.permissions.globalPermissions')}</h2>
     <DataTable
       {columns}
       data={globalPermissions}
@@ -280,7 +280,7 @@
       emptyMessage={t('settings.permissions.noUsersAssigned')}
     >
       {#snippet permission(item)}
-        <div class="text-sm font-medium flex items-center gap-2" style="color: var(--ds-text);">
+        <div class="text-sm flex items-center gap-2" style="color: var(--ds-text);">
           {systemPermissionName(item)}
           {#if item.is_system}
             <Crown class="w-4 h-4" style="color: var(--ds-text-warning);" title={t('settings.permissions.systemPermission')} />

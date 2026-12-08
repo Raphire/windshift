@@ -166,22 +166,22 @@
     font-family: var(--font-mono, monospace); font-size: 0.8125rem;
     color: var(--ds-text-link, var(--ds-interactive)); text-decoration: none;
   }
-  .t-duration { font-size: 2.5rem; font-weight: var(--font-bold, 700); font-variant-numeric: tabular-nums; margin: 0.5rem 0; color: var(--ds-text); }
+  .t-duration { font-size: 2.5rem; font-weight: var(--ds-weight-semibold); font-variant-numeric: tabular-nums; margin: 0.5rem 0; color: var(--ds-text); }
   .t-title { color: var(--ds-text-subtle); font-size: 0.875rem; margin-bottom: 0.75rem; }
 
   .btn-stop {
     display: inline-flex; align-items: center; gap: 0.4rem;
     padding: 0.6rem 1.5rem; border: none; border-radius: var(--radius-lg, 8px);
-    background-color: var(--ds-danger, #e5484d); color: #fff; font-weight: var(--font-semibold, 600); cursor: pointer;
+    background-color: var(--ds-danger, #e5484d); color: #fff; font-weight: var(--ds-weight-medium); cursor: pointer;
   }
   .btn-stop:disabled { opacity: 0.6; }
 
   .t-idle { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; color: var(--ds-text-subtle); }
-  .t-idle p { margin: 0.25rem 0 0; font-weight: var(--font-medium, 500); color: var(--ds-text); }
+  .t-idle p { margin: 0.25rem 0 0; font-weight: var(--ds-weight-regular); color: var(--ds-text); }
   .t-idle span { font-size: 0.8125rem; }
 
   .block-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
-  .block-head h2 { font-size: 0.9375rem; font-weight: var(--font-semibold, 600); color: var(--ds-text); margin: 0; }
+  .block-head h2 { font-size: 0.9375rem; font-weight: var(--ds-weight-medium); color: var(--ds-text); margin: 0; }
 
   .btn-log {
     display: inline-flex; align-items: center; gap: 0.3rem;
@@ -200,7 +200,7 @@
   .wl-desc { font-size: 0.875rem; color: var(--ds-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .wl-sub { display: flex; align-items: center; gap: 0.6rem; font-size: 0.6875rem; color: var(--ds-text-subtle); }
   .wl-key { font-family: var(--font-mono, monospace); }
-  .wl-dur { font-weight: var(--font-semibold, 600); color: var(--ds-text); }
+  .wl-dur { font-weight: var(--ds-weight-medium); color: var(--ds-text); }
   .wl-del {
     flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
     width: 44px; align-self: stretch; border: none; border-left: 1px solid var(--ds-border);

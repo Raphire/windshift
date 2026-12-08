@@ -539,7 +539,7 @@
       <!-- Custom Fields -->
       {#if portalCustomerFields.length > 0}
         <div class="col-span-full pt-4 border-t" style="border-color: var(--ds-border);">
-          <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('workspaces.customers.customFields')}</h3>
+          <h3 class="text-sm mb-3" style="color: var(--ds-text);">{t('workspaces.customers.customFields')}</h3>
           <div class="space-y-4">
             {#each portalCustomerFields as field (field.id ?? field.name)}
               <CustomFieldRenderer

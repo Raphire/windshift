@@ -1,4 +1,5 @@
 <script>
+  import { ICON_STROKE } from '../../utils/iconDefaults.js';
   /**
    * Renders the per-message tool-call trace + iteration footer so users
    * can see what the agent actually did. Surfaces three failure modes
@@ -101,7 +102,7 @@
 
 {#if needsReview}
   <div class="review" role="status">
-    <IconAlertTriangle size={13} stroke={1.5} class="icon-err" />
+    <IconAlertTriangle size={13} stroke={ICON_STROKE.tabler} class="icon-err" />
     <div class="review-body">
       <strong>Needs human review</strong>
       <span>The model may not have completed this request — check the answer before relying on it.</span>
@@ -128,11 +129,11 @@
       >
         <IconChevronRight
           size={12}
-          stroke={1.5}
+          stroke={ICON_STROKE.tabler}
           class={expanded ? 'chev open' : 'chev'}
         />
         {#if hitLimit}
-          <IconAlertTriangle size={12} stroke={1.5} class="icon-warn" />
+          <IconAlertTriangle size={12} stroke={ICON_STROKE.tabler} class="icon-warn" />
           <span>{stopWarning} — {toolCalls.length} tool call{toolCalls.length === 1 ? '' : 's'}</span>
         {:else}
           <span>{toolCalls.length} tool call{toolCalls.length === 1 ? '' : 's'} · {iterations}/{maxIterations} steps</span>
@@ -154,7 +155,7 @@
         data-testid="chat-usage-toggle"
         type="button"
       >
-        <IconReceipt size={12} stroke={1.5} />
+        <IconReceipt size={12} stroke={ICON_STROKE.tabler} />
         {#if showMeter}
           <span class="meter-detail" data-testid="chat-usage-detail">{meterLabel}</span>
         {:else}
@@ -216,7 +217,7 @@
     gap: 2px;
   }
   .review-body strong {
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
   }
   .review-body ul {
     margin: 2px 0 0;

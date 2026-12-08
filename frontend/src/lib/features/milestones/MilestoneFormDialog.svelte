@@ -137,13 +137,13 @@
                     {#if formData.is_global}
                       <Globe class="w-5 h-5" style="color: var(--ds-interactive);" />
                       <div>
-                        <p class="font-medium text-sm" style="color: var(--ds-text);">{t('milestones.globalMilestone')}</p>
+                        <p class="text-sm" style="color: var(--ds-text);">{t('milestones.globalMilestone')}</p>
                         <p class="text-xs" style="color: var(--ds-text-subtle);">{t('milestones.globalMilestoneDescription')}</p>
                       </div>
                     {:else}
                       <Building2 class="w-5 h-5" style="color: var(--ds-interactive);" />
                       <div>
-                        <p class="font-medium text-sm" style="color: var(--ds-text);">{t('milestones.localMilestone')}</p>
+                        <p class="text-sm" style="color: var(--ds-text);">{t('milestones.localMilestone')}</p>
                         <p class="text-xs" style="color: var(--ds-text-subtle);">{t('milestones.localMilestoneDescription')}</p>
                       </div>
                     {/if}

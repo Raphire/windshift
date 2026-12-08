@@ -1,4 +1,6 @@
 <script>
+  import Menu from '@lucide/svelte/icons/menu';
+  import X from '@lucide/svelte/icons/x';
   import { t } from '../stores/i18n.svelte.js';
   import { getDashboardWidgetMinWidth, getDashboardWidgetDefaultWidth } from '../services/dashboardWidgetRegistry.js';
   import {
@@ -215,24 +217,10 @@
           data-drag-handle
           aria-label={t('aria.dragToReorder')}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <line x1="4" y1="6" x2="20" y2="6"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="18" x2="20" y2="18"></line>
-          </svg>
+          <Menu class="w-4 h-4" />
         </button>
       {/if}
-      <h3 class="text-sm font-semibold text-ds-text truncate">{title}</h3>
+      <h3 class="text-sm font-medium text-ds-text truncate">{title}</h3>
     </div>
 
     <div class="flex items-center gap-1 flex-shrink-0">
@@ -256,20 +244,7 @@
           title={t('widgets.removeWidget')}
           aria-label={t('widgets.removeWidget')}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
+          <X class="w-4 h-4" />
         </button>
       {/if}
     </div>
@@ -376,7 +351,7 @@
     border-radius: var(--radius-full, 9999px);
     padding: 2px 8px;
     font-size: 0.7rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     font-variant-numeric: tabular-nums;
     box-shadow: var(--ds-shadow-raised, 0 1px 2px rgba(0, 0, 0, 0.1));
     pointer-events: none;

@@ -190,11 +190,11 @@ import EmptyState from '../components/EmptyState.svelte';
         <IconComponent size={20} color="white" />
       </div>
       <div>
-        <h3 class="font-medium flex items-center gap-2" dir="auto" style="color: var(--ds-text);">
+        <h3 class="flex items-center gap-2" dir="auto" style="color: var(--ds-text);">
           {report.name}
           {#if report.is_active === false}
             <span
-              class="px-1.5 py-0.5 text-[10px] font-medium rounded"
+              class="px-1.5 py-0.5 text-[10px] rounded"
               style="background-color: {portalStore.isDarkMode ? 'rgba(156, 163, 175, 0.2)' : '#f3f4f6'}; color: {portalStore.isDarkMode ? '#9ca3af' : '#6b7280'};"
             >
               INACTIVE
@@ -290,7 +290,7 @@ import EmptyState from '../components/EmptyState.svelte';
                 >
                   <a
                     href={toExternal(buildRowActionHref(slug, action, asset))}
-                    class="font-medium hover:underline"
+                    class="hover:underline"
                     style="color: var(--ds-text-link);"
                     data-testid={`asset-report-action-${asset.id}-${action.id}`}
                   >

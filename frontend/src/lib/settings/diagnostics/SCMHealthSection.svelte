@@ -99,7 +99,7 @@
         <div class="flex items-start gap-3 p-4" data-testid="scm-health-alert">
           <IconAlertTriangle class="h-6 w-6 flex-shrink-0 mt-0.5" style="color: var(--ds-text-danger);" />
           <div>
-            <div class="font-semibold" style="color: var(--ds-text);">SCM attention required</div>
+            <div class="font-medium" style="color: var(--ds-text);">SCM attention required</div>
             <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
               {unhealthy.length} connection{unhealthy.length === 1 ? '' : 's'} unhealthy:
               {unhealthy.map((connection) => `${connection.workspace_name} / ${connection.provider_name}`).join(', ')}.
@@ -120,7 +120,7 @@
             <div class="space-y-4" data-testid={`scm-health-connection-${connection.id}`}>
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <h4 class="font-semibold" style="color: var(--ds-text);">
+                  <h4 class="font-medium" style="color: var(--ds-text);">
                     {connection.workspace_name} ({connection.workspace_key})
                     <span class="font-normal" style="color: var(--ds-text-subtle);">— {connection.provider_name}</span>
                   </h4>
@@ -143,12 +143,12 @@
                 {#each connection.operations as operation (`${connection.id}:${operation.operation}`)}
                   <div class="rounded-md border p-3" style="border-color: var(--ds-border); background: var(--ds-surface-raised);">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-sm font-medium" style="color: var(--ds-text);">{operationLabel(operation.operation)}</span>
+                      <span class="text-sm" style="color: var(--ds-text);">{operationLabel(operation.operation)}</span>
                       <Badge variant={stateVariant(operation.state)} icon={stateIcon(operation.state)} size="xs">
                         {stateLabel(operation.state)}
                       </Badge>
                     </div>
-                    <p class="text-xs mt-2 font-medium" style="color: var(--ds-text);">
+                    <p class="text-xs mt-2" style="color: var(--ds-text);">
                       Connection #{connection.id} · {connection.workspace_key} · {connection.provider_name} ({providerEndpoint(connection)})
                     </p>
                     <div class="text-xs mt-2 space-y-1" style="color: var(--ds-text-subtle);">

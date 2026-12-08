@@ -74,7 +74,7 @@
 <div class="space-y-4" data-testid="profile-due-date-reminders">
   <div class="flex items-center justify-between">
     <div>
-      <div class="text-sm font-medium mb-1" style="color: var(--ds-text);">
+      <div class="text-sm mb-1" style="color: var(--ds-text);">
         {t('users.dueDateRemindersEnable')}
       </div>
       <p class="text-xs" style="color: var(--ds-text-subtle);">{t('users.dueDateRemindersEnableHint')}</p>

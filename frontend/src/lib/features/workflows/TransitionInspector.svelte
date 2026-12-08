@@ -169,7 +169,7 @@
 >
   <div class="flex items-center justify-between px-4 py-3 border-b" style="border-color: var(--workflow-border);">
     <div class="min-w-0">
-      <div class="text-sm font-medium truncate" data-testid="transition-inspector-title">
+      <div class="text-sm truncate" data-testid="transition-inspector-title">
         {fromName} → {toName}
       </div>
       <div class="text-xs" style="color: var(--workflow-text-subtle);">
@@ -193,7 +193,7 @@
       <section data-testid="transition-inspector-screen">
         <div class="flex items-center gap-2 mb-2">
           <Monitor class="w-4 h-4" />
-          <span class="text-sm font-medium">{t('workflowInspector.screen')}</span>
+          <span class="text-sm">{t('workflowInspector.screen')}</span>
         </div>
 
         {#if pending}
@@ -208,7 +208,7 @@
 
         {#if screen}
           <div class="rounded border p-3 mb-2" style="border-color: var(--workflow-border);">
-            <div class="text-sm font-medium" data-testid="transition-inspector-screen-name">{objectDisplayName(screen, 'screen')}</div>
+            <div class="text-sm" data-testid="transition-inspector-screen-name">{objectDisplayName(screen, 'screen')}</div>
             <div class="text-xs mt-0.5" style="color: var(--workflow-text-subtle);" data-testid="transition-inspector-field-summary">
               {t('workflowInspector.fieldSummary', { fields: screen.field_count, required: screen.required_field_count })}
             </div>
@@ -265,7 +265,7 @@
         {/if}
 
         <div class="mt-4 pt-3 border-t" style="border-color: var(--workflow-border);">
-          <div class="text-xs font-medium" style="color: var(--workflow-text);">
+          <div class="text-xs" style="color: var(--workflow-text);">
             {t('workflowInspector.createHeading')}
           </div>
           <p class="text-xs mt-0.5 mb-2" style="color: var(--workflow-text-subtle);">

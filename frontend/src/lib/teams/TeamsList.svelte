@@ -245,7 +245,7 @@
     <div class="px-6 py-4">
       <form onsubmit={(e) => { e.preventDefault(); saveTeam(); }} class="space-y-4">
         <div>
-          <label for="team-name" class="block text-sm font-medium" style="color: var(--ds-text)">
+          <label for="team-name" class="block text-sm" style="color: var(--ds-text)">
             {t('teams.name')}
           </label>
           <Input
@@ -256,7 +256,7 @@
           />
         </div>
         <div>
-          <label for="team-description" class="block text-sm font-medium" style="color: var(--ds-text)">
+          <label for="team-description" class="block text-sm" style="color: var(--ds-text)">
             {t('teams.descriptionOptional')}
           </label>
           <Textarea

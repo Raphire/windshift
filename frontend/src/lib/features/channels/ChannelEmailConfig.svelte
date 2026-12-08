@@ -189,12 +189,12 @@
 </script>
 
 <div class="pt-6 border-t" style="border-color: var(--ds-border);">
-  <h4 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('channel.emailConfiguration')}</h4>
+  <h4 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('channel.emailConfiguration')}</h4>
 
   <div class="space-y-6">
     <!-- Authentication Method -->
     <div class="space-y-4">
-      <h5 class="text-sm font-medium" style="color: var(--ds-text);">{t('channel.authenticationMethod')}</h5>
+      <h5 class="text-sm" style="color: var(--ds-text);">{t('channel.authenticationMethod')}</h5>
 
       <div class="grid grid-cols-2 gap-3">
         <button
@@ -205,7 +205,7 @@
             ? 'border-color: var(--ds-border-focused); background: var(--ds-surface-selected);'
             : 'border-color: var(--ds-border);'}
         >
-          <div class="font-medium" style="color: var(--ds-text);">{t('channel.basicIMAP')}</div>
+          <div style="color: var(--ds-text);">{t('channel.basicIMAP')}</div>
           <DescriptionText as="div">
             {t('channel.usernameAndPassword')}
           </DescriptionText>
@@ -219,7 +219,7 @@
             ? 'border-color: var(--ds-border-focused); background: var(--ds-surface-selected);'
             : 'border-color: var(--ds-border);'}
         >
-          <div class="font-medium" style="color: var(--ds-text);">{t('channel.oauth')}</div>
+          <div style="color: var(--ds-text);">{t('channel.oauth')}</div>
           <DescriptionText as="div">
             {t('channel.microsoftOrGoogle')}
           </DescriptionText>
@@ -242,7 +242,7 @@
                 ? 'border-color: var(--ds-border-focused); background: var(--ds-surface-selected);'
                 : 'border-color: var(--ds-border);'}
             >
-              <div class="font-medium" style="color: var(--ds-text);">{t('channel.microsoft365')}</div>
+              <div style="color: var(--ds-text);">{t('channel.microsoft365')}</div>
             </button>
             <button
               type="button"
@@ -252,7 +252,7 @@
                 ? 'border-color: var(--ds-border-focused); background: var(--ds-surface-selected);'
                 : 'border-color: var(--ds-border);'}
             >
-              <div class="font-medium" style="color: var(--ds-text);">{t('channel.google')}</div>
+              <div style="color: var(--ds-text);">{t('channel.google')}</div>
             </button>
           </div>
         </div>
@@ -317,7 +317,7 @@
             <div class="flex items-center gap-3">
               <IconCheck class="w-5 h-5" style="color: var(--ds-icon-success);" />
               <div class="flex-1">
-                <div class="font-medium" style="color: var(--ds-text);">{t('channel.connected')}</div>
+                <div style="color: var(--ds-text);">{t('channel.connected')}</div>
                 <div class="text-sm" style="color: var(--ds-text-subtle);">
                   {formData.oauth_email}
                 </div>
@@ -333,7 +333,7 @@
           <div class="p-4 rounded-lg border" style="background: var(--ds-surface-raised); border-color: var(--ds-border);">
             <div class="flex items-center justify-between">
               <div>
-                <div class="font-medium" style="color: var(--ds-text);">{t('channel.notConnected')}</div>
+                <div style="color: var(--ds-text);">{t('channel.notConnected')}</div>
                 <div class="text-sm" style="color: var(--ds-text-subtle);">
                   {t('channel.saveAndConnect')}
                 </div>
@@ -347,7 +347,7 @@
 
         <!-- Callback URL Info -->
         <div class="p-3 rounded border" style="background: var(--ds-surface); border-color: var(--ds-border);">
-          <div class="text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('channel.redirectUri')}</div>
+          <div class="text-xs mb-1" style="color: var(--ds-text-subtle);">{t('channel.redirectUri')}</div>
           <code class="text-xs" style="color: var(--ds-text);">
             {publicBaseURL()}/api/channels/inline-oauth/callback
           </code>
@@ -356,7 +356,7 @@
     {:else}
       <!-- Basic IMAP Configuration -->
       <div class="space-y-4 pt-4 border-t" style="border-color: var(--ds-border);">
-        <h5 class="text-sm font-medium" style="color: var(--ds-text);">{t('channel.imapConnection')}</h5>
+        <h5 class="text-sm" style="color: var(--ds-text);">{t('channel.imapConnection')}</h5>
 
         <div class="grid grid-cols-2 gap-4">
           <div>
@@ -436,7 +436,7 @@
 
     <div class="flex items-center justify-between">
       <div>
-        <div class="text-sm font-medium" style="color: var(--ds-text);">
+        <div class="text-sm" style="color: var(--ds-text);">
           {t('channel.enableEmail', 'Enable Email Channel')}
         </div>
         <div class="text-xs mt-1" style="color: var(--ds-text-subtle);">

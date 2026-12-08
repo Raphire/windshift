@@ -1,4 +1,6 @@
 <script>
+  import Trash2 from '@lucide/svelte/icons/trash-2';
+  import Pencil from '@lucide/svelte/icons/pencil';
 	import { onMount, tick } from 'svelte';
 	import { milestones as milestonesApi } from '../../api/planning.js';
 	import { authStore } from '../../stores/auth.svelte.js';
@@ -191,7 +193,7 @@
 	style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);"
 	data-testid="milestone-comments"
 >
-	<h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+	<h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
 		{t('common.comments')}
 		{#if totalCount > 0}
 			<span class="text-sm font-normal" style="color: var(--ds-text-subtle);">({totalCount})</span>
@@ -265,7 +267,7 @@
 					<div class="flex-1 min-w-0">
 						<div class="flex items-center justify-between mb-2">
 							<div class="flex items-center space-x-2">
-								<h4 class="text-sm font-medium" style="color: var(--ds-text);">
+								<h4 class="text-sm" style="color: var(--ds-text);">
 									{comment.author_name || t('common.unknownUser')}
 								</h4>
 								<span class="text-xs" style="color: var(--ds-text-subtle);">
@@ -285,9 +287,7 @@
 										title={t('comments.editComment')}
 										aria-label={t('comments.editComment')}
 									>
-										<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-										</svg>
+										<Pencil class="w-4 h-4" />
 									</button>
 									<button
 										type="button"
@@ -297,9 +297,7 @@
 										title={t('comments.deleteComment')}
 										aria-label={t('comments.deleteComment')}
 									>
-										<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-										</svg>
+										<Trash2 class="w-4 h-4" />
 									</button>
 								</div>
 							{/if}

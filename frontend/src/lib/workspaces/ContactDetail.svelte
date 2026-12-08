@@ -261,7 +261,7 @@
     <div class="flex items-center gap-4 mb-6">
       <Avatar name={customer.name} size="xl" variant="blue" rounded="full" />
       <div class="flex-1 min-w-0">
-        <h1 class="text-xl font-semibold truncate" style="color: var(--ds-text);">{customer.name}</h1>
+        <h1 class="text-xl font-medium truncate" style="color: var(--ds-text);">{customer.name}</h1>
         <div class="flex items-center gap-4 mt-1">
           {#if customer.email}
             <div class="flex items-center gap-1.5">
@@ -361,7 +361,7 @@
             <!-- Custom Fields -->
             {#if portalCustomerFields.length > 0}
               <div class="pt-4 border-t" style="border-color: var(--ds-border);">
-                <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('workspaces.customers.customFields')}</h3>
+                <h3 class="text-sm mb-3" style="color: var(--ds-text);">{t('workspaces.customers.customFields')}</h3>
                 <div class="space-y-4">
                   {#each portalCustomerFields as field}
                     <CustomFieldRenderer
@@ -396,22 +396,22 @@
           <div class="space-y-4">
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <div class="text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('workspaces.customers.fields.name')}</div>
+                <div class="text-xs mb-1" style="color: var(--ds-text-subtle);">{t('workspaces.customers.fields.name')}</div>
                 <div style="color: var(--ds-text);">{customer.name}</div>
               </div>
               <div>
-                <div class="text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('workspaces.customers.fields.email')}</div>
+                <div class="text-xs mb-1" style="color: var(--ds-text-subtle);">{t('workspaces.customers.fields.email')}</div>
                 <div style="color: var(--ds-text);">{customer.email}</div>
               </div>
               {#if customer.phone}
                 <div>
-                  <div class="text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('workspaces.customers.fields.phone')}</div>
+                  <div class="text-xs mb-1" style="color: var(--ds-text-subtle);">{t('workspaces.customers.fields.phone')}</div>
                   <div style="color: var(--ds-text);">{customer.phone}</div>
                 </div>
               {/if}
               {#if orgName}
                 <div>
-                  <div class="text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('workspaces.customers.fields.customerOrganisation')}</div>
+                  <div class="text-xs mb-1" style="color: var(--ds-text-subtle);">{t('workspaces.customers.fields.customerOrganisation')}</div>
                   <div style="color: var(--ds-text);">{orgName}</div>
                 </div>
               {/if}
@@ -422,11 +422,11 @@
               {@const filledFields = portalCustomerFields.filter(f => hasCustomFieldValue(fieldValue(customer.custom_field_values, f)))}
               {#if filledFields.length > 0}
                 <div class="pt-4 border-t" style="border-color: var(--ds-border);">
-                  <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('workspaces.customers.customFields')}</h3>
+                  <h3 class="text-sm mb-3" style="color: var(--ds-text);">{t('workspaces.customers.customFields')}</h3>
                   <div class="grid grid-cols-2 gap-4">
                     {#each filledFields as field}
                       <div>
-                        <div class="text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{field.label || field.name}</div>
+                        <div class="text-xs mb-1" style="color: var(--ds-text-subtle);">{field.label || field.name}</div>
                         <CustomFieldRenderer
                           {field}
                           value={fieldValue(customer.custom_field_values, field)}
@@ -445,16 +445,16 @@
             {#if customer.created_at}
               <div class="pt-4 border-t space-y-2" style="border-color: var(--ds-border);">
                 <div class="text-xs" style="color: var(--ds-text-subtle);">
-                  <span class="font-medium">{t('workspaces.customers.metadata.created')}:</span> {formatAuthenticatedDateTime(customer.created_at)}
+                  <span>{t('workspaces.customers.metadata.created')}:</span> {formatAuthenticatedDateTime(customer.created_at)}
                 </div>
                 {#if customer.updated_at}
                   <div class="text-xs" style="color: var(--ds-text-subtle);">
-                    <span class="font-medium">{t('workspaces.customers.metadata.updated')}:</span> {formatAuthenticatedDateTime(customer.updated_at)}
+                    <span>{t('workspaces.customers.metadata.updated')}:</span> {formatAuthenticatedDateTime(customer.updated_at)}
                   </div>
                 {/if}
                 {#if customer.user_name}
                   <div class="text-xs" style="color: var(--ds-text-subtle);">
-                    <span class="font-medium">{t('workspaces.customers.metadata.linkedUser')}:</span> {customer.user_name} ({customer.user_email})
+                    <span>{t('workspaces.customers.metadata.linkedUser')}:</span> {customer.user_name} ({customer.user_email})
                   </div>
                 {/if}
               </div>
@@ -479,12 +479,12 @@
                 data-testid={`customer-submission-${submission.id}`}
               >
                 <div class="min-w-0">
-                  <div class="truncate text-sm font-medium {href ? 'group-hover:underline' : ''}" style="color: {href ? 'var(--ds-link)' : 'var(--ds-text)'};">
+                  <div class="truncate text-sm {href ? 'group-hover:underline' : ''}" style="color: {href ? 'var(--ds-link)' : 'var(--ds-text)'};">
                     {submission.title || submission.subject || `Submission #${submission.id}`}
                   </div>
                   <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs" style="color: var(--ds-text-subtle);">
                     {#if submission.workspace_key && submission.workspace_item_number}
-                      <span class="font-medium" style="color: var(--ds-text);">
+                      <span style="color: var(--ds-text);">
                         {submission.workspace_key}-{submission.workspace_item_number}
                       </span>
                     {/if}
@@ -493,7 +493,7 @@
                     {/if}
                     {#if submission.status_name}
                       <span
-                        class="inline-flex rounded-full px-1.5 py-0.5 font-medium"
+                        class="inline-flex rounded-full px-1.5 py-0.5"
                         style="background-color: {submission.status_color}20; color: {submission.status_color};"
                       >
                         {submission.status_name}
@@ -527,7 +527,7 @@
                 <div class="flex min-w-0 items-start gap-3">
                   <ChannelIcon class="mt-0.5 h-4 w-4 shrink-0" style="color: var(--ds-icon-subtle);" />
                   <div class="min-w-0">
-                    <div class="truncate text-sm font-medium" style="color: var(--ds-text);">
+                    <div class="truncate text-sm" style="color: var(--ds-text);">
                       {channel.channel_name || `Channel #${channel.channel_id}`}
                     </div>
                     <div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs" style="color: var(--ds-text-subtle);">

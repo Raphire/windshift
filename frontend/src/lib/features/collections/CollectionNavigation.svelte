@@ -101,7 +101,7 @@
       </div>
       <div class="flex-1 min-w-0">
         <Tooltip content={collectionName}>
-          <div class="font-medium text-sm truncate" style="color: var(--ds-text);">{collectionName}</div>
+          <div class="text-sm truncate" style="color: var(--ds-text);">{collectionName}</div>
         </Tooltip>
         <div data-testid="collection-sidebar-count" class="text-xs" style="color: var(--ds-text-subtle);">{t('collections.collection')}{itemCount !== null ? ` · ${itemCount} ${t('layout.items')}` : ''}</div>
       </div>
@@ -217,7 +217,7 @@
           <a
             href={getNavUrl(view.id)}
             data-testid="collection-nav-{view.id}"
-            class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 workspace-nav-item no-underline"
+            class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm flex items-center gap-2 workspace-nav-item no-underline"
             class:active={isActive}
           >
             <ViewIcon class="w-4 h-4" />
@@ -228,7 +228,7 @@
 
       <!-- Divider + Collection section -->
       <div class="mt-4 pt-4 border-t" style="border-color: var(--ds-border);">
-        <div class="text-xs font-semibold uppercase tracking-wide mb-2" style="color: var(--ds-text-subtle);">
+        <div class="text-xs font-medium uppercase tracking-wide mb-2" style="color: var(--ds-text-subtle);">
           Collection
         </div>
 
@@ -237,7 +237,7 @@
           <a
             href={`/collections/${collectionId}`}
             aria-label={t('collections.editCollection')}
-            class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 workspace-nav-item mt-2 no-underline"
+            class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm flex items-center gap-2 workspace-nav-item mt-2 no-underline"
           >
             <Pencil class="w-4 h-4" />
             {t('collections.editCollection')}
@@ -249,7 +249,7 @@
             <a
               href={navConfigUrl}
               data-testid="collection-nav-config-link"
-              class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 workspace-nav-item mt-2 no-underline"
+              class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm flex items-center gap-2 workspace-nav-item mt-2 no-underline"
               class:active={isNavConfigActive}
             >
               <Settings class="w-4 h-4" />

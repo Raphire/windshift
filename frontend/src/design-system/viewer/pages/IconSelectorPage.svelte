@@ -15,14 +15,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">IconSelector</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">IconSelector</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     A grid-based selector for choosing from 70+ Lucide icons with search functionality and a color picker. Ideal for workspace/project branding configuration.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       The component shows a preview, searchable icon grid, and color palette with custom color input.
     </p>
@@ -41,7 +41,7 @@
 
   <!-- Side by Side -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Multiple Selectors</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Multiple Selectors</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Each selector maintains its own state independently.
     </p>
@@ -65,7 +65,7 @@
 
   <!-- In Context -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">In Context: Workspace Settings</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">In Context: Workspace Settings</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Example of how IconSelector might be used in a workspace configuration form.
     </p>
@@ -73,7 +73,7 @@
       class="p-6 rounded-lg max-w-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h3 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Workspace Appearance</h3>
+      <h3 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Workspace Appearance</h3>
 
       <div class="mb-4">
         <Label class="mb-2">
@@ -95,7 +95,7 @@
 
       <div class="mt-6 pt-4 border-t flex gap-2" style="border-color: var(--ds-border);">
         <button
-          class="px-4 py-2 rounded text-sm font-medium text-white"
+          class="px-4 py-2 rounded text-sm text-white"
           style="background-color: var(--ds-background-brand-bold);"
         >
           Save Changes
@@ -112,7 +112,7 @@
 
   <!-- Preview Examples -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Preview Examples</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Preview Examples</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       The selected icon and color can be used to create branded workspace badges.
     </p>
@@ -135,7 +135,7 @@
             <!-- Icon would render here in real usage -->
             <span class="text-white text-xs">{item.icon.slice(0, 2)}</span>
           </div>
-          <span class="font-medium" style="color: var(--ds-text);">{item.name}</span>
+          <span style="color: var(--ds-text);">{item.name}</span>
         </div>
       {/each}
     </div>
@@ -143,7 +143,7 @@
 
   <!-- Available Icons -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Available Icons</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Available Icons</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       The selector includes 70+ carefully curated Lucide icons covering common use cases.
     </p>
@@ -161,7 +161,7 @@
 
   <!-- Color Palette -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Color Palette</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Color Palette</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       25 pre-selected colors with good contrast and variety, plus a custom color picker.
     </p>
@@ -184,7 +184,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -192,9 +192,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -230,7 +230,7 @@
 
   <!-- Events Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Events</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Events</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -238,8 +238,8 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Event</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Description</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Event</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Description</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

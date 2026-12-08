@@ -170,7 +170,7 @@
 
   .pie-wrapper :global(.pie-percent) {
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: var(--ds-weight-semibold);
     fill: var(--ds-text);
     text-anchor: middle;
     dominant-baseline: central;
@@ -189,7 +189,7 @@
 
   .summary-value {
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
   }
 
@@ -231,7 +231,7 @@
 
   .legend-label {
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
     color: var(--ds-text);
   }
 

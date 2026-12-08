@@ -138,14 +138,14 @@
         <WsIcon class="w-2 h-2" />
       {/if}
     </div>
-    <span class="font-medium">{workspace.key ?? workspace.label ?? workspace.name ?? ''}</span>
+    <span>{workspace.key ?? workspace.label ?? workspace.name ?? ''}</span>
   {/snippet}
 
   {#snippet itemSnippet({ item: workspace, isSelected })}
     <div class="flex items-center gap-3 flex-1 min-w-0">
       <!-- Workspace Icon/Avatar -->
       <div class="flex-shrink-0">
-        <div class="w-6 h-6 rounded-md flex items-center justify-center text-white text-xs font-medium overflow-hidden"
+        <div class="w-6 h-6 rounded-md flex items-center justify-center text-white text-xs overflow-hidden"
              style="background-color: {workspace.color || '#3b82f6'};">
           {#if workspace.avatar || workspace.image}
             <img src={workspace.avatar || workspace.image} alt="" class="w-full h-full object-cover" />
@@ -159,11 +159,11 @@
       <!-- Workspace Info -->
       <div class="flex flex-col min-w-0">
         <div class="flex items-center gap-2">
-          <span class="font-medium text-xs px-1.5 py-0.5 rounded"
+          <span class="text-xs px-1.5 py-0.5 rounded"
                 style="background-color: var(--ds-surface); color: var(--ds-text-subtle);">
             {workspace.key}
           </span>
-          <span class="font-medium truncate">{workspace.name}</span>
+          <span class="truncate">{workspace.name}</span>
         </div>
         {#if workspace.description}
           <span class="text-sm truncate" style="color: var(--ds-text-subtle);">{workspace.description}</span>

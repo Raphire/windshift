@@ -218,7 +218,7 @@
   .section {
     padding: 0.6rem 0.875rem 0.3rem;
     font-size: 0.75rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--ds-text-subtle);

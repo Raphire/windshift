@@ -51,14 +51,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Colors</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Colors</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Design system color tokens for consistent styling across the application.
   </p>
 
   <!-- Primary Brand Palette -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
       Primary Brand Palette
     </h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
@@ -79,7 +79,7 @@
 
   <!-- Surface Colors -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
       Surface Colors
     </h2>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -97,7 +97,7 @@
 
   <!-- Text Colors -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
       Text Colors
     </h2>
     <div
@@ -106,7 +106,7 @@
     >
       {#each textColors as color}
         <div class="flex items-center justify-between">
-          <span style="color: var({color.name});" class="font-medium">
+          <span style="color: var({color.name});">
             {color.description}
           </span>
           <code class="text-xs" style="color: var(--ds-text-subtle);">{color.name}</code>
@@ -117,7 +117,7 @@
 
   <!-- Border Colors -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
       Border Colors
     </h2>
     <div class="grid grid-cols-3 gap-4">
@@ -135,7 +135,7 @@
 
   <!-- Interactive Colors -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
       Interactive Colors
     </h2>
     <div class="flex flex-wrap gap-3">
@@ -153,7 +153,7 @@
 
   <!-- Feedback Colors -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
       Feedback Colors
     </h2>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -164,7 +164,7 @@
             <div class="flex-1 h-12" style="background-color: var({color.subtle});"></div>
           </div>
           <div class="p-3" style="background-color: var(--ds-surface-raised);">
-            <span class="text-sm font-medium" style="color: var(--ds-text);">{color.description}</span>
+            <span class="text-sm" style="color: var(--ds-text);">{color.description}</span>
           </div>
         </div>
       {/each}
@@ -173,7 +173,7 @@
 
   <!-- Accent Colors -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
       Accent Colors
     </h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">

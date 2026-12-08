@@ -81,7 +81,7 @@
     style="border-color: var(--ds-border);"
   >
     {#if !collapsed}
-      <h3 class="text-sm font-semibold" style="color: var(--ds-text);">{t('collections.filters')}</h3>
+      <h3 class="text-sm font-medium" style="color: var(--ds-text);">{t('collections.filters')}</h3>
     {/if}
     <button
       onclick={toggleCollapse}

@@ -39,7 +39,7 @@
       {@const isActive = activeTab === tab.id}
       {@const TabIcon = tab.icon}
       <button
-        class="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded text-xs font-medium transition-colors"
+        class="flex-1 flex items-center justify-center gap-1.5 px-2 py-1.5 rounded text-xs transition-colors"
         style={isActive
           ? 'background-color: var(--ds-surface-raised); color: var(--ds-text); box-shadow: var(--shadow-sm);'
           : 'color: var(--ds-text-subtle);'}

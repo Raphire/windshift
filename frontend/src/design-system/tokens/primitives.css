@@ -218,6 +218,28 @@
   --font-semibold: 600;
   --font-bold: 700;
 
+  /* Weight roles used by app chrome, component CSS and the isolated form
+     embed. Ordinary labels, rows and card titles start at regular; medium is
+     for section structure and selected state. */
+  --ds-weight-regular: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
+  --ds-weight-bold: 700;
+
+  /* Outline weight per icon family. Lucide draws on a 24px grid at stroke 2;
+     Tabler's 24px grid carries slightly more ink per stroke. */
+  --ds-icon-stroke: 1.75;
+  --ds-icon-stroke-tabler: 1.5;
+  --ds-icon-stroke-emphasis: 2.25;
+
+  /* Shared rendered icon sizes. */
+  --ds-icon-size-compact: 12px;
+  --ds-icon-size-metadata: 14px;
+  --ds-icon-size-inline: 16px;
+  --ds-icon-size-action: 18px;
+  --ds-icon-size-navigation: 20px;
+  --ds-icon-size-header: 24px;
+
   /* Letter Spacing */
   --tracking-tighter: -0.05em;
   --tracking-tight: -0.025em;

@@ -18,7 +18,7 @@
 </script>
 
 <div class="space-y-4">
-  <h2 class="text-lg font-semibold" style="color: var(--ds-text);">{title}</h2>
+  <h2 class="text-lg font-medium" style="color: var(--ds-text);">{title}</h2>
 
   {#if statusBreakdown && statusBreakdown.length > 0}
     {#each statusBreakdown as category}
@@ -39,7 +39,7 @@
               class="w-3 h-3 rounded-full"
               style="background-color: {category.category_color || '#9ca3af'};"
             ></div>
-            <span class="font-medium" style="color: var(--ds-text);">
+            <span style="color: var(--ds-text);">
               {objectDisplayName({
                 name: category.category_name,
                 builtin_key: category.category_builtin_key,

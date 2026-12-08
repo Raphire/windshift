@@ -26,10 +26,8 @@
   );
 
   const variantClasses = $derived(
-    variant === 'primary'
-      ? 'bg-[var(--ds-interactive)] bg-primary text-white text-sm font-medium transition'
-      : variant === 'accent'
-        ? `nav-button nav-button-accent ${isActive ? 'nav-button-selected' : ''}`
+    variant === 'primary' || variant === 'accent'
+      ? `nav-button nav-button-accent ${isActive ? 'nav-button-selected' : ''}`
       : `nav-button ${isActive ? 'nav-button-selected' : ''}`
   );
 

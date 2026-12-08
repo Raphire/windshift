@@ -476,7 +476,7 @@
     <div class="min-h-screen flex items-center justify-center w-full px-6" data-testid="startup-error">
       <div class="text-center max-w-sm">
         <img src="windshift-3.svg" alt={brandStore.siteTitle} width="64" height="64" class="w-16 h-16 mx-auto mb-4 opacity-75" />
-        <h1 class="text-xl font-semibold mb-2">
+        <h1 class="text-xl font-medium mb-2">
           {getStartupCopy('errors.failedToLoad', i18nReady, t)} {brandStore.siteTitle}
         </h1>
         <p class="text-ds-text-subtle mb-5">{getStartupCopy(startupError, i18nReady, t)}</p>
@@ -545,7 +545,7 @@
       data-testid="shell-bootstrap-error"
     >
       <div class="text-center max-w-sm">
-        <h1 class="text-xl font-semibold mb-2">
+        <h1 class="text-xl font-medium mb-2">
           {getStartupCopy('errors.failedToLoad', i18nReady, t)}
         </h1>
         <p class="text-ds-text-subtle mb-5">
@@ -583,7 +583,7 @@
         <!-- Login dialog will show, but we can show a minimal background -->
         <div class="text-center">
           <img src="windshift-3.svg" alt={brandStore.siteTitle} width="64" height="64" class="w-16 h-16 mx-auto mb-4 opacity-50" />
-          <h1 class="text-2xl font-bold text-ds-text-subtlest mb-2">{brandStore.siteTitle}</h1>
+          <h1 class="text-2xl font-semibold text-ds-text-subtlest mb-2">{brandStore.siteTitle}</h1>
           <p class="text-ds-text-subtle">{t('footer.platformName')}</p>
         </div>
       {/if}
@@ -667,13 +667,4 @@
     background-color: var(--ds-background-neutral-hovered);
   }
 
-  /* Exception: Primary buttons should keep their original colors and hover behavior */
-  :global(.themed-nav .bg-primary) {
-    color: var(--ds-text-inverse) !important;
-    background-color: var(--ds-interactive) !important;
-  }
-
-  :global(.themed-nav .bg-primary:hover) {
-    background-color: var(--ds-interactive-hovered) !important;
-  }
 </style>

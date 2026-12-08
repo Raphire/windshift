@@ -129,7 +129,7 @@
 
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <h4 class="text-sm font-semibold text-ds-text">{forwardingHeading}</h4>
+          <h4 class="text-sm font-medium text-ds-text">{forwardingHeading}</h4>
           {#if data.unlisted_proxies?.length}
             <Lozenge appearance="warning">{forwardingBadge}</Lozenge>
           {:else}
@@ -146,7 +146,7 @@
 
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <h4 class="text-sm font-semibold text-ds-text">Private clients</h4>
+          <h4 class="text-sm font-medium text-ds-text">Private clients</h4>
           <Lozenge appearance="info">Identified directly</Lozenge>
         </div>
         <DataTable

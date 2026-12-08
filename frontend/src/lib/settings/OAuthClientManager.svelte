@@ -291,7 +291,7 @@
 				>
 					<div class="flex-1 min-w-0">
 						<div class="flex items-center gap-2 flex-wrap">
-							<h3 class="text-sm font-medium" style="color: var(--ds-text);">
+							<h3 class="text-sm" style="color: var(--ds-text);">
 								{client.display_name}
 							</h3>
 							<Lozenge appearance={client.enabled ? 'success' : 'default'}>

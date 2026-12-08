@@ -355,6 +355,12 @@ const tmplSrc = `<!DOCTYPE html>
 
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: Monaco, Menlo, "Ubuntu Mono", monospace;
+
+  /* Same weight roles as the web UI: regular rows and labels, medium for
+     structure, semibold only for headings and stat values. */
+  --ds-weight-regular: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -382,8 +388,8 @@ body {
   background: var(--ds-surface);
 }
 .container { max-width: 1280px; margin: 0 auto; padding: var(--space-8) var(--space-6); }
-h1 { font-size: 24px; font-weight: 600; margin: 0 0 var(--space-2) 0; letter-spacing: -0.01em; }
-h2 { font-size: 16px; font-weight: 600; margin: var(--space-8) 0 var(--space-3) 0; letter-spacing: -0.005em; }
+h1 { font-size: 24px; font-weight: var(--ds-weight-semibold); margin: 0 0 var(--space-2) 0; letter-spacing: -0.01em; }
+h2 { font-size: 16px; font-weight: var(--ds-weight-medium); margin: var(--space-8) 0 var(--space-3) 0; letter-spacing: -0.005em; }
 .meta { color: var(--ds-text-subtle); margin-bottom: var(--space-6); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-6); }
@@ -393,8 +399,8 @@ h2 { font-size: 16px; font-weight: 600; margin: var(--space-8) 0 var(--space-3) 
   border-radius: var(--radius-lg);
   padding: var(--space-4);
 }
-.card .label { color: var(--ds-text-subtle); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
-.card .value { font-size: 24px; font-weight: 600; margin-top: var(--space-1); }
+.card .label { color: var(--ds-text-subtle); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: var(--ds-weight-medium); }
+.card .value { font-size: 24px; font-weight: var(--ds-weight-semibold); margin-top: var(--space-1); }
 .card.accent .value { color: var(--ds-interactive); }
 .card.info .value    { color: var(--ds-status-info-fg); }
 .card.warning .value { color: var(--ds-status-warning-fg); }
@@ -414,7 +420,7 @@ thead th {
   position: sticky; top: 0;
   background: var(--ds-surface-hovered);
   text-align: left;
-  font-weight: 600;
+  font-weight: var(--ds-weight-medium);
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -437,7 +443,7 @@ tbody tr:hover { background: var(--ds-surface-hovered); }
   display: inline-block;
   font-family: var(--font-sans);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: var(--ds-weight-medium);
   letter-spacing: 0.04em;
   padding: 2px var(--space-2);
   border-radius: var(--radius-md);
@@ -448,7 +454,7 @@ tbody tr:hover { background: var(--ds-surface-hovered); }
 .tag--warning { background: var(--ds-status-warning-bg); color: var(--ds-status-warning-fg); border-color: var(--ds-status-warning-bd); }
 .tag--danger  { background: var(--ds-status-danger-bg);  color: var(--ds-status-danger-fg);  border-color: var(--ds-status-danger-bd); }
 .tag--generic { background: var(--ds-surface-hovered);   color: var(--ds-text-subtle);       border-color: var(--ds-border); }
-.tag .count { opacity: 0.75; margin-left: 4px; font-weight: 500; }
+.tag .count { opacity: 0.75; margin-left: 4px; font-weight: var(--ds-weight-regular); }
 
 tr.row-fresh td:first-child { border-left: 3px solid var(--ds-success); }
 tr.row-aging td:first-child { border-left: 3px solid var(--ds-warning); }

@@ -120,7 +120,7 @@
       <div>
         <label
           for="public-board-slug"
-          class="mb-1.5 block text-sm font-medium"
+          class="mb-1.5 block text-sm"
           style="color: var(--ds-text);"
         >
           {t('collections.publicBoardSharing.boardUrl')}

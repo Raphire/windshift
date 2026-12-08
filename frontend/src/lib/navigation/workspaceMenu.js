@@ -67,7 +67,6 @@ export function workspaceMenuItems(workspaces, searchQuery, onSearch, t, recentW
     title: t('nav.manageWorkspaces'),
     subtitle: t('nav.manageWorkspacesSubtitle'),
     color: 'var(--ds-text-link)',
-    class: 'font-medium',
     href: '/workspaces',
   });
 

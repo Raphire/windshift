@@ -133,7 +133,7 @@
         <Link2 class="w-6 h-6" style="color: var(--ds-icon);" />
       </div>
       <div class="flex-1">
-        <h3 class="text-base font-medium" style="color: var(--ds-text);">
+        <h3 class="text-base" style="color: var(--ds-text);">
           {t('users.enableCalendarSubscription')}
         </h3>
         <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
@@ -154,7 +154,7 @@
       style="border-color: var(--ds-border); background-color: var(--ds-surface-raised);"
     >
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-medium" style="color: var(--ds-text);">{t('users.yourCalendarFeedUrl')}</h3>
+        <h3 class="text-base" style="color: var(--ds-text);">{t('users.yourCalendarFeedUrl')}</h3>
         <button
           class="text-sm px-2 py-1 rounded hover-bg"
           style="color: var(--ds-link);"
@@ -190,17 +190,17 @@
       class="border rounded-lg p-6"
       style="border-color: var(--ds-border); background-color: var(--ds-surface-raised);"
     >
-      <h3 class="text-base font-medium mb-4" style="color: var(--ds-text);">{t('users.howToSubscribe')}</h3>
+      <h3 class="text-base mb-4" style="color: var(--ds-text);">{t('users.howToSubscribe')}</h3>
       <div class="space-y-4 text-sm" style="color: var(--ds-text-subtle);">
         {#each subscriptionSteps as step, index}
           <div class="flex items-start gap-3">
             <span
-              class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-medium"
+              class="flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs"
               style="background-color: var(--ds-background-neutral); color: var(--ds-text);"
             >{index + 1}</span>
             <div>
               {#if step.title}
-                <p class="font-medium" style="color: var(--ds-text);">{step.title}</p>
+                <p style="color: var(--ds-text);">{step.title}</p>
               {/if}
               <p>{step.description}</p>
             </div>

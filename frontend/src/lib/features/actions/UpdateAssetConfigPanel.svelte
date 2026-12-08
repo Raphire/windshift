@@ -45,7 +45,7 @@
 <div class="space-y-4">
   <!-- Step 1: Select source asset field -->
   <div>
-    <label for="source-asset-field" class="block text-xs font-medium mb-1">{t('actions.config.sourceAssetField')}</label>
+    <label for="source-asset-field" class="block text-xs mb-1">{t('actions.config.sourceAssetField')}</label>
     <Select
       id="source-asset-field"
       options={[{ value: '', label: t('actions.config.selectAssetField') }, ...assetFields.map(f => ({ value: f.field_name, label: f.name ?? f.display_name ?? f.label ?? f.field_name }))]}
@@ -59,7 +59,7 @@
   <!-- Step 2: Select target asset type -->
   {#if selectedNode.data?.config?.source_field_id}
     <div>
-      <label for="target-asset-type" class="block text-xs font-medium mb-1">{t('actions.config.targetAssetType')}</label>
+      <label for="target-asset-type" class="block text-xs mb-1">{t('actions.config.targetAssetType')}</label>
       <Select
         id="target-asset-type"
         options={[{ value: '', label: t('actions.config.selectAssetType') }, ...assetTypes.map(a => ({ value: a.id, label: a.name }))]}

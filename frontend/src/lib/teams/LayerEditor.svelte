@@ -170,7 +170,7 @@
 
 <div class="space-y-3">
   <div class="flex items-center justify-between">
-    <h5 class="text-sm font-medium" style="color: var(--ds-text)">
+    <h5 class="text-sm" style="color: var(--ds-text)">
       {t('teams.oncall.layers')}
     </h5>
     {#if canEdit}
@@ -204,7 +204,7 @@
               <span class="text-xs font-mono px-1.5 py-0.5 rounded" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                 #{layer.priority}
               </span>
-              <span class="text-sm font-medium" style="color: var(--ds-text)">
+              <span class="text-sm" style="color: var(--ds-text)">
                 {layer.name}
               </span>
               <Lozenge color="blue" text={layer.rotation_type} />
@@ -250,43 +250,43 @@
   <div class="px-6 py-4 max-h-[70vh] overflow-y-auto space-y-4">
     <div class="grid grid-cols-2 gap-4">
       <div>
-        <label for="layer-name" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="layer-name" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.oncall.layerName')}
         </label>
         <Input id="layer-name" bind:value={formData.name} required />
       </div>
       <div>
-        <label for="layer-priority" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="layer-priority" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.oncall.priority')}
         </label>
         <Input id="layer-priority" type="number" bind:value={formData.priority} min="1" />
       </div>
       <div>
-        <label for="layer-rotation-type" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="layer-rotation-type" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.oncall.rotationType')}
         </label>
         <Select id="layer-rotation-type" bind:value={formData.rotation_type} options={rotationOptions} />
       </div>
       <div>
-        <label for="layer-interval" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="layer-interval" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.oncall.intervalDays')}
         </label>
         <Input id="layer-interval" type="number" bind:value={formData.rotation_interval_days} min="0" />
       </div>
       <div>
-        <label for="layer-handoff" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="layer-handoff" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.oncall.handoffTime')}
         </label>
         <Input id="layer-handoff" type="time" bind:value={formData.handoff_time} />
       </div>
       <div>
-        <label for="layer-start" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="layer-start" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.oncall.startDate')}
         </label>
         <Input id="layer-start" dataTestid="layer-start" type="date" bind:value={formData.start_date} required />
       </div>
       <div class="col-span-2">
-        <label for="layer-end" class="block text-sm font-medium" style="color: var(--ds-text)">
+        <label for="layer-end" class="block text-sm" style="color: var(--ds-text)">
           {t('teams.oncall.endDateOptional')}
         </label>
         <Input id="layer-end" type="date" bind:value={formData.end_date} />
@@ -294,7 +294,7 @@
     </div>
 
     <div>
-      <h6 class="text-sm font-medium mb-2" style="color: var(--ds-text)">
+      <h6 class="text-sm mb-2" style="color: var(--ds-text)">
         {t('teams.oncall.members')}
       </h6>
       <div class="max-w-md mb-3">

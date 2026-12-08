@@ -1,0 +1,32 @@
+{
+  "font-weight": {
+    "lib/editors/MilkdownEditor.svelte": "Rich-text editor content and ProseMirror chrome own their typography; authored bold keeps its authored weight. Owner: editors.",
+    "lib/widgets/Chart.svelte": "Chart axis and centre labels belong to the visualization geometry, not app chrome. Owner: widgets."
+  },
+  "inline-svg": {
+    "lib/editors/milkdown-table-block-icons.js": "Render-button HTML strings injected into the Crepe table controls; Svelte components cannot render there. Owner: editors.",
+    "lib/widgets/Chart.svelte": "Chart geometry (axes, donut, series), not interchangeable with an outline icon. Owner: widgets.",
+    "lib/widgets/TestCoverageWidget.svelte": "Pie chart wrapper for the coverage widget. Owner: widgets.",
+    "lib/widgets/MilestoneProgressWidget.svelte": "Pie chart wrapper for milestone progress. Owner: widgets.",
+    "lib/components/PieChartSegments.svelte": "Donut/ring geometry primitive, not an icon glyph. Owner: design system.",
+    "lib/components/Progress.svelte": "Progress ring geometry; stroke width encodes track thickness. Owner: design system.",
+    "lib/components/ProgressSummary.svelte": "Progress ring geometry with a variable radius. Owner: design system.",
+    "lib/components/Seagulls.svelte": "Decorative artwork, not an outline icon; keep the supplied shapes. Owner: branding.",
+    "lib/components/GradientPicker.svelte": "Gradient preview canvas. Owner: design system.",
+    "lib/components/GradientSelector.svelte": "Gradient preview canvas. Owner: design system.",
+    "lib/components/DragHandleDots.svelte": "Six-dot drag affordance with fixed dot geometry and hit area. Owner: design system.",
+    "lib/components/Checkbox.svelte": "Native checkbox check mark drawn on the filled control, not a standalone icon. Owner: design system.",
+    "lib/components/Button.svelte": "Loading spinner arc inside the button. Owner: design system.",
+    "lib/layout/ActionButton.svelte": "Loading spinner arc inside the action button. Owner: layout.",
+    "lib/features/workflows/StatusNode.svelte": "Canvas node state glyph and workflow connector geometry. Owner: workflows.",
+    "lib/features/workflows/SvelteFlowDesigner.svelte": "Workflow connector markers and grid geometry. Owner: workflows.",
+    "lib/features/collections/CollectionRoadmap.svelte": "Dependency arrow overlay between rows. Owner: collections.",
+    "lib/features/testing/TestCoverageReport.svelte": "Pie chart plus status glyphs emitted inside HTML cell strings, where Svelte components cannot render. Owner: testing."
+  },
+  "icon-stroke": {
+    "lib/widgets/MilestoneProgressWidget.svelte": "strokeWidth={10} is the ring thickness passed to PieChartSegments, not an icon outline. Owner: widgets.",
+    "lib/features/chat/ChatToolTrace.svelte": "11px status glyphs keep stroke 2 so they stay recognizable at 100% zoom; intentionally above the family role. Owner: chat.",
+    "lib/features/personal/PersonalTasksPanel.svelte": "Checkmark overlaid on a filled done-state dot; deliberate small-glyph emphasis. Owner: personal.",
+    "lib/mobile/MobileItemDetail.svelte": "Checkmark overlaid on a filled done-state dot; deliberate small-glyph emphasis. Owner: mobile."
+  }
+}

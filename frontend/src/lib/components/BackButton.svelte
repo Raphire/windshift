@@ -40,7 +40,7 @@
 
   const classes = $derived(
     cn(
-      'inline-flex items-center rounded-sm font-medium no-underline transition-colors',
+      'inline-flex items-center rounded-sm font-normal no-underline transition-colors',
       'text-[var(--ds-text-subtle)] hover:text-[var(--ds-text)]',
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ds-border-focused)]',
       disabled && 'pointer-events-none opacity-50',

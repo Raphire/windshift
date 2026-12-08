@@ -47,7 +47,7 @@
               {:else}
                 <Target class="w-4 h-4" style="color: var(--ds-icon-accent);" />
               {/if}
-              <span class="text-sm font-medium truncate" style="color: var(--ds-text);">
+              <span class="text-sm truncate" style="color: var(--ds-text);">
                 {m.milestone_name}
               </span>
             </div>
@@ -65,7 +65,7 @@
               {/if}
             </p>
           </div>
-          <span class="text-sm font-semibold" style="color: var(--ds-text);">
+          <span class="text-sm font-medium" style="color: var(--ds-text);">
             {Math.round(m.percent_complete)}%
           </span>
         </div>

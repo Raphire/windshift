@@ -579,7 +579,7 @@
 
         <!-- Header -->
         <div class="flex items-center justify-between mb-6">
-          <h1 class="text-2xl font-semibold" style="color: var(--ds-text);">{directAsset.title}</h1>
+          <h1 class="text-2xl font-medium" style="color: var(--ds-text);">{directAsset.title}</h1>
           <div class="flex items-center gap-2">
             <button
               class="hover-bg p-2 rounded-lg transition-colors"
@@ -644,7 +644,7 @@
     <!-- Category tree -->
     <div class="flex-1 overflow-auto p-4">
       <button
-        class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2"
+        class="nav-link w-full text-left px-3 py-2 rounded-lg text-sm transition-all flex items-center gap-2"
 
         class:active={selectedCategoryId === null}
         onclick={() => selectCategory(null)}
@@ -660,7 +660,7 @@
               <div
                 role="button"
                 tabindex="0"
-                class="nav-link w-full text-left px-3 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1 cursor-pointer"
+                class="nav-link w-full text-left px-3 py-1.5 rounded-lg text-sm transition-all flex items-center gap-1 cursor-pointer"
 
                 class:active={selectedCategoryId === category.id}
                 onclick={() => selectCategory(category.id)}
@@ -888,7 +888,7 @@
         onresize={(width) => assetPanelWidth = width}
       />
       <div class="p-4 flex items-center justify-between" style="border-bottom: 1px solid var(--ds-border);">
-        <h2 class="font-semibold truncate" style="color: var(--ds-text);">{selectedAsset.title}</h2>
+        <h2 class="font-medium truncate" style="color: var(--ds-text);">{selectedAsset.title}</h2>
         <div class="flex items-center gap-1">
           <button
             class="hover-bg p-1 rounded"
@@ -992,7 +992,7 @@
       </div>
       {#if selectedTypeFields.length > 0}
         <div class="border-t pt-4 mt-4" style="border-color: var(--ds-border);">
-          <h4 class="text-sm font-medium mb-3" style="color: var(--ds-text-subtle);">Custom Fields</h4>
+          <h4 class="text-sm mb-3" style="color: var(--ds-text-subtle);">Custom Fields</h4>
           {#each selectedTypeFields as field}
             <div class="mb-4">
               <Label color="default" class="mb-1">

@@ -86,7 +86,7 @@
       {#if newCount > 0}
         <span
           data-testid="notifications-new-badge"
-          class="absolute -top-1 -right-1 text-xs font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center"
+          class="absolute -top-1 -right-1 text-xs font-semibold rounded-full min-w-[18px] h-[18px] flex items-center justify-center"
           style="background-color: var(--ds-danger); color: var(--ds-text-inverse);"
         >
           {newCount > 99 ? '99+' : newCount}
@@ -110,13 +110,13 @@
     >
       <!-- Header -->
       <div class="p-4 shrink-0 flex items-center justify-between" style="border-bottom: 1px solid var(--ds-border);">
-        <h3 class="text-lg font-semibold" style="color: var(--ds-text);">{t('notifications.title')}</h3>
+        <h3 class="text-lg font-medium" style="color: var(--ds-text);">{t('notifications.title')}</h3>
         <div class="flex items-center gap-2">
           {#if unreadCount > 0}
             <button
               data-testid="notifications-mark-all-read"
               onclick={handleMarkAllRead}
-              class="text-sm font-medium flex items-center gap-1"
+              class="text-sm flex items-center gap-1"
               style="color: var(--ds-link);"
               title={t('notifications.markAllAsRead')}
             >
@@ -159,7 +159,7 @@
       {#if $notifications.length > 0}
         <div class="p-3 shrink-0 text-center" style="border-top: 1px solid var(--ds-border);">
           <button
-            class="text-sm font-medium view-all-btn"
+            class="text-sm view-all-btn"
             data-testid="notifications-view-all"
             onclick={() => {
               navigate('/notifications');

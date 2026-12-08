@@ -268,7 +268,7 @@
     background: var(--ds-interactive);
     color: var(--ds-text-inverse, #fff);
     font: inherit;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     cursor: pointer;
   }
   .retry:disabled { opacity: 0.6; }
@@ -308,7 +308,7 @@
     align-items: center;
     gap: 0.4rem;
     font-size: 1.35rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
     margin: 0 0 0.35rem;
     line-height: 1.25;
@@ -326,7 +326,7 @@
   .subpages { margin-top: 1.75rem; border-top: 1px solid var(--ds-border); padding-top: 1rem; }
   .section-title {
     font-size: 0.9375rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
     margin: 0 0 0.5rem;
   }
@@ -379,12 +379,12 @@
     color: var(--ds-text);
     font-family: inherit;
     font-size: 1.35rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     line-height: 1.25;
     overflow: hidden;
     resize: none;
   }
-  .hero-title::placeholder { color: var(--ds-text-subtlest, var(--ds-text-subtle)); font-weight: var(--font-semibold, 600); }
+  .hero-title::placeholder { color: var(--ds-text-subtlest, var(--ds-text-subtle)); font-weight: var(--ds-weight-medium); }
   .hero-content {
     width: 100%;
     min-height: 50dvh;
@@ -421,7 +421,7 @@
     padding: 0 1.1rem;
     border-radius: var(--radius-lg, 8px);
     font: inherit;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     cursor: pointer;
   }
   .btn.secondary {

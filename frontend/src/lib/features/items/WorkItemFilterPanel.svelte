@@ -104,7 +104,7 @@
   <div class="mb-4">
     <Panel padding="compact" rounded="md">
       <div class="text-xs" style="color: var(--ds-text-subtle);">
-        <div class="font-medium mb-1" style="color: var(--ds-text);">{t('collections.builderDisabled')}</div>
+        <div class="mb-1" style="color: var(--ds-text);">{t('collections.builderDisabled')}</div>
         <div>{t('collections.builderDisabledDesc')}</div>
       </div>
     </Panel>
@@ -189,7 +189,7 @@
   <!-- Filter pickers -->
   <div class="space-y-4">
     <div data-testid={testId('workspace-filter')}>
-      <span class="block text-xs font-medium mb-1.5" style="color: var(--ds-text-subtle);">
+      <span class="block text-xs mb-1.5" style="color: var(--ds-text-subtle);">
         {t('collections.workspaces')}
       </span>
       <BasePicker
@@ -205,7 +205,7 @@
     </div>
 
     <div data-testid={testId('status-filter')}>
-      <span class="block text-xs font-medium mb-1.5" style="color: var(--ds-text-subtle);">
+      <span class="block text-xs mb-1.5" style="color: var(--ds-text-subtle);">
         {t('collections.status')}
       </span>
       <BasePicker
@@ -221,7 +221,7 @@
     </div>
 
     <div data-testid={testId('priority-filter')}>
-      <span class="block text-xs font-medium mb-1.5" style="color: var(--ds-text-subtle);">
+      <span class="block text-xs mb-1.5" style="color: var(--ds-text-subtle);">
         {t('collections.priority')}
       </span>
       <BasePicker
@@ -263,7 +263,7 @@
 
 <Modal bind:isOpen={showSearchModal} maxWidth="max-w-md" onclose={closeSearchModal} onSubmit={applySearch}>
   <div class="p-4">
-    <h3 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">
+    <h3 class="text-lg font-medium mb-4" style="color: var(--ds-text);">
       {t('collections.searchItemsTitle')}
     </h3>
     <Input

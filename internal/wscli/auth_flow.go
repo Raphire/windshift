@@ -308,6 +308,8 @@ const loopbackPageStyle = `<style>
     --ds-text: #172b4d;
     --ds-text-subtle: #5e6c84;
     --ds-border: #091e4224;
+    --ds-weight-medium: 500;
+    --ds-weight-semibold: 600;
     --ds-status-success-bg: #dcfce7;
     --ds-status-success-border: #86efac;
     --ds-status-success-text: #166534;
@@ -369,7 +371,7 @@ const loopbackPageStyle = `<style>
     border: 1px solid var(--ds-status-danger-border);
     color: var(--ds-status-danger-text);
   }
-  h1 { margin: 0 0 0.5rem; font-size: 1.125rem; line-height: 1.4; }
+  h1 { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: var(--ds-weight-semibold); line-height: 1.4; }
   p { margin: 0; color: var(--ds-text-subtle); font-size: 0.875rem; line-height: 1.5; }
 </style>`
 

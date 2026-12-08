@@ -698,7 +698,7 @@
               <button
                 bind:this={swimlaneSettingsButton}
                 data-testid="map-swimlanes-button"
-                class="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded transition-colors"
+                class="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded transition-colors"
                 style="background-color: var(--ctx-surface, var(--ds-background-neutral)); color: var(--ds-text); border: 1px solid var(--ctx-border, var(--ds-border));"
                 onclick={() => (swimlaneSettingsOpen = !swimlaneSettingsOpen)}
               >
@@ -712,7 +712,7 @@
                   style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border); min-width: 240px;"
                   data-testid="map-swimlanes-panel"
                 >
-                  <div class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('collections.mapSwimlaneDimension')}</div>
+                  <div class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('collections.mapSwimlaneDimension')}</div>
                   <Select
                     id="map-swimlane-dimension"
                     value={swimlaneDimension || ''}
@@ -748,7 +748,7 @@
               <!-- Breadcrumb Button -->
               <button
                 onclick={() => navigateToLevel(breadcrumb.id)}
-                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all {breadcrumb.isCurrent ? 'font-medium' : ''}"
+                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all {breadcrumb.isCurrent ? 'font-normal' : ''}"
                 style="{breadcrumb.isCurrent
                   ? 'color: var(--ctx-text-interactive, var(--ds-interactive)); background-color: var(--ctx-surface-info, var(--ds-surface-information)); border: 1px solid var(--ctx-border-focused, var(--ds-border-focused)); backdrop-filter: var(--ctx-backdrop, none);'
                   : 'color: var(--ctx-text-subtle, var(--ds-text)); background-color: transparent; border: 1px solid transparent;'}"
@@ -763,7 +763,7 @@
                 <!-- Text -->
                 <span class="text-sm">
                   {#if breadcrumb.itemType && breadcrumb.level !== 'root'}
-                    <span class="font-medium">{objectDisplayName(breadcrumb.itemType, 'item_type')}:</span>
+                    <span>{objectDisplayName(breadcrumb.itemType, 'item_type')}:</span>
                   {/if}
                   {breadcrumb.title}
                 </span>
@@ -926,7 +926,7 @@
             data-testid={laneKey ? `map-lane-cell-${parentId}-${laneKey}` : `drop-zone-${parentId}`}
           >
             {#if showChildCountHeader}
-              <h3 class="text-sm font-medium mb-3 text-center" style={styles.glassTextStyle}>
+              <h3 class="text-sm mb-3 text-center" style={styles.glassTextStyle}>
                 {t('collections.childWorkItems', { count: childItems.length })}
               </h3>
             {/if}
@@ -941,7 +941,7 @@
                 <button
                   data-testid={`map-add-card-${parentId}`}
                   onclick={() => initQuickAdd(parentId, laneKey)}
-                  class="map-add-card w-full flex items-center gap-2 px-3 py-2 text-sm font-medium rounded border-2 border-dashed transition-colors "
+                  class="map-add-card w-full flex items-center gap-2 px-3 py-2 text-sm rounded border-2 border-dashed transition-colors"
                   style="background-color: transparent; color: var(--ds-text-subtle);"
                 >
                   <Plus class="w-4 h-4" />
@@ -955,7 +955,7 @@
                   <button
                     data-testid={`map-add-card-${parentId}`}
                     onclick={() => initQuickAdd(parentId, laneKey)}
-                    class="map-add-card w-full flex items-center gap-2 px-3 py-2 text-sm font-medium rounded border-2 border-dashed transition-colors"
+                    class="map-add-card w-full flex items-center gap-2 px-3 py-2 text-sm rounded border-2 border-dashed transition-colors"
                     style="background-color: transparent; color: var(--ds-text-subtle);"
                   >
                     <Plus class="w-4 h-4" />
@@ -1015,7 +1015,7 @@
                   {#if lane.color}
                     <span class="h-2 w-2 rounded-full shrink-0" style="background-color: {lane.color};"></span>
                   {/if}
-                  <span class="text-sm font-medium" style={styles.glassTextStyle}>{lane.title}</span>
+                  <span class="text-sm" style={styles.glassTextStyle}>{lane.title}</span>
                   {#if lane.sublabel}
                     <span class="text-xs" style="color: var(--ds-text-subtle);">{lane.sublabel}</span>
                   {/if}

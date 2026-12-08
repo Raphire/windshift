@@ -129,7 +129,7 @@
           <img src="windshift-3.svg" alt="Windshift" class="w-14 h-14" />
         </div>
         <div class="flex-1">
-          <h1 class="text-2xl font-semibold mb-1" style="color: var(--ds-text);">
+          <h1 class="text-2xl font-medium mb-1" style="color: var(--ds-text);">
             {welcomeText}
           </h1>
           <p class="text-sm" style="color: var(--ds-text-subtle);">
@@ -148,7 +148,7 @@
         <!-- Progress Section -->
         <div class="mb-6 pb-6 border-b" style="border-color: var(--ds-border);">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-sm font-medium" style="color: var(--ds-text);">{t('onboarding.progress')}</span>
+            <span class="text-sm" style="color: var(--ds-text);">{t('onboarding.progress')}</span>
             <span class="text-sm" style="color: var(--ds-text-subtle);">{completedCount} {t('onboarding.of')} {TOTAL_STEPS} {t('onboarding.completed')}</span>
           </div>
           <div class="w-full rounded-full h-2" style="background-color: var(--ds-surface);">
@@ -173,7 +173,7 @@
               <!-- Completed state: strikethrough -->
               <h3 class="text-sm line-through" style="color: var(--ds-text-subtle);">{t('onboarding.createWorkspace')}</h3>
             {:else}
-              <h3 class="text-sm font-semibold" style="color: var(--ds-text);">{t('onboarding.createWorkspace')}</h3>
+              <h3 class="text-sm font-medium" style="color: var(--ds-text);">{t('onboarding.createWorkspace')}</h3>
               {#if activeStep === 1}
                 <p class="text-sm mt-1 mb-3" style="color: var(--ds-text-subtle);">
                   {t('onboarding.workspacesHelp')}
@@ -202,7 +202,7 @@
               <!-- Completed state: strikethrough -->
               <h3 class="text-sm line-through" style="color: var(--ds-text-subtle);">{t('onboarding.createFirstWorkItem')}</h3>
             {:else if activeStep === 2}
-              <h3 class="text-sm font-semibold" style="color: var(--ds-text);">{t('onboarding.createFirstWorkItem')}</h3>
+              <h3 class="text-sm font-medium" style="color: var(--ds-text);">{t('onboarding.createFirstWorkItem')}</h3>
               <p class="text-sm mt-1 mb-3" style="color: var(--ds-text-subtle);">
                 {t('onboarding.trackTasks')}
               </p>

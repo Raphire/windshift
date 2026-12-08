@@ -58,14 +58,14 @@
   >
     {#if selection.selectedCount > 0}
       <span
-        class="mr-1 inline-flex items-center rounded-full bg-ds-interactive px-3 py-1 text-sm font-semibold text-white"
+        class="mr-1 inline-flex items-center rounded-full bg-ds-interactive px-3 py-1 text-sm font-medium text-white"
         data-testid={`${testidPrefix}-bulk-count`}
       >
         {t('collections.bulkSelected', { count: selection.selectedCount })}
       </span>
     {:else}
       <span
-        class="mr-1 text-sm font-medium text-ds-text-subtle"
+        class="mr-1 text-sm text-ds-text-subtle"
         data-testid={`${testidPrefix}-bulk-hint`}
       >
         {t('collections.bulkSelectHint')}
@@ -77,7 +77,7 @@
       placement="top-start"
       maxWidth="max-w-xs"
       disabled={selection.bulkBusy || !selection.selectedItemsEditable}
-      triggerClass="px-3 py-1.5 rounded text-sm font-medium"
+      triggerClass="px-3 py-1.5 rounded text-sm"
       triggerStyle="color: var(--ds-text); background-color: var(--ds-background-neutral);"
       triggerTestid={`${testidPrefix}-bulk-status`}
     />
@@ -96,7 +96,7 @@
       placement="top-start"
       maxWidth="max-w-xs"
       disabled={selection.bulkBusy || !selection.selectedItemsEditable}
-      triggerClass="px-3 py-1.5 rounded text-sm font-medium"
+      triggerClass="px-3 py-1.5 rounded text-sm"
       triggerStyle="color: var(--ds-text); background-color: var(--ds-background-neutral);"
       triggerTestid={`${testidPrefix}-bulk-priority`}
     />

@@ -64,7 +64,7 @@
 <div class="space-y-6">
   <!-- Asset Type Selection -->
   <div>
-    <div class="block text-sm font-medium mb-1.5" style="color: var(--ds-text);">Asset Type <span class="text-ds-text-danger">*</span></div>
+    <div class="block text-sm mb-1.5" style="color: var(--ds-text);">Asset Type <span class="text-ds-text-danger">*</span></div>
     <div class="flex items-center gap-2">
       <div class="flex-1">
         <Select
@@ -90,7 +90,7 @@
   {#if ct.isOpen}
     <div class="rounded-lg border p-4 space-y-4" style="border-color: var(--ds-border); background: var(--ds-surface-raised);">
       <div class="flex items-center justify-between">
-        <h4 class="text-sm font-semibold" style="color: var(--ds-text);">Create New Asset Type</h4>
+        <h4 class="text-sm font-medium" style="color: var(--ds-text);">Create New Asset Type</h4>
         <button
           class="p-1 rounded hover:bg-ds-background-neutral-hovered"
           onclick={() => assetImportStore.toggleCreateType()}
@@ -101,7 +101,7 @@
 
       <!-- Type Name -->
       <div>
-        <div class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">Type Name <span class="text-ds-text-danger">*</span></div>
+        <div class="block text-xs mb-1" style="color: var(--ds-text-subtle);">Type Name <span class="text-ds-text-danger">*</span></div>
         <Input
           size="small"
           placeholder="e.g. Laptop, Vehicle, License..."
@@ -129,7 +129,7 @@
       <!-- Custom Fields -->
       {#if ct.editedFields.length > 0}
         <div>
-          <p class="text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">Custom Fields</p>
+          <p class="text-xs mb-2" style="color: var(--ds-text-subtle);">Custom Fields</p>
           <div class="space-y-2">
             {#each ct.editedFields as field, idx}
               <div class="flex items-start gap-2 p-2 rounded border" style="border-color: var(--ds-border); background: var(--ds-background-input);">
@@ -197,7 +197,7 @@
   <!-- File Upload -->
   {#if !upload.uploadId}
     <div>
-      <div class="block text-sm font-medium mb-1.5" style="color: var(--ds-text);">CSV File <span class="text-ds-text-danger">*</span></div>
+      <div class="block text-sm mb-1.5" style="color: var(--ds-text);">CSV File <span class="text-ds-text-danger">*</span></div>
 
       <!-- Drop zone -->
       <button
@@ -214,7 +214,7 @@
           <p class="mt-2 text-sm" style="color: var(--ds-text-subtle);">Uploading...</p>
         {:else}
           <IconUpload class="w-8 h-8 mx-auto mb-2" style="color: var(--ds-text-subtle);" />
-          <p class="text-sm font-medium" style="color: var(--ds-text);">
+          <p class="text-sm" style="color: var(--ds-text);">
             Drop your CSV file here or click to browse
           </p>
           <DescriptionText>
@@ -243,7 +243,7 @@
     <div class="flex items-center gap-3 p-3 rounded-lg border" style="border-color: var(--ds-border); background: var(--ds-background-input);">
       <IconFileSpreadsheet class="w-5 h-5 flex-shrink-0" style="color: var(--ds-text-accent);" />
       <div class="flex-1 min-w-0">
-        <p class="text-sm font-medium truncate" style="color: var(--ds-text);">{upload.fileName}</p>
+        <p class="text-sm truncate" style="color: var(--ds-text);">{upload.fileName}</p>
         <p class="text-xs" style="color: var(--ds-text-subtle);">
           {formatFileSize(upload.fileSize)} &middot; {upload.totalRows} rows &middot; delimiter: {upload.delimiter === 'tab' ? 'Tab' : `"${upload.delimiter}"`}
         </p>
@@ -264,7 +264,7 @@
     <!-- CSV Preview -->
     {#if upload.previewRows.length > 0}
       <div>
-        <p class="text-sm font-medium mb-2" style="color: var(--ds-text);">Preview</p>
+        <p class="text-sm mb-2" style="color: var(--ds-text);">Preview</p>
         <div class="overflow-x-auto rounded border" style="border-color: var(--ds-border);">
           <table class="w-full text-xs">
             <thead>

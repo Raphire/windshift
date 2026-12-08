@@ -311,7 +311,7 @@ import X from '@lucide/svelte/icons/x';
           <div class="flex flex-wrap gap-2 mb-2">
             {#each formPages as page (page.id)}
               <span
-                class="inline-flex items-center gap-1.5 pl-2 pr-1 py-1 rounded-full text-xs font-medium bg-[var(--ds-background-neutral)] text-[var(--ds-text)]"
+                class="inline-flex items-center gap-1.5 pl-2 pr-1 py-1 rounded-full text-xs bg-[var(--ds-background-neutral)] text-[var(--ds-text)]"
                 data-testid="agent-skill-page-chip"
               >
                 <FileText class="w-3.5 h-3.5 shrink-0 text-[var(--ds-text-subtle)]" />
@@ -351,7 +351,7 @@ import X from '@lucide/svelte/icons/x';
 
       <div class="rounded-md border border-[var(--ds-border)] bg-[var(--ds-background-neutral)] px-3 py-2" data-testid="agent-skill-usage">
         <div class="flex items-center justify-between gap-3 text-xs">
-          <span class="font-medium text-[var(--ds-text)]">Activation size</span>
+          <span class="text-[var(--ds-text)]">Activation size</span>
           <span class={overBudget ? 'text-[var(--ds-text-danger)]' : 'text-[var(--ds-text-subtle)]'}>
             {Math.ceil(estimatedBytes / 1024)} / 256 KiB · ~{estimatedTokens.toLocaleString()} / 65,536 tokens
           </span>

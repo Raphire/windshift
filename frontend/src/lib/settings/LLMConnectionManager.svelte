@@ -375,7 +375,7 @@
 
 {#snippet connectionNameCell(conn)}
   <div class="flex items-center gap-2">
-    <span class="font-medium" style="color: var(--ds-text);">{conn.name}</span>
+    <span style="color: var(--ds-text);">{conn.name}</span>
     {#if conn.is_default}
       <Lozenge appearance="info" size="sm">{t('settings.adminOperations.llmConnections.default')}</Lozenge>
     {/if}
@@ -422,7 +422,7 @@
 {#snippet connectionForm()}
   <!-- Name -->
   <div>
-    <label for="llm-connection-name" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('common.name')}</label>
+    <label for="llm-connection-name" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('common.name')}</label>
     <Input
       id="llm-connection-name"
       type="text"
@@ -434,7 +434,7 @@
 
   <!-- Provider Type -->
   <div>
-    <label for="llm-connection-provider" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.provider')}</label>
+    <label for="llm-connection-provider" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.provider')}</label>
     <Select
       id="llm-connection-provider"
       bind:value={form.provider_type}
@@ -453,7 +453,7 @@
   <!-- Base URL (only for local/custom) -->
   {#if isLocalProvider}
     <div>
-      <label for="llm-connection-base-url" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.baseUrl')}</label>
+      <label for="llm-connection-base-url" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.baseUrl')}</label>
       <Input
         id="llm-connection-base-url"
         type="text"
@@ -466,7 +466,7 @@
 
   <!-- API Key -->
   <div>
-    <label for="llm-connection-api-key" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.apiKey')}</label>
+    <label for="llm-connection-api-key" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.apiKey')}</label>
     <Input
       id="llm-connection-api-key"
       type="password"
@@ -478,7 +478,7 @@
 
   <!-- Model -->
   <div>
-    <label for="llm-connection-model" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.model')}</label>
+    <label for="llm-connection-model" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.model')}</label>
     {#if isDynamicProvider}
       <div class="space-y-2">
         <BasePicker
@@ -543,7 +543,7 @@
 
   <!-- Provider Config -->
   <div>
-    <label for="llm-connection-provider-config" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.providerConfig')}</label>
+    <label for="llm-connection-provider-config" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.providerConfig')}</label>
     <Textarea
       id="llm-connection-provider-config"
       bind:value={form.provider_config}
@@ -560,7 +560,7 @@
 
   <!-- Vision capability override -->
   <div>
-    <label for="llm-connection-vision-mode" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.visionSupport')}</label>
+    <label for="llm-connection-vision-mode" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.visionSupport')}</label>
     <Select
       id="llm-connection-vision-mode"
       bind:value={form.vision_mode}
@@ -577,7 +577,7 @@
 
   <!-- Max output tokens override -->
   <div>
-    <label for="llm-connection-max-output-tokens" class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.maxOutputTokens')}</label>
+    <label for="llm-connection-max-output-tokens" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('settings.adminOperations.llmConnections.maxOutputTokens')}</label>
     <Input
       id="llm-connection-max-output-tokens"
       type="number"
@@ -601,7 +601,7 @@
     <div class="flex items-start gap-2 rounded-md border p-3 text-sm" style="border-color: var(--ds-border-warning, #f59e0b); background: var(--ds-background-warning-subtle, rgba(245, 158, 11, 0.12)); color: var(--ds-text-warning, #b45309);">
       <AlertTriangle size={16} class="mt-0.5 flex-shrink-0" />
       <div>
-        <div class="font-medium">{t('settings.adminOperations.llmConnections.disableWarning')}</div>
+        <div>{t('settings.adminOperations.llmConnections.disableWarning')}</div>
         <div class="mt-1 text-xs">{t('settings.adminOperations.llmConnections.disableWarningHelp', { capabilities: capabilityUsageLabel(enabledLLMCapabilitiesForConnection(editingConnection.id)) })}</div>
       </div>
     </div>

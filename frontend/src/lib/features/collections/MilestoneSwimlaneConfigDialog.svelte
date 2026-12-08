@@ -101,7 +101,7 @@
 
     <div>
       <div class="mb-2 flex items-center justify-between gap-2">
-        <span class="text-sm font-medium" style="color: var(--ds-text);">
+        <span class="text-sm" style="color: var(--ds-text);">
           {t('boardControls.globalMilestones')}
         </span>
         <span class="text-xs" style="color: var(--ds-text-subtle);">

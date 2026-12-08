@@ -14,14 +14,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">ColorDot</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">ColorDot</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Small colored dot indicator for status, categories, or visual markers.
   </p>
 
   <!-- Sizes -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Sizes</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Sizes</h2>
     <div class="flex items-center gap-8">
       <div class="text-center">
         <div class="flex items-center justify-center h-8">
@@ -46,7 +46,7 @@
 
   <!-- Colors -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Colors</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Colors</h2>
     <div class="flex flex-wrap gap-4">
       {#each colors as color}
         <div class="flex items-center gap-2">
@@ -59,11 +59,11 @@
 
   <!-- Common Use Cases -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Common Use Cases</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Common Use Cases</h2>
     <div class="space-y-6">
       <!-- Status indicator -->
       <div>
-        <h3 class="text-sm font-medium mb-2" style="color: var(--ds-text-subtle);">Status Indicators</h3>
+        <h3 class="text-sm mb-2" style="color: var(--ds-text-subtle);">Status Indicators</h3>
         <div class="flex flex-wrap gap-4">
           <div class="flex items-center gap-2">
             <ColorDot color="#22C55E" size="sm" />
@@ -90,7 +90,7 @@
 
       <!-- Category markers -->
       <div>
-        <h3 class="text-sm font-medium mb-2" style="color: var(--ds-text-subtle);">Category Markers</h3>
+        <h3 class="text-sm mb-2" style="color: var(--ds-text-subtle);">Category Markers</h3>
         <div class="flex flex-wrap gap-4">
           <div class="flex items-center gap-2">
             <ColorDot color="#8B5CF6" size="sm" />
@@ -115,7 +115,7 @@
 
   <!-- In Context -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">In Context</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">In Context</h2>
     <div
       class="p-4 rounded-lg space-y-3"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -126,12 +126,12 @@
         { name: 'Bob Wilson', status: 'offline', statusColor: '#9CA3AF', role: 'Manager' }
       ] as user}
         <div class="flex items-center gap-3 py-2 border-b last:border-b-0" style="border-color: var(--ds-border);">
-          <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-medium" style="background-color: var(--ds-interactive);">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm" style="background-color: var(--ds-interactive);">
             {user.name.split(' ').map(n => n[0]).join('')}
           </div>
           <div class="flex-1">
             <div class="flex items-center gap-2">
-              <span class="text-sm font-medium" style="color: var(--ds-text);">{user.name}</span>
+              <span class="text-sm" style="color: var(--ds-text);">{user.name}</span>
               <ColorDot color={user.statusColor} size="xs" />
             </div>
             <p class="text-xs" style="color: var(--ds-text-subtle);">{user.role}</p>
@@ -143,7 +143,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -151,9 +151,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -184,7 +184,7 @@
 
   <!-- Size Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Size Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Size Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -192,9 +192,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Size</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Dimensions</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Use Case</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Size</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Dimensions</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Use Case</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

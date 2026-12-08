@@ -236,7 +236,7 @@
 
 <div class="max-w-3xl mx-auto px-6 py-8" data-testid="navigation-config-page">
   <header class="mb-6">
-    <h1 class="text-2xl font-semibold" style="color: var(--ds-text);">
+    <h1 class="text-2xl font-medium" style="color: var(--ds-text);">
       {t('navConfig.configureTitle')}
     </h1>
     <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">{scopeTitle}</p>
@@ -271,7 +271,7 @@
       {#each sections as section (section.id)}
         <div data-testid={`nav-config-section-${section.id}`}>
           {#if section.title}
-            <h2 class="text-xs font-semibold uppercase tracking-wide mb-2" style="color: var(--ds-text-subtle);">
+            <h2 class="text-xs font-medium uppercase tracking-wide mb-2" style="color: var(--ds-text-subtle);">
               {section.title}
             </h2>
           {/if}
@@ -313,7 +313,7 @@
         <ItemIcon size={17} />
       </span>
       <div class="min-w-0">
-        <div class="text-sm font-medium truncate" style="color: var(--ds-text);">{label}</div>
+        <div class="text-sm truncate" style="color: var(--ds-text);">{label}</div>
         {#if row.fixed && row.adminOnly}
           <div class="text-xs" style="color: var(--ds-text-subtle);">{t('navConfig.adminOnlyHint')}</div>
         {:else if section.moduleGated && !$moduleSettings.test_management_enabled}

@@ -167,7 +167,7 @@
 
 {#snippet linkTypeNameCell(linkType)}
   <div>
-    <div class="text-sm font-medium" style="color: var(--ds-text);">
+    <div class="text-sm" style="color: var(--ds-text);">
       {getLinkTypeDisplayValue(linkType, 'name')}
     </div>
     {#if linkType.description}

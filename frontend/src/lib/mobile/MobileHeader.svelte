@@ -73,7 +73,7 @@
 
   .title {
     font-size: 1.0625rem;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
     margin: 0;
     overflow: hidden;

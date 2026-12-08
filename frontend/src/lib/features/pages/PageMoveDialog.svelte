@@ -197,7 +197,7 @@
 
   .move-policy strong {
     display: block;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
   }
 
   .move-policy p {

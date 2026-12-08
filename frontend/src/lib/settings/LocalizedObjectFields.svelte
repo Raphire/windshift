@@ -273,7 +273,7 @@
       <div class="mb-3 flex items-center gap-2">
         <Languages class="h-4 w-4" style="color: var(--ds-icon);" />
         <div>
-          <p class="text-sm font-medium" style="color: var(--ds-text);">
+          <p class="text-sm" style="color: var(--ds-text);">
             {t('settings.localizedObjects.displayLabelFor', { locale: localeName(activeLocale) })}
           </p>
           <p class="text-xs" style="color: var(--ds-text-subtle);">
@@ -313,7 +313,7 @@
 
     <details class="rounded-lg border" style="border-color: var(--ds-border);">
       <summary
-        class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium"
+        class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm"
         style="color: var(--ds-text);"
         data-testid="localized-object-overrides-toggle"
       >
@@ -323,7 +323,7 @@
       <div class="space-y-4 border-t p-4" style="border-color: var(--ds-border);">
         {#each editableLocales as locale (locale.code)}
           <div class="rounded border p-3" style="border-color: var(--ds-border);">
-            <p class="mb-2 text-sm font-medium" style="color: var(--ds-text);">{locale.name} <span class="font-normal" style="color: var(--ds-text-subtle);">({locale.code})</span></p>
+            <p class="mb-2 text-sm" style="color: var(--ds-text);">{locale.name} <span style="color: var(--ds-text-subtle);">({locale.code})</span></p>
             {#each fields as field (field)}
               <div class="mb-2 last:mb-0">
                 <Label>{field === 'name' ? t('common.name') : t('common.description')}</Label>
@@ -371,7 +371,7 @@
     {#if canonicalEditable}
     <details class="rounded-lg border" style="border-color: var(--ds-border);">
       <summary
-        class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium"
+        class="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm"
         style="color: var(--ds-text);"
         data-testid="localized-object-canonical-toggle"
       >

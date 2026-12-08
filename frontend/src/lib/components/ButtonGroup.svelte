@@ -16,7 +16,7 @@
     class: className = ''
   } = $props();
 
-  const segment = 'inline-flex items-center gap-2 whitespace-nowrap px-3 py-1.5 text-sm font-medium text-[var(--ds-text)] transition-colors';
+  const segment = 'inline-flex items-center gap-2 whitespace-nowrap px-3 py-1.5 text-sm font-normal text-[var(--ds-text)] transition-colors';
 </script>
 
 <div
@@ -37,6 +37,7 @@
   .ws-button-group :global([aria-pressed='true']) {
     background-color: var(--ds-surface-selected);
     color: var(--ds-text);
+    font-weight: var(--ds-weight-medium);
   }
 
   .ws-button-group :global(button:not([data-active='true']):not([aria-pressed='true']):hover),

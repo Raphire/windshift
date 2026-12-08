@@ -83,7 +83,7 @@
 <div class="space-y-4">
   <!-- Step 1: Select asset set -->
   <div>
-    <label for="asset-set" class="block text-xs font-medium mb-1">{t('actions.config.assetSet')}</label>
+    <label for="asset-set" class="block text-xs mb-1">{t('actions.config.assetSet')}</label>
     <Select
       id="asset-set"
       options={[{ value: '', label: t('actions.config.selectAssetSet') }, ...assetSets.map(set => ({ value: set.id, label: set.name }))]}
@@ -96,7 +96,7 @@
   <!-- Step 2: Select asset type -->
   {#if selectedNode.data?.config?.asset_set_id}
     <div>
-      <label for="asset-type" class="block text-xs font-medium mb-1">{t('actions.config.targetAssetType')}</label>
+      <label for="asset-type" class="block text-xs mb-1">{t('actions.config.targetAssetType')}</label>
       <Select
         id="asset-type"
         options={[{ value: '', label: t('actions.config.selectAssetType') }, ...assetTypes.map(assetType => ({ value: assetType.id, label: assetType.name }))]}
@@ -163,7 +163,7 @@
 
       <!-- Category -->
       <div class="mb-3">
-        <label for="asset-category" class="block text-xs font-medium mb-1">{t('actions.config.assetCategory')}</label>
+        <label for="asset-category" class="block text-xs mb-1">{t('actions.config.assetCategory')}</label>
         <Select
           id="asset-category"
           options={[{ value: '', label: t('actions.config.selectCategory') }, ...categories.map(category => ({ value: category.id, label: category.name }))]}
@@ -174,7 +174,7 @@
 
       <!-- Status -->
       <div class="mb-3">
-        <label for="asset-status" class="block text-xs font-medium mb-1">{t('actions.config.assetStatus')}</label>
+        <label for="asset-status" class="block text-xs mb-1">{t('actions.config.assetStatus')}</label>
         <Select
           id="asset-status"
           options={[{ value: '', label: t('actions.config.selectStatusOptional') }, ...statuses.map(status => ({ value: status.id, label: status.name }))]}

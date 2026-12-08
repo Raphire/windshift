@@ -166,7 +166,7 @@
           return `<div class="flex items-center gap-2">
             ${run.assignee_avatar
               ? `<img src="${escapeHtml(run.assignee_avatar)}" alt="${safeName}" class="w-6 h-6 rounded-full" />`
-              : `<div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-medium" style="background-color: var(--ds-background-accent-blue-subtler); color: var(--ds-text-accent-blue);">${initials}</div>`
+              : `<div class="w-6 h-6 rounded-full flex items-center justify-center text-xs" style="background-color: var(--ds-background-accent-blue-subtler); color: var(--ds-text-accent-blue);">${initials}</div>`
             }
             <span>${safeName}</span>
           </div>`;

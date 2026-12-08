@@ -95,7 +95,7 @@
         {@const TabIcon = tab.icon}
         <button
           onclick={() => handleTabClick(tab)}
-          class="nav-tab w-full group flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-all cursor-pointer"
+          class="nav-tab w-full group flex items-center px-3 py-2 text-sm rounded-lg transition-all cursor-pointer"
           class:active={isTabActive}
         >
           <TabIcon class="flex-shrink-0 -ml-1 mr-3 w-5 h-5" />
@@ -146,5 +146,6 @@
   .nav-tab.active {
     background: var(--ds-surface-selected);
     color: var(--ds-text);
+    font-weight: var(--ds-weight-medium);
   }
 </style>

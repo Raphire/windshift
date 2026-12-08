@@ -11,6 +11,6 @@
     data-testid={`customer-github-${provider.slug}`}
     href={toExternal(`/api/sso/login/${encodeURIComponent(provider.slug)}?${new URLSearchParams({ resource_kind: kind, resource_slug: slug })}`)}
     onclick={event => { event.preventDefault(); window.location.assign(event.currentTarget.href); }}
-    class="flex items-center justify-center gap-2 w-full rounded-md px-4 py-2.5 text-sm font-medium"
+    class="flex items-center justify-center gap-2 w-full rounded-md px-4 py-2.5 text-sm"
   ><Github size={18} />Continue with {provider.name}</a>
 {/each}

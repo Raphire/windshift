@@ -44,7 +44,7 @@
 
 {#snippet nameCell(cs)}
   <div>
-    <div class="font-medium" style="color: var(--ds-text);">{cs.name}</div>
+    <div style="color: var(--ds-text);">{cs.name}</div>
     {#if cs.description}
       <div class="text-xs mt-0.5" style="color: var(--ds-text-subtle);">{cs.description}</div>
     {/if}

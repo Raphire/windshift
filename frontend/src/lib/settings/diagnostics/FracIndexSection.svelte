@@ -93,7 +93,7 @@
               <IconAlertTriangle class="w-6 h-6 flex-shrink-0 mt-0.5" style="color: var(--ds-accent-orange);" />
             {/if}
             <div>
-              <div class="font-semibold" style="color: var(--ds-text);">{verdict().title}</div>
+              <div class="font-medium" style="color: var(--ds-text);">{verdict().title}</div>
               <div class="text-sm mt-1" style="color: var(--ds-text-subtle);">{verdict().body}</div>
             </div>
           </div>
@@ -101,7 +101,7 @@
       {/if}
 
       <div>
-        <h4 class="text-sm font-semibold mb-3 flex items-center gap-1.5" style="color: var(--ds-text);">
+        <h4 class="text-sm font-medium mb-3 flex items-center gap-1.5" style="color: var(--ds-text);">
           <IconDatabase class="w-4 h-4" />
           Database state
         </h4>
@@ -152,7 +152,7 @@
       </div>
 
       <div>
-        <h3 class="text-sm font-semibold mb-2" style="color: var(--ds-text);">Top 10 keys (byte-ordered)</h3>
+        <h3 class="text-sm font-medium mb-2" style="color: var(--ds-text);">Top 10 keys (byte-ordered)</h3>
         <DataTable
           columns={top10Columns}
           data={top10Rows}

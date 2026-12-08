@@ -116,7 +116,7 @@
   <div class="flex items-center gap-3" style="color: var(--ds-text-subtle);">
     <Settings class="w-5 h-5" />
     <div>
-      <div class="font-medium" style="color: var(--ds-text);">{t('settings.configSets.previewUnavailable')}</div>
+      <div style="color: var(--ds-text);">{t('settings.configSets.previewUnavailable')}</div>
       <div class="text-sm">{t('settings.configSets.previewUnavailableDescription')}</div>
     </div>
   </div>
@@ -126,7 +126,7 @@
     <div class="flex items-center gap-3">
       <Settings class="w-5 h-5" style="color: var(--ds-icon-accent);" />
       <div>
-        <div class="font-medium flex items-center gap-2" style="color: var(--ds-text);">
+        <div class="flex items-center gap-2" style="color: var(--ds-text);">
           {getConfigurationDisplayValue('name')}
           {#if isUsingDefault}
             <Lozenge color="blue" text={t('common.default')} />
@@ -145,7 +145,7 @@
         <Workflow class="w-4 h-4" style="color: var(--ds-icon-subtle);" />
         <div class="text-sm">
           <div style="color: var(--ds-text-subtle);">{t('settings.configSets.workflow')}</div>
-          <div class="font-medium" style="color: var(--ds-text);">
+          <div style="color: var(--ds-text);">
             {getSystemReferenceName(configurationSet.workflow_name, configurationSet.workflow_builtin_key, 'workflow', configurationSet.workflow_id)}
           </div>
         </div>
@@ -159,15 +159,15 @@
           <div class="space-y-1">
             <div class="flex justify-between">
               <span style="color: var(--ds-text-subtle);">{t('settings.configSets.createScreen')}</span>
-              <span class="font-medium" style="color: var(--ds-text);">{getSystemReferenceName(configurationSet.create_screen_name, configurationSet.create_screen_builtin_key, 'screen', configurationSet.create_screen_id)}</span>
+              <span style="color: var(--ds-text);">{getSystemReferenceName(configurationSet.create_screen_name, configurationSet.create_screen_builtin_key, 'screen', configurationSet.create_screen_id)}</span>
             </div>
             <div class="flex justify-between">
               <span style="color: var(--ds-text-subtle);">{t('settings.configSets.editScreen')}</span>
-              <span class="font-medium" style="color: var(--ds-text);">{getSystemReferenceName(configurationSet.edit_screen_name, configurationSet.edit_screen_builtin_key, 'screen', configurationSet.edit_screen_id)}</span>
+              <span style="color: var(--ds-text);">{getSystemReferenceName(configurationSet.edit_screen_name, configurationSet.edit_screen_builtin_key, 'screen', configurationSet.edit_screen_id)}</span>
             </div>
             <div class="flex justify-between">
               <span style="color: var(--ds-text-subtle);">{t('settings.configSets.viewScreen')}</span>
-              <span class="font-medium" style="color: var(--ds-text);">{getSystemReferenceName(configurationSet.view_screen_name, configurationSet.view_screen_builtin_key, 'screen', configurationSet.view_screen_id)}</span>
+              <span style="color: var(--ds-text);">{getSystemReferenceName(configurationSet.view_screen_name, configurationSet.view_screen_builtin_key, 'screen', configurationSet.view_screen_id)}</span>
             </div>
           </div>
         </div>
@@ -178,7 +178,7 @@
         <Bell class="w-4 h-4" style="color: var(--ds-icon-subtle);" />
         <div class="text-sm">
           <div style="color: var(--ds-text-subtle);">{t('settings.configSets.notifications')}</div>
-          <div class="font-medium" style="color: var(--ds-text);">
+          <div style="color: var(--ds-text);">
             {getSystemReferenceName(configurationSet.notification_setting_name, configurationSet.notification_setting_builtin_key, 'notifications', configurationSet.notification_setting_id)}
           </div>
         </div>

@@ -158,7 +158,7 @@
     width: 36px; height: 36px; border: none; background: transparent; color: var(--ds-text); cursor: pointer; flex-shrink: 0;
   }
   .back { margin-left: -6px; }
-  .title { flex: 1; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 1.0625rem; font-weight: var(--font-semibold, 600); color: var(--ds-text); }
+  .title { flex: 1; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 1.0625rem; font-weight: var(--ds-weight-medium); color: var(--ds-text); }
   .new-chat:disabled { opacity: 0.5; }
 
   .messages {
@@ -180,7 +180,7 @@
   @keyframes spin { to { transform: rotate(360deg); } }
 
   .empty { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; padding: 3rem 1rem; color: var(--ds-text-subtle); text-align: center; }
-  .empty p { margin: 0.25rem 0 0; font-weight: var(--font-medium, 500); color: var(--ds-text); }
+  .empty p { margin: 0.25rem 0 0; font-weight: var(--ds-weight-regular); color: var(--ds-text); }
   .empty span { font-size: 0.8125rem; }
 
   .composer {

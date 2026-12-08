@@ -170,7 +170,7 @@
   }
   .sidebar-title {
     font-size: 14px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
     margin: 0;
   }
@@ -247,7 +247,7 @@
     background: transparent;
     color: var(--ds-text-subtle);
     font-size: 10.5px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     letter-spacing: 0.06em;
     text-align: left;
     text-transform: uppercase;

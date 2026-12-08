@@ -338,7 +338,7 @@
 
       <!-- Assigned Test Cases List -->
       <div>
-        <h4 class="font-medium mb-3" style="color: var(--ds-text);">
+        <h4 class="mb-3" style="color: var(--ds-text);">
           {t('testing.assignedTestCases', { count: setTestCases.length })}
         </h4>
         <Panel padding="none" class="overflow-hidden">
@@ -359,7 +359,7 @@
                   <div class="flex items-center gap-3 flex-1 min-w-0">
                     <IconFileText size={16} style="color: var(--ds-text-subtle); flex-shrink: 0;" />
                     <div class="flex-1 min-w-0">
-                      <span class="text-sm font-medium truncate block" style="color: var(--ds-text);">{tc.title}</span>
+                      <span class="text-sm truncate block" style="color: var(--ds-text);">{tc.title}</span>
                       {#if tc.folder_name}
                         <span class="text-xs" style="color: var(--ds-text-subtle);">{tc.folder_name}</span>
                       {/if}
@@ -408,7 +408,7 @@
       emptyIcon={IconPackage}
     >
       {#snippet nameCell(set)}
-        <div class="font-medium" style="color: var(--ds-text);">{set.name}</div>
+        <div style="color: var(--ds-text);">{set.name}</div>
         {#if set.description}
           <DescriptionText>{set.description}</DescriptionText>
         {/if}
@@ -425,7 +425,7 @@
       {#snippet runsCell(set)}
         {@const total = set.total_runs || 0}
         <div class="flex flex-col items-start gap-1 whitespace-nowrap">
-          <span class="text-sm font-medium" style="color: var(--ds-text);">{total} {t('common.total').toLowerCase()}</span>
+          <span class="text-sm" style="color: var(--ds-text);">{total} {t('common.total').toLowerCase()}</span>
           {#if total > 0}
             <div class="flex items-center gap-1">
               <Badge variant="success" size="xs">{set.successful_runs || 0} ✓</Badge>

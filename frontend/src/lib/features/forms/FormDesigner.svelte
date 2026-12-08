@@ -207,7 +207,7 @@
           class="border-2 border-dashed border-ds-border rounded-lg p-12 text-center text-ds-text-subtle"
         >
           <IconForms class="w-12 h-12 mx-auto mb-3" />
-          <p class="text-sm font-medium">{t('forms.builder.dropFieldsHere')}</p>
+          <p class="text-sm">{t('forms.builder.dropFieldsHere')}</p>
           <p class="text-xs mt-1">{t('forms.builder.dragFromPalette')}</p>
         </div>
       {:else}
@@ -235,15 +235,15 @@
 
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="text-sm font-medium truncate text-ds-text">
+                  <span class="text-sm truncate text-ds-text">
                     {field.display_name || field.field_label || field.field_identifier}
                   </span>
-                  <span class="px-1.5 py-0.5 text-[10px] rounded font-medium bg-ds-background-neutral text-ds-text-subtle">
+                  <span class="px-1.5 py-0.5 text-[10px] rounded bg-ds-background-neutral text-ds-text-subtle">
                     {getFieldTypeBadge(field)}
                   </span>
                   {#if field.is_hidden}
                     <span
-                      class="px-1.5 py-0.5 text-[10px] rounded font-medium bg-ds-background-neutral text-ds-text-subtle"
+                      class="px-1.5 py-0.5 text-[10px] rounded bg-ds-background-neutral text-ds-text-subtle"
                       data-testid={`form-field-hidden-${index}`}
                     >
                       {t('forms.builder.hidden')}
@@ -339,7 +339,7 @@
                 {/if}
 
                 {#if isVirtualSelect}
-                <div class="text-xs font-semibold text-ds-text-subtle">Options</div>
+                <div class="text-xs font-medium text-ds-text-subtle">Options</div>
                 {#each options as opt, optIdx (optIdx)}
                   <div class="flex items-center gap-2">
                     <Input
@@ -369,7 +369,7 @@
                 {/each}
                 <button
                   onclick={() => addOption(index)}
-                  class="text-xs font-medium flex items-center gap-1 text-ds-interactive"
+                  class="text-xs flex items-center gap-1 text-ds-interactive"
                 >
                   <IconPlus class="w-3.5 h-3.5" /> Add option
                 </button>

@@ -262,14 +262,14 @@
           <div class="flex items-center gap-2">
             <div style="color: var(--ds-text);">{workspace.name}</div>
             {#if workspace.is_personal}
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-ds-accent-purple-subtle text-ds-text-accent-purple">
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-ds-accent-purple-subtle text-ds-text-accent-purple">
                 {t('workspaces.personal')}
               </span>
             {/if}
             {#if workspace.is_template}
               <span
                 data-testid={`workspace-template-badge-${workspace.id}`}
-                class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium"
+                class="inline-flex items-center px-2 py-0.5 rounded text-xs"
                 style="background-color: var(--ds-accent-blue-subtle); color: var(--ds-text-accent-blue);"
               >
                 {t('workspaces.template')}

@@ -6,14 +6,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">FormField</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">FormField</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Form field wrapper with stable generated IDs, associated labels and reactive helper/error descriptions. Standard controls and custom pickers consume the field context; explicit IDs and existing description IDs are preserved. Use one primary control per field. Raw controls can use the children snippet's id, describedby, invalid and required values.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <div class="max-w-md space-y-4">
       <FormField label="Email Address" helper="Click the label or focus the input to inspect the relationship.">
         <Input type="email" placeholder="user@example.com" />
@@ -27,7 +27,7 @@
 
   <!-- With Helper Text -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Helper Text</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Helper Text</h2>
     <div class="max-w-md space-y-4">
       <FormField
         label="Username"
@@ -49,7 +49,7 @@
 
   <!-- Required Fields -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Required Fields</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Required Fields</h2>
     <div class="max-w-md space-y-4">
       <FormField label="Project Name" id="project" required>
         <Input id="project" placeholder="Enter project name" required />
@@ -68,7 +68,7 @@
 
   <!-- Error States -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Error States</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Error States</h2>
     <div class="max-w-md space-y-4">
       <FormField
         label="Email"
@@ -91,7 +91,7 @@
 
   <!-- With Different Input Types -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Different Input Types</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Different Input Types</h2>
     <div class="max-w-md space-y-4">
       <FormField label="Select Option" id="select-example">
         <Select id="select-example" placeholder="Choose..." options={[
@@ -109,7 +109,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -117,9 +117,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -160,7 +160,7 @@
 
   <!-- Usage Note -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Usage Note</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Usage Note</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"

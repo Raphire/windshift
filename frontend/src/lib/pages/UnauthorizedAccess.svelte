@@ -30,7 +30,7 @@
                 <Info class="h-4 w-4 text-ds-icon-info mt-0.5" />
               </div>
               <div class="ml-3 text-left">
-                <h3 class="text-sm font-medium text-ds-status-info-text mb-1">
+                <h3 class="text-sm text-ds-status-info-text mb-1">
                   Required Permission
                 </h3>
                 <div class="text-sm text-ds-status-info-text">

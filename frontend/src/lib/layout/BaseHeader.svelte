@@ -31,7 +31,7 @@
         {title}
       </h1>
       {#if badge}
-        <span class="text-xs font-medium px-1.5 py-0.5 rounded" style={badgeStyle}>{badge}</span>
+        <span class="text-xs px-1.5 py-0.5 rounded" style={badgeStyle}>{badge}</span>
       {/if}
     </div>
     {#if subtitleText || count !== null}

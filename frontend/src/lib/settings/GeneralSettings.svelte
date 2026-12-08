@@ -64,7 +64,7 @@
     <StateDisplay type="loading" />
   {:else}
     <Panel class="max-w-2xl">
-      <h2 class="text-base font-semibold mb-1 text-ds-text">
+      <h2 class="text-base font-medium mb-1 text-ds-text">
         {t('settings.generalSettings.siteIdentity', 'Site identity')}
       </h2>
       <p class="text-sm mb-4 text-ds-text-subtle">
@@ -92,14 +92,14 @@
         </div>
         <div class="flex items-center gap-2">
           <img src="windshift-3.svg" alt="" class="w-6 h-6" />
-          <span class="font-semibold text-sm text-ds-text">
+          <span class="font-medium text-sm text-ds-text">
             {siteTitle || 'Windshift'}
           </span>
         </div>
       </div>
 
       <div class="mt-8 pt-6 border-t border-ds-border">
-        <h2 class="text-base font-semibold mb-1 text-ds-text">
+        <h2 class="text-base font-medium mb-1 text-ds-text">
           {t('settings.generalSettings.regional', 'Regional')}
         </h2>
         <p class="text-sm mb-4 text-ds-text-subtle">

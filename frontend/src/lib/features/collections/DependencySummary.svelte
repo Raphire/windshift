@@ -33,7 +33,7 @@
     {#snippet tip()}
       {#if dependency.blockers.length > 0}
         <div class="mb-1.5">
-          <div class="font-semibold mb-1" style="color: #fbbf24;">
+          <div class="font-medium mb-1" style="color: #fbbf24;">
             {t('collections.blockedBy')} ({dependency.blockers.length})
           </div>
           <ul class="space-y-0.5">
@@ -51,7 +51,7 @@
       {/if}
       {#if dependency.blocking.length > 0}
         <div>
-          <div class="font-semibold mb-1" style="color: #93c5fd;">
+          <div class="font-medium mb-1" style="color: #93c5fd;">
             {t('collections.blocking')} ({dependency.blocking.length})
           </div>
           <ul class="space-y-0.5">

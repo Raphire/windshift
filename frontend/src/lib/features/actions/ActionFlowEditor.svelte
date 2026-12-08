@@ -571,7 +571,7 @@
   {onCancel}
 >
   {#snippet sidebarTop()}
-    <h3 class="text-sm font-medium sidebar-title mb-2">{t('actions.runAs')}</h3>
+    <h3 class="text-sm sidebar-title mb-2">{t('actions.runAs')}</h3>
     {#if canSetActor}
       <UserPicker
         bind:value={actorUserId}
@@ -583,7 +583,7 @@
       <p class="mt-2 text-xs sidebar-hints">{t('actions.runAsHint')}</p>
     {:else if action?.actor_user_id && action?.actor_name}
       <div class="text-xs sidebar-subtitle">
-        <div class="font-medium" style="color: var(--ds-text);">{action.actor_name}</div>
+        <div style="color: var(--ds-text);">{action.actor_name}</div>
         <div class="mt-1">{t('actions.runAsReadonlyHint')}</div>
       </div>
     {:else}
@@ -596,7 +596,7 @@
       {#each store.triggers as trigger, index (index)}
         <div class="rounded p-3 space-y-3 trigger-block">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-medium">{t('actions.config.triggerType')} {index + 1}</span>
+            <span class="text-xs">{t('actions.config.triggerType')} {index + 1}</span>
             {#if store.triggers.length > 1}
               <button
                 type="button"
@@ -615,7 +615,7 @@
           />
           {#if trigger.trigger_type === 'status_transition'}
             <div>
-              <label for="config-from-status-{index}" class="block text-xs font-medium mb-1">{t('actions.config.fromStatus')}</label>
+              <label for="config-from-status-{index}" class="block text-xs mb-1">{t('actions.config.fromStatus')}</label>
               <Select
                 id="config-from-status-{index}"
                 options={[{ value: '', label: t('actions.config.anyStatus') }, ...statuses.map(s => ({ value: s.id, label: objectDisplayName(s, 'status') }))]}
@@ -625,7 +625,7 @@
               />
             </div>
             <div>
-              <label for="config-to-status-{index}" class="block text-xs font-medium mb-1">{t('actions.config.toStatus')}</label>
+              <label for="config-to-status-{index}" class="block text-xs mb-1">{t('actions.config.toStatus')}</label>
               <Select
                 id="config-to-status-{index}"
                 options={[{ value: '', label: t('actions.config.anyStatus') }, ...statuses.map(s => ({ value: s.id, label: objectDisplayName(s, 'status') }))]}
@@ -651,7 +651,7 @@
           {/if}
           {#if trigger.trigger_type === 'status_loop'}
             <div>
-              <label for="config-loop-status-{index}" class="block text-xs font-medium mb-1">{t('actions.config.loopStatus')}</label>
+              <label for="config-loop-status-{index}" class="block text-xs mb-1">{t('actions.config.loopStatus')}</label>
               <Select
                 id="config-loop-status-{index}"
                 options={[{ value: '', label: t('actions.config.anyStatus') }, ...statuses.map(s => ({ value: s.id, label: objectDisplayName(s, 'status') }))]}
@@ -661,7 +661,7 @@
               />
             </div>
             <div>
-              <label for="config-loop-item-type-{index}" class="block text-xs font-medium mb-1">Item type</label>
+              <label for="config-loop-item-type-{index}" class="block text-xs mb-1">Item type</label>
               <Select
                 id="config-loop-item-type-{index}"
                 options={[{ value: '', label: 'Any item type' }, ...itemTypes.map(it => ({ value: it.id, label: objectDisplayName(it, 'item_type') }))]}
@@ -673,7 +673,7 @@
           {/if}
           {#if trigger.trigger_type === 'item_updated'}
             <div>
-              <div class="block text-xs font-medium mb-1">{t('actions.config.triggerField')}</div>
+              <div class="block text-xs mb-1">{t('actions.config.triggerField')}</div>
               <FieldSelector
                 customFieldItems={lookup('customFields').items}
                 placeholder={t('actions.config.anyField')}
@@ -688,7 +688,7 @@
           {/if}
           {#if ['item_created', 'item_updated'].includes(trigger.trigger_type)}
             <div>
-              <label for="config-item-type-{index}" class="block text-xs font-medium mb-1">Item type</label>
+              <label for="config-item-type-{index}" class="block text-xs mb-1">Item type</label>
               <Select
                 id="config-item-type-{index}"
                 options={[{ value: '', label: 'Any item type' }, ...itemTypes.map(it => ({ value: it.id, label: objectDisplayName(it, 'item_type') }))]}
@@ -700,7 +700,7 @@
           {/if}
           {#if trigger.trigger_type === 'item_linked'}
             <div>
-              <label for="config-trigger-link-type-{index}" class="block text-xs font-medium mb-1">Link type</label>
+              <label for="config-trigger-link-type-{index}" class="block text-xs mb-1">Link type</label>
               <Select
                 id="config-trigger-link-type-{index}"
                 options={[{ value: '', label: 'Any link type' }, ...linkTypes.map(lt => ({ value: lt.id, label: lt.name }))]}
@@ -712,7 +712,7 @@
           {/if}
           {#if trigger.trigger_type === 'comment_created'}
             <div>
-              <label for="config-comment-author-{index}" class="block text-xs font-medium mb-1">{t('actions.config.commentAuthor')}</label>
+              <label for="config-comment-author-{index}" class="block text-xs mb-1">{t('actions.config.commentAuthor')}</label>
               <Select
                 id="config-comment-author-{index}"
                 options={[
@@ -729,7 +729,7 @@
           {/if}
           {#if trigger.trigger_type === 'item_inactive'}
             <div>
-              <label for="config-inactive-hours-{index}" class="block text-xs font-medium mb-1">{t('actions.config.inactiveHours')}</label>
+              <label for="config-inactive-hours-{index}" class="block text-xs mb-1">{t('actions.config.inactiveHours')}</label>
               <Input
                 id="config-inactive-hours-{index}"
                 dataTestid="trigger-inactive-hours"
@@ -771,7 +771,7 @@
         <label
           id="manual-action-role-selector-label"
           for="manual-action-role-selector-input"
-          class="block text-xs font-medium mb-1"
+          class="block text-xs mb-1"
         >
           {t('actions.manualAccess.label')}
         </label>
@@ -802,7 +802,7 @@
     {/snippet}
     {#if selectedNode.type === 'set_status'}
       <div>
-        <label for="config-target-status" class="block text-xs font-medium mb-1">{t('actions.config.targetStatus')}</label>
+        <label for="config-target-status" class="block text-xs mb-1">{t('actions.config.targetStatus')}</label>
         <Select
           id="config-target-status"
           options={[{ value: '', label: t('actions.config.selectStatus') }, ...statuses.map(s => ({ value: s.id, label: objectDisplayName(s, 'status') }))]}
@@ -813,7 +813,7 @@
       </div>
     {:else if selectedNode.type === 'set_field'}
       <div>
-        <label for="config-set-field-name" class="block text-xs font-medium mb-1">{t('actions.config.fieldName')}</label>
+        <label for="config-set-field-name" class="block text-xs mb-1">{t('actions.config.fieldName')}</label>
         <FieldSelector
           customFieldItems={lookup('customFields').items}
           context="action-write"
@@ -894,7 +894,7 @@
       />
     {:else if selectedNode.type === 'condition'}
       <div>
-        <label for="config-condition-field" class="block text-xs font-medium mb-1">{t('actions.config.fieldToCheck')}</label>
+        <label for="config-condition-field" class="block text-xs mb-1">{t('actions.config.fieldToCheck')}</label>
         <div class="flex items-center gap-2">
           <Select
             id="config-condition-scope"
@@ -916,7 +916,7 @@
         </div>
       </div>
       <div>
-        <label for="config-condition-operator" class="block text-xs font-medium mb-1">{t('actions.config.operator')}</label>
+        <label for="config-condition-operator" class="block text-xs mb-1">{t('actions.config.operator')}</label>
         <Select
           id="config-condition-operator"
           options={workspaceConditionOperators(t)}
@@ -926,7 +926,7 @@
         />
       </div>
       <div>
-        <label for="config-condition-value" class="block text-xs font-medium mb-1">{t('actions.config.compareValue')}</label>
+        <label for="config-condition-value" class="block text-xs mb-1">{t('actions.config.compareValue')}</label>
         <Input
           id="config-condition-value"
           type="text"
@@ -936,7 +936,7 @@
       </div>
     {:else if selectedNode.type === 'notify_user'}
       <div>
-        <label for="config-recipient-type" class="block text-xs font-medium mb-1">{t('actions.config.recipientType')}</label>
+        <label for="config-recipient-type" class="block text-xs mb-1">{t('actions.config.recipientType')}</label>
         <Select
           id="config-recipient-type"
           options={[
@@ -952,7 +952,7 @@
       {#if (selectedNode.data?.config?.recipient_type || selectedNode.data?.config?.recipients?.[0]) === 'specific'}
         {@const recipientIds = specificRecipientIds(selectedNode.data?.config)}
         <div>
-          <span class="block text-xs font-medium mb-1">Recipients</span>
+          <span class="block text-xs mb-1">Recipients</span>
           {#if recipientIds.length > 0}
             <div class="flex flex-wrap gap-1.5 mb-2">
               {#each recipientIds as idStr (idStr)}
@@ -1015,7 +1015,7 @@
       <ScriptConfigPanel {selectedNode} flowStore={store} />
     {:else if selectedNode.type === 'notify_customer'}
       <div>
-        <label for="config-notify-customer-subject" class="block text-xs font-medium mb-1">{t('actions.config.notifySubject')}</label>
+        <label for="config-notify-customer-subject" class="block text-xs mb-1">{t('actions.config.notifySubject')}</label>
         <Input
           id="config-notify-customer-subject"
           dataTestid="notify-customer-subject"
@@ -1044,7 +1044,7 @@
       <p class="text-xs sidebar-hints">{t('actions.config.notifyCustomerPrivacyHint')}</p>
     {:else if selectedNode.type === 'insert_canned_response'}
       <div>
-        <label for="config-canned-response" class="block text-xs font-medium mb-1">{t('actions.config.cannedResponse')}</label>
+        <label for="config-canned-response" class="block text-xs mb-1">{t('actions.config.cannedResponse')}</label>
         <Select
           id="config-canned-response"
           options={[
@@ -1064,7 +1064,7 @@
       {@const addLabelIDs = selectedNode.data?.config?.add_label_ids || []}
       {@const removeLabelIDs = selectedNode.data?.config?.remove_label_ids || []}
       <div>
-        <span class="block text-xs font-medium mb-1">{t('actions.config.addLabels')}</span>
+        <span class="block text-xs mb-1">{t('actions.config.addLabels')}</span>
         {#if workspaceLabels.length === 0}
           <p class="text-xs sidebar-hints">{t('actions.config.noLabels')}</p>
         {:else}
@@ -1082,7 +1082,7 @@
         {/if}
       </div>
       <div>
-        <span class="block text-xs font-medium mb-1">{t('actions.config.removeLabels')}</span>
+        <span class="block text-xs mb-1">{t('actions.config.removeLabels')}</span>
         <div class="flex flex-col gap-1" data-testid="adjust-labels-remove">
           {#each workspaceLabels as label (label.id)}
             <Checkbox
@@ -1098,7 +1098,7 @@
       <p class="text-xs sidebar-hints">{t('actions.config.adjustLabelsHint')}</p>
     {:else if selectedNode.type === 'related_items'}
       <div>
-        <label for="config-related-relation" class="block text-xs font-medium mb-1">Relation</label>
+        <label for="config-related-relation" class="block text-xs mb-1">Relation</label>
         <Select
           id="config-related-relation"
           options={[
@@ -1114,7 +1114,7 @@
       </div>
       {#if (selectedNode.data?.config?.relation || 'descendants') === 'linked'}
         <div>
-          <label for="config-related-link-type" class="block text-xs font-medium mb-1">Link type</label>
+          <label for="config-related-link-type" class="block text-xs mb-1">Link type</label>
           <Select
             id="config-related-link-type"
             options={[{ value: '', label: 'Any link type' }, ...linkTypes.map(lt => ({ value: lt.id, label: lt.name }))]}
@@ -1124,7 +1124,7 @@
           />
         </div>
         <div>
-          <label for="config-related-direction" class="block text-xs font-medium mb-1">Direction</label>
+          <label for="config-related-direction" class="block text-xs mb-1">Direction</label>
           <Select
             id="config-related-direction"
             options={[
@@ -1148,7 +1148,7 @@
         dataTestid="related-cross-workspace"
       />
       <div>
-        <label for="config-related-max-items" class="block text-xs font-medium mb-1">Max items</label>
+        <label for="config-related-max-items" class="block text-xs mb-1">Max items</label>
         <Input
           id="config-related-max-items"
           dataTestid="related-max-items"
@@ -1161,7 +1161,7 @@
       </div>
     {:else if selectedNode.type === 'round_robin_assign'}
       <div>
-        <label for="config-round-robin-team" class="block text-xs font-medium mb-1">Team</label>
+        <label for="config-round-robin-team" class="block text-xs mb-1">Team</label>
         <Select
           id="config-round-robin-team"
           options={[{ value: '', label: 'Select team' }, ...teams.map(team => ({ value: team.id, label: team.name }))]}
@@ -1185,7 +1185,7 @@
     {:else if selectedNode.type === 'transition_item'}
       {@const target = selectedNode.data?.config?.target || { mode: 'matching_terminal' }}
       <div>
-        <label for="config-transition-mode" class="block text-xs font-medium mb-1">Transition target</label>
+        <label for="config-transition-mode" class="block text-xs mb-1">Transition target</label>
         <Select
           id="config-transition-mode"
           options={[
@@ -1200,7 +1200,7 @@
       </div>
       {#if (target.mode || 'matching_terminal') === 'explicit'}
         <div>
-          <label for="config-transition-status" class="block text-xs font-medium mb-1">{t('actions.config.targetStatus')}</label>
+          <label for="config-transition-status" class="block text-xs mb-1">{t('actions.config.targetStatus')}</label>
           <Select
             id="config-transition-status"
             options={[{ value: '', label: t('actions.config.selectStatus') }, ...statuses.map(s => ({ value: s.id, label: objectDisplayName(s, 'status') }))]}
@@ -1211,7 +1211,7 @@
         </div>
       {:else if target.mode === 'category_name'}
         <div>
-          <label for="config-transition-category" class="block text-xs font-medium mb-1">Category name</label>
+          <label for="config-transition-category" class="block text-xs mb-1">Category name</label>
           {#if statusCategories.length > 0}
             <Select
               id="config-transition-category"
@@ -1239,7 +1239,7 @@
       />
     {:else if selectedNode.type === 'run_coding_agent'}
       <div>
-        <label for="config-coding-agent-binding" class="block text-xs font-medium mb-1">{t('actions.config.codingAgent')}</label>
+        <label for="config-coding-agent-binding" class="block text-xs mb-1">{t('actions.config.codingAgent')}</label>
         <Select
           id="config-coding-agent-binding"
           options={codingAgentOptions()}
@@ -1251,7 +1251,7 @@
       </div>
     {:else if selectedNode.type === 'container_run'}
       <div>
-        <label for="config-container-cap" class="block text-xs font-medium mb-1">{t('actions.config.dockerCapability')}</label>
+        <label for="config-container-cap" class="block text-xs mb-1">{t('actions.config.dockerCapability')}</label>
         <Select
           id="config-container-cap"
           options={capabilityOptions('docker_environment')}
@@ -1261,7 +1261,7 @@
         />
       </div>
       <div>
-        <label for="config-container-output" class="block text-xs font-medium mb-1">{t('actions.config.outputField')}</label>
+        <label for="config-container-output" class="block text-xs mb-1">{t('actions.config.outputField')}</label>
         <Input
           id="config-container-output"
           type="text"
@@ -1272,7 +1272,7 @@
         {@render outputFieldErrorMsg(selectedNode.id, selectedNode.data?.config)}
       </div>
       <div>
-        <label for="config-container-timeout" class="block text-xs font-medium mb-1">{t('actions.config.timeoutSecs')}</label>
+        <label for="config-container-timeout" class="block text-xs mb-1">{t('actions.config.timeoutSecs')}</label>
         <Input
           id="config-container-timeout"
           type="number"
@@ -1283,7 +1283,7 @@
       </div>
     {:else if selectedNode.type === 'http_request'}
       <div>
-        <label for="config-http-cap" class="block text-xs font-medium mb-1">{t('actions.config.httpCapability')}</label>
+        <label for="config-http-cap" class="block text-xs mb-1">{t('actions.config.httpCapability')}</label>
         <Select
           id="config-http-cap"
           options={capabilityOptions('http_client')}
@@ -1293,7 +1293,7 @@
         />
       </div>
       <div>
-        <label for="config-http-method" class="block text-xs font-medium mb-1">{t('actions.config.httpMethod')}</label>
+        <label for="config-http-method" class="block text-xs mb-1">{t('actions.config.httpMethod')}</label>
         <Select
           id="config-http-method"
           options={[
@@ -1323,7 +1323,7 @@
         />
       </div>
       <div>
-        <label for="config-http-body" class="block text-xs font-medium mb-1">{t('actions.config.requestBody')}</label>
+        <label for="config-http-body" class="block text-xs mb-1">{t('actions.config.requestBody')}</label>
         <Textarea
           id="config-http-body"
           rows={3}
@@ -1334,7 +1334,7 @@
         />
       </div>
       <div>
-        <span class="block text-xs font-medium mb-1">{t('actions.config.httpHeaders')}</span>
+        <span class="block text-xs mb-1">{t('actions.config.httpHeaders')}</span>
         <HttpHeadersEditor
           headers={selectedNode.data?.config?.headers || {}}
           nodeId={selectedNode.id}
@@ -1342,7 +1342,7 @@
         />
       </div>
       <div>
-        <label for="config-http-output" class="block text-xs font-medium mb-1">{t('actions.config.outputField')}</label>
+        <label for="config-http-output" class="block text-xs mb-1">{t('actions.config.outputField')}</label>
         <Input
           id="config-http-output"
           type="text"
@@ -1354,7 +1354,7 @@
       </div>
     {:else if selectedNode.type === 'ai_extract'}
       <div>
-        <label for="config-aix-cap" class="block text-xs font-medium mb-1">{t('actions.config.llmCapability')}</label>
+        <label for="config-aix-cap" class="block text-xs mb-1">{t('actions.config.llmCapability')}</label>
         <Select
           id="config-aix-cap"
           options={capabilityOptions('llm_connection')}
@@ -1364,7 +1364,7 @@
         />
       </div>
       <div>
-        <label for="config-aix-input" class="block text-xs font-medium mb-1">{t('actions.config.inputField')}</label>
+        <label for="config-aix-input" class="block text-xs mb-1">{t('actions.config.inputField')}</label>
         <Input
           id="config-aix-input"
           type="text"
@@ -1374,7 +1374,7 @@
         />
       </div>
       <div>
-        <label for="config-aix-prompt" class="block text-xs font-medium mb-1">{t('actions.config.aiPrompt')}</label>
+        <label for="config-aix-prompt" class="block text-xs mb-1">{t('actions.config.aiPrompt')}</label>
         <Textarea
           id="config-aix-prompt"
           rows={4}
@@ -1385,7 +1385,7 @@
         />
       </div>
       <div>
-        <label for="config-aix-schema" class="block text-xs font-medium mb-1">{t('actions.config.outputSchema')}</label>
+        <label for="config-aix-schema" class="block text-xs mb-1">{t('actions.config.outputSchema')}</label>
         <Textarea
           id="config-aix-schema"
           rows={4}
@@ -1397,7 +1397,7 @@
         />
       </div>
       <div>
-        <label for="config-aix-output" class="block text-xs font-medium mb-1">{t('actions.config.outputField')}</label>
+        <label for="config-aix-output" class="block text-xs mb-1">{t('actions.config.outputField')}</label>
         <Input
           id="config-aix-output"
           type="text"
@@ -1409,7 +1409,7 @@
       </div>
     {:else if selectedNode.type === 'ai_agent'}
       <div>
-        <label for="config-aia-cap" class="block text-xs font-medium mb-1">{t('actions.config.llmCapability')}</label>
+        <label for="config-aia-cap" class="block text-xs mb-1">{t('actions.config.llmCapability')}</label>
         <Select
           id="config-aia-cap"
           options={capabilityOptions('llm_connection')}
@@ -1419,7 +1419,7 @@
         />
       </div>
       <div>
-        <label for="config-aia-prompt" class="block text-xs font-medium mb-1">{t('actions.config.systemPrompt')}</label>
+        <label for="config-aia-prompt" class="block text-xs mb-1">{t('actions.config.systemPrompt')}</label>
         <Textarea
           id="config-aia-prompt"
           rows={4}
@@ -1430,7 +1430,7 @@
         />
       </div>
       <div>
-        <label for="config-aia-input-fields" class="block text-xs font-medium mb-1">{t('actions.config.inputFields')}</label>
+        <label for="config-aia-input-fields" class="block text-xs mb-1">{t('actions.config.inputFields')}</label>
         {#if (selectedNode.data?.config?.input_fields || []).length > 0}
           <div class="flex flex-wrap gap-1.5 mb-2">
             {#each selectedNode.data?.config?.input_fields as fieldName (fieldName)}
@@ -1464,7 +1464,7 @@
         </datalist>
       </div>
       <div>
-        <label for="config-aia-tools" class="block text-xs font-medium mb-1">{t('actions.config.agentTools')}</label>
+        <label for="config-aia-tools" class="block text-xs mb-1">{t('actions.config.agentTools')}</label>
         <p class="text-xs mb-2" style="color: var(--ds-text-subtle);">{t('actions.config.agentToolsHint')}</p>
         {#if lookup('http_client').items.length === 0}
           <p class="text-xs" style="color: var(--ds-text-subtle); font-style: italic;">{t('actions.config.noToolsAvailable')}</p>
@@ -1487,7 +1487,7 @@
         {/if}
       </div>
       <div>
-        <label for="config-aia-max-steps" class="block text-xs font-medium mb-1">{t('actions.config.maxSteps')}</label>
+        <label for="config-aia-max-steps" class="block text-xs mb-1">{t('actions.config.maxSteps')}</label>
         <Input
           id="config-aia-max-steps"
           type="number"
@@ -1498,7 +1498,7 @@
         />
       </div>
       <div>
-        <label for="config-aia-output" class="block text-xs font-medium mb-1">{t('actions.config.outputField')}</label>
+        <label for="config-aia-output" class="block text-xs mb-1">{t('actions.config.outputField')}</label>
         <Input
           id="config-aia-output"
           type="text"

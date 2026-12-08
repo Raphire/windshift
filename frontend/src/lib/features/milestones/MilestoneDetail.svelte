@@ -232,7 +232,7 @@
   {#snippet header()}
     <div class="flex items-start justify-between mb-4">
       <div class="min-w-0 flex-1">
-        <h1 class="text-2xl font-semibold" style="color: var(--ds-text);">{detail.progress.milestone_name}</h1>
+        <h1 class="text-2xl font-medium" style="color: var(--ds-text);">{detail.progress.milestone_name}</h1>
         {#if detail.progress.description}
           <div class="mt-1" data-testid="milestone-description-display">
             <MilkdownEditor content={detail.progress.description} readonly={true} showToolbar={false} />
@@ -251,7 +251,7 @@
         <span>Target: {formatDateShort(detail.progress.target_date)}</span>
         {#if daysInfo}
           <span class="mx-2">|</span>
-          <span class={daysInfo.overdue ? 'font-medium' : ''} style="color: var({daysInfo.overdue ? '--ds-text-danger' : '--ds-text-info'})">
+          <span class={daysInfo.overdue ? '' : ''} style="color: var({daysInfo.overdue ? '--ds-text-danger' : '--ds-text-info'})">
             {daysInfo.text}
           </span>
         {/if}

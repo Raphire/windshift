@@ -334,7 +334,7 @@
       <div class="flex justify-center mb-4">
         <img src="windshift-3.svg" alt={brandStore.siteTitle} class="w-12 h-12" />
       </div>
-      <h2 class="text-xl font-semibold text-[var(--ds-text)]">{t('auth.signIn')}</h2>
+      <h2 class="text-xl font-medium text-[var(--ds-text)]">{t('auth.signIn')}</h2>
       <p class="text-sm text-[var(--ds-text-subtle)] mt-1">{t('auth.loginSubtitle')}</p>
     </div>
 
@@ -449,7 +449,7 @@
         <div class="flex items-start gap-3">
           <Key class="w-5 h-5 text-[var(--ds-icon)] flex-shrink-0 mt-0.5" />
           <div>
-            <p class="text-sm text-[var(--ds-text)] font-medium">{t('auth.passwordDisabled')}</p>
+            <p class="text-sm text-[var(--ds-text)]">{t('auth.passwordDisabled')}</p>
             <p class="text-xs text-[var(--ds-text-subtle)] mt-1">
               {#if policyStatus.sso_enabled}
                 {t('auth.useSSO')}

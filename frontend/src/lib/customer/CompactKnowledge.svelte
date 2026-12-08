@@ -31,7 +31,7 @@
       <div class="space-y-3">
         {#each portalSearchStore.results?.data || [] as result}
           <Link href={href(result)} target={result.source === 'workspace_page' ? undefined : '_blank'} rel="noopener" class="block rounded border border-ds-border p-4" data-testid="compact-kb-result">
-            <h3 class="font-medium">{result.title}</h3>
+            <h3>{result.title}</h3>
             <p class="text-sm text-ds-text-subtle">{(result.highlight || result.excerpt || '').replace(/<[^>]*>/g, '')}</p>
           </Link>
         {:else}<EmptyState title="No matching articles" />{/each}

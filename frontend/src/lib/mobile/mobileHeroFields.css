@@ -11,14 +11,14 @@
   color: var(--ds-text);
   font-family: inherit;
   font-size: 1.35rem;
-  font-weight: var(--font-semibold, 600);
+  font-weight: var(--ds-weight-medium);
   line-height: 1.25;
   overflow: hidden;
   resize: none;
 }
 .hero-title::placeholder {
   color: var(--ds-text-subtlest, var(--ds-text-subtle));
-  font-weight: var(--font-semibold, 600);
+  font-weight: var(--ds-weight-medium);
 }
 .hero-desc {
   width: 100%;

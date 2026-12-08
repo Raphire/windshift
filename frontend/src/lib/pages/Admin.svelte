@@ -1,4 +1,5 @@
 <script>
+  import { ICON_STROKE } from '../utils/iconDefaults.js';
   import { onMount, tick, untrack } from 'svelte';
   import { currentRoute, navigate } from '../router.js';
   import Input from '../components/Input.svelte';
@@ -334,7 +335,7 @@
         aria-label={t('aria.closeAdminNavigation')}
         onclick={() => closeAdminNavigation(true)}
       >
-        <IconX size={20} stroke={1.5} aria-hidden="true" />
+        <IconX size={20} stroke={ICON_STROKE.tabler} aria-hidden="true" />
       </button>
     </div>
 
@@ -342,7 +343,7 @@
     <div class="relative">
       <label for="admin-search" class="sr-only">Search admin settings</label>
       <div class="relative">
-        <IconSearch size={16} stroke={1.5} class="absolute left-3 top-1/2 transform -translate-y-1/2" style="color: var(--ds-icon-subtle);" aria-hidden="true" />
+        <IconSearch size={16} stroke={ICON_STROKE.tabler} class="absolute left-3 top-1/2 transform -translate-y-1/2" style="color: var(--ds-icon-subtle);" aria-hidden="true" />
         <Input
           id="admin-search"
           bind:inputRef={searchInput}
@@ -360,7 +361,7 @@
             class="admin-clear-btn absolute right-2 top-1/2 transform -translate-y-1/2 p-1 transition-colors"
             aria-label={t('search.clearSearch')}
           >
-            <IconX size={12} stroke={1.5} aria-hidden="true" />
+            <IconX size={12} stroke={ICON_STROKE.tabler} aria-hidden="true" />
           </button>
         {/if}
       </div>
@@ -399,7 +400,7 @@
           <div role="group" aria-labelledby="group-{group.id}">
             <!-- Group Header -->
             <div class="px-2 pt-3 pb-1 mb-1">
-              <h3 id="group-{group.id}" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ds-text-subtle);">
+              <h3 id="group-{group.id}" class="text-xs font-medium uppercase tracking-wider" style="color: var(--ds-text-subtle);">
                 {group.label}
               </h3>
             </div>
@@ -417,10 +418,10 @@
                   active={isItemActive}
                   onClick={() => closeAdminNavigation()}
                   onkeydown={(e) => handleNavKeydown(e, buttonIndex)}
-                  class="admin-nav-item w-full group flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-all cursor-pointer {isItemActive ? 'active' : ''}"
+                  class="admin-nav-item w-full group flex items-center px-3 py-2 text-sm rounded-lg transition-all cursor-pointer {isItemActive ? 'active' : ''}"
                 >
                   {@const ItemIcon = item.icon}
-                  <ItemIcon size={16} stroke={1.5} class="flex-shrink-0 -ml-1 mr-3" aria-hidden="true" />
+                  <ItemIcon size={16} stroke={ICON_STROKE.tabler} class="flex-shrink-0 -ml-1 mr-3" aria-hidden="true" />
                   <span>{item.label}</span>
                 </LinkComponent>
               {/each}
@@ -466,7 +467,7 @@
           aria-expanded={adminNavigationOpen}
           onclick={openAdminNavigation}
         >
-          <IconMenu2 size={22} stroke={1.5} aria-hidden="true" />
+          <IconMenu2 size={22} stroke={ICON_STROKE.tabler} aria-hidden="true" />
         </button>
         <div class="min-w-0">
           <p class="admin-mobile-eyebrow">{t('settings.admin')}</p>
@@ -626,7 +627,7 @@
     .admin-mobile-eyebrow {
       color: var(--ds-text-subtle);
       font-size: 0.6875rem;
-      font-weight: 600;
+      font-weight: var(--ds-weight-medium);
       line-height: 1rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -636,7 +637,7 @@
       overflow: hidden;
       color: var(--ds-text);
       font-size: 0.875rem;
-      font-weight: 600;
+      font-weight: var(--ds-weight-medium);
       line-height: 1.25rem;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -666,7 +667,7 @@
 
   :global(.tiptap-editor h1) {
     font-size: 1.875rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-semibold);
     margin: 1.5rem 0 1rem 0;
     color: var(--ds-text);
     line-height: 1.2;
@@ -674,7 +675,7 @@
 
   :global(.tiptap-editor h2) {
     font-size: 1.5rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-semibold);
     margin: 1.25rem 0 0.75rem 0;
     color: var(--ds-text);
     line-height: 1.3;
@@ -682,7 +683,7 @@
 
   :global(.tiptap-editor h3) {
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-semibold);
     margin: 1rem 0 0.5rem 0;
     color: var(--ds-text);
     line-height: 1.4;
@@ -712,7 +713,7 @@
   }
 
   :global(.tiptap-editor strong) {
-    font-weight: 600;
+    font-weight: var(--ds-weight-semibold);
   }
 
   :global(.tiptap-editor em) {

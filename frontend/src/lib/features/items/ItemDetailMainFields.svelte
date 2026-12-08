@@ -68,7 +68,7 @@
       class="mb-1.5 rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ds-border-focused disabled:cursor-default"
       disabled={!fieldEditable}
     >
-      <Text weight="semibold" size="sm">{fieldDef.name}</Text>
+      <Text weight="medium" size="sm">{fieldDef.name}</Text>
     </button>
     {#if isEditing}
       <ItemDetailMainFieldEditor

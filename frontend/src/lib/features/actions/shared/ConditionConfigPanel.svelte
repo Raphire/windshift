@@ -10,7 +10,7 @@
 </script>
 
 <div>
-  <label for="condition-field" class="block text-xs font-medium mb-1">Field</label>
+  <label for="condition-field" class="block text-xs mb-1">Field</label>
   <Select
     id="condition-field"
     options={fields}
@@ -21,7 +21,7 @@
   />
 </div>
 <div>
-  <label for="condition-operator" class="block text-xs font-medium mb-1">Operator</label>
+  <label for="condition-operator" class="block text-xs mb-1">Operator</label>
   <Select
     id="condition-operator"
     options={operators}
@@ -32,7 +32,7 @@
   />
 </div>
 <div>
-  <div class="block text-xs font-medium mb-1">Value</div>
+  <div class="block text-xs mb-1">Value</div>
   <Input
     type="text"
     size="small"

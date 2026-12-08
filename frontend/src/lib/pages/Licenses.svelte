@@ -108,11 +108,11 @@
   <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
     <header class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <div>
-        <div class="mb-3 flex items-center gap-2 text-sm font-medium license-kicker">
+        <div class="mb-3 flex items-center gap-2 text-sm license-kicker">
           <ShieldCheck class="h-4 w-4" />
           Dependency compliance
         </div>
-        <h1 class="text-3xl font-semibold tracking-normal license-title">License review</h1>
+        <h1 class="text-3xl font-medium tracking-normal license-title">License review</h1>
         <p class="mt-2 max-w-3xl text-sm license-subtitle">
           Third-party dependency license metadata for the Go module, app frontend, and demo plugin frontend.
         </p>
@@ -159,7 +159,7 @@
     <div class="table-shell">
       <div class="table-header">
         <div>
-          <span class="font-semibold">{filteredDependencies.length}</span>
+          <span class="font-medium">{filteredDependencies.length}</span>
           <span class="table-header-muted">shown</span>
         </div>
         <div class="table-header-muted">Generated from {manifest.generatedFrom.join(', ')}</div>
@@ -268,14 +268,14 @@
   .summary-label {
     color: var(--ds-text-subtle);
     font-size: 0.8125rem;
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
   }
 
   .summary-value {
     margin-top: 8px;
     color: var(--ds-text);
     font-size: 1.75rem;
-    font-weight: 650;
+    font-weight: var(--ds-weight-medium);
     line-height: 1;
   }
 
@@ -356,7 +356,7 @@
     background: var(--ds-background-neutral, #f3f4f6);
     color: var(--ds-text-subtle);
     font-size: 0.75rem;
-    font-weight: 650;
+    font-weight: var(--ds-weight-medium);
     letter-spacing: 0;
     padding: 10px 14px;
     text-align: left;
@@ -386,7 +386,7 @@
   .dependency-name {
     max-width: 360px;
     overflow-wrap: anywhere;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
   }
 
   .dependency-meta {
@@ -402,7 +402,7 @@
     border-radius: 999px;
     padding: 3px 8px;
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     white-space: nowrap;
   }
 
@@ -440,7 +440,7 @@
 
   .source-link {
     color: var(--ds-text-link);
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
   }
 
   .source-link:hover {

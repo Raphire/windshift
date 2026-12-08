@@ -628,7 +628,7 @@
     class="flex items-center justify-between px-6 py-4 border-b flex-shrink-0"
     style="background-color: var(--ds-surface-card); border-color: var(--ds-border);"
   >
-    <h2 class="text-lg font-semibold truncate" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium truncate" style="color: var(--ds-text);">
       {activeResourceName}
     </h2>
     <button
@@ -663,7 +663,7 @@
             onclick={() => currentStep = step}
             data-step-drop-target={step}
             data-testid={`request-type-step-${step}`}
-            class="px-3 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5"
+            class="px-3 py-1.5 rounded-lg text-sm transition-all flex items-center gap-1.5"
             style="
               background-color: {currentStep === step
                 ? 'var(--ds-interactive)'
@@ -717,7 +717,7 @@
               <AlertTriangle class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--ds-status-warning);" />
             {/if}
             <div class="flex-1">
-              <label for="rtfb-title-template" class="block text-sm font-medium" style="color: var(--ds-text);">
+              <label for="rtfb-title-template" class="block text-sm" style="color: var(--ds-text);">
                 Title template (required — title field is hidden)
               </label>
               <p class="text-xs mt-0.5" style="color: var(--ds-text-subtle);">
@@ -790,7 +790,7 @@
             handleAttributes={{ 'data-testid': `request-type-field-drag-${field.field_identifier}` }}
           >
             <div class="flex-1 min-w-0">
-              <div class="font-medium text-sm flex items-center gap-2 truncate" style="color: var(--ds-text);">
+              <div class="text-sm flex items-center gap-2 truncate" style="color: var(--ds-text);">
                 {capitalizeLabel(field.display_name || field.field_name || field.field_identifier)}
                 <span
                   class="text-xs px-1.5 py-0.5 rounded flex-shrink-0"
@@ -842,12 +842,12 @@
           class="mt-4 p-3 rounded border space-y-3"
           style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);"
         >
-          <div class="text-sm font-medium" style="color: var(--ds-text);">
+          <div class="text-sm" style="color: var(--ds-text);">
             {t('requestTypeFields.addVirtualField')}
           </div>
 
           <div>
-            <label for="virtual-field-name" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+            <label for="virtual-field-name" class="block text-sm mb-2" style="color: var(--ds-text);">
               {t('requestTypeFields.fieldName')}
             </label>
             <Input
@@ -860,7 +860,7 @@
           </div>
 
           <div>
-            <span id="virtual-field-type-label" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+            <span id="virtual-field-type-label" class="block text-sm mb-2" style="color: var(--ds-text);">
               {t('requestTypeFields.fieldType')}
             </span>
             <div class="grid grid-cols-2 gap-2" role="group" aria-labelledby="virtual-field-type-label">
@@ -884,7 +884,7 @@
 
           {#if virtualFieldType === 'select'}
             <div>
-              <span id="virtual-field-options-label" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+              <span id="virtual-field-options-label" class="block text-sm mb-2" style="color: var(--ds-text);">
                 {t('requestTypeFields.options')}
               </span>
               <div class="space-y-2" role="group" aria-labelledby="virtual-field-options-label">
@@ -992,7 +992,7 @@
           onclick={() => pickField(field)}
           class="field-option w-full flex items-center justify-between gap-2 px-3 py-2 text-left transition-colors"
         >
-          <span class="text-sm font-medium truncate">{field.name}</span>
+          <span class="text-sm truncate">{field.name}</span>
           <span
             class="text-xs px-1.5 py-0.5 rounded flex-shrink-0"
             style="background-color: var(--ds-surface-sunken); color: var(--ds-text-subtle);"
@@ -1021,7 +1021,7 @@
   >
     <div class="space-y-4">
       <div>
-        <label for="edit-field-display-name" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+        <label for="edit-field-display-name" class="block text-sm mb-2" style="color: var(--ds-text);">
           {t('requestTypeFields.displayName')}
         </label>
         <Input
@@ -1037,7 +1037,7 @@
       </div>
 
       <div>
-        <label for="edit-field-description" class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+        <label for="edit-field-description" class="block text-sm mb-2" style="color: var(--ds-text);">
           {t('requestTypeFields.descriptionHelpText')}
         </label>
         <Textarea
@@ -1051,7 +1051,7 @@
 
       {#if editingField.field_type === 'virtual' && editingField.virtual_field_type === 'select'}
         <div>
-          <span class="block text-sm font-medium mb-2" style="color: var(--ds-text);">
+          <span class="block text-sm mb-2" style="color: var(--ds-text);">
             {t('requestTypeFields.options')}
           </span>
           <div class="space-y-2">

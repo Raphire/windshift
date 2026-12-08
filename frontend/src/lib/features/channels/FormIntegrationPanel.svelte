@@ -58,7 +58,7 @@
 </script>
 
 <div class="space-y-4">
-  <h4 class="text-sm font-semibold" style="color: var(--ds-text);">{t('forms.integration.title')}</h4>
+  <h4 class="text-sm font-medium" style="color: var(--ds-text);">{t('forms.integration.title')}</h4>
 
   {#if hasAuthenticatedForms}
     <div
@@ -84,7 +84,7 @@
       <button
         onclick={() => activeTab = tab.id}
         data-testid={`form-integration-tab-${tab.id}`}
-        class="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium rounded-md transition-colors"
+        class="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-xs rounded-md transition-colors"
         style={activeTab === tab.id
           ? 'background-color: var(--ds-surface); color: var(--ds-text); box-shadow: 0 1px 2px rgba(0,0,0,0.05);'
           : 'color: var(--ds-text-subtle);'}

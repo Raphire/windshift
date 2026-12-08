@@ -76,7 +76,7 @@
   {#if error}<AlertBox variant="error" message={error} />{/if}
   {#if !ready}<Spinner />{:else if $portalAuthStore.isAuthenticated}
     {#if kind === 'forms'}
-      <h2 class="mb-4 text-lg font-semibold">New request</h2>
+      <h2 class="mb-4 text-lg font-medium">New request</h2>
       <div class="flex flex-col items-start gap-2">{#each portalCatalogStore.requestTypes as form (form.id)}<Button dataTestid={`compact-request-type-${form.id}`} onclick={() => navigate(`/portal/${slug}/request/${form.id}`)}>{form.name}</Button>{/each}</div>
     {:else if loaders[kind]}
       <LazyRootView loader={kind === 'knowledge-base' && articleId ? loaders.article : loaders[kind]} label="Portal module" componentProps={kind === 'knowledge-base' && articleId ? { pageId: articleId, onunavailable: ondefaultunavailable } : kind === 'drafts' ? { onresume: ({ requestType }) => navigate(`/portal/${slug}/request/${requestType.id}`) } : kind === 'asset-reports' ? { onOpenAssetReportForm: report => selectedReport = report, onOpenRequestForm: form => navigate(`/portal/${slug}/request/${form.id}`) } : {}} />

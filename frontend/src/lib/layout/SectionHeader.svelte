@@ -11,7 +11,7 @@
 <div class="flex items-center justify-between mb-4 {className}" data-testid={testId}>
   {#if title}
     <div>
-      <h3 class="text-lg font-semibold" style="color: var(--ds-text);" data-testid={testId ? `${testId}-title` : undefined}>
+      <h3 class="text-lg font-medium" style="color: var(--ds-text);" data-testid={testId ? `${testId}-title` : undefined}>
         {title}
       </h3>
       {#if subtitle}

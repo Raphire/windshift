@@ -1,4 +1,7 @@
 <script>
+  import Trash2 from '@lucide/svelte/icons/trash-2';
+  import Pencil from '@lucide/svelte/icons/pencil';
+  import ArrowUpDown from '@lucide/svelte/icons/arrow-up-down';
 	import { onMount, onDestroy, tick } from 'svelte';
 	import ColorDot from '../../components/ColorDot.svelte';
 	import { createComment, deleteComment as deleteCommentApi, updateComment } from '../../api/misc.js';
@@ -532,9 +535,7 @@
 						class="flex items-center gap-1.5 text-xs px-2 py-1 rounded transition-colors hover:bg-[var(--ds-bg-subtle)]"
 						style="color: var(--ds-text-subtle);"
 					>
-						<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path>
-						</svg>
+						<ArrowUpDown class="w-3.5 h-3.5" />
 						{sortOrder === 'oldest' ? t('comments.oldestFirst') : t('comments.newestFirst')}
 					</button>
 				{/if}
@@ -581,7 +582,7 @@
 										<Bot class="w-3.5 h-3.5" style="color: var(--ds-text-subtle);" />
 									</Tooltip>
 								{/if}
-								<h4 class="text-sm font-medium" style="color: var(--ds-text);">
+								<h4 class="text-sm" style="color: var(--ds-text);">
 									{comment.author_name || t('common.unknownUser')}
 								</h4>
 								<Tooltip content={formatHistoryTimestamp(comment.created_at, timezone)} placement="top">
@@ -604,9 +605,7 @@
 										class="text-[var(--ds-text-subtlest)] hover:text-[var(--ds-interactive)] transition-colors"
 										title={t('comments.editComment')}
 									>
-										<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-										</svg>
+										<Pencil class="w-4 h-4" />
 									</button>
 									<button
 										onclick={() => deleteComment(comment.id)}
@@ -614,9 +613,7 @@
 										class="text-[var(--ds-text-subtlest)] hover:text-[var(--ds-danger)] transition-colors"
 										title={t('comments.deleteComment')}
 									>
-										<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-										</svg>
+										<Trash2 class="w-4 h-4" />
 									</button>
 								</div>
 							{/if}

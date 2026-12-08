@@ -191,7 +191,7 @@
     padding: 0.25rem 0.5rem;
     color: var(--ds-text-subtle);
     font-size: 0.6875rem;
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
     line-height: 1rem;
     white-space: nowrap;
   }

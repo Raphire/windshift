@@ -39,7 +39,7 @@
         <img src={currentImageUrl} alt="Current background" class="w-full h-full object-cover" />
       </div>
       <div class="flex-1 min-w-0">
-        <div class="text-sm font-medium" style="color: var(--ds-text);">{t('lookAndFeel.currentBackground')}</div>
+        <div class="text-sm" style="color: var(--ds-text);">{t('lookAndFeel.currentBackground')}</div>
         <div class="text-xs truncate" style="color: var(--ds-text-subtle);">{currentImageUrl}</div>
       </div>
       <Button
@@ -85,7 +85,7 @@
           accept="image/*"
           onchange={handleFileChange}
           disabled={uploading}
-          class="block w-full text-sm text-ds-text-subtle file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-medium file:bg-ds-background-neutral file:text-ds-text-link hover:file:bg-ds-background-neutral-hovered disabled:opacity-50"
+          class="block w-full text-sm text-ds-text-subtle file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-normal file:bg-ds-background-neutral file:text-ds-text-link hover:file:bg-ds-background-neutral-hovered disabled:opacity-50"
         />
         {#if uploading}
           <div class="mt-2 text-sm text-ds-interactive">{t('workspaceSettings.uploading')}</div>

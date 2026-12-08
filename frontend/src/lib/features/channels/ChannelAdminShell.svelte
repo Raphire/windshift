@@ -42,7 +42,7 @@
 
       <div class="flex items-center justify-between mb-6">
         <div>
-          <h1 class="text-2xl font-semibold" style="color: var(--ds-text);">
+          <h1 class="text-2xl font-medium" style="color: var(--ds-text);">
             {channel.name}
           </h1>
           <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">

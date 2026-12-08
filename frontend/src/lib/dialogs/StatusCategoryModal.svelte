@@ -48,7 +48,7 @@
   >
     {#snippet children(submitHint)}
     <div class="p-6">
-      <h3 class="text-xl font-semibold mb-6" style="color: var(--ds-text);">
+      <h3 class="text-xl font-medium mb-6" style="color: var(--ds-text);">
         {isEditing ? t('statusCategory.editStatusCategory') : t('statusCategory.createStatusCategory')}
       </h3>
 

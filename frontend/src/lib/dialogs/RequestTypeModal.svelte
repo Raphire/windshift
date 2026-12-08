@@ -240,7 +240,7 @@
 
       <div class="space-y-4">
         <div>
-          <label for="rt-name" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+          <label for="rt-name" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
             {t('common.name')} <span class="text-ds-text-danger">*</span>
           </label>
           <Input
@@ -254,7 +254,7 @@
         </div>
 
         <div>
-          <label for="rt-description" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+          <label for="rt-description" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
             {t('portal.descriptionOptional')}
           </label>
           <Textarea
@@ -274,7 +274,7 @@
         </div>
 
         <div>
-          <label for="rt-itemtype" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+          <label for="rt-itemtype" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
             {t('portal.createsItemType')} <span class="text-ds-text-danger">*</span>
           </label>
           <BasePicker
@@ -295,7 +295,7 @@
         </div>
 
         <div>
-          <label for="rt-workspace" class="block text-sm font-medium mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
+          <label for="rt-workspace" class="block text-sm mb-2" style="color: {isDarkMode ? '#9ca3af' : '#374151'};">
             {t('common.workspace')} {#if mode === 'create'}<span class="text-ds-text-danger">*</span>{/if}
           </label>
           <BasePicker

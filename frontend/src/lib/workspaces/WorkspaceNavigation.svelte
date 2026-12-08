@@ -245,7 +245,7 @@
       title: `${workspaceName} — ${t('collections.allItems')}`,
       badge: currentCollectionId === null ? '✓' : null,
       badgeStyle: currentCollectionId === null ? 'color: var(--ds-text-link);' : 'color: var(--ds-text-subtlest);',
-      style: currentCollectionId === null ? 'background-color: var(--ds-background-selected); color: var(--ds-text); font-weight: 600;' : '',
+      style: currentCollectionId === null ? 'background-color: var(--ds-background-selected); color: var(--ds-text); font-weight: var(--ds-weight-medium);' : '',
       onClick: () => selectCollection(null)
     });
 
@@ -259,7 +259,7 @@
         subtitle: collection.description || undefined,
         badge: currentCollectionId == collection.id ? '✓' : null,
         badgeStyle: currentCollectionId == collection.id ? 'color: var(--ds-text-link);' : 'color: var(--ds-text-subtlest);',
-        style: currentCollectionId == collection.id ? 'background-color: var(--ds-background-selected); color: var(--ds-text); font-weight: 600;' : '',
+        style: currentCollectionId == collection.id ? 'background-color: var(--ds-background-selected); color: var(--ds-text); font-weight: var(--ds-weight-medium);' : '',
         onClick: () => selectCollection(collection)
       }));
 
@@ -397,7 +397,7 @@
     <a
       href={item.href}
       data-testid={item.testId}
-      class="ws-nav-item w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 workspace-nav-item no-underline"
+      class="ws-nav-item w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm flex items-center gap-2 workspace-nav-item no-underline"
       class:active={item.isActive}
     >
       <ItemIcon class="w-4 h-4" />
@@ -437,7 +437,7 @@
         matchTriggerWidth={true}
         showChevron={true}
         placement="bottom-start"
-        triggerClass="w-full text-left font-medium rounded !px-3 !py-2.5 !text-sm transition-colors"
+        triggerClass="w-full text-left rounded !px-3 !py-2.5 !text-sm transition-colors"
         triggerStyle="background-color: var(--ds-surface); border: 1px solid var(--ds-border); color: var(--ds-text);"
         triggerAlignment="between"
       />
@@ -594,7 +594,7 @@
 
       {#if currentCollectionId}
         <div class="mt-4 pt-4 border-t" style="border-color: var(--ds-border);">
-          <div class="text-xs font-semibold uppercase tracking-wide mb-2" style="color: var(--ds-text-subtle);">
+          <div class="text-xs font-medium uppercase tracking-wide mb-2" style="color: var(--ds-text-subtle);">
             {t('collections.collection')}
           </div>
           {@render navLink({ href: `/collections/${currentCollectionId}?workspace=${workspaceId}`, label: t('collections.editCollection'), icon: Pencil, isActive: false })}
@@ -608,7 +608,7 @@
         <div class="mt-4 pt-4 border-t space-y-1" style="border-color: var(--ds-border);">
           <button
             type="button"
-            class="section-toggle w-full flex items-center justify-between text-xs font-semibold uppercase tracking-wide transition-colors"
+            class="section-toggle w-full flex items-center justify-between text-xs font-medium uppercase tracking-wide transition-colors"
             aria-controls="workspace-tests-navigation"
             aria-expanded={testsExpanded}
             data-testid="workspace-tests-toggle"
@@ -632,7 +632,7 @@
         <div class="flex items-center justify-between gap-1">
           <button
             type="button"
-            class="section-toggle flex-1 min-w-0 flex items-center justify-between text-xs font-semibold uppercase tracking-wide mb-2 transition-colors"
+            class="section-toggle flex-1 min-w-0 flex items-center justify-between text-xs font-medium uppercase tracking-wide mb-2 transition-colors"
             onclick={toggleWorkspaceToolsSection}
           >
             <span>{t('actions.config.tools')}</span>
@@ -749,5 +749,6 @@
   .ws-nav-item.active {
     background: var(--ds-surface-selected);
     color: var(--ds-text);
+    font-weight: var(--ds-weight-medium);
   }
 </style>

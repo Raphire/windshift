@@ -208,7 +208,7 @@
 
   .print-title {
     font-size: 2rem;
-    font-weight: 700;
+    font-weight: var(--ds-weight-semibold);
     line-height: 1.2;
     margin: 0 0 0.5rem;
   }

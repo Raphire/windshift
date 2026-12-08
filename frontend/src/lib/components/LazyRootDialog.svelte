@@ -58,7 +58,7 @@
       data-testid="root-dialog-error"
       data-root-label={label}
     >
-      <h1 id="{dialogId}-error" class="mb-2 text-lg font-semibold">
+      <h1 id="{dialogId}-error" class="mb-2 text-lg font-medium">
         {t('errors.failedToLoad')}
       </h1>
       <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">

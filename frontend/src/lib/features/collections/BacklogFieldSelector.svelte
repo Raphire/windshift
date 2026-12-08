@@ -59,7 +59,7 @@
 <button
   use:melt={$trigger}
   type="button"
-  class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-[var(--ds-text)] bg-[var(--ctx-surface,var(--ds-background-neutral))] hover:bg-[var(--ctx-hover-bg,var(--ds-surface-hovered))] transition-colors"
+  class="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm text-[var(--ds-text)] bg-[var(--ctx-surface,var(--ds-background-neutral))] hover:bg-[var(--ctx-hover-bg,var(--ds-surface-hovered))] transition-colors"
   title={t('fields.configureFields')}
   aria-label={t('fields.configureFields')}
   data-testid="backlog-field-selector-trigger"
@@ -79,7 +79,7 @@
     <div
       class="flex items-center justify-between border-b border-ds-border px-4 py-3"
     >
-      <span class="text-sm font-medium text-ds-text">
+      <span class="text-sm text-ds-text">
         {t('fields.configureFields')}
       </span>
       <button

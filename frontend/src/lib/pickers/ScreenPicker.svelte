@@ -77,7 +77,7 @@
 
       <!-- Screen Info -->
       <div class="flex flex-col min-w-0">
-        <span class="font-medium truncate">{getScreenDisplayValue(screen, 'name')}</span>
+        <span class="truncate">{getScreenDisplayValue(screen, 'name')}</span>
         {#if getScreenDisplayValue(screen, 'description')}
           <span class="text-xs truncate" style="color: var(--ds-text-subtle);">{getScreenDisplayValue(screen, 'description')}</span>
         {/if}

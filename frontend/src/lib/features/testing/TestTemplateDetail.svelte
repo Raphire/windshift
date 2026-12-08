@@ -250,7 +250,7 @@
 
             <div class="space-y-4">
               <div>
-                <div class="text-sm font-medium mb-1" style="color: var(--ds-text-subtle);">{t('testing.testPlan')}</div>
+                <div class="text-sm mb-1" style="color: var(--ds-text-subtle);">{t('testing.testPlan')}</div>
                 {#if testSet}
                   <a href={`/workspaces/${workspaceId}/tests/sets/${testSet.id}`} class="hover:underline" style="color: var(--ds-text-link);">
                     {testSet.name}
@@ -261,7 +261,7 @@
               </div>
 
               <div>
-                <div class="text-sm font-medium mb-1" style="color: var(--ds-text-subtle);">{t('common.description')}</div>
+                <div class="text-sm mb-1" style="color: var(--ds-text-subtle);">{t('common.description')}</div>
                 {#if editMode}
                   <Textarea
                     bind:value={editDescription}
@@ -300,7 +300,7 @@
                   <Panel padding="default" hoverable>
                     <div class="flex items-center justify-between">
                       <div class="flex-1">
-                        <div class="font-medium mb-1" style="color: var(--ds-text);">
+                        <div class="mb-1" style="color: var(--ds-text);">
                           {execution.name}
                         </div>
                         <div class="text-sm" style="color: var(--ds-text-subtle);">
@@ -356,17 +356,17 @@
             <div class="space-y-3">
               <div class="flex justify-between">
                 <span class="text-sm" style="color: var(--ds-text-subtle);">{t('testing.totalExecutions')}</span>
-                <span class="text-sm font-medium" style="color: var(--ds-text);">{executions.length}</span>
+                <span class="text-sm" style="color: var(--ds-text);">{executions.length}</span>
               </div>
               <div class="flex justify-between">
                 <span class="text-sm" style="color: var(--ds-text-subtle);">{t('testing.completed')}</span>
-                <span class="text-sm font-medium" style="color: var(--ds-text-success);">
+                <span class="text-sm" style="color: var(--ds-text-success);">
                   {executions.filter(e => e.ended_at).length}
                 </span>
               </div>
               <div class="flex justify-between">
                 <span class="text-sm" style="color: var(--ds-text-subtle);">{t('testing.inProgress')}</span>
-                <span class="text-sm font-medium" style="color: var(--ds-text-info);">
+                <span class="text-sm" style="color: var(--ds-text-info);">
                   {executions.filter(e => !e.ended_at).length}
                 </span>
               </div>
@@ -380,14 +380,14 @@
 
               <div class="space-y-3">
                 <div>
-                  <div class="text-sm font-medium" style="color: var(--ds-text-subtle);">{t('common.name')}</div>
+                  <div class="text-sm" style="color: var(--ds-text-subtle);">{t('common.name')}</div>
                   <a href={`/workspaces/${workspaceId}/tests/sets/${testSet.id}`} class="text-sm hover:underline" style="color: var(--ds-text-link);">
                     {testSet.name}
                   </a>
                 </div>
                 {#if testSet.description}
                   <div>
-                    <div class="text-sm font-medium" style="color: var(--ds-text-subtle);">{t('common.description')}</div>
+                    <div class="text-sm" style="color: var(--ds-text-subtle);">{t('common.description')}</div>
                     <div class="text-sm" style="color: var(--ds-text);">
                       {testSet.description}
                     </div>

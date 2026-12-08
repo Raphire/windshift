@@ -197,13 +197,13 @@
         {#each metricKeys as [key, label]}
           <div class="rounded border px-2 py-2" style="border-color: var(--ds-border); background-color: var(--ds-background-neutral);">
             <dt class="text-xs" style="color: var(--ds-text-subtle);">{t(`zammad.overview.metrics.${label}`)}</dt>
-            <dd class="mt-1 text-lg font-semibold" style="color: {key === 'sync_failed' && overview[key] > 0 ? 'var(--ds-text-danger)' : 'var(--ds-text)'};">{overview[key]}</dd>
+            <dd class="mt-1 text-lg font-medium" style="color: {key === 'sync_failed' && overview[key] > 0 ? 'var(--ds-text-danger)' : 'var(--ds-text)'};">{overview[key]}</dd>
           </div>
         {/each}
       </dl>
 
       <section aria-labelledby="zammad-status-summary">
-        <h4 id="zammad-status-summary" class="text-xs font-semibold" style="color: var(--ds-text);">{t('zammad.overview.byStatus')}</h4>
+        <h4 id="zammad-status-summary" class="text-xs font-medium" style="color: var(--ds-text);">{t('zammad.overview.byStatus')}</h4>
         <ul class="mt-2 flex flex-wrap gap-1.5">
           {#each overview.by_status as status}
             <li>
@@ -218,7 +218,7 @@
 
       {#if overview.tickets.length > 0}
         <section aria-labelledby="zammad-linked-tickets">
-          <h4 id="zammad-linked-tickets" class="text-xs font-semibold" style="color: var(--ds-text);">{t('zammad.tickets')}</h4>
+          <h4 id="zammad-linked-tickets" class="text-xs font-medium" style="color: var(--ds-text);">{t('zammad.tickets')}</h4>
           <ul class="mt-2 space-y-2">
             {#each overview.tickets as ticket (ticket.id)}
               <li class="rounded-md border px-3 py-2.5 text-xs" style="border-color: var(--ds-border); background-color: var(--ds-background-neutral);">
@@ -228,7 +228,7 @@
                       href={safeHref(ticket.ticket_url)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex min-w-0 items-start gap-1 break-words font-medium hover:underline"
+                      class="inline-flex min-w-0 items-start gap-1 break-words hover:underline"
                       style="color: var(--ds-link);"
                       title={t('common.openInNewTab')}
                     >
@@ -237,7 +237,7 @@
                       <span class="sr-only">({t('common.openInNewTab')})</span>
                     </a>
                   {:else}
-                    <span class="min-w-0 break-words font-medium" style="color: var(--ds-text);">
+                    <span class="min-w-0 break-words" style="color: var(--ds-text);">
                       {ticket.ticket_title || t('zammad.ticketNumber', { number: ticket.ticket_number })}
                     </span>
                   {/if}
@@ -249,7 +249,7 @@
                   </span>
                 </div>
                 <div class="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5" style="color: var(--ds-text-subtle);">
-                  <a class="font-medium hover:underline" href={`/workspaces/${workspaceId}/items/${ticket.item_id}`} style="color: var(--ds-link);">
+                  <a class="hover:underline" href={`/workspaces/${workspaceId}/items/${ticket.item_id}`} style="color: var(--ds-link);">
                     {ticket.item_key}
                   </a>
                   <span aria-hidden="true">·</span>
@@ -258,7 +258,7 @@
                       href={safeHref(ticket.ticket_url)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="font-medium hover:underline"
+                      class="hover:underline"
                       style="color: var(--ds-link);"
                       title={t('common.openInNewTab')}
                     >
@@ -280,7 +280,7 @@
       {/if}
 
       <section aria-labelledby="zammad-recent-changes">
-        <h4 id="zammad-recent-changes" class="text-xs font-semibold" style="color: var(--ds-text);">{t('zammad.overview.recentChanges')}</h4>
+        <h4 id="zammad-recent-changes" class="text-xs font-medium" style="color: var(--ds-text);">{t('zammad.overview.recentChanges')}</h4>
         {#if overview.recent_changes.length === 0}
           <p class="mt-2 text-xs" style="color: var(--ds-text-subtle);">{t('zammad.overview.noRecentChanges')}</p>
         {:else}
@@ -291,7 +291,7 @@
                   <TicketCheck class="mt-0.5 h-3.5 w-3.5 flex-shrink-0" style="color: var(--ds-text-subtle);" aria-hidden="true" />
                   <div class="min-w-0 flex-1">
                     <div class="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-                      <a class="min-w-0 break-words font-medium hover:underline" href={`/workspaces/${workspaceId}/items/${change.item_id}`} style="color: var(--ds-link);">
+                      <a class="min-w-0 break-words hover:underline" href={`/workspaces/${workspaceId}/items/${change.item_id}`} style="color: var(--ds-link);">
                         <span class="mr-1.5 whitespace-nowrap">{change.item_key}</span>
                         <span style="color: var(--ds-text);">{change.ticket_title || change.item_key}</span>
                       </a>
@@ -300,7 +300,7 @@
                           href={safeHref(change.ticket_url)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="inline-flex flex-shrink-0 items-center gap-1 font-medium hover:underline"
+                          class="inline-flex flex-shrink-0 items-center gap-1 hover:underline"
                           style="color: var(--ds-link);"
                           title={t('common.openInNewTab')}
                         >

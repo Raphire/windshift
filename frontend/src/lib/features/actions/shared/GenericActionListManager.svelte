@@ -145,7 +145,7 @@
 
   .header-text h3 {
     font-size: 16px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
     margin: 0;
   }
@@ -192,7 +192,7 @@
 
   .action-name {
     font-size: 14px;
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
     color: var(--ds-text);
     overflow: hidden;
     text-overflow: ellipsis;

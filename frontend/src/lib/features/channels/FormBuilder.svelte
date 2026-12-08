@@ -206,7 +206,7 @@
     <div class="flex items-center gap-3">
       <BackButton onclick={handleBack} tooltip={t('common.back')} class="p-1" />
       <div>
-        <h3 class="text-lg font-semibold" style="color: var(--ds-text);">
+        <h3 class="text-lg font-medium" style="color: var(--ds-text);">
           {#if formBuilderStore.showFieldEditor}
             {formBuilderStore.editingForm?.name} - {t('forms.builder.title')}
           {:else}
@@ -288,7 +288,7 @@
       <div class="flex-1 overflow-y-auto p-6">
         <div class="max-w-xl mx-auto space-y-4">
             <!-- Routing metadata: identity + where submissions are created -->
-            <h4 class="text-sm font-semibold" style="color: var(--ds-text);">{t('forms.routing.title')}</h4>
+            <h4 class="text-sm font-medium" style="color: var(--ds-text);">{t('forms.routing.title')}</h4>
             <DescriptionText>
               Each response creates a work item in the selected target workspace using the selected item type.
             </DescriptionText>
@@ -369,7 +369,7 @@
 
             <hr style="border-color: var(--ds-border);" />
 
-            <h4 class="text-sm font-semibold" style="color: var(--ds-text);">{t('forms.settings.title')}</h4>
+            <h4 class="text-sm font-medium" style="color: var(--ds-text);">{t('forms.settings.title')}</h4>
             <DescriptionText>
               These settings apply only to this form. Branding and the public URL are channel settings.
             </DescriptionText>
@@ -470,7 +470,7 @@
                 <IconForms class="w-5 h-5" style="color: {form.color};" />
               </div>
               <div class="flex-1 text-left">
-                <div class="text-sm font-medium" style="color: var(--ds-text);">{form.name}</div>
+                <div class="text-sm" style="color: var(--ds-text);">{form.name}</div>
                 {#if form.description}
                   <div class="text-xs mt-0.5" style="color: var(--ds-text-subtle);">{form.description}</div>
                 {/if}

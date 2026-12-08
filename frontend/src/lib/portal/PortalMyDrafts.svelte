@@ -41,7 +41,7 @@
       <div class="flex items-start gap-3">
         <FileText class="w-5 h-5 mt-0.5" style="color: var(--ds-text-subtle);" />
         <div>
-          <h2 class="text-base font-medium" style="color: var(--ds-text);">No drafts yet</h2>
+          <h2 class="text-base" style="color: var(--ds-text);">No drafts yet</h2>
           <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
             {t('portal.draftsEmpty')}
           </p>
@@ -77,7 +77,7 @@
                   {t('portal.draftStepProgress', { current: draft.current_step })}
                 </span>
               </div>
-              <h4 class="font-semibold mb-1 truncate" style="color: var(--ds-text);">
+              <h4 class="font-medium mb-1 truncate" style="color: var(--ds-text);">
                 {draft.title?.trim() || t('portal.draftUntitled')}
               </h4>
               <p class="text-xs" style="color: var(--ds-text-subtle);">

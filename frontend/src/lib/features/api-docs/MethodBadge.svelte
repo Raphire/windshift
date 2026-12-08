@@ -33,7 +33,7 @@
     border-radius: 4px;
     font-family: var(--ds-font-mono, ui-monospace, monospace);
     font-size: 10.5px;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     letter-spacing: 0.04em;
     line-height: 1.4;
     text-transform: uppercase;

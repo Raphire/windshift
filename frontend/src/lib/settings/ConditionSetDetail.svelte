@@ -486,7 +486,7 @@
 
         <!-- General Section -->
         <div class="rounded-lg border p-6" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
-          <h3 class="text-base font-medium mb-4" style="color: var(--ds-text);">{t('conditionSets.general')}</h3>
+          <h3 class="text-base mb-4" style="color: var(--ds-text);">{t('conditionSets.general')}</h3>
           <div class="space-y-4">
             <div>
               <TextField
@@ -530,7 +530,7 @@
         <!-- Transition Conditions Section -->
         {#if formData.workflow_id && transitions.length > 0}
           <div class="rounded-lg border p-6" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
-            <h3 class="text-base font-medium mb-2" style="color: var(--ds-text);">{t('conditionSets.transitionConditions')}</h3>
+            <h3 class="text-base mb-2" style="color: var(--ds-text);">{t('conditionSets.transitionConditions')}</h3>
             <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">{t('conditionSets.transitionConditionsDesc')}</p>
 
             <!-- Transitions with conditions -->
@@ -553,7 +553,7 @@
                         {:else}
                           <ChevronDown class="w-4 h-4" style="color: var(--ds-icon-subtle);" />
                         {/if}
-                        <span class="font-medium text-sm" style="color: var(--ds-text);">
+                        <span class="text-sm" style="color: var(--ds-text);">
                           {getTransitionLabel(tc.transition)}
                         </span>
                         <Lozenge color={tc.logic_mode === 'and' ? 'blue' : 'purple'} text={tc.logic_mode.toUpperCase()} />
@@ -591,7 +591,7 @@
                           <span class="text-sm" style="color: var(--ds-text-subtle);">{t('conditionSets.logicMode')}:</span>
                           <div class="flex rounded border" style="border-color: var(--ds-border);">
                             <button
-                              class="px-3 py-1 text-xs font-medium transition-colors"
+                              class="px-3 py-1 text-xs transition-colors"
                               style={tc.logic_mode === 'and'
                                 ? 'background-color: var(--ds-background-selected); color: var(--ds-text);'
                                 : 'color: var(--ds-text-subtle);'}
@@ -600,7 +600,7 @@
                               AND
                             </button>
                             <button
-                              class="px-3 py-1 text-xs font-medium border-l transition-colors"
+                              class="px-3 py-1 text-xs border-l transition-colors"
                               style={tc.logic_mode === 'or'
                                 ? 'background-color: var(--ds-background-selected); color: var(--ds-text); border-color: var(--ds-border);'
                                 : 'color: var(--ds-text-subtle); border-color: var(--ds-border);'}
@@ -642,7 +642,7 @@
                               <span class="text-xs" style="color: var(--ds-text-subtle);">{t('conditionSets.conditionMode')}:</span>
                               <div class="flex rounded border" style="border-color: var(--ds-border);">
                                 <button
-                                  class="px-3 py-1 text-xs font-medium transition-colors"
+                                  class="px-3 py-1 text-xs transition-colors"
                                   style={(cond.mode || 'condition') === 'condition'
                                     ? 'background-color: var(--ds-background-selected); color: var(--ds-text);'
                                     : 'color: var(--ds-text-subtle);'}
@@ -652,7 +652,7 @@
                                   {t('conditionSets.modeCondition')}
                                 </button>
                                 <button
-                                  class="px-3 py-1 text-xs font-medium border-l transition-colors"
+                                  class="px-3 py-1 text-xs border-l transition-colors"
                                   style={(cond.mode || 'condition') === 'validator'
                                     ? 'background-color: var(--ds-background-selected); color: var(--ds-text); border-color: var(--ds-border);'
                                     : 'color: var(--ds-text-subtle); border-color: var(--ds-border);'}
@@ -819,7 +819,7 @@
             <!-- Transitions without conditions -->
             {#if transitionsWithoutConditions.length > 0}
               <div>
-                <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text-subtle);">
+                <h4 class="text-sm mb-2" style="color: var(--ds-text-subtle);">
                   {t('conditionSets.unconditionedTransitions')}
                 </h4>
                 <div class="border rounded-lg divide-y" style="border-color: var(--ds-border); background-color: var(--ds-surface-raised);">
@@ -859,10 +859,10 @@
 <!-- Script Reference Modal -->
 <Modal bind:isOpen={showScriptHelp} maxWidth="max-w-md">
   <div class="p-5">
-    <h2 class="text-base font-semibold mb-1" style="color: var(--ds-text);">{t('conditionSets.scriptReference')}</h2>
+    <h2 class="text-base font-medium mb-1" style="color: var(--ds-text);">{t('conditionSets.scriptReference')}</h2>
     <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">{t('conditionSets.scriptReferenceDesc')}</p>
 
-    <h3 class="text-xs font-semibold uppercase tracking-wide mb-2" style="color: var(--ds-text-subtle);">{t('conditionSets.scriptRefGlobals')}</h3>
+    <h3 class="text-xs font-medium uppercase tracking-wide mb-2" style="color: var(--ds-text-subtle);">{t('conditionSets.scriptRefGlobals')}</h3>
     <table class="w-full text-sm mb-4" style="color: var(--ds-text);">
       <thead>
         <tr class="border-b" style="border-color: var(--ds-border);">
@@ -882,7 +882,7 @@
       </tbody>
     </table>
 
-    <h3 class="text-xs font-semibold uppercase tracking-wide mb-2" style="color: var(--ds-text-subtle);">{t('conditionSets.scriptRefItemProps')}</h3>
+    <h3 class="text-xs font-medium uppercase tracking-wide mb-2" style="color: var(--ds-text-subtle);">{t('conditionSets.scriptRefItemProps')}</h3>
     <table class="w-full text-sm" style="color: var(--ds-text);">
       <thead>
         <tr class="border-b" style="border-color: var(--ds-border);">

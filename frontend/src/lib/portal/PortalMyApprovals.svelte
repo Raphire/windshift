@@ -71,7 +71,7 @@
       <button
         type="button"
         onclick={() => portalApprovalsStore.closeDetail()}
-        class="inline-flex items-center gap-2 text-sm font-medium mb-2 hover:underline"
+        class="inline-flex items-center gap-2 text-sm mb-2 hover:underline"
         style="color: var(--ds-text-link);"
         id="portal-approval-close"
       >
@@ -112,7 +112,7 @@
             </span>
             <Badge size="xs" variant={statusVariant(itemCtx.status)}>{itemCtx.status}</Badge>
           </div>
-          <h3 class="text-lg font-semibold mb-2" dir="auto" style="color: var(--ds-text);">{itemCtx.title}</h3>
+          <h3 class="text-lg font-medium mb-2" dir="auto" style="color: var(--ds-text);">{itemCtx.title}</h3>
           {#if itemCtx.description}
             <div class="text-sm whitespace-pre-wrap" dir="auto" style="color: var(--ds-text-subtle);">
               {itemCtx.description}
@@ -123,7 +123,7 @@
 
       <!-- Step list -->
       <div class="p-6 rounded" style="background-color: var(--ds-surface-card); border: 1px solid var(--ds-border);">
-        <h4 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Steps</h4>
+        <h4 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Steps</h4>
         <div class="space-y-2">
           {#each req.step_instances ?? [] as si (si.id)}
             <div class="flex items-start gap-3 p-3 rounded" style="background-color: var(--ds-surface-raised);">
@@ -132,7 +132,7 @@
               </div>
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-sm font-medium" style="color: var(--ds-text);">
+                  <span class="text-sm" style="color: var(--ds-text);">
                     Step {si.display_order + 1}
                   </span>
                   <Badge size="xs" variant={statusVariant(si.status)}>{si.status}</Badge>
@@ -159,7 +159,7 @@
         >
           <div class="flex items-center gap-2">
             <ShieldCheck class="w-5 h-5" style="color: var(--ds-text);" />
-            <span class="text-base font-semibold" style="color: var(--ds-text);">
+            <span class="text-base font-medium" style="color: var(--ds-text);">
               Your decision is required
             </span>
           </div>
@@ -210,7 +210,7 @@
           style="background-color: var(--ds-surface-card); border: 1px solid var(--ds-border);"
           data-testid="portal-approval-audit"
         >
-          <h4 class="text-sm font-semibold mb-3" style="color: var(--ds-text-subtle);">Audit log</h4>
+          <h4 class="text-sm font-medium mb-3" style="color: var(--ds-text-subtle);">Audit log</h4>
           <ul class="space-y-2 text-sm">
             {#each req.decisions as d (d.id)}
               <li style="color: var(--ds-text-subtle);">
@@ -239,7 +239,7 @@
         <div class="flex items-start gap-3">
           <ShieldCheck class="w-5 h-5 mt-0.5" style="color: var(--ds-text-subtle);" />
           <div>
-            <h2 class="text-base font-medium" style="color: var(--ds-text);">Nothing to approve</h2>
+            <h2 class="text-base" style="color: var(--ds-text);">Nothing to approve</h2>
             <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
               No approval requests are waiting for your decision.
             </p>
@@ -259,7 +259,7 @@
             <div class="flex items-start justify-between gap-3">
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="text-sm font-medium" style="color: var(--ds-text);">
+                  <span class="text-sm" style="color: var(--ds-text);">
                     Approval #{approval.id}
                   </span>
                   <Badge size="sm" variant={statusVariant(approval.status)}>

@@ -1,4 +1,5 @@
 <script>
+  import { ICON_STROKE } from '../../utils/iconDefaults.js';
   import { onDestroy, onMount } from 'svelte';
   import IconRefresh from '@tabler/icons-svelte-runes/icons/refresh';
   import IconAlertCircle from '@tabler/icons-svelte-runes/icons/alert-circle';
@@ -84,7 +85,7 @@
 <section class="space-y-6" data-testid={dataTestId}>
   <div class="flex items-start justify-between gap-4">
     <div>
-      <h3 class="text-base font-semibold" style="color: var(--ds-text);">{title}</h3>
+      <h3 class="text-base font-medium" style="color: var(--ds-text);">{title}</h3>
       {#if subtitle}
         <p class="text-sm" style="color: var(--ds-text-subtle);">{subtitle}</p>
       {/if}
@@ -105,9 +106,9 @@
   {#if error}
     <Card variant="outlined" dataTestid="diagnostics-section-error">
       <div class="flex items-start gap-3" style="color: var(--ds-text-danger);">
-        <IconAlertCircle size={18} stroke={1.75} style="flex-shrink: 0; margin-top: 2px;" />
+        <IconAlertCircle size={18} stroke={ICON_STROKE.tabler} style="flex-shrink: 0; margin-top: 2px;" />
         <div class="text-sm">
-          <p class="font-medium">{errorTitle}</p>
+          <p>{errorTitle}</p>
           <p style="color: var(--ds-text-subtle);">{error}</p>
         </div>
       </div>
@@ -121,7 +122,7 @@
   {#if onPurge}
     <Card variant="outlined">
       <div class="flex items-center gap-3 flex-wrap">
-        <IconTrash size={16} stroke={1.75} style="color: var(--ds-icon-subtle);" />
+        <IconTrash size={16} stroke={ICON_STROKE.tabler} style="color: var(--ds-icon-subtle);" />
         <div class="text-sm flex-1" style="color: var(--ds-text);">
           {purgeLabel}
           <Input

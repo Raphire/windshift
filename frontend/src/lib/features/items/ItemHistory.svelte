@@ -461,7 +461,7 @@
 		align-items: center;
 		justify-content: center;
 		font-size: 0.75rem;
-		font-weight: 600;
+		font-weight: var(--ds-weight-medium);
 		color: white;
 		flex-shrink: 0;
 	}
@@ -492,7 +492,7 @@
 	}
 
 	.user {
-		font-weight: 600;
+		font-weight: var(--ds-weight-medium);
 		font-size: 0.875rem;
 		color: var(--ds-text);
 	}
@@ -533,7 +533,7 @@
 	}
 
 	.new {
-		font-weight: 500;
+		font-weight: var(--ds-weight-medium);
 		color: var(--ds-text);
 	}
 
@@ -556,7 +556,7 @@
 		min-width: 11rem;
 	}
 	:global(.agent-detail-title) {
-		font-weight: 600;
+		font-weight: var(--ds-weight-medium);
 		margin-bottom: 2px;
 	}
 	:global(.agent-detail-row) {
@@ -565,6 +565,6 @@
 		gap: 0.75rem;
 	}
 	:global(.agent-detail-value) {
-		font-weight: 500;
+		font-weight: var(--ds-weight-regular);
 	}
 </style>

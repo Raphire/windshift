@@ -855,13 +855,13 @@
         {#if activeTab === 'columns'}
         <div class="mt-5 flex flex-col gap-4 rounded-xl border p-5" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
           <div>
-            <h4 class="text-sm font-semibold" style="color: var(--ds-text);">{t('settings.boardConfig.displayOptions')}</h4>
+            <h4 class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.boardConfig.displayOptions')}</h4>
             <p class="text-xs mt-0.5" style="color: var(--ds-text-subtle);">{t('settings.boardConfig.displayOptionsHint')}</p>
           </div>
           <div class="max-w-xs">
             <label
               for="board-completed-visibility"
-              class="mb-1.5 block text-xs font-medium"
+              class="mb-1.5 block text-xs"
               style="color: var(--ds-text-subtle);"
             >
               {t('settings.boardConfig.completedVisibility')}
@@ -882,7 +882,7 @@
               <div class="mt-3">
                 <label
                   for="board-completed-limit"
-                  class="mb-1.5 block text-xs font-medium"
+                  class="mb-1.5 block text-xs"
                   style="color: var(--ds-text-subtle);"
                 >
                   {t('settings.boardConfig.completedLimit')}
@@ -914,7 +914,7 @@
                 <ListChecks class="w-4 h-4" />
               </span>
               <div class="min-w-0">
-                <h4 class="text-sm font-semibold" style="color: var(--ds-text);">
+                <h4 class="text-sm font-medium" style="color: var(--ds-text);">
                   {t('settings.boardConfig.availableStatuses')} ({availableStatuses.length})
                 </h4>
                 <p class="text-xs mt-0.5" style="color: var(--ds-text-subtle);">
@@ -970,7 +970,7 @@
                   <Columns3 class="w-4 h-4" />
                 </span>
                 <div class="min-w-0">
-                  <h4 class="text-sm font-semibold" style="color: var(--ds-text);">
+                  <h4 class="text-sm font-medium" style="color: var(--ds-text);">
                     {t('settings.boardConfig.boardColumns')}
                   </h4>
                   <p class="text-xs mt-0.5" style="color: var(--ds-text-subtle);">
@@ -1017,7 +1017,7 @@
                       value={column.name}
                       oninput={(e) => updateColumnName(colIndex, e.currentTarget.value)}
                       dataTestid={`board-column-name-${colIndex}`}
-                      class="flex-1 font-semibold min-w-0"
+                      class="flex-1 font-medium min-w-0"
                       placeholder={t('placeholders.columnName')}
                       size="small"
                     />
@@ -1033,7 +1033,7 @@
 
                   <!-- Column color -->
                   <div class="flex items-center justify-between gap-3 px-2.5 py-2 border-b" style="border-color: var(--ds-border);">
-                    <span class="text-xs font-medium" style="color: var(--ds-text-subtle);">
+                    <span class="text-xs" style="color: var(--ds-text-subtle);">
                       {t('settings.boardConfig.columnColor')}
                     </span>
                     <IconSelector
@@ -1049,7 +1049,7 @@
                   <div class="flex items-center justify-between gap-3 px-2.5 py-2 border-b" style="border-color: var(--ds-border);">
                     <label
                       for={`board-column-wip-${colIndex}`}
-                      class="text-xs font-medium"
+                      class="text-xs"
                       style="color: var(--ds-text-subtle);"
                     >
                       {t('settings.boardConfig.wipLimit')}
@@ -1136,7 +1136,7 @@
         <!-- Backlog Tab -->
         <div class="mt-6 mb-6">
           <div class="rounded border p-6" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
-            <h3 class="text-lg font-semibold mb-2" style="color: var(--ds-text);">{t('settings.boardConfig.backlogStatuses')}</h3>
+            <h3 class="text-lg font-medium mb-2" style="color: var(--ds-text);">{t('settings.boardConfig.backlogStatuses')}</h3>
             <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">
               {t('settings.boardConfig.backlogStatusesHelp')}
             </p>
@@ -1177,7 +1177,7 @@
         <!-- Card Fields Tab -->
         <div class="mt-6 mb-6">
           <div class="rounded border p-6" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
-            <h3 class="text-lg font-semibold mb-2" style="color: var(--ds-text);">{t('settings.boardConfig.cardFieldsTitle')}</h3>
+            <h3 class="text-lg font-medium mb-2" style="color: var(--ds-text);">{t('settings.boardConfig.cardFieldsTitle')}</h3>
             <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">
               {t('settings.boardConfig.cardFieldsDescription')}
             </p>
@@ -1245,14 +1245,14 @@
 
             <!-- Add field section -->
             <div>
-              <h4 class="text-base font-semibold mb-4" style="color: var(--ds-text);">{t('settings.boardConfig.addField')}</h4>
+              <h4 class="text-base font-medium mb-4" style="color: var(--ds-text);">{t('settings.boardConfig.addField')}</h4>
 
               <!-- System fields -->
               {#if availableSystemFields.length > 0}
                 <section class="mb-5" aria-labelledby="board-card-fields-system-heading">
                   <h5
                     id="board-card-fields-system-heading"
-                    class="text-sm font-medium mb-2"
+                    class="text-sm mb-2"
                     style="color: var(--ds-text-subtle);"
                   >
                     {t('settings.boardConfig.systemFields')}
@@ -1282,7 +1282,7 @@
                     <h5
                       id="board-card-fields-custom-heading"
                       data-testid="board-card-fields-custom-heading"
-                      class="text-sm font-medium"
+                      class="text-sm"
                       style="color: var(--ds-text-subtle);"
                     >
                       {t('settings.boardConfig.customFields')}

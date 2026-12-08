@@ -345,7 +345,7 @@
   {#if hierarchyLevelChanged}
     <AlertBox variant="warning" class="mb-4">
       <div data-testid="admin-hierarchy-change-warning">
-        <p class="font-medium">{t('settings.itemTypes.hierarchyChangeWarningTitle')}</p>
+        <p>{t('settings.itemTypes.hierarchyChangeWarningTitle')}</p>
         <p class="mt-1" style="color: var(--ds-text-subtle);">
           {t('settings.itemTypes.hierarchyChangeWarningDescription', {
             fromLevel: originalHierarchyLevel,

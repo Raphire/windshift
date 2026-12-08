@@ -594,7 +594,7 @@
     <button
       type="button"
       data-testid={`analytics-attention-title-${item.id}`}
-      class="truncate text-left font-medium text-ds-text hover:text-ds-text-link hover:underline"
+      class="truncate text-left text-ds-text hover:text-ds-text-link hover:underline"
       onclick={() => openItem(item)}
     >
       {item.title}
@@ -718,7 +718,7 @@
       <div class="mb-6 flex flex-wrap items-center gap-3 border-y border-ds-border py-3">
         <Info class="h-4 w-4 shrink-0 text-ds-icon-subtle" aria-hidden="true" />
         <div class="min-w-0">
-          <div class="text-xs font-semibold text-ds-text">
+          <div class="text-xs font-medium text-ds-text">
             {dataset.cohort_mode === 'current_collection'
               ? t('analytics.scope.currentCollection')
               : t('analytics.scope.currentWorkspace')}
@@ -812,7 +812,7 @@
               />
             </div>
             <details class="mt-1 border-t border-ds-border">
-              <summary class="cursor-pointer py-3 text-xs font-medium text-ds-text-link hover:underline">
+              <summary class="cursor-pointer py-3 text-xs text-ds-text-link hover:underline">
                 {t('analytics.dataTable.show')}
               </summary>
               <DataTable
@@ -860,7 +860,7 @@
               />
             </div>
             <details class="mt-1 border-t border-ds-border">
-              <summary class="cursor-pointer py-3 text-xs font-medium text-ds-text-link hover:underline">
+              <summary class="cursor-pointer py-3 text-xs text-ds-text-link hover:underline">
                 {t('analytics.dataTable.show')}
               </summary>
               <DataTable
@@ -938,7 +938,7 @@
           </div>
 
           <details class="mt-1 border-t border-ds-border">
-            <summary class="cursor-pointer py-3 text-xs font-medium text-ds-text-link hover:underline">
+            <summary class="cursor-pointer py-3 text-xs text-ds-text-link hover:underline">
               {t('analytics.dataTable.show')}
             </summary>
             <DataTable
@@ -950,7 +950,7 @@
           </details>
 
           <div class="mt-6">
-            <h4 class="mb-2 text-sm font-semibold text-ds-text">
+            <h4 class="mb-2 text-sm font-medium text-ds-text">
               {t('analytics.deliveryTime.slowest')}
             </h4>
             <DataTable

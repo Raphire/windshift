@@ -1,23 +1,29 @@
 :root {
   --ds-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
   --ds-text-body-size: 0.8125rem;
-  --ds-text-body-weight: 400;
+  --ds-text-body-weight: var(--ds-weight-regular);
   --ds-text-body-leading: 1.5;
   --ds-text-label-size: 0.875rem;
-  --ds-text-label-weight: 500;
+  --ds-text-label-weight: var(--ds-weight-regular);
   --ds-text-label-leading: 1.428571;
   --ds-text-helper-size: 0.75rem;
-  --ds-text-helper-weight: 400;
+  --ds-text-helper-weight: var(--ds-weight-regular);
   --ds-text-helper-leading: 1.5;
   --ds-text-metadata-size: 0.75rem;
-  --ds-text-metadata-weight: 500;
+  --ds-text-metadata-weight: var(--ds-weight-regular);
   --ds-text-metadata-leading: 1.333333;
   --ds-text-heading-size: 1.25rem;
-  --ds-text-heading-weight: 600;
+  --ds-text-heading-weight: var(--ds-weight-semibold);
   --ds-text-heading-leading: 1.4;
   --ds-text-compact-size: 0.6875rem;
-  --ds-text-compact-weight: 500;
+  --ds-text-compact-weight: var(--ds-weight-regular);
   --ds-text-compact-leading: 1.454545;
+  /* Section structure: group captions, column headers and selected rows.
+     Same body size, one step of weight above ordinary text. */
+  --ds-text-section-size: 0.8125rem;
+  --ds-text-section-weight: var(--ds-weight-medium);
+  --ds-text-section-leading: 1.5;
 }
 
 /* Utilities may deliberately override a role, but never pair a size utility
@@ -51,6 +57,11 @@
   .ds-text-compact {
     font:
       var(--ds-text-compact-weight) var(--ds-text-compact-size) / var(--ds-text-compact-leading)
+      var(--ds-font-body);
+  }
+  .ds-text-section {
+    font:
+      var(--ds-text-section-weight) var(--ds-text-section-size) / var(--ds-text-section-leading)
       var(--ds-font-body);
   }
 }

@@ -164,7 +164,7 @@
       >{t('items.moveWorkspaceLoadingPreview')}</div>
     {:else if preview}
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-3" data-testid="item-move-workspace-mapping-controls">
-        <label class="flex flex-col gap-1.5 text-xs font-semibold text-[var(--ds-text-subtle)]">
+        <label class="flex flex-col gap-1.5 text-xs font-medium text-[var(--ds-text-subtle)]">
           <span>{t('items.itemType')}</span>
           <NativeSelect
             options={preview.item_types.map((option) => ({ value: option.id, label: objectDisplayName(option, 'item_type') }))}
@@ -173,7 +173,7 @@
             onchange={changeItemType}
           />
         </label>
-        <label class="flex flex-col gap-1.5 text-xs font-semibold text-[var(--ds-text-subtle)]">
+        <label class="flex flex-col gap-1.5 text-xs font-medium text-[var(--ds-text-subtle)]">
           <span>{t('items.itemStatus')}</span>
           <NativeSelect
             options={preview.statuses.map((option) => ({ value: option.id, label: objectDisplayName(option, 'status') }))}
@@ -182,7 +182,7 @@
             onchange={() => loadPreview()}
           />
         </label>
-        <label class="flex flex-col gap-1.5 text-xs font-semibold text-[var(--ds-text-subtle)]">
+        <label class="flex flex-col gap-1.5 text-xs font-medium text-[var(--ds-text-subtle)]">
           <span>{t('items.itemPriority')}</span>
           <NativeSelect
             options={[
@@ -199,11 +199,11 @@
       <section class="flex flex-col gap-3" data-testid="item-move-workspace-preview">
         <div class="flex items-start justify-between gap-4">
           <div>
-            <h3 class="m-0 text-base font-semibold text-[var(--ds-text)]">{preview.source_key} → {preview.destination_workspace_key}</h3>
+            <h3 class="m-0 text-base font-medium text-[var(--ds-text)]">{preview.source_key} → {preview.destination_workspace_key}</h3>
             <p class="mb-0 mt-1 text-xs text-[var(--ds-text-subtle)]">{t('items.moveWorkspaceNewKeyHint')}</p>
           </div>
           {#if preview.children_detached > 0}
-            <span class="shrink-0 rounded-full bg-[var(--ds-background-warning)] px-2 py-1 text-xs font-semibold text-[var(--ds-text-warning)]">
+            <span class="shrink-0 rounded-full bg-[var(--ds-background-warning)] px-2 py-1 text-xs font-medium text-[var(--ds-text-warning)]">
               {t('items.moveWorkspaceChildrenDetached', { count: preview.children_detached })}
             </span>
           {/if}
@@ -217,7 +217,7 @@
               <span class="hidden text-[var(--ds-text-subtlest)] sm:block" aria-hidden="true">→</span>
               <span class="[overflow-wrap:anywhere] text-[var(--ds-text)]">{field.to || '—'}</span>
               <span
-                class="min-w-[3.25rem] text-right font-semibold capitalize {field.action === 'drop' || field.action === 'detach'
+                class="min-w-[3.25rem] text-right font-medium capitalize {field.action === 'drop' || field.action === 'detach'
                   ? 'text-[var(--ds-text-danger)]'
                   : field.action === 'partial'
                     ? 'text-[var(--ds-text-warning)]'

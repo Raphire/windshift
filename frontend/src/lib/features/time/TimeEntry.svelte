@@ -189,11 +189,11 @@
 
 {#if activeProjects.length === 0 && !showOnboarding}
   <AlertBox variant="warning" class="mb-6">
-    <p class="font-medium" style="color: var(--ds-text-warning);">{t('time.entry.needProjects')}</p>
+    <p style="color: var(--ds-text-warning);">{t('time.entry.needProjects')}</p>
     <p class="mt-1" style="color: var(--ds-text-subtle);">
-      <a href="/time/projects" class="font-medium underline hover:opacity-80 transition-opacity" style="color: var(--ds-link);">{t('time.entry.goToProjects')}</a>
+      <a href="/time/projects" class="underline hover:opacity-80 transition-opacity" style="color: var(--ds-link);">{t('time.entry.goToProjects')}</a>
       {#if realCustomers(customers).length === 0 && canManageProjects}
-        {t('common.or')} <button onclick={() => timeEntryStore.openOnboarding()} class="font-medium underline hover:opacity-80 transition-opacity" style="color: var(--ds-link);">{t('time.entry.startSetupWizard')}</button>
+        {t('common.or')} <button onclick={() => timeEntryStore.openOnboarding()} class="underline hover:opacity-80 transition-opacity" style="color: var(--ds-link);">{t('time.entry.startSetupWizard')}</button>
       {/if}
     </p>
   </AlertBox>
@@ -201,10 +201,10 @@
 
 <!-- Filters -->
 <Card rounded="xl" shadow padding="spacious" class="mb-6">
-  <h3 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('time.reports.filters')}</h3>
+  <h3 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('time.reports.filters')}</h3>
   <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
     <div>
-      <label for="entry-customer-picker" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.customer')}</label>
+      <label for="entry-customer-picker" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.customer')}</label>
       <BasePicker
         id="entry-customer-picker"
         value={filters.customer_id}
@@ -218,7 +218,7 @@
       />
     </div>
     <div>
-      <label for="entry-project-picker" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.project')}</label>
+      <label for="entry-project-picker" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.project')}</label>
       <BasePicker
         id="entry-project-picker"
         value={filters.project_id}
@@ -232,11 +232,11 @@
       />
     </div>
     <div>
-      <label for="entry-date-from" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.fromDate')}</label>
+      <label for="entry-date-from" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.fromDate')}</label>
       <Input id="entry-date-from" type="date" value={filters.date_from} oninput={(e) => setFilter('date_from', e.target.value)} size="small" />
     </div>
     <div>
-      <label for="entry-date-to" class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.toDate')}</label>
+      <label for="entry-date-to" class="block text-xs mb-2" style="color: var(--ds-text-subtle);">{t('time.reports.toDate')}</label>
       <Input id="entry-date-to" type="date" value={filters.date_to} oninput={(e) => setFilter('date_to', e.target.value)} size="small" />
     </div>
   </div>
@@ -275,14 +275,14 @@
   >
     <!-- Project: name + customer -->
     {#snippet project(worklog)}
-      <div class="text-sm font-semibold" style="color: var(--ds-text);">{worklog.project_name}</div>
+      <div class="text-sm font-medium" style="color: var(--ds-text);">{worklog.project_name}</div>
     {/snippet}
 
     <!-- Work Item: clickable link -->
     {#snippet item(worklog)}
       {#if worklog.item_title && worklog.workspace_key && worklog.workspace_item_number}
         <button
-          class="font-medium text-ds-text-link hover:text-ds-text-link-hovered cursor-pointer text-left hover:underline text-sm"
+          class="text-ds-text-link hover:text-ds-text-link-hovered cursor-pointer text-left hover:underline text-sm"
           onclick={() => navigateToItem(worklog.workspace_id, worklog.item_id)}
           title={t('time.entry.clickToView', { key: worklog.workspace_key, number: worklog.workspace_item_number })}
         >
@@ -304,7 +304,7 @@
   <!-- Summary footer -->
   {#if worklogs.length > 0}
     <div class="px-6 py-4 border-t" style="background-color: var(--ds-surface); border-color: var(--ds-border);">
-      <div class="text-sm font-semibold" style="color: var(--ds-text);">
+      <div class="text-sm font-medium" style="color: var(--ds-text);">
         {t('time.reports.totalTime')}: {formatDuration(timeEntryStore.totalDuration)}
         <span class="ml-2 font-normal" style="color: var(--ds-text-subtle);">({t('time.reports.entriesShown', { count: worklogs.length })})</span>
       </div>

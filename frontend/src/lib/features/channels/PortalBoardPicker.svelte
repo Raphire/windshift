@@ -77,7 +77,7 @@
 
 <section class="space-y-3 rounded border border-ds-border p-4" data-testid="portal-board-picker">
   <div>
-    <h5 class="font-medium">Add board</h5>
+    <h5>Add board</h5>
     <p class="text-sm text-ds-text-subtle">
       Only boards you can already share are listed. Adding one here does not change its
       standalone sharing or audience.
@@ -127,7 +127,7 @@
             onclick={() => onselect(candidate)}
           >
             <span class="flex flex-col items-start gap-0.5">
-              <span class="font-medium">{candidate.name}</span>
+              <span>{candidate.name}</span>
               <span class="text-sm text-ds-text-subtle">
                 {candidate.workspace_name || 'Global'} · {candidate.owner_name || 'Unknown owner'}
               </span>

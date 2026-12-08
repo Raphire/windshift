@@ -2044,7 +2044,7 @@
                     class="px-3 py-1.5 transition-colors"
                     data-testid="board-iteration-filter-all"
                     style={!iterationFilterId
-                      ? 'background-color: var(--ctx-surface-raised, var(--ds-surface-raised)); color: var(--ds-text); font-weight: 500;'
+                      ? 'background-color: var(--ctx-surface-raised, var(--ds-surface-raised)); color: var(--ds-text); font-weight: var(--ds-weight-medium);'
                       : 'color: var(--ds-text); background-color: transparent;'}
                     onclick={() => setIterationFilter(null)}
                   >
@@ -2054,7 +2054,7 @@
                     <button
                       class="px-3 py-1.5 transition-colors border-l"
                       style="border-color: var(--ctx-border, var(--ds-border)); {iterationFilterId === activeLocalIteration.id
-                        ? 'background-color: var(--ctx-surface-raised, var(--ds-surface-raised)); color: var(--ds-text); font-weight: 500;'
+                        ? 'background-color: var(--ctx-surface-raised, var(--ds-surface-raised)); color: var(--ds-text); font-weight: var(--ds-weight-medium);'
                         : 'color: var(--ds-text); background-color: transparent;'}"
                       onclick={() => setIterationFilter(activeLocalIteration.id)}
                     >
@@ -2080,7 +2080,7 @@
                         <span
                           class="px-3 py-1.5 text-sm border-l flex items-center gap-1 transition-colors"
                           style="border-color: var(--ctx-border, var(--ds-border)); {selectedOtherIteration
-                            ? 'color: var(--ds-text); font-weight: 500; background-color: var(--ctx-surface-raised, var(--ds-surface-raised));'
+                            ? 'color: var(--ds-text); font-weight: var(--ds-weight-medium); background-color: var(--ctx-surface-raised, var(--ds-surface-raised));'
                             : 'color: var(--ds-text);'}"
                         >
                           {selectedOtherIteration ? selectedOtherIteration.name : t('iterations.filterByIteration')}
@@ -2256,13 +2256,13 @@
                       />
                     {/if}
                     <span class="min-w-0 flex-1 text-left">
-                      <span class="block font-semibold truncate">{lane.title}</span>
+                      <span class="block font-medium truncate">{lane.title}</span>
                       {#if lane.parent}
-                        <span class="block text-xs font-normal truncate" style="color: var(--ds-text-subtle);">
+                        <span class="block text-xs truncate" style="color: var(--ds-text-subtle);">
                           <ItemKey item={lane.parent} {workspace} clickable={false} /> · {t('collections.itemTypeLaneHint', { type: objectDisplayName(selectedGroupByItemType, 'item_type') })}
                         </span>
                       {:else if lane.dimension === BOARD_GROUP_BY_MILESTONE}
-                        <span class="block text-xs font-normal truncate" style="color: var(--ds-text-subtle);">
+                        <span class="block text-xs truncate" style="color: var(--ds-text-subtle);">
                           {#if lane.isUnassigned}
                             {t('collections.milestoneLaneUnassignedHint')}
                           {:else if lane.isRescue}
@@ -2276,7 +2276,7 @@
                           {/if}
                         </span>
                       {:else}
-                        <span class="block text-xs font-normal truncate" style="color: var(--ds-text-subtle);">
+                        <span class="block text-xs truncate" style="color: var(--ds-text-subtle);">
                           {excludeRightmostSwimlaneParents
                             ? t('collections.itemTypeLaneUnassignedVisibleHint', { type: objectDisplayName(selectedGroupByItemType, 'item_type') })
                             : t('collections.itemTypeLaneUnassignedHint', { type: objectDisplayName(selectedGroupByItemType, 'item_type') })}
@@ -2325,7 +2325,7 @@
                       >
                         <span class="sr-only" data-testid={`board-column-status-${column.status_ids[0]}`} aria-hidden="true"></span>
                         <ChevronRight class="w-4 h-4 flex-shrink-0" style={styles.glassTextStyle} />
-                        <span class="board-column-collapsed-name font-semibold text-sm break-words" style={styles.glassTextStyle}>
+                        <span class="board-column-collapsed-name font-medium text-sm break-words" style={styles.glassTextStyle}>
                           {objectDisplayName(column, 'status')}
                         </span>
                         <span class="text-xs px-1.5 py-0.5 rounded-full flex-shrink-0" style="background: var(--ds-background-neutral); color: var(--ds-text-subtle);">

@@ -129,7 +129,7 @@
 						<Icon class="w-4 h-4" />
 					</div>
 					<div class="min-w-0 flex-1 text-sm" style="color: var(--ds-text);">
-						<span class="font-medium">{parts.actor}</span>
+						<span>{parts.actor}</span>
 						<span>{parts.lead}</span>
 						{#if parts.target}
 							<LinkComponent href={parts.target.href} class="hover:underline break-words" style="color: var(--ds-link);">

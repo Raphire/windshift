@@ -150,7 +150,7 @@
 </script>
 
 <div class="pt-6 border-t" style="border-color: var(--ds-border);">
-  <h4 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('channel.webhookConfiguration')}</h4>
+  <h4 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('channel.webhookConfiguration')}</h4>
 
   {#if isPluginOwned}
     <div class="p-4 rounded-lg border" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
@@ -211,7 +211,7 @@
 
       <!-- Scope Configuration -->
       <div class="pt-4 border-t" style="border-color: var(--ds-border);">
-        <h5 class="text-sm font-semibold mb-3" style="color: var(--ds-text);">{t('channel.scope')}</h5>
+        <h5 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('channel.scope')}</h5>
         <div class="space-y-3">
           <label class="flex items-center gap-2 cursor-pointer">
             <Radio name="webhookScope" value="all" bind:groupValue={formData.scope_type} />
@@ -231,7 +231,7 @@
 
       <!-- Event Triggers -->
       <div class="pt-4 border-t" style="border-color: var(--ds-border);">
-        <h5 class="text-sm font-semibold mb-3" style="color: var(--ds-text);">{t('channel.automaticTriggers')}</h5>
+        <h5 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('channel.automaticTriggers')}</h5>
         <div class="p-3 rounded" style="background-color: var(--ds-surface-raised);">
           <Checkbox
             bind:checked={formData.auto_trigger}
@@ -266,7 +266,7 @@
 
       <div class="flex items-center justify-between pt-4 border-t" style="border-color: var(--ds-border);">
         <div>
-          <div class="text-sm font-medium" style="color: var(--ds-text);">
+          <div class="text-sm" style="color: var(--ds-text);">
             {t('channel.enableWebhook', 'Enable Webhook Channel')}
           </div>
           <div class="text-xs mt-1" style="color: var(--ds-text-subtle);">
@@ -281,7 +281,7 @@
 
     <!-- Test Webhook Section -->
     <div class="mt-6 pt-6 border-t" style="border-color: var(--ds-border);">
-      <h5 class="text-sm font-semibold mb-4" style="color: var(--ds-text);">{t('channel.testWebhook')}</h5>
+      <h5 class="text-sm font-medium mb-4" style="color: var(--ds-text);">{t('channel.testWebhook')}</h5>
       <div class="flex gap-2 mb-4">
         <Button onclick={testWebhookSettings} variant="secondary" disabled={!formData.url || loading}>
           {t('channel.sendTestWebhook')}

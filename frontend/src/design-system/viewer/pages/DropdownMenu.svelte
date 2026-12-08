@@ -16,14 +16,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">DropdownMenu</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">DropdownMenu</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Rich dropdown menu component built on Melt UI with support for icons, subtitles, dividers, and search.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <DropdownMenu
       triggerText="Options"
       triggerClass="px-4 py-2 border rounded hover:bg-ds-background-neutral-hovered"
@@ -38,7 +38,7 @@
 
   <!-- With Icons and Subtitles -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Icons and Subtitles</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Icons and Subtitles</h2>
     <DropdownMenu
       triggerText="User Menu"
       triggerIcon={User}
@@ -76,7 +76,7 @@
 
   <!-- Icon Only Trigger -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Icon Only Trigger</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Icon Only Trigger</h2>
     <DropdownMenu
       triggerIcon={MoreHorizontal}
       iconOnly
@@ -94,7 +94,7 @@
 
   <!-- With Search -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Search</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Search</h2>
     <DropdownMenu
       triggerText="Select Item"
       triggerIcon={Filter}
@@ -118,7 +118,7 @@
 
   <!-- With Colored Background -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Colored Background</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Colored Background</h2>
     <div class="flex gap-4">
       <DropdownMenu
         triggerText="Blue"
@@ -149,7 +149,7 @@
 
   <!-- Placements -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Placements</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Placements</h2>
     <div class="flex gap-4 flex-wrap">
       <DropdownMenu
         triggerText="Bottom"
@@ -180,7 +180,7 @@
 
   <!-- With Checkboxes -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Checkboxes</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Checkboxes</h2>
     <DropdownMenu
       triggerText="Filters"
       triggerIcon={Filter}
@@ -195,7 +195,7 @@
 
   <!-- Item Types Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Item Types</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Item Types</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -222,7 +222,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -230,9 +230,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

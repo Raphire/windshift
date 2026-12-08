@@ -51,7 +51,7 @@
       <ul class="space-y-3" data-testid="openui-bipartite-list">
         {#each groups as group (group.item.id)}
           <li>
-            <div class="text-sm font-medium" style="color: var(--ds-text);">
+            <div class="text-sm" style="color: var(--ds-text);">
               {group.item.key ? `${group.item.key} · ` : ''}{group.item.title}
             </div>
             <ul class="mt-1 space-y-0.5 border-l pl-3" style="border-color: var(--ds-border);">

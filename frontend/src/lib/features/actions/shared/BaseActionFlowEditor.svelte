@@ -313,7 +313,7 @@
             <Zap size={18} color="white" />
           </div>
         </div>
-        <span class="font-medium text-sm" style="color: var(--ds-text);">{sidebarTitle}</span>
+        <span class="text-sm" style="color: var(--ds-text);">{sidebarTitle}</span>
       </div>
     </div>
 
@@ -324,12 +324,12 @@
     {/if}
 
     <div class="px-4">
-      <h3 class="text-sm font-medium sidebar-title mb-3">{addNodesLabel}</h3>
+      <h3 class="text-sm sidebar-title mb-3">{addNodesLabel}</h3>
       <div class="space-y-2">
         {#each nodePalette as item}
           {@const ItemIcon = item.icon}
           <button
-            class="w-full px-3 py-2 text-left rounded-lg text-sm font-medium flex items-center gap-2 node-palette-item cursor-pointer"
+            class="w-full px-3 py-2 text-left rounded-lg text-sm flex items-center gap-2 node-palette-item cursor-pointer"
             onclick={() => handleAddNode(item.type)}
             data-testid={`action-palette-${item.type}`}
           >
@@ -340,7 +340,7 @@
       </div>
 
       <div class="mt-6 pt-4 border-t">
-        <h4 class="text-xs font-medium sidebar-subtitle mb-2">{tipsLabel}</h4>
+        <h4 class="text-xs sidebar-subtitle mb-2">{tipsLabel}</h4>
         <ul class="text-xs space-y-1 sidebar-hints">
           {#each tips as tip}
             <!-- Tips are static i18n strings with no markup; render as plain
@@ -404,7 +404,7 @@
     <!-- Action info header -->
     <div class="absolute top-4 left-4 right-64 z-10 flex min-w-0 items-start gap-2">
       <div class="action-header min-w-0 px-3 py-2 rounded-lg border">
-        <div class="truncate text-sm font-medium" title={action?.name || newActionLabel}>{action?.name || newActionLabel}</div>
+        <div class="truncate text-sm" title={action?.name || newActionLabel}>{action?.name || newActionLabel}</div>
         <div class="truncate text-xs sidebar-subtitle">
           {triggerTypes.find(tt => tt.value === flowStore.triggerType)?.label || flowStore.triggerType || action?.trigger_type}
         </div>
@@ -429,7 +429,7 @@
     {#key selectedNode.id}
       <div class="action-config sidebar border-l p-4 overflow-y-auto flex-shrink-0">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="text-sm font-medium sidebar-title">{nodeConfigLabel}</h3>
+          <h3 class="text-sm sidebar-title">{nodeConfigLabel}</h3>
           <button
             class="text-sm text-ds-text-subtle hover:text-ds-text"
             data-testid="action-editor-clear-selection"

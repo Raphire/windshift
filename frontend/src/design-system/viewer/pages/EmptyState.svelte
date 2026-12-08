@@ -10,14 +10,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">EmptyState</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">EmptyState</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Empty state placeholder component for when there's no data to display.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <div
       class="p-6 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -28,7 +28,7 @@
 
   <!-- With Description -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Description</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Description</h2>
     <div
       class="p-6 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -42,7 +42,7 @@
 
   <!-- Custom Icons -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Custom Icons</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Custom Icons</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div
         class="p-6 rounded-lg"
@@ -89,7 +89,7 @@
 
   <!-- With Action -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Action</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Action</h2>
     <div
       class="p-6 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -110,7 +110,7 @@
 
   <!-- Without Icon -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Without Icon</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Without Icon</h2>
     <div
       class="p-6 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -125,7 +125,7 @@
 
   <!-- Real World Examples -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Real World Examples</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Real World Examples</h2>
     <div class="space-y-4">
       <div
         class="p-6 rounded-lg"
@@ -160,7 +160,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -168,9 +168,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

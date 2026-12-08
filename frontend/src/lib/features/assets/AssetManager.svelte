@@ -696,7 +696,7 @@
     <!-- Set info header -->
     <div class="mb-6 p-4 rounded-lg flex justify-between items-center" style="background: var(--ds-surface-raised);">
       <div>
-        <h2 class="text-lg font-semibold" style="color: var(--ds-text);">{selectedSet?.name}</h2>
+        <h2 class="text-lg font-medium" style="color: var(--ds-text);">{selectedSet?.name}</h2>
         {#if selectedSet?.description}
           <p class="text-sm" style="color: var(--ds-text-subtle);">{selectedSet.description}</p>
         {/if}
@@ -769,7 +769,7 @@
       {:else}
         <DataTable data={assetTypes} columns={typeColumns}>
           {#snippet name(row)}
-            <span class="font-medium">{row.name}</span>
+            <span>{row.name}</span>
             {#if row.description}
               <p class="text-xs" style="color: var(--ds-text-subtle);">{row.description}</p>
             {/if}
@@ -853,7 +853,7 @@
                 {:else}
                   <IconFolder class="w-4 h-4 text-ds-accent-yellow" />
                 {/if}
-                <span class="font-medium" style="color: var(--ds-text);">{category.name}</span>
+                <span style="color: var(--ds-text);">{category.name}</span>
                 {#if category.asset_count > 0}
                   <span class="text-xs" style="color: var(--ds-text-subtlest);">({category.asset_count})</span>
                 {/if}
@@ -891,7 +891,7 @@
       <div class="mb-6 p-4 rounded-lg" style="background: var(--ds-surface); border: 1px solid var(--ds-border);">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-semibold" style="color: var(--ds-text);">{t('assets.everyoneRole')}</h3>
+            <h3 class="text-sm font-medium" style="color: var(--ds-text);">{t('assets.everyoneRole')}</h3>
             <DescriptionText>
               {t('assets.everyoneRoleDesc')}
             </DescriptionText>
@@ -906,7 +906,7 @@
       <div class="mb-6 p-4 rounded-lg bg-ds-surface border border-ds-border">
         <div class="flex items-center justify-between gap-4">
           <div>
-            <h3 class="text-sm font-semibold text-ds-text">{t('assets.availableOnPortals')}</h3>
+            <h3 class="text-sm font-medium text-ds-text">{t('assets.availableOnPortals')}</h3>
             <DescriptionText>
               {t('assets.availableOnPortalsDesc')}
             </DescriptionText>
@@ -923,7 +923,7 @@
 
       <!-- Role Assignments -->
       <div class="mb-4 flex justify-between items-center">
-        <h3 class="text-sm font-semibold" style="color: var(--ds-text);">{t('assets.permissions')}</h3>
+        <h3 class="text-sm font-medium" style="color: var(--ds-text);">{t('assets.permissions')}</h3>
         <Button onclick={showAddRoleForm}>
           <IconPlus class="w-4 h-4 mr-1" />
           {t('assets.assignRole')}

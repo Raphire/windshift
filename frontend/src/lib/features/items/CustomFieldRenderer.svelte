@@ -783,7 +783,7 @@
     {#if field.field_type === 'user'}
       {#if userData}
         <div class="flex min-w-0 items-center gap-2 {valueAlignment === 'end' ? 'justify-end' : ''}">
-          <div class="w-4 h-4 rounded-full bg-ds-accent-blue flex items-center justify-center text-ds-text-inverse text-[9px] font-medium flex-shrink-0">
+          <div class="w-4 h-4 rounded-full bg-ds-accent-blue flex items-center justify-center text-ds-text-inverse text-[9px] flex-shrink-0">
             {userData.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)}
           </div>
           <span class={valueTruncate ? 'min-w-0 truncate' : ''} style="color: var(--ds-text);">{userData.name}</span>

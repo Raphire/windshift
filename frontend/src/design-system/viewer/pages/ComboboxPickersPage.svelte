@@ -9,7 +9,7 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Combobox Pickers</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Combobox Pickers</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Melt UI combobox-based pickers for selecting domain entities. These components auto-load data from the API and provide search/filter functionality.
   </p>
@@ -21,7 +21,7 @@
   >
     <span style="color: var(--ds-icon-warning);">⚠️</span>
     <div>
-      <p class="font-medium" style="color: var(--ds-text-warning);">API-Dependent Components</p>
+      <p style="color: var(--ds-text-warning);">API-Dependent Components</p>
       <p class="text-sm" style="color: var(--ds-text-warning);">
         These pickers fetch data from the backend API on mount. Live demos require a running server with data.
         Below is documentation of their interfaces and behaviors.
@@ -31,7 +31,7 @@
 
   <!-- WorkspacePicker -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4 flex items-center gap-2" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4 flex items-center gap-2" style="color: var(--ds-text);">
       <Briefcase size={20} />
       WorkspacePicker
     </h2>
@@ -43,7 +43,7 @@
       class="p-4 rounded-lg mb-4"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h4 class="font-medium mb-2" style="color: var(--ds-text);">Features</h4>
+      <h4 class="mb-2" style="color: var(--ds-text);">Features</h4>
       <ul class="text-sm space-y-1" style="color: var(--ds-text-subtle);">
         <li>• Multi-select with chip display inside input</li>
         <li>• Searchable by name, key, or description</li>
@@ -60,9 +60,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -93,7 +93,7 @@
 
   <!-- GroupPicker -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4 flex items-center gap-2" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4 flex items-center gap-2" style="color: var(--ds-text);">
       <Users size={20} />
       GroupPicker
     </h2>
@@ -105,7 +105,7 @@
       class="p-4 rounded-lg mb-4"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h4 class="font-medium mb-2" style="color: var(--ds-text);">Features</h4>
+      <h4 class="mb-2" style="color: var(--ds-text);">Features</h4>
       <ul class="text-sm space-y-1" style="color: var(--ds-text-subtle);">
         <li>• Single selection with autocomplete</li>
         <li>• Searchable by group name or description</li>
@@ -121,9 +121,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -154,7 +154,7 @@
 
   <!-- RolePicker -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4 flex items-center gap-2" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4 flex items-center gap-2" style="color: var(--ds-text);">
       <Shield size={20} />
       RolePicker
     </h2>
@@ -166,7 +166,7 @@
       class="p-4 rounded-lg mb-4"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h4 class="font-medium mb-2" style="color: var(--ds-text);">Features</h4>
+      <h4 class="mb-2" style="color: var(--ds-text);">Features</h4>
       <ul class="text-sm space-y-1" style="color: var(--ds-text-subtle);">
         <li>• Single selection with autocomplete</li>
         <li>• Searchable by role name or description</li>
@@ -182,9 +182,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -215,7 +215,7 @@
 
   <!-- CollectionPicker -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4 flex items-center gap-2" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4 flex items-center gap-2" style="color: var(--ds-text);">
       <Folder size={20} />
       CollectionPicker
     </h2>
@@ -227,7 +227,7 @@
       class="p-4 rounded-lg mb-4"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h4 class="font-medium mb-2" style="color: var(--ds-text);">Features</h4>
+      <h4 class="mb-2" style="color: var(--ds-text);">Features</h4>
       <ul class="text-sm space-y-1" style="color: var(--ds-text-subtle);">
         <li>• Multi-select with chip display</li>
         <li>• Searchable by collection name or workspace</li>
@@ -243,9 +243,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -276,7 +276,7 @@
 
   <!-- LabelCombobox -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4 flex items-center gap-2" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4 flex items-center gap-2" style="color: var(--ds-text);">
       <Tag size={20} />
       LabelCombobox
     </h2>
@@ -288,7 +288,7 @@
       class="p-4 rounded-lg mb-4"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h4 class="font-medium mb-2" style="color: var(--ds-text);">Features</h4>
+      <h4 class="mb-2" style="color: var(--ds-text);">Features</h4>
       <ul class="text-sm space-y-1" style="color: var(--ds-text-subtle);">
         <li>• Single selection with autocomplete</li>
         <li>• Color dot indicator for each label</li>
@@ -304,9 +304,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -337,7 +337,7 @@
 
   <!-- MilestoneCombobox -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4 flex items-center gap-2" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4 flex items-center gap-2" style="color: var(--ds-text);">
       <Calendar size={20} />
       MilestoneCombobox
     </h2>
@@ -349,7 +349,7 @@
       class="p-4 rounded-lg mb-4"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h4 class="font-medium mb-2" style="color: var(--ds-text);">Features</h4>
+      <h4 class="mb-2" style="color: var(--ds-text);">Features</h4>
       <ul class="text-sm space-y-1" style="color: var(--ds-text-subtle);">
         <li>• Single selection with autocomplete</li>
         <li>• Category color indicator</li>
@@ -365,9 +365,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -399,7 +399,7 @@
 
   <!-- PriorityPicker -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4 flex items-center gap-2" style="color: var(--ds-text);">
+    <h2 class="text-lg font-medium mb-4 flex items-center gap-2" style="color: var(--ds-text);">
       <Flag size={20} />
       PriorityPicker
     </h2>
@@ -411,7 +411,7 @@
       class="p-4 rounded-lg mb-4"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h4 class="font-medium mb-2" style="color: var(--ds-text);">Features</h4>
+      <h4 class="mb-2" style="color: var(--ds-text);">Features</h4>
       <ul class="text-sm space-y-1" style="color: var(--ds-text-subtle);">
         <li>• Single selection based on ItemPicker</li>
         <li>• Priority icons (Critical, High, Medium, Low, etc.)</li>
@@ -427,9 +427,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -470,7 +470,7 @@
 
   <!-- Common Events -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Common Events</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Common Events</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -478,8 +478,8 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Event</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Description</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Event</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Description</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -502,7 +502,7 @@
 
   <!-- Usage Pattern -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Usage Pattern</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Usage Pattern</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"

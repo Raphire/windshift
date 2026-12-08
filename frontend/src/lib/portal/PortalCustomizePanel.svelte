@@ -528,19 +528,19 @@
       <div class="flex items-center gap-3">
         {#if portalStore.activeSection === 'hero-gradient'}
           <Palette class="w-5 h-5" style="color: var(--ds-text);" />
-          <h2 class="text-lg font-semibold" style="color: var(--ds-text);">{t('portal.customize.heroGradient')}</h2>
+          <h2 class="text-lg font-medium" style="color: var(--ds-text);">{t('portal.customize.heroGradient')}</h2>
         {:else if portalStore.activeSection === 'navigation'}
           <Navigation class="w-5 h-5" style="color: var(--ds-text);" />
-          <h2 class="text-lg font-semibold" style="color: var(--ds-text);">{t('portal.customize.navigation')}</h2>
+          <h2 class="text-lg font-medium" style="color: var(--ds-text);">{t('portal.customize.navigation')}</h2>
         {:else if portalStore.activeSection === 'request-types'}
           <TextCursorInput class="w-5 h-5" style="color: var(--ds-text);" />
-          <h2 class="text-lg font-semibold" style="color: var(--ds-text);">{t('portal.customize.requestTypes')}</h2>
+          <h2 class="text-lg font-medium" style="color: var(--ds-text);">{t('portal.customize.requestTypes')}</h2>
         {:else if portalStore.activeSection === 'asset-reports'}
           <Table2 class="w-5 h-5" style="color: var(--ds-text);" />
-          <h2 class="text-lg font-semibold" style="color: var(--ds-text);">{t('portal.customize.assetReports')}</h2>
+          <h2 class="text-lg font-medium" style="color: var(--ds-text);">{t('portal.customize.assetReports')}</h2>
         {:else if portalStore.activeSection === 'knowledge-base'}
           <BookOpen class="w-5 h-5" style="color: var(--ds-text);" />
-          <h2 class="text-lg font-semibold" style="color: var(--ds-text);">{t('portal.customize.knowledgeBase')}</h2>
+          <h2 class="text-lg font-medium" style="color: var(--ds-text);">{t('portal.customize.knowledgeBase')}</h2>
         {/if}
       </div>
       <button
@@ -565,7 +565,7 @@
       {/if}
       {#if portalStore.activeSection === 'hero-gradient'}
         <div class="mb-6">
-          <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('portal.customize.background')}</h3>
+          <h3 class="text-sm mb-3" style="color: var(--ds-text);">{t('portal.customize.background')}</h3>
           <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">{t('portal.customize.backgroundDescription')}</p>
         </div>
 
@@ -611,7 +611,7 @@
       {:else if portalStore.activeSection === 'request-types'}
         <!-- Request Types Management -->
         <div class="mb-6">
-          <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('portal.customize.requestTypes')}</h3>
+          <h3 class="text-sm mb-3" style="color: var(--ds-text);">{t('portal.customize.requestTypes')}</h3>
           <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">
             {t('portal.customize.requestTypesDescription')}
           </p>
@@ -649,7 +649,7 @@
 
                   <!-- Content -->
                   <div class="flex-1 min-w-0">
-                    <div class="font-medium text-sm mb-1 flex items-center gap-2" style="color: {portalStore.isDarkMode ? '#e2e8f0' : '#111827'};">
+                    <div class="text-sm mb-1 flex items-center gap-2" style="color: {portalStore.isDarkMode ? '#e2e8f0' : '#111827'};">
                       <span>{requestType.name}</span>
                       {#if isSystemRequestType}
                         <Lozenge color="gray" dataTestid="request-type-system-badge-{requestType.id}">
@@ -664,7 +664,7 @@
                     {/if}
                     <div>
                       <div class="text-xs" style="color: {portalStore.isDarkMode ? '#94a3b8' : '#6b7280'};">
-                        <div class="font-medium" style="color: {portalStore.isDarkMode ? '#e2e8f0' : '#374151'};">{objectDisplayName({ id: requestType.item_type_id, name: requestType.item_type_name }, 'item_type') || t('common.unknown')}</div>
+                        <div style="color: {portalStore.isDarkMode ? '#e2e8f0' : '#374151'};">{objectDisplayName({ id: requestType.item_type_id, name: requestType.item_type_name }, 'item_type') || t('common.unknown')}</div>
                         {#if requestType.workspace_name}
                           <div>{requestType.workspace_name}{#if requestType.workspace_key}&nbsp;({requestType.workspace_key}){/if}</div>
                         {/if}
@@ -680,7 +680,7 @@
                           style="color: {hasNoFields ? '#f59e0b' : 'var(--ds-text-link)'};"
                         >
                           {#if hasNoFields}
-                            <div class="font-medium">{t('portal.customize.addFields')}</div>
+                            <div>{t('portal.customize.addFields')}</div>
                           {:else}
                             <div>{t('portal.customize.fields')} ({requestType.field_count})</div>
                           {/if}
@@ -749,13 +749,13 @@
             style="border-color: {portalStore.isDarkMode ? '#475569' : '#d1d5db'}; color: {portalStore.isDarkMode ? '#94a3b8' : '#6b7280'};"
           >
             <Plus class="w-5 h-5" />
-            <span class="font-medium">{t('portal.customize.addRequestType')}</span>
+            <span>{t('portal.customize.addRequestType')}</span>
           </button>
         {/if}
       {:else if portalStore.activeSection === 'asset-reports'}
         <!-- Asset Reports Management -->
         <div class="mb-6">
-          <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('portal.customize.assetReports')}</h3>
+          <h3 class="text-sm mb-3" style="color: var(--ds-text);">{t('portal.customize.assetReports')}</h3>
           <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">
             {t('portal.customize.assetReportsDescription')}
           </p>
@@ -784,11 +784,11 @@
 
                   <!-- Content -->
                   <div class="flex-1 min-w-0">
-                    <div class="font-medium text-sm mb-1 flex items-center gap-2" style="color: {portalStore.isDarkMode ? '#e2e8f0' : '#111827'};">
+                    <div class="text-sm mb-1 flex items-center gap-2" style="color: {portalStore.isDarkMode ? '#e2e8f0' : '#111827'};">
                       {report.name}
                       {#if !report.is_active}
                         <span
-                          class="px-1.5 py-0.5 text-[10px] font-medium rounded"
+                          class="px-1.5 py-0.5 text-[10px] rounded"
                           style="background-color: {portalStore.isDarkMode ? 'rgba(156, 163, 175, 0.2)' : '#f3f4f6'}; color: {portalStore.isDarkMode ? '#9ca3af' : '#6b7280'};"
                         >
                           INACTIVE
@@ -860,13 +860,13 @@
             style="border-color: {portalStore.isDarkMode ? '#475569' : '#d1d5db'}; color: {portalStore.isDarkMode ? '#94a3b8' : '#6b7280'};"
           >
             <Plus class="w-5 h-5" />
-            <span class="font-medium">{t('portal.customize.addAssetReport')}</span>
+            <span>{t('portal.customize.addAssetReport')}</span>
           </button>
         {/if}
       {:else if portalStore.activeSection === 'knowledge-base'}
         <!-- Knowledge Base Configuration -->
         <div class="mb-6">
-          <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text);">{t('portal.customize.docmostKnowledgeBase')}</h3>
+          <h3 class="text-sm mb-3" style="color: var(--ds-text);">{t('portal.customize.docmostKnowledgeBase')}</h3>
           <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">
             {t('portal.customize.docmostDescription')}
           </p>
@@ -874,7 +874,7 @@
 
         <div class="space-y-4">
           <div>
-            <label for="docmost-share-link" class="block text-xs font-medium mb-2" style="color: var(--ds-text);">
+            <label for="docmost-share-link" class="block text-xs mb-2" style="color: var(--ds-text);">
               {t('portal.customize.docmostShareLink')}
             </label>
             <Input
@@ -895,16 +895,16 @@
             {@const parsed = portalStore.parseDocmostShareLink(portalStore.knowledgeBaseShareLink)}
             {#if parsed.baseURL && parsed.shareID}
               <div class="p-3 rounded" style="background-color: var(--ds-surface-raised);">
-                <div class="text-xs font-medium mb-2" style="color: var(--ds-text);">
+                <div class="text-xs mb-2" style="color: var(--ds-text);">
                   {t('portal.customize.parsedConfiguration')}
                 </div>
                 <div class="space-y-1 text-xs" style="color: var(--ds-text-subtle);">
                   <div>
-                    <span class="font-medium">{t('portal.customize.baseURL')}</span>
+                    <span>{t('portal.customize.baseURL')}</span>
                     <span class="ml-1">{parsed.baseURL}</span>
                   </div>
                   <div>
-                    <span class="font-medium">{t('portal.customize.shareID')}</span>
+                    <span>{t('portal.customize.shareID')}</span>
                     <span class="ml-1">{parsed.shareID}</span>
                   </div>
                 </div>
@@ -927,7 +927,7 @@
           {/if}
 
           <div class="pt-4 border-t" style="border-color: var(--ds-border);">
-            <h4 class="text-xs font-medium mb-2" style="color: var(--ds-text);">
+            <h4 class="text-xs mb-2" style="color: var(--ds-text);">
               {t('portal.customize.howToGetShareLink')}
             </h4>
             <ol class="text-xs space-y-1 list-decimal list-inside" style="color: var(--ds-text-subtle);">
@@ -941,7 +941,7 @@
 
           <!-- Workspace pages wiring -->
           <div class="pt-4 border-t" style="border-color: var(--ds-border);" data-testid="kb-pages-wiring">
-            <h4 class="text-xs font-medium mb-2" style="color: var(--ds-text);">
+            <h4 class="text-xs mb-2" style="color: var(--ds-text);">
               {t('portal.customize.workspacePagesTitle')}
             </h4>
             <p class="text-xs mb-3" style="color: var(--ds-text-subtle);">
@@ -955,7 +955,7 @@
                 style="background-color: var(--ds-background-neutral); border-left: 3px solid #10b981;"
                 data-testid="kb-pages-wiring-notice"
               >
-                <div class="flex items-start gap-2 text-xs font-medium" style="color: var(--ds-text);">
+                <div class="flex items-start gap-2 text-xs" style="color: var(--ds-text);">
                   <BookOpen class="w-4 h-4 flex-shrink-0" style="color: #10b981;" />
                   <span>{t('portal.customize.workspacePagesNotice', { count: portalStore.knowledgeBasePageSources.length })}</span>
                 </div>
@@ -990,7 +990,7 @@
 
             <div class="space-y-2">
               <div>
-                <label for="kb-add-workspace" class="block text-xs font-medium mb-1" style="color: var(--ds-text);">
+                <label for="kb-add-workspace" class="block text-xs mb-1" style="color: var(--ds-text);">
                   {t('portal.customize.workspacePagesPickWorkspace')}
                 </label>
                 <select
@@ -1014,7 +1014,7 @@
               </div>
               {#if kbWorkspaceId}
                 <div>
-                  <label for="kb-add-scope" class="block text-xs font-medium mb-1" style="color: var(--ds-text);">
+                  <label for="kb-add-scope" class="block text-xs mb-1" style="color: var(--ds-text);">
                     {t('portal.customize.workspacePagesScope')}
                   </label>
                   <select
@@ -1030,7 +1030,7 @@
                 </div>
                 {#if kbScope === 'subtree'}
                   <div>
-                    <label for="kb-add-page" class="block text-xs font-medium mb-1" style="color: var(--ds-text);">
+                    <label for="kb-add-page" class="block text-xs mb-1" style="color: var(--ds-text);">
                       {t('portal.customize.workspacePagesPickPage')}
                     </label>
                     <PagePicker
@@ -1045,7 +1045,7 @@
                 {/if}
                 <button
                   type="button"
-                  class="w-full p-2 rounded text-xs font-medium"
+                  class="w-full p-2 rounded text-xs"
                   style="background-color: var(--ds-interactive, #2563eb); color: #ffffff;"
                   disabled={!kbAddReady}
                   data-testid="kb-add-page-source"

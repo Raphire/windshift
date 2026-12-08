@@ -511,7 +511,7 @@
             </div>
             <div>
               <div class="flex items-center space-x-2">
-                <h3 class="text-sm font-medium" style="color: var(--ds-text);">{provider.name}</h3>
+                <h3 class="text-sm" style="color: var(--ds-text);">{provider.name}</h3>
                 {#if provider.enabled}
                   <Lozenge color="green">{t('settings.scmProviders.enabled')}</Lozenge>
                 {:else}
@@ -608,7 +608,7 @@
       <!-- Provider Type & Auth Method -->
       <div class="grid grid-cols-2 gap-4">
         <div>
-          <span class="text-xs font-medium block mb-1" style="color: var(--ds-text);">{t('settings.scmProviders.providerType')}</span>
+          <span class="text-xs block mb-1" style="color: var(--ds-text);">{t('settings.scmProviders.providerType')}</span>
           <BasePicker
             bind:value={formData.provider_type}
             items={providerTypes}
@@ -621,7 +621,7 @@
           />
         </div>
         <div>
-          <span class="text-xs font-medium block mb-1" style="color: var(--ds-text);">{t('settings.scmProviders.authMethod')}</span>
+          <span class="text-xs block mb-1" style="color: var(--ds-text);">{t('settings.scmProviders.authMethod')}</span>
           <BasePicker
             bind:value={formData.auth_method}
             items={availableAuthMethods}
@@ -654,7 +654,7 @@
       {#snippet callbackUrlBlock()}
         <div class="p-3 rounded-lg border" style="background-color: var(--ds-surface); border-color: var(--ds-border);">
           <div class="flex items-center justify-between mb-1">
-            <span class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.scmProviders.callbackUrl')}</span>
+            <span class="text-sm" style="color: var(--ds-text);">{t('settings.scmProviders.callbackUrl')}</span>
             {#if oauthCallbackUrl}
               <CopyButton
                 text={oauthCallbackUrl}
@@ -706,7 +706,7 @@
         {#if !editingProvider}
           <div class="p-3 rounded-lg border space-y-3 bg-ds-surface border-ds-interactive">
             <div>
-              <h4 class="text-sm font-medium text-ds-text">{t('settings.scmProviders.githubSetupTitle')}</h4>
+              <h4 class="text-sm text-ds-text">{t('settings.scmProviders.githubSetupTitle')}</h4>
               <p class="text-xs mt-1 text-ds-text-subtle">{t('settings.scmProviders.githubSetupHelp')}</p>
             </div>
             <FormField label={t('settings.scmProviders.githubOrganizationOptional')} helper={t('settings.scmProviders.githubOrganizationHelp')}>
@@ -739,7 +739,7 @@
         <div class="space-y-3 p-3 rounded-lg border" style="background-color: var(--ds-surface); border-color: var(--ds-border);">
           <div class="flex items-center justify-between">
             <div>
-              <h4 class="text-sm font-medium" style="color: var(--ds-text);">{t('settings.scmProviders.orgInstallation')}</h4>
+              <h4 class="text-sm" style="color: var(--ds-text);">{t('settings.scmProviders.orgInstallation')}</h4>
               <p class="text-xs mt-0.5" style="color: var(--ds-text-subtle);">
                 {t('settings.scmProviders.discoverInstallations')}
               </p>
@@ -783,7 +783,7 @@
                       </div>
                     {/if}
                     <div>
-                      <p class="text-sm font-medium" style="color: var(--ds-text);">{installation.account_login}</p>
+                      <p class="text-sm" style="color: var(--ds-text);">{installation.account_login}</p>
                       <p class="text-xs" style="color: var(--ds-text-subtle);">{installation.account_type} • ID: {installation.id}</p>
                     </div>
                   </button>
@@ -813,7 +813,7 @@
       <!-- Workspace Restrictions -->
       <div class="space-y-3">
         <div>
-          <span class="text-xs font-medium block mb-1" style="color: var(--ds-text);">{t('settings.scmProviders.workspaceAccess')}</span>
+          <span class="text-xs block mb-1" style="color: var(--ds-text);">{t('settings.scmProviders.workspaceAccess')}</span>
           <BasePicker
             bind:value={formData.workspace_restriction_mode}
             items={workspaceAccessOptions}

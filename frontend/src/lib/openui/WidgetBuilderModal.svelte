@@ -384,7 +384,7 @@
     </div>
 
     <div class="space-y-2">
-      <p class="text-xs font-semibold uppercase tracking-wide" style="color: var(--ds-text-subtle);">
+      <p class="text-xs font-medium uppercase tracking-wide" style="color: var(--ds-text-subtle);">
         {t('dashboard.widgetBuilder.previewLabel')}
       </p>
       <div

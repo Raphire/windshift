@@ -127,7 +127,7 @@
     </form>
 
     <div>
-      <h4 class="text-sm font-semibold mb-2" style="color: var(--ds-text);">Consumer health</h4>
+      <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">Consumer health</h4>
       <DataTable
         columns={consumerColumns}
         data={view.data?.consumers ?? []}
@@ -137,7 +137,7 @@
     </div>
 
     <div>
-      <h4 class="text-sm font-semibold mb-2" style="color: var(--ds-text);">Terminal failures</h4>
+      <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">Terminal failures</h4>
       <DataTable
         columns={failureColumns}
         data={view.data?.failures ?? []}

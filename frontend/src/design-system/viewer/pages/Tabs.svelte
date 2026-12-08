@@ -11,14 +11,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Tabs</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Tabs</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Local tabs use automatic activation: Left/Right (direction-aware), Home and End select and focus a tab. There is one tab stop and a uniquely associated active panel. Tabs includes a bordered panel with 12px vertical tab padding; TabStrip is a compact 8px underline bar. TabNav uses real URL links with 16px vertical padding, native modifier clicks and current-page state—not tab roles. All three scroll horizontally; long labels can wrap within the viewport and focus outlines stay inside the scroll area.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <Tabs
       tabs={[
         { id: 'tab1', label: 'First Tab' },
@@ -39,7 +39,7 @@
 
   <!-- With Icons -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Icons</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Icons</h2>
     <Tabs
       tabs={[
         { id: 'overview', label: 'Overview', icon: BarChart },
@@ -75,7 +75,7 @@
 
   <!-- With Badges -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Badges</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Badges</h2>
     <Tabs
       tabs={[
         { id: 'all', label: 'All Items', badge: '24' },
@@ -99,7 +99,7 @@
 
   <!-- Tab Data Structure -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Tab Data Structure</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Tab Data Structure</h2>
     <div
       class="p-4 rounded-lg"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -115,7 +115,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -123,9 +123,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -151,7 +151,7 @@
 
   <!-- Tab Interface -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Tab Interface</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Tab Interface</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -159,9 +159,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Property</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Required</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Property</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Required</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

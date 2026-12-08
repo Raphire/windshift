@@ -316,7 +316,7 @@
     color: var(--ds-text);
   }
   .trigger-label {
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
   }
   .badge {
     background: var(--ds-background-neutral);
@@ -351,7 +351,7 @@
     font-size: 0.875rem;
   }
   .title {
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
   }
   .add-btn {

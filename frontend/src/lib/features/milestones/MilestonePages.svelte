@@ -113,7 +113,7 @@
 				<FileText class="w-4 h-4" style="color: var(--ds-text-subtle);" />
 				<h2
 					id="milestone-pages-heading"
-					class="text-sm font-semibold uppercase tracking-wider"
+					class="text-sm font-medium uppercase tracking-wider"
 					style="color: var(--ds-text-subtle); font-size: 11px;"
 				>
 					{t('items.linkedPages')}
@@ -124,7 +124,7 @@
 					type="button"
 					bind:this={addButton}
 					data-testid="milestone-page-add"
-					class="add-page-btn inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded transition-colors cursor-pointer"
+					class="add-page-btn inline-flex items-center gap-1 px-2 py-1 text-xs rounded transition-colors cursor-pointer"
 					aria-haspopup="dialog"
 					onclick={openDialog}
 				>
@@ -205,7 +205,7 @@
 				<div class="p-6 space-y-1">
 					<label
 						for="milestone-page-picker"
-						class="block text-sm font-medium mb-1"
+						class="block text-sm mb-1"
 						style="color: var(--ds-text-subtle);"
 					>
 						{t('items.targetPage')}

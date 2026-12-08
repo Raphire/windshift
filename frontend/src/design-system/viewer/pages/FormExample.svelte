@@ -381,7 +381,7 @@
     <Tabs tabs={formPatterns} bind:activeTab={activePattern} onTabChange={selectPattern}>
       {#if activePattern === 'creation'}
         <div class="mb-5 max-w-2xl">
-          <h2 class="text-lg font-semibold" style="color: var(--ds-text);">Creation modal</h2>
+          <h2 class="text-lg font-medium" style="color: var(--ds-text);">Creation modal</h2>
           <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
             The compact creation pattern used for work items, milestones, workspaces, and collections.
           </p>
@@ -411,7 +411,7 @@
               >
                 {#snippet itemSnippet({ item })}
                   <item.icon size={16} style="color: var(--ds-text-subtle);" />
-                  <span class="font-medium">{item.label}</span>
+                  <span>{item.label}</span>
                 {/snippet}
               </ChipPicker>
               <ChevronRight size={14} style="color: var(--ds-text-subtle);" />
@@ -435,7 +435,7 @@
                     >
                       <Building size={10} style="color: #fff;" />
                     </div>
-                    <span class="truncate font-medium">{item.name}</span>
+                    <span class="truncate">{item.name}</span>
                     <span
                       class="flex-shrink-0 rounded px-1.5 py-0.5 text-xs"
                       style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);"
@@ -447,7 +447,7 @@
                 <ChevronRight size={14} style="color: var(--ds-text-subtle);" />
               {/if}
 
-              <span class="font-medium" style="color: var(--ds-text);">
+              <span style="color: var(--ds-text);">
                 New {selectedExample.label}
               </span>
               <button
@@ -499,7 +499,7 @@
       {:else if activePattern === 'request'}
         <div class="max-w-2xl">
           <div class="mb-5">
-            <h2 class="text-lg font-semibold" style="color: var(--ds-text);">Public request form</h2>
+            <h2 class="text-lg font-medium" style="color: var(--ds-text);">Public request form</h2>
             <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
               The customer-facing, multi-step pattern rendered by public form channels.
             </p>
@@ -510,7 +510,7 @@
             style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);"
           >
             <div class="mb-6">
-              <h3 class="text-xl font-bold" style="color: var(--ds-text);">Product access request</h3>
+              <h3 class="text-xl font-semibold" style="color: var(--ds-text);">Product access request</h3>
               <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
                 Tell the product operations team what you need and who is affected.
               </p>
@@ -529,7 +529,7 @@
       {:else if activePattern === 'configuration'}
         <div class="max-w-2xl">
           <div class="mb-5">
-            <h2 class="text-lg font-semibold" style="color: var(--ds-text);">Configuration form</h2>
+            <h2 class="text-lg font-medium" style="color: var(--ds-text);">Configuration form</h2>
             <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
               The full settings pattern used to configure and publish a form channel.
             </p>
@@ -540,7 +540,7 @@
             style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);"
           >
             <div>
-              <h3 class="text-base font-semibold" style="color: var(--ds-text);">Product feedback channel</h3>
+              <h3 class="text-base font-medium" style="color: var(--ds-text);">Product feedback channel</h3>
               <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
                 Hosted form appearance, destination, confirmation, and integration settings.
               </p>
@@ -554,7 +554,7 @@
       {:else}
         <div class="max-w-2xl">
           <div class="mb-5">
-            <h2 class="text-lg font-semibold" style="color: var(--ds-text);">Inline quick add</h2>
+            <h2 class="text-lg font-medium" style="color: var(--ds-text);">Inline quick add</h2>
             <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
               The lightweight entry pattern used directly inside collection boards.
             </p>

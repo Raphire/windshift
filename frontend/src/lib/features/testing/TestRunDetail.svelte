@@ -298,7 +298,7 @@
                 {#each testResults as result}
                   <Card variant="outlined" padding="default" dataTestid={`test-run-result-${result.test_case_id}`}>
                     <div class="flex items-center justify-between mb-3">
-                      <h3 class="font-medium" style="color: var(--ds-text);">
+                      <h3 style="color: var(--ds-text);">
                         {result.test_case_title}
                       </h3>
                       <Lozenge color={getTestStatusColor(result.status)} text={getStatusLabel(result.status)} size="md" />
@@ -307,7 +307,7 @@
 
                     {#if result.actual_result}
                       <div class="mb-3">
-                        <h4 class="text-sm font-medium mb-1" style="color: var(--ds-text);">{t('testing.actualResult')}</h4>
+                        <h4 class="text-sm mb-1" style="color: var(--ds-text);">{t('testing.actualResult')}</h4>
                         <Panel padding="compact" rounded="md" class="text-sm" style="color: var(--ds-text-subtle);">
                           {result.actual_result}
                         </Panel>
@@ -316,7 +316,7 @@
 
                     {#if result.notes}
                       <div class="mb-3">
-                        <h4 class="text-sm font-medium mb-1" style="color: var(--ds-text);">{t('common.notes')}</h4>
+                        <h4 class="text-sm mb-1" style="color: var(--ds-text);">{t('common.notes')}</h4>
                         <Panel padding="compact" rounded="md" class="text-sm" style="color: var(--ds-text-subtle);">
                           {result.notes}
                         </Panel>
@@ -327,7 +327,7 @@
                     {#if result.test_steps && result.test_steps.length > 0}
                       {#if result.stepResults && Object.keys(result.stepResults).length > 0}
                         <div class="mt-4 pt-3 border-t" style="border-color: var(--ds-border);">
-                          <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">{t('testing.stepResults')}</h4>
+                          <h4 class="text-sm mb-2" style="color: var(--ds-text);">{t('testing.stepResults')}</h4>
                           <div class="space-y-3">
                             {#each result.test_steps as step, index}
                               {@const stepResult = result.stepResults[step.id]}
@@ -335,7 +335,7 @@
                                 <div data-testid={`test-run-step-result-${step.id}`}>
                                 <div class="flex items-center gap-2 text-sm mb-2">
                                   <span class="w-2 h-2 rounded-full" style="background-color: {getStepStatusStyle(stepResult?.status || 'not_run')};"></span>
-                                  <span class="font-medium" style="color: var(--ds-text);">{t('testing.stepNumber', { number: index + 1 })}: {getStatusLabel(stepResult?.status || 'not_run')}</span>
+                                  <span style="color: var(--ds-text);">{t('testing.stepNumber', { number: index + 1 })}: {getStatusLabel(stepResult?.status || 'not_run')}</span>
                                   {#if stepResult?.item_id}
                                     <a
                                       href={`/workspaces/${workspaceId}/items/${stepResult.item_id}`}
@@ -358,7 +358,7 @@
 
                                 {#if stepResult?.actual_result}
                                   <div class="mt-2">
-                                    <div class="text-xs font-medium mb-1" style="color: var(--ds-text);">{t('testing.actualResult')}:</div>
+                                    <div class="text-xs mb-1" style="color: var(--ds-text);">{t('testing.actualResult')}:</div>
                                     <div data-testid={`test-run-step-actual-${step.id}`} class="text-xs p-2 rounded" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                                       {stepResult.actual_result}
                                     </div>
@@ -367,7 +367,7 @@
 
                                 {#if stepResult?.notes}
                                   <div class="mt-2">
-                                    <div class="text-xs font-medium mb-1" style="color: var(--ds-text);">{t('common.notes')}:</div>
+                                    <div class="text-xs mb-1" style="color: var(--ds-text);">{t('common.notes')}:</div>
                                     <div data-testid={`test-run-step-notes-${step.id}`} class="text-xs p-2 rounded" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                                       {stepResult.notes}
                                     </div>
@@ -380,7 +380,7 @@
                         </div>
                       {:else}
                         <div class="mt-4 pt-3 border-t" style="border-color: var(--ds-border);">
-                          <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">{t('testing.stepResults')}</h4>
+                          <h4 class="text-sm mb-2" style="color: var(--ds-text);">{t('testing.stepResults')}</h4>
                           <div class="text-sm" style="color: var(--ds-text-subtle);">
                             {t('testing.stepsNotExecuted', { count: result.test_steps.length })}
                           </div>
@@ -398,7 +398,7 @@
                     {#if isBddResult(result)}
                       {@const rows = bddExampleResults[result.test_case_id] || []}
                       <div class="mt-4 pt-3 border-t" style="border-color: var(--ds-border);" data-testid={`test-run-example-results-${result.test_case_id}`}>
-                        <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">{t('testing.exampleResults')}</h4>
+                        <h4 class="text-sm mb-2" style="color: var(--ds-text);">{t('testing.exampleResults')}</h4>
                         {#if rows.length === 0}
                           <div class="text-sm italic" style="color: var(--ds-text-subtle);">{t('testing.examplesNotExecuted')}</div>
                         {:else}
@@ -407,7 +407,7 @@
                               <div class="flex items-start gap-2 text-sm">
                                 <span class="w-2 h-2 mt-1.5 rounded-full shrink-0" style="background-color: {getStepStatusStyle(row.status || 'not_run')};"></span>
                                 <div class="min-w-0">
-                                  <span class="font-medium" style="color: var(--ds-text);">
+                                  <span style="color: var(--ds-text);">
                                     {t('testing.exampleN', { n: row.example_index + 1 })}:
                                   </span>
                                   <span style="color: var(--ds-text-subtle);">
@@ -461,32 +461,32 @@
                 <div class="space-y-3">
                 <div class="flex justify-between">
                   <span class="text-sm" style="color: var(--ds-text-subtle);">{t('common.total')}</span>
-                  <span class="text-sm font-medium" style="color: var(--ds-text);">{summary.total}</span>
+                  <span class="text-sm" style="color: var(--ds-text);">{summary.total}</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-sm" style="color: var(--ds-status-success-text);">{t('testing.passed')}</span>
-                  <span class="text-sm font-medium" style="color: var(--ds-status-success-text);">{summary.passed}</span>
+                  <span class="text-sm" style="color: var(--ds-status-success-text);">{summary.passed}</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-sm" style="color: var(--ds-status-danger-text);">{t('testing.failed')}</span>
-                  <span class="text-sm font-medium" style="color: var(--ds-status-danger-text);">{summary.failed}</span>
+                  <span class="text-sm" style="color: var(--ds-status-danger-text);">{summary.failed}</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-sm" style="color: var(--ds-status-warning-text);">{t('testing.blocked')}</span>
-                  <span class="text-sm font-medium" style="color: var(--ds-status-warning-text);">{summary.blocked}</span>
+                  <span class="text-sm" style="color: var(--ds-status-warning-text);">{summary.blocked}</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-sm" style="color: var(--ds-status-neutral-text);">{t('testing.skipped')}</span>
-                  <span class="text-sm font-medium" style="color: var(--ds-status-neutral-text);">{summary.skipped}</span>
+                  <span class="text-sm" style="color: var(--ds-status-neutral-text);">{summary.skipped}</span>
                 </div>
                 <div class="flex justify-between">
                   <span class="text-sm" style="color: var(--ds-text-subtle);">{t('testing.notRun')}</span>
-                  <span class="text-sm font-medium" style="color: var(--ds-text-subtle);">{summary.not_run}</span>
+                  <span class="text-sm" style="color: var(--ds-text-subtle);">{summary.not_run}</span>
                 </div>
                 <div class="pt-2 border-t" style="border-color: var(--ds-border);">
                   <div class="flex justify-between">
-                    <span class="text-sm font-medium" style="color: var(--ds-text);">{t('testing.successRate')}</span>
-                    <span class="text-sm font-medium" style="color: {summary.successRate >= 80 ? 'var(--ds-status-success-text)' : summary.successRate >= 60 ? 'var(--ds-status-warning-text)' : 'var(--ds-status-danger-text)'};">
+                    <span class="text-sm" style="color: var(--ds-text);">{t('testing.successRate')}</span>
+                    <span class="text-sm" style="color: {summary.successRate >= 80 ? 'var(--ds-status-success-text)' : summary.successRate >= 60 ? 'var(--ds-status-warning-text)' : 'var(--ds-status-danger-text)'};">
                       {summary.successRate}%
                     </span>
                   </div>
@@ -507,14 +507,14 @@
 
             <div class="space-y-3">
               <div>
-                <div class="text-sm font-medium" style="color: var(--ds-text-subtle);">{t('common.status')}</div>
+                <div class="text-sm" style="color: var(--ds-text-subtle);">{t('common.status')}</div>
                 <div class="mt-1">
                   <Lozenge color={testRun.ended_at ? 'green' : 'blue'} text={testRun.ended_at ? t('testing.completed') : t('testing.inProgress')} />
                 </div>
               </div>
 
               <div>
-                <div class="text-sm font-medium" style="color: var(--ds-text-subtle);">{t('testing.started')}</div>
+                <div class="text-sm" style="color: var(--ds-text-subtle);">{t('testing.started')}</div>
                 <div class="text-sm" style="color: var(--ds-text);">
                   {formatAuthenticatedDateTime(testRun.started_at)}
                 </div>
@@ -522,14 +522,14 @@
               
               {#if testRun.ended_at}
                 <div>
-                  <div class="text-sm font-medium" style="color: var(--ds-text-subtle);">{t('testing.ended')}</div>
+                  <div class="text-sm" style="color: var(--ds-text-subtle);">{t('testing.ended')}</div>
                   <div class="text-sm" style="color: var(--ds-text);">
                     {formatAuthenticatedDateTime(testRun.ended_at)}
                   </div>
                 </div>
 
                 <div>
-                  <div class="text-sm font-medium" style="color: var(--ds-text-subtle);">{t('testing.duration')}</div>
+                  <div class="text-sm" style="color: var(--ds-text-subtle);">{t('testing.duration')}</div>
                   <div class="text-sm" style="color: var(--ds-text);">
                     {getDuration(testRun.started_at, testRun.ended_at)}
                   </div>

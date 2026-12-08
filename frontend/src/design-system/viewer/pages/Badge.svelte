@@ -10,7 +10,7 @@
 
 <div class="space-y-8">
   <div>
-    <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Badge</h1>
+    <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Badge</h1>
     <p style="color: var(--ds-text-subtle);">
       Status pill for informational badges, counts, and small status indicators.
       Different from Lozenge which is for semantic colored tags.
@@ -19,7 +19,7 @@
 
   <!-- Variants -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Variants</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Variants</h2>
     <div class="flex flex-wrap gap-3">
       <Badge variant="neutral">Neutral</Badge>
       <Badge variant="info">Info</Badge>
@@ -38,7 +38,7 @@
 
   <!-- Sizes -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Sizes</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Sizes</h2>
     <div class="flex items-center gap-3">
       <Badge size="xs">xs</Badge>
       <Badge size="sm">sm</Badge>
@@ -53,7 +53,7 @@
 
   <!-- With Icons -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Icons</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Icons</h2>
     <div class="flex flex-wrap gap-3">
       <Badge variant="info" icon={Info}>Information</Badge>
       <Badge variant="success" icon={CheckCircle}>Completed</Badge>
@@ -70,7 +70,7 @@
 
   <!-- Use Cases -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Common Use Cases</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Common Use Cases</h2>
     <div class="space-y-4">
       <div class="flex items-center gap-2">
         <span style="color: var(--ds-text);">Notifications</span>
@@ -93,7 +93,7 @@
 
   <!-- Props -->
   <section>
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props</h2>
     <div class="overflow-x-auto">
       <table class="w-full text-sm" style="color: var(--ds-text);">
         <thead>

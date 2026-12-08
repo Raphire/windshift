@@ -148,7 +148,7 @@
           <img src={logoUrl} alt="" class="h-8 w-8 flex-none object-contain sm:w-auto sm:max-w-28" />
         {/if}
         <div class="min-w-0">
-          <h1 class="truncate text-sm font-semibold sm:text-base" style="color: var(--ds-text);">
+          <h1 class="truncate text-sm font-medium sm:text-base" style="color: var(--ds-text);">
             {channel?.name || 'Forms'}
           </h1>
         </div>
@@ -181,7 +181,7 @@
             <div class="mb-6">
               <h2
                 data-testid="public-form-title"
-                class="text-2xl font-semibold leading-8 sm:text-3xl"
+                class="text-2xl font-medium leading-8 sm:text-3xl"
                 style="color: var(--ds-text);"
               >
                 {selectedForm.name}
@@ -248,11 +248,11 @@
                     <FileText class="h-[18px] w-[18px]" />
                   </div>
                   <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-2 text-sm font-medium leading-5" style="color: var(--ds-text);">
+                    <div class="flex items-center gap-2 text-sm leading-5" style="color: var(--ds-text);">
                       <span class="truncate">{form.name}</span>
                     {#if form.config?.require_auth}
                         <span
-                          class="rounded px-1.5 py-0.5 text-[10px] font-medium"
+                          class="rounded px-1.5 py-0.5 text-[10px]"
                           style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);"
                         >
                           SIGN-IN

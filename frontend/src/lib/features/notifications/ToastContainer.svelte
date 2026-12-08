@@ -1,4 +1,5 @@
 <script>
+  import X from '@lucide/svelte/icons/x';
   import { overlayAnnouncement } from '../../utils/overlayScope.js';
   import XCircle from '@lucide/svelte/icons/x-circle';
   import CircleCheck from '@lucide/svelte/icons/circle-check';
@@ -150,7 +151,7 @@
 
           <div class="flex-grow py-3 {Icon ? '' : 'pl-3'}">
             {#if toast.title}
-              <div class="font-semibold text-sm mb-1" style="color: var(--ds-text);">
+              <div class="font-medium text-sm mb-1" style="color: var(--ds-text);">
                 {toast.title}
               </div>
             {/if}
@@ -160,7 +161,7 @@
               </div>
             {/if}
             {#if toast.actionLabel || toast.keyboardHint}
-              <div class="mt-2 flex items-center gap-2 text-xs font-medium" style="color: var(--ds-text);">
+              <div class="mt-2 flex items-center gap-2 text-xs" style="color: var(--ds-text);">
                 {#if toast.actionLabel}
                   <span>{toast.actionLabel}</span>
                 {/if}
@@ -183,9 +184,7 @@
               }}
               aria-label={t('notifications.closeToast')}
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-              </svg>
+              <X class="w-4 h-4" />
             </button>
           {/if}
         </div>

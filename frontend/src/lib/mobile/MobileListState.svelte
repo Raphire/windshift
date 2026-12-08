@@ -69,7 +69,7 @@
     background: var(--ds-interactive);
     color: var(--ds-text-inverse, #fff);
     font: inherit;
-    font-weight: var(--font-semibold, 600);
+    font-weight: var(--ds-weight-medium);
     cursor: pointer;
   }
 

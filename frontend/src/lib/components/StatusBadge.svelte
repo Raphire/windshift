@@ -55,7 +55,7 @@
 
 {#if status}
   <span
-    class="inline-flex items-center gap-1.5 rounded font-medium {sizeClasses}"
+    class="inline-flex items-center gap-1.5 rounded font-normal {sizeClasses}"
     class:uppercase
     style="border: 1px solid {borderColor}; color: {textColor};"
   >

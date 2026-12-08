@@ -45,7 +45,6 @@
     '4xl': 'text-4xl'
   };
 
-  // Map weights to Tailwind classes
   const weightClasses = {
     normal: 'font-normal',
     medium: 'font-medium',

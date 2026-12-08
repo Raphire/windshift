@@ -747,7 +747,7 @@
               ring
             />
             <div class="min-w-0">
-              <h2 class="text-lg font-semibold" style="color: var(--ds-text);">
+              <h2 class="text-lg font-medium" style="color: var(--ds-text);">
                 Identity
               </h2>
               <p class="mt-1" style="color: var(--ds-text-subtle);">
@@ -766,7 +766,7 @@
 
           <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div class="rounded-lg border p-4" style="border-color: var(--ds-border);">
-              <div class="flex items-center gap-2 font-medium" style="color: var(--ds-text);">
+              <div class="flex items-center gap-2" style="color: var(--ds-text);">
                 {#if agent.profile_type === 'coding'}
                   <Code class="h-4 w-4" />
                 {:else}
@@ -782,7 +782,7 @@
               </p>
             </div>
             <div class="rounded-lg border p-4" style="border-color: var(--ds-border);">
-              <div class="flex items-center gap-2 font-medium" style="color: var(--ds-text);">
+              <div class="flex items-center gap-2" style="color: var(--ds-text);">
                 <Message class="h-4 w-4" />
                 Ways to work
               </div>
@@ -798,7 +798,7 @@
         <Card variant="outlined" padding="spacious">
           <div class="flex items-center gap-2">
             <ShieldCheck class="h-5 w-5" style="color: var(--ds-icon);" />
-            <h2 class="font-semibold" style="color: var(--ds-text);">Availability</h2>
+            <h2 class="font-medium" style="color: var(--ds-text);">Availability</h2>
           </div>
           <p class="mt-3 text-sm" style="color: var(--ds-text-subtle);">
             {agent.availability === 'offline'
@@ -817,7 +817,7 @@
 
       {#if canAdmin && agent.lifecycle !== 'archived'}
         <Card variant="outlined" padding="spacious" dataTestid="agent-overview-editor">
-          <h2 class="text-lg font-semibold" style="color: var(--ds-text);">
+          <h2 class="text-lg font-medium" style="color: var(--ds-text);">
             Profile details
           </h2>
           <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
@@ -886,7 +886,7 @@
         <Card variant="outlined" padding="spacious" dataTestid="agent-readiness">
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <h2 class="text-lg font-semibold" style="color: var(--ds-text);">
+              <h2 class="text-lg font-medium" style="color: var(--ds-text);">
                 Readiness
               </h2>
               <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
@@ -932,7 +932,7 @@
               {#each validation.errors as issue (`${issue.code}:${issue.dependency}`)}
                 <AlertBox variant="warning">
                   <div>
-                    <p class="font-medium">{issue.message}</p>
+                    <p>{issue.message}</p>
                     {#if issue.dependency}
                       <p class="mt-1 text-xs" style="color: var(--ds-text-subtle);">
                         Dependency: {issue.dependency}
@@ -966,7 +966,7 @@
       {:else if activeTab === 'instructions'}
         {#if canAdmin}
           <Card variant="outlined" padding="spacious" dataTestid="agent-instructions">
-            <h2 class="text-lg font-semibold" style="color: var(--ds-text);">Instructions</h2>
+            <h2 class="text-lg font-medium" style="color: var(--ds-text);">Instructions</h2>
             <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
               The effective prompt copied into profile version {agent.profile_version}.
             </p>
@@ -1017,7 +1017,7 @@
           <Card variant="outlined" padding="spacious" dataTestid="agent-knowledge">
             <div class="flex items-center gap-2">
               <Notebook class="h-5 w-5" style="color: var(--ds-icon);" />
-              <h2 class="text-lg font-semibold" style="color: var(--ds-text);">Knowledge</h2>
+              <h2 class="text-lg font-medium" style="color: var(--ds-text);">Knowledge</h2>
             </div>
             <p class="mt-3 text-sm" style="color: var(--ds-text-subtle);">
               Attach reusable workspace knowledge packs to this profile.
@@ -1084,7 +1084,7 @@
       {:else if activeTab === 'tools'}
         {#if canAdmin}
           <Card variant="outlined" padding="spacious" dataTestid="agent-tools-access">
-            <h2 class="text-lg font-semibold" style="color: var(--ds-text);">
+            <h2 class="text-lg font-medium" style="color: var(--ds-text);">
               Tools and access
             </h2>
             <!-- Model connection: editable for every profile type. The runtime
@@ -1094,7 +1094,7 @@
               style="border-color: var(--ds-border);"
               data-testid="agent-model"
             >
-              <h3 class="text-base font-medium" style="color: var(--ds-text);">Model</h3>
+              <h3 class="text-base" style="color: var(--ds-text);">Model</h3>
               <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
                 The LLM connection and model this agent runs on. Changing it returns the profile to
                 Draft so the new model is validated before it accepts work.
@@ -1248,7 +1248,7 @@
           <Card variant="outlined" padding="spacious" dataTestid="agent-test">
             <div class="flex items-center gap-2">
               <Flask class="h-5 w-5" style="color: var(--ds-icon);" />
-              <h2 class="text-lg font-semibold" style="color: var(--ds-text);">Private test</h2>
+              <h2 class="text-lg font-medium" style="color: var(--ds-text);">Private test</h2>
             </div>
             <p class="mt-3 text-sm" style="color: var(--ds-text-subtle);">
               Testing is optional. Readiness remains based on current structural dependencies and permissions.
@@ -1308,7 +1308,7 @@
             {#if testResult}
               <AlertBox variant="success" class="mt-4">
                 <div data-testid="agent-test-answer">
-                  <p class="font-medium">Private response</p>
+                  <p>Private response</p>
                   <p class="mt-2 whitespace-pre-wrap">{testResult.answer}</p>
                   <p class="mt-2 text-xs" style="color: var(--ds-text-subtle);">
                     {testResult.iterations} iteration(s) · {testResult.tool_calls} read-only tool call(s)
@@ -1351,7 +1351,7 @@
         <Card variant="outlined" padding="spacious" dataTestid="agent-runs">
           <div class="flex items-center gap-2">
             <History class="h-5 w-5" style="color: var(--ds-icon);" />
-            <h2 class="text-lg font-semibold" style="color: var(--ds-text);">Recent runs</h2>
+            <h2 class="text-lg font-medium" style="color: var(--ds-text);">Recent runs</h2>
           </div>
           {#if profileRuns.length === 0}
             <StateDisplay
@@ -1365,7 +1365,7 @@
               {#each profileRuns as run (run.id)}
                 <div class="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div>
-                    <p class="text-sm font-medium" style="color: var(--ds-text);">
+                    <p class="text-sm" style="color: var(--ds-text);">
                       Run #{run.id}
                     </p>
                     <p class="mt-1 text-xs" style="color: var(--ds-text-subtle);">

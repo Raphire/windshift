@@ -52,7 +52,7 @@
       <!-- Workspace info -->
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-2 mb-1">
-          <span class="font-medium truncate">{workspace.name}</span>
+          <span class="truncate">{workspace.name}</span>
           {#if workspace.key}
             <span
               class="text-xs px-1.5 py-0.5 rounded flex-shrink-0"

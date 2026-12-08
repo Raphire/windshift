@@ -237,7 +237,7 @@
 
   .field-label {
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     text-transform: uppercase;
     letter-spacing: 0.03em;
     color: var(--ds-text-subtlest);
@@ -269,7 +269,7 @@
 
   .snapshot-value {
     color: var(--ds-text);
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
   }
 
   .node-list {
@@ -291,7 +291,7 @@
   }
 
   .node-type {
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     font-size: 0.8125rem;
     color: var(--ds-text);
     flex-shrink: 0;

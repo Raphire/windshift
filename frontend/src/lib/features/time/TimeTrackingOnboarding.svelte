@@ -177,14 +177,14 @@
             <Clock class="w-8 h-8" style="color: var(--ds-icon-accent-blue);" />
           </div>
         </div>
-        <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">{t('time.onboarding.title')}</h1>
+        <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">{t('time.onboarding.title')}</h1>
         <p style="color: var(--ds-text-subtle);">{t('time.onboarding.subtitle')}</p>
       </div>
 
       <!-- Progress Bar -->
       <div class="mb-8">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-sm font-medium" style="color: var(--ds-text-subtle);">{t('time.onboarding.setupProgress')}</span>
+          <span class="text-sm" style="color: var(--ds-text-subtle);">{t('time.onboarding.setupProgress')}</span>
           <span class="text-sm" style="color: var(--ds-text-subtlest);">{t('time.onboarding.stepOf', { current: currentStep, total: totalSteps })}</span>
         </div>
         <Progress value={progressPercentage} />
@@ -204,7 +204,7 @@
             <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style="background-color: var(--ds-accent-blue-subtle);">
               <User class="w-6 h-6" style="color: var(--ds-icon-accent-blue);" />
             </div>
-            <h2 class="text-xl font-semibold mb-2" style="color: var(--ds-text);">{t('time.onboarding.createCustomerTitle')}</h2>
+            <h2 class="text-xl font-medium mb-2" style="color: var(--ds-text);">{t('time.onboarding.createCustomerTitle')}</h2>
             <p style="color: var(--ds-text-subtle);">{t('time.onboarding.createCustomerDescription')}</p>
           </div>
 
@@ -253,7 +253,7 @@
             <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style="background-color: var(--ds-accent-green-subtle);">
               <Briefcase class="w-6 h-6" style="color: var(--ds-icon-accent-green);" />
             </div>
-            <h2 class="text-xl font-semibold mb-2" style="color: var(--ds-text);">{t('time.onboarding.createProjectTitle')}</h2>
+            <h2 class="text-xl font-medium mb-2" style="color: var(--ds-text);">{t('time.onboarding.createProjectTitle')}</h2>
             <p style="color: var(--ds-text-subtle);">{t('time.onboarding.createProjectDescription')}</p>
           </div>
 

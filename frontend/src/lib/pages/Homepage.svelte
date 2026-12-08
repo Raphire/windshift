@@ -361,7 +361,7 @@
                     id={`dashboard-section-title-${section.id}`}
                     type="text"
                     bind:value={customization.editingSectionTitle}
-                    class="text-lg font-semibold"
+                    class="text-lg font-medium"
                     placeholder={t('dashboard.editor.sectionTitlePlaceholder')}
                     onkeydown={customization.handleSectionEditKeydown}
                     dataTestid="dashboard-section-title-input"
@@ -384,7 +384,7 @@
                 <div>
                   <h2
                     id={`dashboard-section-heading-${section.id}`}
-                    class="text-lg font-semibold"
+                    class="text-lg font-medium"
                     style={homepageStore.backgroundTextStyle}
                   >{sectionDisplay.title}</h2>
                   {#if sectionDisplay.subtitle}
@@ -531,7 +531,7 @@
         {#if sections.length === 0}
           <div class="flex flex-col items-center justify-center py-16" style={homepageStore.backgroundSubtleTextStyle}>
             <LayoutGrid class="h-16 w-16 mb-4 opacity-30" />
-            <p class="text-lg font-medium">{t('dashboard.editor.noSections')}</p>
+            <p class="text-lg">{t('dashboard.editor.noSections')}</p>
             <p class="text-sm mt-2">{t('dashboard.editor.addSectionsHint')}</p>
           </div>
         {/if}

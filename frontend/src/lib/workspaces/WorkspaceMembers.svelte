@@ -414,7 +414,7 @@
     <div class="flex items-start gap-3">
       <Shield class="w-4 h-4 text-ds-accent-blue mt-0.5" />
       <div>
-        <h3 class="text-sm font-semibold" style="color: var(--ds-text);">{t('workspaceMembers.summaryTitle')}</h3>
+        <h3 class="text-sm font-medium" style="color: var(--ds-text);">{t('workspaceMembers.summaryTitle')}</h3>
         <p class="text-sm mt-1" style="color: var(--ds-text-subtle);">
           {t('workspaceMembers.summaryDescription', {
             viewer: getRoleName(builtInRole('viewer')),
@@ -427,7 +427,7 @@
 
     <DataTable columns={roleSummaryColumns} data={roleSummaryRows} keyField="name">
       {#snippet role(row)}
-        <div class="font-medium" style="color: var(--ds-text);">{getRoleName(row.role)}</div>
+        <div style="color: var(--ds-text);">{getRoleName(row.role)}</div>
         <DescriptionText as="div">{getRoleDescription(row.role)}</DescriptionText>
       {/snippet}
       {#snippet access(row)}
@@ -530,7 +530,7 @@
       {#snippet role(item)}
         <div class="flex flex-wrap gap-2">
           {#each item.roles as role}
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium" style={getRoleBadgeStyle(role.role_id)}>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs" style={getRoleBadgeStyle(role.role_id)}>
               <Shield class="w-3 h-3" />
               {getRoleName(assignmentRole(role))}
             </span>
@@ -567,7 +567,7 @@
 >
   {#snippet children(submitHint)}
   <div class="p-6">
-    <h2 class="text-xl font-semibold mb-6" style="color: var(--ds-text);">
+    <h2 class="text-xl font-medium mb-6" style="color: var(--ds-text);">
       {t('workspaceMembers.addMemberTitle')}
     </h2>
 
@@ -629,7 +629,7 @@
 >
   {#snippet children(submitHint)}
   <div class="p-6">
-    <h2 class="text-xl font-semibold mb-6" style="color: var(--ds-text);">
+    <h2 class="text-xl font-medium mb-6" style="color: var(--ds-text);">
       {t('workspaceMembers.addGroupTitle')}
     </h2>
 

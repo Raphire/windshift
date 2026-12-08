@@ -85,7 +85,7 @@
     min-height: 48px;
     border-radius: var(--radius-lg, 8px);
     font-size: 1rem;
-    font-weight: var(--font-medium, 500);
+    font-weight: var(--ds-weight-regular);
     cursor: pointer;
   }
   .btn:disabled {

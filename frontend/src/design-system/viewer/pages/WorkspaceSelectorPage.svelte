@@ -48,14 +48,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">WorkspaceSelector</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">WorkspaceSelector</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     A specialized picker for selecting a single workspace. Displays workspace avatar/icon, key badge, and description with searchable dropdown.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Click to open the dropdown. Type to search workspaces by name, key, or description.
     </p>
@@ -71,7 +71,7 @@
 
   <!-- With Default Value -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Default Value</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Default Value</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Pre-select a workspace by setting the <code>value</code> prop.
     </p>
@@ -86,7 +86,7 @@
 
   <!-- With Allow Clear -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Allow Clear</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Allow Clear</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Enable <code>allowClear</code> to show an X button for clearing the selection.
     </p>
@@ -102,7 +102,7 @@
 
   <!-- States -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">States</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">States</h2>
     <div class="space-y-4">
       <div>
         <p class="text-xs mb-2" style="color: var(--ds-text-subtle);">Disabled</p>
@@ -137,7 +137,7 @@
 
   <!-- In Context -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">In Context: Move Item</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">In Context: Move Item</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Example of workspace selector in a form context.
     </p>
@@ -145,7 +145,7 @@
       class="p-6 rounded-lg max-w-md"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
-      <h3 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Move Item</h3>
+      <h3 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Move Item</h3>
       <p class="text-sm mb-4" style="color: var(--ds-text-subtle);">
         Select the destination workspace for this item.
       </p>
@@ -174,7 +174,7 @@
 
       <div class="flex gap-2">
         <button
-          class="px-4 py-2 rounded text-sm font-medium text-white"
+          class="px-4 py-2 rounded text-sm text-white"
           style="background-color: var(--ds-background-brand-bold);"
           disabled={!selectedValue}
         >
@@ -192,7 +192,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -200,9 +200,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -243,7 +243,7 @@
 
   <!-- Events Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Events</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Events</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -251,8 +251,8 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Event</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Description</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Event</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Description</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

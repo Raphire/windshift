@@ -73,13 +73,13 @@
     <!-- Channel Types Section -->
     <div class="space-y-1">
       <div class="px-3 mb-2">
-        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ds-text-subtle);">{t('channels.types')}</span>
+        <span class="text-xs font-medium uppercase tracking-wider" style="color: var(--ds-text-subtle);">{t('channels.types')}</span>
       </div>
       {#each channelTypes as type (type.id)}
         {@const isTypeActive = activeTypeFilter === type.id}
         <button
           onclick={() => handleTypeClick(type.id)}
-          class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-3"
+          class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm transition-all flex items-center gap-3"
           class:active={isTypeActive}
         >
           <div class="w-4 h-4 rounded bg-gradient-to-br {type.navColor} flex-shrink-0 flex items-center justify-center">
@@ -93,12 +93,12 @@
     <!-- Categories Section -->
     <div class="space-y-1">
       <div class="px-3 mb-2">
-        <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ds-text-subtle);">{t('channels.categories')}</span>
+        <span class="text-xs font-medium uppercase tracking-wider" style="color: var(--ds-text-subtle);">{t('channels.categories')}</span>
       </div>
       <!-- All Channels -->
       <button
         onclick={() => handleCategoryClick(null)}
-        class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-3"
+        class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm transition-all flex items-center gap-3"
         class:active={isAllCategoriesActive}
       >
         <div class="w-4 h-4 rounded bg-gradient-to-br from-ds-nav-blue-from to-ds-nav-blue-to flex-shrink-0"></div>
@@ -110,7 +110,7 @@
         {@const isCatActive = activeCategoryId === category.id.toString()}
         <button
           onclick={() => handleCategoryClick(category.id)}
-          class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-3"
+          class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm transition-all flex items-center gap-3"
           class:active={isCatActive}
           title={category.description || category.name}
         >

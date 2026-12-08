@@ -124,7 +124,7 @@
   submitDisabled={(!hasRows && !showSave) || hasInvalidRows}
 >
   <div class="p-4">
-    <h3 class="mb-3 text-lg font-semibold" style="color: var(--ds-text);">
+    <h3 class="mb-3 text-lg font-medium" style="color: var(--ds-text);">
       {showSave ? t('collections.saveFilter') : t('collections.filters')}
     </h3>
 
@@ -150,7 +150,7 @@
       <div class="mt-4 border-t pt-3" style="border-color: var(--ds-border);">
         <label
           for="filter-builder-name"
-          class="mb-1.5 block text-xs font-medium"
+          class="mb-1.5 block text-xs"
           style="color: var(--ds-text-subtle);"
         >
           {t('collections.filterNamePlaceholder')}

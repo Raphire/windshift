@@ -830,7 +830,7 @@
           {#key item.id}
             <a
               href="/milestones/{item.id}{workspaceId ? `?workspaceId=${workspaceId}` : ''}"
-              class="font-medium hover:underline cursor-pointer"
+              class="hover:underline cursor-pointer"
               dir="auto"
               style="color: var(--ds-text);"
               title={markdownExcerpt(item.description) || undefined}
@@ -890,7 +890,7 @@
           {#key item.id}
             {@const overdue = isOverdue(item.target_date, item.status)}
             {@const daysText = getDaysUntil(item.target_date)}
-            <span class="text-sm font-medium" style="color: var({overdue ? '--ds-text-danger' : item.status === 'completed' ? '--ds-text-success' : '--ds-text-info'})">
+            <span class="text-sm" style="color: var({overdue ? '--ds-text-danger' : item.status === 'completed' ? '--ds-text-success' : '--ds-text-info'})">
               {item.status === 'completed' ? t('milestones.status.completed') : item.status === 'cancelled' ? t('milestones.status.cancelled') : daysText || t('milestones.openEnded')}
             </span>
           {/key}
@@ -972,7 +972,7 @@
               <div class="flex items-center gap-3 mb-3">
                 <Building2 class="w-5 h-5" style="color: var(--ds-interactive);" />
                 <div>
-                  <p class="font-semibold text-base" style="color: var(--ds-text);">{t('milestones.localMilestones')}</p>
+                  <p class="font-medium text-base" style="color: var(--ds-text);">{t('milestones.localMilestones')}</p>
                   <p class="text-sm" style="color: var(--ds-text-subtle);">{t('milestones.localMilestoneDescription')}</p>
                 </div>
               </div>
@@ -999,7 +999,7 @@
               <div class="flex items-center gap-3 mb-3">
                 <Globe class="w-5 h-5" style="color: var(--ds-interactive);" />
                 <div>
-                  <p class="font-semibold text-base" style="color: var(--ds-text);">{t('milestones.globalMilestones')}</p>
+                  <p class="font-medium text-base" style="color: var(--ds-text);">{t('milestones.globalMilestones')}</p>
                   <p class="text-sm" style="color: var(--ds-text-subtle);">{t('milestones.globalMilestoneDescription')}</p>
                 </div>
               </div>

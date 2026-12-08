@@ -128,7 +128,7 @@
 
   <div>
     <div class="flex items-baseline justify-between mb-2">
-      <h4 class="text-sm font-semibold" style="color: var(--ds-text);">{t('diagnostics.clock.recentSamples')}</h4>
+      <h4 class="text-sm font-medium" style="color: var(--ds-text);">{t('diagnostics.clock.recentSamples')}</h4>
       <span class="text-xs" style="color: var(--ds-text-subtle);">{t('diagnostics.clock.autoRefresh')}</span>
     </div>
     <DataTable

@@ -29,12 +29,12 @@
                 type="text"
                 value={column.title}
                 oninput={(e) => portalStore.updateColumnTitle(columnIndex, /** @type {HTMLInputElement} */ (e.target).value)}
-                class="text-sm font-semibold mb-3 bg-transparent border-b border-dashed focus:outline-none w-full"
+                class="text-sm font-medium mb-3 bg-transparent border-b border-dashed focus:outline-none w-full"
                 style="color: var(--ds-text); border-color: var(--ds-border);"
                 placeholder="Column {columnIndex + 1} title"
               />
             {:else if column.title}
-              <h3 class="text-sm font-semibold mb-3" style="color: var(--ds-text);">
+              <h3 class="text-sm font-medium mb-3" style="color: var(--ds-text);">
                 {column.title}
               </h3>
             {/if}

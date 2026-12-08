@@ -77,7 +77,7 @@
   const baseClasses = $derived([
     sizeClasses[size],
     roundedClasses[rounded],
-    'flex items-center justify-center font-medium flex-shrink-0 overflow-hidden',
+    'flex items-center justify-center font-normal flex-shrink-0 overflow-hidden',
     ring ? 'ring-2 ring-offset-2 ring-[var(--ds-border)]' : '',
     interactive ? 'cursor-pointer hover:opacity-80 transition-opacity' : '',
     className

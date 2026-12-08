@@ -48,6 +48,7 @@
   // Token Pages
   import Colors from './pages/Colors.svelte'
   import Typography from './pages/Typography.svelte'
+  import Icons from './pages/Icons.svelte'
   import Spacing from './pages/Spacing.svelte'
 
   // Form Component Pages
@@ -134,6 +135,7 @@
       items: [
         { id: 'colors', label: 'Colors', icon: Palette },
         { id: 'typography', label: 'Typography', icon: Type },
+        { id: 'icons', label: 'Icons', icon: Grid },
         { id: 'spacing', label: 'Spacing', icon: Ruler },
       ]
     },
@@ -232,7 +234,7 @@
   >
     <!-- Header -->
     <div class="p-4 border-b" style="border-color: var(--ds-border);">
-      <h1 class="text-lg font-semibold" style="color: var(--ds-text);">
+      <h1 class="text-lg font-medium" style="color: var(--ds-text);">
         Windshift Design System
       </h1>
     </div>
@@ -242,7 +244,7 @@
       {#each navGroups as group}
         <div class="mb-4">
           <h2
-            class="text-xs font-semibold uppercase tracking-wide px-3 py-2"
+            class="text-xs font-medium uppercase tracking-wide px-3 py-2"
             style="color: var(--ds-text-subtle);"
           >
             {group.title}
@@ -300,6 +302,8 @@
       <Colors />
     {:else if currentPage === 'typography'}
       <Typography />
+    {:else if currentPage === 'icons'}
+      <Icons />
     {:else if currentPage === 'spacing'}
       <Spacing />
     {:else if currentPage === 'button'}

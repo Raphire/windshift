@@ -47,7 +47,7 @@
     <!-- All Global Collections -->
     <a
       href={categoryHref(null)}
-      class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-3 no-underline"
+      class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm transition-all flex items-center gap-3 no-underline"
       class:active={isAllGlobalActive}
     >
       <div class="w-4 h-4 rounded bg-gradient-to-br from-ds-nav-purple-from to-ds-nav-purple-to flex-shrink-0"></div>
@@ -59,7 +59,7 @@
       {@const isCatActive = activeCategoryId === category.id.toString()}
       <a
         href={categoryHref(category.id)}
-        class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-3 no-underline"
+        class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm transition-all flex items-center gap-3 no-underline"
         class:active={isCatActive}
         title={category.description || category.name}
       >
@@ -77,7 +77,7 @@
     <!-- Workspace Collections -->
     <a
       href="/collections/workspace"
-      class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-3 no-underline"
+      class="nav-link w-full text-left cursor-pointer px-3 py-2 rounded-lg text-sm transition-all flex items-center gap-3 no-underline"
       class:active={isWorkspaceView}
     >
       <FolderOpen class="w-4 h-4 flex-shrink-0" />

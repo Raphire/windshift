@@ -269,7 +269,7 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-2xl font-semibold" style="color: var(--ds-text);">{detail.progress.iteration_name}</h1>
+            <h1 class="text-2xl font-medium" style="color: var(--ds-text);">{detail.progress.iteration_name}</h1>
             {#if detail.entity?.is_global}
               <div class="flex items-center gap-1 px-2 py-0.5 rounded text-xs" style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);">
                 <IconWorld class="w-3 h-3" />
@@ -300,7 +300,7 @@
       </div>
       {#if daysInfo}
         <span>|</span>
-        <span class={daysInfo.overdue ? 'font-medium' : ''} style="color: var({daysInfo.overdue ? '--ds-text-danger' : '--ds-text-info'})">
+        <span class={daysInfo.overdue ? '' : ''} style="color: var({daysInfo.overdue ? '--ds-text-danger' : '--ds-text-info'})">
           {daysInfo.text}
         </span>
       {/if}

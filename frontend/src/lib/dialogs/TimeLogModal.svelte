@@ -344,7 +344,7 @@
         >
           {#snippet itemSnippet({ item: project })}
             <div class="flex flex-col min-w-0">
-              <span class="font-medium">{project.name}</span>
+              <span>{project.name}</span>
               {#if project.subtitle}
                 <span class="text-xs" style="color: var(--ds-text-subtle);">{project.subtitle}</span>
               {/if}
@@ -382,7 +382,7 @@
         >
           {#snippet itemSnippet({ item: workItem })}
             <div class="flex flex-col min-w-0">
-              <span class="font-medium text-sm truncate">{workItem.title}</span>
+              <span class="text-sm truncate">{workItem.title}</span>
               {#if workItem.subtitle}
                 <span class="text-xs truncate" style="color: var(--ds-text-subtle);">{workItem.subtitle}</span>
               {/if}
@@ -496,7 +496,7 @@
       {#if isDraft && ondiscard}
         <button
           type="button"
-          class="text-sm font-medium hover:underline text-ds-text-danger"
+          class="text-sm hover:underline text-ds-text-danger"
           data-testid="time-log-discard"
           onclick={ondiscard}
         >

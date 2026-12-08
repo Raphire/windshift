@@ -43,7 +43,7 @@
 </script>
 
 <span
-  class={cn('inline-flex items-center gap-1 rounded-full font-medium', sizeClasses, className)}
+  class={cn('inline-flex items-center gap-1 rounded-full font-normal', sizeClasses, className)}
   style={variantStyles}
   dir="auto"
   {...rest}

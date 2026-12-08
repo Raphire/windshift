@@ -603,7 +603,7 @@
                 <Input
                   type="text"
                   bind:value={customization.editingSectionTitle}
-                  class="text-lg font-semibold"
+                  class="text-lg font-medium"
                   placeholder={t('dashboard.sections.titlePlaceholder')}
                   onkeydown={customization.handleSectionEditKeydown}
                   dataTestid="workspace-section-title-input"
@@ -633,7 +633,7 @@
             {:else}
               <!-- Display mode -->
               <div>
-                <h2 class="text-xl font-semibold" style={gradientStyles.glassTextStyle}>{getSectionTitle(section)}</h2>
+                <h2 class="text-xl font-medium" style={gradientStyles.glassTextStyle}>{getSectionTitle(section)}</h2>
                 {#if section.subtitle}
                   <p class="text-sm mt-1" style={gradientStyles.glassSubtleTextStyle}>{getSectionSubtitle(section)}</p>
                 {/if}
@@ -757,7 +757,7 @@
     {#if sections.length === 0}
       <div class="flex flex-col items-center justify-center py-16" style={gradientStyles.emptyStateStyle}>
         <LayoutGrid class="h-16 w-16 mb-4 opacity-30" />
-        <p class="text-lg font-medium">{t('dashboard.sections.none')}</p>
+        <p class="text-lg">{t('dashboard.sections.none')}</p>
         <p class="text-sm mt-2">{t('workspaceDashboard.noSectionsHint')}</p>
       </div>
     {/if}

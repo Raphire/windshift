@@ -239,7 +239,7 @@
     >
       {#if selectedField}
         <div class="flex items-center gap-2 flex-1 min-w-0">
-          <span class="font-medium truncate" data-testid="field-selector-value" style="color: var(--ds-text);">{selectedField.name}</span>
+          <span class="truncate" data-testid="field-selector-value" style="color: var(--ds-text);">{selectedField.name}</span>
           <span class="text-xs px-1.5 py-0.5 rounded {getFieldTypeColor(selectedField.type)}">
             {getFieldTypeLabel(selectedField.type)}
           </span>
@@ -268,7 +268,7 @@
   {#snippet itemSnippet({ item: field })}
     <div class="flex-1 min-w-0">
       <div class="flex items-center gap-2">
-        <span class="font-medium" style="color: var(--ds-text);">{field.name}</span>
+        <span style="color: var(--ds-text);">{field.name}</span>
         <span class="text-xs px-1.5 py-0.5 rounded {getFieldTypeColor(field.type)}">
           {getFieldTypeLabel(field.type)}
         </span>

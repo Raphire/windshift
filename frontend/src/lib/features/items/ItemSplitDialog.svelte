@@ -127,7 +127,7 @@
     {/if}
 
     <div>
-      <div class="text-sm font-medium mb-2" style="color: var(--ds-text);">
+      <div class="text-sm mb-2" style="color: var(--ds-text);">
         {t('items.splitSelectComments')}
       </div>
       {#if loadingComments}

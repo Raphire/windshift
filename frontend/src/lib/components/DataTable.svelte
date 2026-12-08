@@ -110,7 +110,7 @@
   let theadClass = '';
   let tbodyClass = 'divide-y';
   let trClass = 'transition-colors duration-150';
-  let thClass = 'px-6 py-4 text-xs font-semibold tracking-wide';
+  let thClass = 'px-6 py-4 text-xs font-medium tracking-wide';
   let tdClass = 'px-6 py-4';
   
   function getColumnWidth(column) {
@@ -309,5 +309,6 @@
 
   .data-row.selected {
     background-color: var(--ds-surface-selected);
+    font-weight: var(--ds-weight-medium);
   }
 </style>

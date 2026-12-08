@@ -10,7 +10,7 @@
   data-testid="page-toc"
   aria-label={t('pages.tocAriaLabel')}
 >
-  <h3 class="mb-2 text-xs font-semibold uppercase text-ds-text-subtle">
+  <h3 class="mb-2 text-xs font-medium uppercase text-ds-text-subtle">
     {t('pages.tocHeading')}
   </h3>
   <ul class="m-0 flex list-none flex-col gap-0.5 p-0">

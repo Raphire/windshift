@@ -812,7 +812,7 @@
                 >
                   {#snippet children()}
                     <span
-                      class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg border transition-colors"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg border transition-colors"
                       style="{styles.glassStyle?.(12) ?? ''} {styles.glassTextStyle ?? ''}"
                     >
                       <Plus class="w-4 h-4" />

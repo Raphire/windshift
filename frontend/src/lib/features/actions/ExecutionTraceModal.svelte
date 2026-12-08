@@ -260,7 +260,7 @@
   }
 
   .step-type {
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
     color: var(--ds-text);
     font-size: 0.875rem;
   }
@@ -268,7 +268,7 @@
   .step-status {
     font-size: 0.75rem;
     text-transform: uppercase;
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
   }
 
   .step-description {
@@ -314,7 +314,7 @@
   }
 
   .field-name {
-    font-weight: 500;
+    font-weight: var(--ds-weight-regular);
     color: var(--ds-text);
   }
 
@@ -328,6 +328,6 @@
   }
 
   .condition-result {
-    font-weight: 600;
+    font-weight: var(--ds-weight-medium);
   }
 </style>

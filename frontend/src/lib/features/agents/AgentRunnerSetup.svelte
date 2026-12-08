@@ -226,7 +226,7 @@
   <div class="space-y-4">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
-        <h3 class="text-sm font-semibold" style="color: var(--ds-text);">Authorized runner</h3>
+        <h3 class="text-sm font-medium" style="color: var(--ds-text);">Authorized runner</h3>
         <p class="mt-1 text-sm" style="color: var(--ds-text-subtle);">
           Coding agents execute only in a runner pool already authorized for this workspace.
         </p>
@@ -285,7 +285,7 @@
       {#if installCommand}
         <div class="space-y-2" data-testid="agent-runner-command">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-sm font-medium" style="color: var(--ds-text);">
+            <span class="text-sm" style="color: var(--ds-text);">
               Run on the runner machine
             </span>
             <CopyButton
@@ -304,7 +304,7 @@
       {:else if plaintextToken}
         <div class="space-y-2" data-testid="agent-runner-token">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-sm font-medium" style="color: var(--ds-text);">
+            <span class="text-sm" style="color: var(--ds-text);">
               One-time registration token
             </span>
             <CopyButton

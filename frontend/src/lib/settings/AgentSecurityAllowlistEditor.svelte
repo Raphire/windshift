@@ -147,7 +147,7 @@ import Trash2 from '@lucide/svelte/icons/trash-2';
 </script>
 
 <div>
-  <h4 class="text-sm font-medium mb-3" style="color: var(--ds-text);">
+  <h4 class="text-sm mb-3" style="color: var(--ds-text);">
     {t('securitySettings.allowlist.title')}
   </h4>
 
@@ -207,7 +207,7 @@ import Trash2 from '@lucide/svelte/icons/trash-2';
       style="background-color: var(--ds-background-neutral);"
       data-testid="agent-security-add-grant"
     >
-      <p class="text-xs font-medium mb-2" style="color: var(--ds-text);">{t('securitySettings.allowlist.add')}</p>
+      <p class="text-xs mb-2" style="color: var(--ds-text);">{t('securitySettings.allowlist.add')}</p>
       <div class="add-grant-fields grid gap-3 items-end">
         <div class="min-w-0">
           <label for="add-user" class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('securitySettings.allowlist.user')}</label>

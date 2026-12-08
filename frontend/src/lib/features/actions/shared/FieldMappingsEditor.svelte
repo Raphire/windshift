@@ -44,7 +44,7 @@
 
 <div class="pt-2 border-t" style="border-color: var(--ds-border);">
   <div class="flex items-center justify-between mb-2">
-    <span class="block text-xs font-medium">{t('actions.config.fieldMappingsLabel')}</span>
+    <span class="block text-xs">{t('actions.config.fieldMappingsLabel')}</span>
     <button
       onclick={() => showPlaceholderModal = true}
       class="text-[var(--ds-text-subtlest)] hover:text-[var(--ds-interactive)] transition-colors"

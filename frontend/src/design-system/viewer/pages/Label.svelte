@@ -4,14 +4,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">Label</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">Label</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     Form label component for labeling inputs with support for required indicators, sizes, and color variants.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <div class="space-y-4">
       <div>
         <Label for="basic-input" class="mb-2">Username</Label>
@@ -26,7 +26,7 @@
 
   <!-- Color Variants -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Color Variants</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Color Variants</h2>
     <div class="flex gap-8">
       <div>
         <Label color="subtle" class="mb-2">Subtle (default)</Label>
@@ -41,7 +41,7 @@
 
   <!-- Sizes -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Sizes</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Sizes</h2>
     <div class="flex gap-8 items-end">
       <div>
         <Label size="xs">Extra Small (xs)</Label>
@@ -57,7 +57,7 @@
 
   <!-- With Required Indicator -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Required Indicator</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Required Indicator</h2>
     <div class="flex gap-8">
       <div>
         <Label>Optional Field</Label>
@@ -70,7 +70,7 @@
 
   <!-- In Context -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Form Example</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Form Example</h2>
     <div
       class="p-6 rounded-lg max-w-md"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -94,7 +94,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -102,10 +102,10 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Description</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Description</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

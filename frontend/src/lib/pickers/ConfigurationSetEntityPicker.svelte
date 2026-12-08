@@ -98,7 +98,7 @@
 
   <!-- Assigned entities -->
   <div>
-    <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">
+    <h4 class="text-sm mb-2" style="color: var(--ds-text);">
       {t('pickers.assigned')} ({assignedEntities.length})
     </h4>
     {#if assignedEntities.length === 0}
@@ -126,7 +126,7 @@
                       {@const EntityIcon = priorityIconMap[entity.icon]}
                       <EntityIcon class="w-4 h-4" style="color: {entity.color || '#3b82f6'};" />
                     {:else}
-                      <span style="color: {entity.color || '#3b82f6'}; font-size: 12px;" class="font-medium">
+                      <span style="color: {entity.color || '#3b82f6'}; font-size: 12px;">
                         {entityDisplayName(entity).charAt(0) || '?'}
                       </span>
                     {/if}
@@ -134,7 +134,7 @@
                 {/if}
               {/if}
               <div class="min-w-0">
-                <div class="font-medium text-sm truncate" style="color: var(--ds-text);">
+                <div class="text-sm truncate" style="color: var(--ds-text);">
                   {entityDisplayName(entity)}
                 </div>
                 {#if entityType === 'workspaces' && entity.key}
@@ -168,7 +168,7 @@
 
   <!-- Available entities -->
   <div>
-    <h4 class="text-sm font-medium mb-2" style="color: var(--ds-text);">
+    <h4 class="text-sm mb-2" style="color: var(--ds-text);">
       {t('pickers.available')} ({availableEntities.length})
     </h4>
     {#if availableEntities.length === 0}
@@ -201,7 +201,7 @@
                       {@const EntityIcon = priorityIconMap[entity.icon]}
                       <EntityIcon class="w-4 h-4" style="color: {entity.color || '#3b82f6'};" />
                     {:else}
-                      <span style="color: {entity.color || '#3b82f6'}; font-size: 12px;" class="font-medium">
+                      <span style="color: {entity.color || '#3b82f6'}; font-size: 12px;">
                         {entityDisplayName(entity).charAt(0) || '?'}
                       </span>
                     {/if}
@@ -209,7 +209,7 @@
                 {/if}
               {/if}
               <div class="min-w-0 flex-1">
-                <div class="font-medium text-sm truncate" style="color: var(--ds-text);">
+                <div class="text-sm truncate" style="color: var(--ds-text);">
                   {entityDisplayName(entity)}
                 </div>
                 {#if entityType === 'workspaces' && entity.key}

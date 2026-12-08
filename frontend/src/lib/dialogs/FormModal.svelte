@@ -74,7 +74,7 @@
     <div class="px-6 py-4 border-b" style="border-color: var(--ds-border);">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-semibold" style="color: var(--ds-text);">
+          <h3 class="text-lg font-medium" style="color: var(--ds-text);">
             {displayTitle}
           </h3>
           {#if subtitle}

@@ -211,7 +211,7 @@
 
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2">
-            <span class="font-mono text-sm font-bold text-white">
+            <span class="font-mono text-sm font-semibold text-white">
               {timerStore.durationFormatted}
             </span>
             {#if timerStore.syncing}
@@ -266,7 +266,7 @@
           <div class="space-y-1.5 text-xs">
             {#if timerStore.activeTimer.project_name}
               <div class="text-white/90">
-                <span class="font-medium">{t('time.timer.project')}:</span> {timerStore.activeTimer.project_name}
+                <span>{t('time.timer.project')}:</span> {timerStore.activeTimer.project_name}
                 {#if activeCustomerName}
                   ({activeCustomerName})
                 {/if}
@@ -275,7 +275,7 @@
 
             {#if timerStore.activeTimer.workspace_name}
               <div class="text-white/90">
-                <span class="font-medium">{t('time.timer.workspace')}:</span> {timerStore.activeTimer.workspace_name}
+                <span>{t('time.timer.workspace')}:</span> {timerStore.activeTimer.workspace_name}
               </div>
             {/if}
 

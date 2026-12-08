@@ -49,14 +49,14 @@
 </script>
 
 <div class="p-8 max-w-6xl">
-  <h1 class="text-2xl font-bold mb-2" style="color: var(--ds-text);">InlineSelectEditor</h1>
+  <h1 class="text-2xl font-semibold mb-2" style="color: var(--ds-text);">InlineSelectEditor</h1>
   <p class="mb-8" style="color: var(--ds-text-subtle);">
     An inline editable dropdown that toggles between display and edit mode. Includes save/cancel actions with async save support and error handling.
   </p>
 
   <!-- Basic Usage -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Basic Usage</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Basic Usage</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Click the value to edit. The component auto-saves on selection change.
     </p>
@@ -75,7 +75,7 @@
 
   <!-- With Color Indicators -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Color Indicators</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Color Indicators</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Options with a <code>color</code> property display a color dot in the display mode.
     </p>
@@ -84,7 +84,7 @@
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
     >
       <div class="flex items-center gap-4">
-        <span class="text-sm font-medium" style="color: var(--ds-text);">Project Status:</span>
+        <span class="text-sm" style="color: var(--ds-text);">Project Status:</span>
         <InlineSelectEditor
           bind:this={statusEditor}
           value={statusValue}
@@ -97,7 +97,7 @@
 
   <!-- Without Color -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Without Color</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Without Color</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Options without a <code>color</code> property display as plain text.
     </p>
@@ -114,7 +114,7 @@
 
   <!-- With Allow Clear -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">With Allow Clear</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">With Allow Clear</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Enable <code>allowClear</code> to show a "None" option for clearing the value.
     </p>
@@ -134,7 +134,7 @@
 
   <!-- Required Field -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Required Field</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Required Field</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       Set <code>required</code> to show validation error when no value is selected.
     </p>
@@ -152,7 +152,7 @@
 
   <!-- States -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">States</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">States</h2>
     <div class="space-y-4">
       <div class="flex items-center gap-4">
         <span class="text-sm w-20" style="color: var(--ds-text);">Disabled:</span>
@@ -167,7 +167,7 @@
 
   <!-- In Context -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">In Context</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">In Context</h2>
     <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
       InlineSelectEditor is ideal for inline editing in tables, lists, or detail views.
     </p>
@@ -218,7 +218,7 @@
 
   <!-- Props Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Props Reference</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Props Reference</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -226,9 +226,9 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Prop</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Type</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Default</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Prop</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Type</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Default</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -279,7 +279,7 @@
 
   <!-- Methods Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Methods</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Methods</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -287,8 +287,8 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Method</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Description</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Method</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Description</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">
@@ -307,7 +307,7 @@
 
   <!-- Events Reference -->
   <section class="mb-10">
-    <h2 class="text-lg font-semibold mb-4" style="color: var(--ds-text);">Events</h2>
+    <h2 class="text-lg font-medium mb-4" style="color: var(--ds-text);">Events</h2>
     <div
       class="p-4 rounded-lg overflow-x-auto"
       style="background-color: var(--ds-surface-raised); border: 1px solid var(--ds-border);"
@@ -315,8 +315,8 @@
       <table class="w-full text-sm">
         <thead>
           <tr style="border-bottom: 1px solid var(--ds-border);">
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Event</th>
-            <th class="text-left p-2 font-medium" style="color: var(--ds-text);">Description</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Event</th>
+            <th class="text-left p-2" style="color: var(--ds-text);">Description</th>
           </tr>
         </thead>
         <tbody style="color: var(--ds-text-subtle);">

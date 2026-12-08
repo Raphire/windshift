@@ -411,7 +411,7 @@
           aria-controls="todo-done-filter"
           type="button"
         >
-          <span class="text-sm font-medium" style="color: var(--ds-text);">{t('todo.doneFilterLabel')}</span>
+          <span class="text-sm" style="color: var(--ds-text);">{t('todo.doneFilterLabel')}</span>
           <span class="flex-shrink-0" style="color: var(--ds-text-subtle);">
             {#if filterOpen}
               <ChevronDown class="w-4 h-4" />
@@ -427,7 +427,7 @@
           style="background-color: var(--ds-surface-raised);"
         >
           <div class="min-w-48">
-            <div class="text-sm font-medium" style="color: var(--ds-text);">{t('todo.doneFilterLabel')}</div>
+            <div class="text-sm" style="color: var(--ds-text);">{t('todo.doneFilterLabel')}</div>
             <div class="mt-0.5 text-xs" style="color: var(--ds-text-subtle);">{t('todo.completedHistoryHint')}</div>
           </div>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -444,7 +444,7 @@
               {/each}
             </div>
             <div class="flex items-center gap-2">
-              <label for="done-range-date" class="text-xs font-medium" style="color: var(--ds-text-subtle);">
+              <label for="done-range-date" class="text-xs" style="color: var(--ds-text-subtle);">
                 {t('todo.customDateLabel')}
               </label>
               <Input
@@ -474,7 +474,7 @@
                 <ChevronDown class="w-4 h-4" />
               {/if}
             </span>
-            <span class="font-semibold text-sm" style="color: var(--ds-text);">{t('todo.myPersonalTasks')}</span>
+            <span class="font-medium text-sm" style="color: var(--ds-text);">{t('todo.myPersonalTasks')}</span>
             <Badge size="sm" class="ml-auto">{t('todo.itemCount', { count: personalTodos.length })}</Badge>
           </button>
 
@@ -601,7 +601,7 @@
                 <ChevronDown class="w-4 h-4" />
               {/if}
             </span>
-            <span class="font-semibold text-sm" style="color: var(--ds-text);">{t('todo.assignedToMe')}</span>
+            <span class="font-medium text-sm" style="color: var(--ds-text);">{t('todo.assignedToMe')}</span>
             <Badge size="sm" class="ml-auto">{t('todo.itemCount', { count: assignedWork.length })}</Badge>
           </button>
 

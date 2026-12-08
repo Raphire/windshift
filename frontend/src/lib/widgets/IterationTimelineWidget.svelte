@@ -161,13 +161,13 @@
           >
             <div class="flex items-center justify-between gap-2 mb-1">
               <div class="flex items-center gap-2 min-w-0">
-                <p class="text-sm font-medium truncate" style="color: var(--ds-text);">{iteration.name}</p>
+                <p class="text-sm truncate" style="color: var(--ds-text);">{iteration.name}</p>
                 {#if iteration.type_color}
                   <span class="inline-block w-2 h-2 rounded-full flex-shrink-0" style="background-color: {iteration.type_color};"></span>
                 {/if}
               </div>
               <span
-                class="text-xs font-medium px-2 py-0.5 rounded whitespace-nowrap"
+                class="text-xs px-2 py-0.5 rounded whitespace-nowrap"
                 class:bg-ds-success-subtle={active}
                 class:text-ds-text-success={active}
                 class:bg-ds-background-neutral={!active}
@@ -196,7 +196,7 @@
               <span class="text-xs" style="color: var(--ds-text-subtle);">
                 {counts.completed}/{counts.total} done
               </span>
-              <span class="text-xs font-medium" style="color: var(--ds-text-subtle);">
+              <span class="text-xs" style="color: var(--ds-text-subtle);">
                 {percent}%
               </span>
             </div>

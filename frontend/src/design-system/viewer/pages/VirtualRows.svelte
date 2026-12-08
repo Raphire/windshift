@@ -20,7 +20,7 @@
 </script>
 
 <section class="p-6 space-y-4">
-  <h1 class="text-2xl font-semibold">VirtualRows</h1>
+  <h1 class="text-2xl font-medium">VirtualRows</h1>
   <p>One shared row renderer, independent entity keys and a native table. No collection stores or fetching.</p>
   <Checkbox bind:checked={enabled} label="Virtualize loaded rows" />
   <p>{selection.size} selected across 10,000 loaded records. Selection belongs to this consumer.</p>

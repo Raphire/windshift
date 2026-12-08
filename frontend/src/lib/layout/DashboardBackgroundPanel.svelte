@@ -10,7 +10,7 @@
 
 <div class="space-y-6">
   <div>
-    <h3 class="text-sm font-medium mb-1" style="color: var(--ds-text);">{t('lookAndFeel.gradientTitle')}</h3>
+    <h3 class="text-sm mb-1" style="color: var(--ds-text);">{t('lookAndFeel.gradientTitle')}</h3>
     <p class="text-xs mb-4" style="color: var(--ds-text-subtle);">{t('lookAndFeel.gradientDescription')}</p>
     <GradientPicker
       selectedGradient={homepageStore.gradient}
@@ -32,7 +32,7 @@
           style="aspect-ratio: 16 / 9;"
         />
         <div class="flex items-center justify-between gap-3 p-3" style="background-color: var(--ds-surface);">
-          <div class="text-xs font-medium" style="color: var(--ds-text);">
+          <div class="text-xs" style="color: var(--ds-text);">
             {t('lookAndFeel.currentBackground')}
           </div>
           <Button

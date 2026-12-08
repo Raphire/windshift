@@ -1202,7 +1202,7 @@
                 bind:this={settingsButton}
                 onclick={() => settingsOpen = !settingsOpen}
                 data-testid="roadmap-settings-button"
-                class="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded transition-colors"
+                class="inline-flex items-center gap-2 px-3 py-1.5 text-sm rounded transition-colors"
                 style="color: var(--ds-text); background-color: var(--ctx-surface, var(--ds-surface));"
               >
                 <Settings class="w-4 h-4" />
@@ -1222,7 +1222,7 @@
                       <StateDisplay type="error" onRetry={loadReferenceData} dataTestid="roadmap-settings-error" />
                     {/if}
                     <div>
-                      <div class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('collections.roadmapStartField')}</div>
+                      <div class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('collections.roadmapStartField')}</div>
                       <Select
                         id="roadmap-start-field"
                         value={roadmapConfig.start_field_id}
@@ -1234,7 +1234,7 @@
                       />
                     </div>
                     <div>
-                      <div class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('collections.roadmapEndField')}</div>
+                      <div class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('collections.roadmapEndField')}</div>
                       <Select
                         id="roadmap-end-field"
                         value={roadmapConfig.end_field_id}
@@ -1246,7 +1246,7 @@
                       />
                     </div>
                     <div>
-                      <div class="block text-xs font-medium mb-1" style="color: var(--ds-text-subtle);">{t('collections.roadmapDependencyLinkType')}</div>
+                      <div class="block text-xs mb-1" style="color: var(--ds-text-subtle);">{t('collections.roadmapDependencyLinkType')}</div>
                       <Select
                         id="roadmap-dependency-link-type"
                         value={roadmapConfig.dependency_link_type_id ? String(roadmapConfig.dependency_link_type_id) : ''}
@@ -1258,7 +1258,7 @@
                       />
                     </div>
                     <div class="pt-3" style="border-top: 1px solid var(--ds-border);">
-                      <div class="block text-xs font-medium mb-2" style="color: var(--ds-text-subtle);">
+                      <div class="block text-xs mb-2" style="color: var(--ds-text-subtle);">
                         {t('collections.roadmapHierarchyMode')}
                       </div>
                       <div class="grid grid-cols-3 gap-1" role="group" aria-label={t('collections.roadmapHierarchyMode')}>
@@ -1272,7 +1272,7 @@
                             data-testid="roadmap-hierarchy-{mode}"
                             aria-pressed={hierarchyMode === mode}
                             disabled={mode !== 'off' && !hierarchyFieldsReady}
-                            class="rounded px-2 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+                            class="rounded px-2 py-1.5 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40"
                             style={hierarchyMode === mode
                               ? 'background-color: var(--ds-accent-blue-subtle); color: var(--ds-text-info); border: 1px solid var(--ds-border-focused);'
                               : 'background-color: var(--ds-background-neutral); color: var(--ds-text-subtle); border: 1px solid transparent;'}
@@ -1360,7 +1360,7 @@
           </Tooltip>
           <button
             data-testid="roadmap-today"
-            class="px-2 py-1 text-xs font-medium rounded transition-colors"
+            class="px-2 py-1 text-xs rounded transition-colors"
             style="color: var(--ctx-text-subtle, var(--ds-text-subtle)); border: 1px solid var(--ctx-border, var(--ds-border));"
             onclick={goToToday}
           >
@@ -1424,7 +1424,7 @@
               class="flex items-center justify-between px-3 shrink-0"
               style="height: 29px; border-bottom: 1px solid var(--ds-border);"
             >
-              <span class="text-xs font-medium" style="color: var(--ds-text-subtle);">
+              <span class="text-xs" style="color: var(--ds-text-subtle);">
                 {t('collections.roadmapItems', { count: treeData.length })}
               </span>
               <button
@@ -1527,7 +1527,7 @@
                 <div class="relative sticky top-0 z-30" style="height: 29px; border-bottom: 1px solid var(--ctx-border, var(--ds-border)); background-color: var(--ctx-surface-strong, var(--ds-surface));">
                   {#each monthGroups as group}
                     <div
-                      class="absolute text-xs font-medium text-center py-1.5 px-1 truncate"
+                      class="absolute text-xs text-center py-1.5 px-1 truncate"
                       style="left: {group.leftPx}px; width: {group.widthPx}px; color: var(--ds-text-subtle); border-left: 1px solid var(--ds-border);"
                     >
                       {group.label}
@@ -1544,7 +1544,7 @@
                     >
                       {#if zoom === 'week'}
                         <span class="text-[10px] leading-none">{col.weekday}</span>
-                        <span class="mt-0.5 text-[11px] font-medium leading-none">{col.label}</span>
+                        <span class="mt-0.5 text-[11px] leading-none">{col.label}</span>
                       {:else}
                         <span class="text-xs leading-none">{col.label}</span>
                       {/if}
@@ -1687,7 +1687,7 @@
                                   ></div>
                                 {/if}
 
-                                <span class="text-xs font-medium px-2 truncate" style="color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">
+                                <span class="text-xs px-2 truncate" style="color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">
                                   {#if barWidthPx > 60}
                                     {roadmapItem.title}
                                   {/if}

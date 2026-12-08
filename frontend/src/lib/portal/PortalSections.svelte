@@ -1,4 +1,6 @@
 <script>
+  import ChevronUp from '@lucide/svelte/icons/chevron-up';
+  import ChevronDown from '@lucide/svelte/icons/chevron-down';
   import { onMount, onDestroy } from 'svelte';
   import { dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
   import ChevronRight from '@lucide/svelte/icons/chevron-right';
@@ -165,9 +167,7 @@
               style="color: {portalStore.isDarkMode ? '#94a3b8' : '#6b7280'};"
               title={t('layout.moveUp')}
             >
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd" />
-              </svg>
+              <ChevronUp class="w-4 h-4" />
             </button>
             <button
               onclick={() => portalCatalogStore.moveSectionDown(sectionIndex)}
@@ -176,9 +176,7 @@
               style="color: {portalStore.isDarkMode ? '#94a3b8' : '#6b7280'};"
               title={t('layout.moveDown')}
             >
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-              </svg>
+              <ChevronDown class="w-4 h-4" />
             </button>
             <button
               onclick={async () => {
@@ -315,11 +313,11 @@
                         <Icon size={18} />
                       </div>
                       <div class="min-w-0 flex-1">
-                        <div class="text-sm font-medium leading-5 flex items-center gap-2" style="color: var(--ds-text);">
+                        <div class="text-sm leading-5 flex items-center gap-2" style="color: var(--ds-text);">
                           {entry.item.name}
                           {#if entry.item.is_active === false}
                             <span
-                              class="px-1.5 py-0.5 text-[10px] font-medium rounded"
+                              class="px-1.5 py-0.5 text-[10px] rounded"
                               style="background-color: var(--ds-background-neutral); color: var(--ds-text-subtle);"
                             >
                               INACTIVE
@@ -341,7 +339,7 @@
               <!-- Drop zone indicator when dragging over section with items -->
               {#if isDraggingItem && dropZoneStates.get(section.id)?.isOver && isDropTarget}
                 <div class="mt-4 text-center py-4 border-2 border-dashed rounded" style="border-color: var(--ds-status-info-border); background-color: var(--ds-status-info-bg);">
-                  <p class="text-sm font-medium" style="color: var(--ds-status-info-text);">
+                  <p class="text-sm" style="color: var(--ds-status-info-text);">
                     {t('portal.dropHereToAdd')}
                   </p>
                 </div>
@@ -395,7 +393,7 @@
       style="border-color: {portalStore.isDarkMode ? '#475569' : '#d1d5db'}; color: {portalStore.isDarkMode ? '#94a3b8' : '#6b7280'};"
     >
       <Plus class="w-5 h-5" />
-      <span class="font-medium">{t('portal.addSection')}</span>
+      <span>{t('portal.addSection')}</span>
     </button>
   {/if}
 

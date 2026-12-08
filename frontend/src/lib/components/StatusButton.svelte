@@ -60,6 +60,7 @@
 
   .status-btn.selected {
     color: var(--ds-status-solid-text);
+    font-weight: var(--ds-weight-medium);
   }
 
   .status-btn[data-status='passed'].selected {

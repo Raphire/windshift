@@ -604,14 +604,14 @@
           <div class="flex justify-center mb-3">
             <img src="windshift-3.svg" alt={brandStore.siteTitle} class="w-14 h-14" />
           </div>
-          <h1 class="text-2xl sm:text-3xl font-bold mb-2 text-ds-text" >{t('setup.welcomeTo', { appName: brandStore.siteTitle })}</h1>
+          <h1 class="text-2xl sm:text-3xl font-semibold mb-2 text-ds-text" >{t('setup.welcomeTo', { appName: brandStore.siteTitle })}</h1>
           <p class="text-base sm:text-lg text-ds-text-subtle" >{t('setup.setupMessage')}</p>
         </div>
 
         <!-- Progress -->
         <div class="mb-8">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-sm font-medium text-ds-text">{t('setup.setupProgress')}</span>
+            <span class="text-sm text-ds-text">{t('setup.setupProgress')}</span>
             <span class="text-sm text-ds-text-subtle">{t('setup.step')} {currentStep} {t('setup.of')} {totalSteps}</span>
           </div>
           <Progress value={progressPercentage} />
@@ -631,7 +631,7 @@
               <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 bg-ds-surface-information" >
                 <Languages class="w-6 h-6 text-ds-icon-info"  />
               </div>
-              <h2 class="text-xl font-semibold mb-2 text-ds-text" >{t('setup.chooseLanguage')}</h2>
+              <h2 class="text-xl font-medium mb-2 text-ds-text" >{t('setup.chooseLanguage')}</h2>
               <p  class="text-ds-text-subtle">{t('setup.chooseLanguageDesc')}</p>
             </div>
             <div class="max-w-sm mx-auto">
@@ -655,7 +655,7 @@
               <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 bg-ds-surface-information" >
                 <User class="w-6 h-6 text-ds-icon-info"  />
               </div>
-              <h2 data-testid="setup-admin-heading" class="text-xl font-semibold mb-2 text-ds-text" >{t('setup.createAdminAccount')}</h2>
+              <h2 data-testid="setup-admin-heading" class="text-xl font-medium mb-2 text-ds-text" >{t('setup.createAdminAccount')}</h2>
               <p  class="text-ds-text-subtle">{t('setup.adminAccountDesc', { appName: brandStore.siteTitle })}</p>
             </div>
 
@@ -679,7 +679,7 @@
               <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 bg-ds-surface-information" >
                 <Blocks class="w-6 h-6 text-ds-icon-info"  />
               </div>
-              <h2 data-testid="setup-modules-heading" class="text-xl font-semibold mb-2 text-ds-text" >{t('setup.configureModules')}</h2>
+              <h2 data-testid="setup-modules-heading" class="text-xl font-medium mb-2 text-ds-text" >{t('setup.configureModules')}</h2>
               <p  class="text-ds-text-subtle">{t('setup.configureModulesDesc')}</p>
             </div>
 
@@ -690,7 +690,7 @@
                     <ClipboardList class="w-5 h-5 text-ds-icon-info"  />
                   </div>
                   <div>
-                    <h3 class="font-medium text-ds-text" >{t('setup.testManagement')}</h3>
+                    <h3 class="text-ds-text" >{t('setup.testManagement')}</h3>
                     <p class="text-sm text-ds-text-subtle" >{t('setup.testManagementDesc')}</p>
                   </div>
                 </div>
@@ -708,7 +708,7 @@
                 <GitBranch class="w-6 h-6 text-ds-icon-info"  />
               </div>
               <div>
-                <h2 data-testid="setup-source-control-heading" class="text-xl font-semibold mb-1 text-ds-text">{t('setup.connectSourceControl')}</h2>
+                <h2 data-testid="setup-source-control-heading" class="text-xl font-medium mb-1 text-ds-text">{t('setup.connectSourceControl')}</h2>
                 <p class="text-sm text-ds-text-subtle" >{t('setup.connectSourceControlDesc')}</p>
               </div>
             </div>
@@ -720,7 +720,7 @@
                 <div class="flex items-center gap-3">
                   <Github class="w-7 h-7 text-ds-text"  />
                   <div class="flex-1">
-                    <h3 class="font-medium text-ds-text" >GitHub</h3>
+                    <h3 class="text-ds-text" >GitHub</h3>
                     {#if githubProvider?.installed}
                       <p class="text-sm text-ds-text-success" >
                         {t('setup.githubConnectedAs', { account: githubProvider.account_login || githubProvider.name })}
@@ -792,7 +792,7 @@
 
                   <div class="mt-4">
                     <div class="flex items-center justify-between gap-2 mb-2">
-                      <h4 class="text-sm font-medium text-ds-text" >{t('setup.githubRepositories')}</h4>
+                      <h4 class="text-sm text-ds-text" >{t('setup.githubRepositories')}</h4>
                       <div class="relative">
                         <Search class="w-4 h-4 absolute left-2 top-1/2 -translate-y-1/2 text-ds-text-subtle"  />
                         <input
@@ -857,7 +857,7 @@
               <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3 bg-ds-surface-information" >
                 <Blocks class="w-6 h-6 text-ds-icon-info"  />
               </div>
-              <h2 data-testid="setup-workspace-heading" class="text-xl font-semibold mb-2 text-ds-text">{t('setup.createWorkspaceTitle')}</h2>
+              <h2 data-testid="setup-workspace-heading" class="text-xl font-medium mb-2 text-ds-text">{t('setup.createWorkspaceTitle')}</h2>
               <p class="text-sm text-ds-text-subtle" >{t('setup.createWorkspaceDesc')}</p>
             </div>
 
@@ -896,7 +896,7 @@
 
             {#if selectedRepositories.length > 0}
               <div class="rounded-lg border p-3 border-ds-border" >
-                <p class="text-sm font-medium mb-2 text-ds-text" >{t('setup.repositoriesToLink', { count: selectedRepositories.length })}</p>
+                <p class="text-sm mb-2 text-ds-text" >{t('setup.repositoriesToLink', { count: selectedRepositories.length })}</p>
                 <ul class="space-y-1">
                   {#each selectedRepositories as repo (repo.id)}
                     <li class="text-sm flex items-center gap-2 text-ds-text-subtle" >

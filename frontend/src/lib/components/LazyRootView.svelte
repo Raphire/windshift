@@ -40,7 +40,7 @@
     data-root-label={label}
   >
     <div class="text-center max-w-sm">
-      <h1 class="text-lg font-semibold mb-2">{t('errors.failedToLoad')}</h1>
+      <h1 class="text-lg font-medium mb-2">{t('errors.failedToLoad')}</h1>
       <p class="mb-4 text-sm" style="color: var(--ds-text-subtle);">
         {t('errors.NETWORK_ERROR')}
       </p>

@@ -135,14 +135,14 @@
   >
     <div class="flex items-center gap-2 mb-2">
       <Gauge class="w-4 h-4" style="color: var(--ds-text-subtle)" />
-      <h3 class="text-sm font-semibold" style="color: var(--ds-text)">{t('items.sla.title')}</h3>
+      <h3 class="text-sm font-medium" style="color: var(--ds-text)">{t('items.sla.title')}</h3>
     </div>
 
     <div class="space-y-3">
       {#each states as state (state.metric_id)}
         <div data-testid="item-sla-metric-{state.metric_id}">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-sm font-medium">{state.metric_name}</span>
+            <span class="text-sm">{state.metric_name}</span>
             {#if state.recalculating}
               <Lozenge color="gray" text={t('items.sla.recalculating')} />
             {/if}

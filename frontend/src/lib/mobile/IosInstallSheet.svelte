@@ -26,7 +26,7 @@
 
 <style>
   .sheet { display: flex; flex-direction: column; gap: 0.85rem; padding: 1.1rem; }
-  h2 { margin: 0; font-size: 1.0625rem; font-weight: var(--font-semibold, 600); color: var(--ds-text); }
+  h2 { margin: 0; font-size: 1.0625rem; font-weight: var(--ds-weight-medium); color: var(--ds-text); }
   .lead { margin: 0; font-size: 0.875rem; color: var(--ds-text-subtle); line-height: 1.5; }
   .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7rem; }
   .steps li {
@@ -36,11 +36,11 @@
   .n {
     flex-shrink: 0; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
     border-radius: var(--radius-full, 9999px); background-color: var(--ds-background-neutral);
-    color: var(--ds-text-subtle); font-size: 0.75rem; font-weight: var(--font-semibold, 600);
+    color: var(--ds-text-subtle); font-size: 0.75rem; font-weight: var(--ds-weight-medium);
   }
   .ok {
     margin-top: 0.25rem; min-height: 44px; border: none; border-radius: var(--radius-md, 6px);
     background-color: var(--ds-interactive); color: var(--ds-text-inverse, #fff);
-    font-weight: var(--font-semibold, 600); cursor: pointer;
+    font-weight: var(--ds-weight-medium); cursor: pointer;
   }
 </style>
