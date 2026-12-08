@@ -398,4 +398,48 @@ CREATE TABLE IF NOT EXISTS agent_pr_reviews (
     FOREIGN KEY (workspace_repository_id) REFERENCES workspace_repositories(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS idx_agent_pr_reviews_status ON agent_pr_reviews(status, updated_at);
+
+-- In-process E2B controller. The API key never lives in action_capabilities.config.
+CREATE TABLE IF NOT EXISTS runner_pool_secrets (
+    capability_id INTEGER PRIMARY KEY,
+    api_key_encrypted TEXT NOT NULL,
+    updated_at DATETIME,
+    FOREIGN KEY (capability_id) REFERENCES action_capabilities(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS e2b_controller_lease (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    owner TEXT NOT NULL DEFAULT '',
+    lease_until DATETIME
+);
+INSERT INTO e2b_controller_lease (id, owner)
+SELECT 1, ''
+WHERE NOT EXISTS (SELECT 1 FROM e2b_controller_lease WHERE id = 1);
+
+CREATE TABLE IF NOT EXISTS e2b_run_state (
+    run_id INTEGER PRIMARY KEY,
+    sandbox_id TEXT,
+    pid INTEGER,
+    task_sent BOOLEAN NOT NULL DEFAULT 0,
+    sandbox_created_at DATETIME,
+    run_token_encrypted TEXT,
+    creation_id TEXT,
+    FOREIGN KEY (run_id) REFERENCES agent_runs(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS e2b_pool_status (
+    capability_id INTEGER PRIMARY KEY,
+    last_error TEXT NOT NULL DEFAULT '',
+    updated_at DATETIME
+);
+CREATE TABLE IF NOT EXISTS e2b_pending_delete (
+    sandbox_id TEXT PRIMARY KEY,
+    capability_id INTEGER NOT NULL,
+    run_id INTEGER NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    last_error TEXT NOT NULL DEFAULT '',
+    created_at DATETIME,
+    updated_at DATETIME
+);
+CREATE INDEX IF NOT EXISTS idx_e2b_pending_delete_pool ON e2b_pending_delete(capability_id);
 CREATE INDEX IF NOT EXISTS idx_agent_pr_reviews_run ON agent_pr_reviews(agent_run_id);

@@ -4430,7 +4430,110 @@ END $$;
 		SQLite:        generalChatDraftsMigration,
 		Postgres:      generalChatDraftsMigration,
 	},
-}
+	{
+		Version:       "20261208_e2b_runner_pool",
+		Name:          "Store E2B pool secrets, controller lease, and per-run sandbox state",
+		CheckSQLite:   sqliteTableCheck("e2b_controller_lease"),
+		CheckPostgres: pgTableCheck("e2b_controller_lease"),
+		SQLite: `
+			CREATE TABLE runner_pool_secrets (
+				capability_id INTEGER PRIMARY KEY,
+				api_key_encrypted TEXT NOT NULL,
+				updated_at DATETIME,
+				FOREIGN KEY (capability_id) REFERENCES action_capabilities(id) ON DELETE CASCADE
+			);
+			CREATE TABLE e2b_controller_lease (
+				id INTEGER PRIMARY KEY CHECK (id = 1),
+				owner TEXT NOT NULL DEFAULT '',
+				lease_until DATETIME
+			);
+			INSERT INTO e2b_controller_lease (id, owner) SELECT 1, '' WHERE NOT EXISTS (SELECT 1 FROM e2b_controller_lease WHERE id = 1);
+			CREATE TABLE e2b_run_state (
+				run_id INTEGER PRIMARY KEY,
+				sandbox_id TEXT,
+				pid INTEGER,
+				task_sent BOOLEAN NOT NULL DEFAULT 0,
+				sandbox_created_at DATETIME,
+				FOREIGN KEY (run_id) REFERENCES agent_runs(id) ON DELETE CASCADE
+			);
+			CREATE TABLE e2b_pool_status (
+				capability_id INTEGER PRIMARY KEY,
+				last_error TEXT NOT NULL DEFAULT '',
+				updated_at DATETIME
+			);
+		`,
+		Postgres: `
+			CREATE TABLE runner_pool_secrets (
+				capability_id INTEGER PRIMARY KEY REFERENCES action_capabilities(id) ON DELETE CASCADE,
+				api_key_encrypted TEXT NOT NULL,
+				updated_at TIMESTAMPTZ
+			);
+			CREATE TABLE e2b_controller_lease (
+				id INTEGER PRIMARY KEY CHECK (id = 1),
+				owner TEXT NOT NULL DEFAULT '',
+				lease_until TIMESTAMPTZ
+			);
+			INSERT INTO e2b_controller_lease (id, owner) SELECT 1, '' WHERE NOT EXISTS (SELECT 1 FROM e2b_controller_lease WHERE id = 1);
+			CREATE TABLE e2b_run_state (
+				run_id INTEGER PRIMARY KEY REFERENCES agent_runs(id) ON DELETE CASCADE,
+				sandbox_id TEXT,
+				pid INTEGER,
+				task_sent BOOLEAN NOT NULL DEFAULT false,
+				sandbox_created_at TIMESTAMPTZ
+			);
+			CREATE TABLE e2b_pool_status (
+				capability_id INTEGER PRIMARY KEY,
+				last_error TEXT NOT NULL DEFAULT '',
+				updated_at TIMESTAMPTZ
+			);
+		`,
+	},
+	{
+		Version:       "20261209_e2b_pending_delete",
+		Name:          "Persist E2B sandbox deletions the provider refused",
+		CheckSQLite:   sqliteTableCheck("e2b_pending_delete"),
+		CheckPostgres: pgTableCheck("e2b_pending_delete"),
+		SQLite: `
+			CREATE TABLE e2b_pending_delete (
+				sandbox_id TEXT PRIMARY KEY,
+				capability_id INTEGER NOT NULL,
+				run_id INTEGER NOT NULL,
+				attempts INTEGER NOT NULL DEFAULT 0,
+				last_error TEXT NOT NULL DEFAULT '',
+				created_at DATETIME,
+				updated_at DATETIME
+			);
+			CREATE INDEX idx_e2b_pending_delete_pool ON e2b_pending_delete(capability_id);
+		`,
+		Postgres: `
+			CREATE TABLE e2b_pending_delete (
+				sandbox_id TEXT PRIMARY KEY,
+				capability_id INTEGER NOT NULL,
+				run_id INTEGER NOT NULL,
+				attempts INTEGER NOT NULL DEFAULT 0,
+				last_error TEXT NOT NULL DEFAULT '',
+				created_at TIMESTAMPTZ,
+				updated_at TIMESTAMPTZ
+			);
+			CREATE INDEX idx_e2b_pending_delete_pool ON e2b_pending_delete(capability_id);
+		`,
+	},
+	{
+		Version:       "20261210_e2b_run_token",
+		Name:          "Persist the e2b run token so a new leader can reattach and push",
+		CheckSQLite:   sqliteColumnCheck("e2b_run_state", "run_token_encrypted"),
+		CheckPostgres: pgColumnCheck("e2b_run_state", "run_token_encrypted"),
+		SQLite:        `ALTER TABLE e2b_run_state ADD COLUMN run_token_encrypted TEXT;`,
+		Postgres:      `ALTER TABLE e2b_run_state ADD COLUMN run_token_encrypted TEXT;`,
+	},
+	{
+		Version:       "20261211_e2b_creation_id",
+		Name:          "Persist a unique e2b creation id for idempotent create and orphan adoption",
+		CheckSQLite:   sqliteColumnCheck("e2b_run_state", "creation_id"),
+		CheckPostgres: pgColumnCheck("e2b_run_state", "creation_id"),
+		SQLite:        `ALTER TABLE e2b_run_state ADD COLUMN creation_id TEXT;`,
+		Postgres:      `ALTER TABLE e2b_run_state ADD COLUMN creation_id TEXT;`,
+	}}
 
 const generalChatDraftsMigration = `
 	ALTER TABLE agent_sessions ADD COLUMN draft_text TEXT NOT NULL DEFAULT '';
