@@ -58,11 +58,11 @@ func stripTriggerNoise(body string) string {
 	var b strings.Builder
 	b.Grow(len(body))
 	rest := body
-	for len(rest) > 0 {
+	for rest != "" {
 		line, next, nl := cutTriggerLine(rest)
 		rest = next
 		if char, n, ok := openingFence(line); ok {
-			for len(rest) > 0 {
+			for rest != "" {
 				fl, n2, _ := cutTriggerLine(rest)
 				rest = n2
 				if closingFence(fl, char, n) {

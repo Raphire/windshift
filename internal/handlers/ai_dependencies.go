@@ -950,6 +950,8 @@ func appendStopReasonReview(verdict llm.ReviewVerdict, result *llm.AgentResult) 
 	return verdict
 }
 
+const maxChatMessageBytes = 256 * 1024
+
 // Chat handles agentic chat where the LLM can query workspaces and items via tool calls.
 func (h *AIHandler) Chat(w http.ResponseWriter, r *http.Request) {
 	user, ok := RequireAuth(w, r)
@@ -961,7 +963,7 @@ func (h *AIHandler) Chat(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	if len(req.Message) > 256*1024 {
+	if len(req.Message) > maxChatMessageBytes {
 		respondBadRequest(w, r, "message is too long")
 		return
 	}

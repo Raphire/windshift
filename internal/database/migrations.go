@@ -4423,6 +4423,14 @@ END $$;
 		Postgres:      repairTimeProjectCustomers,
 	},
 	{
+		Version:       "20261230_general_chat_drafts",
+		Name:          "Persist General chat drafts and allow one active General session per owner",
+		CheckSQLite:   sqliteColumnCheck("agent_sessions", "draft_text"),
+		CheckPostgres: pgColumnCheck("agent_sessions", "draft_text"),
+		SQLite:        generalChatDraftsMigration,
+		Postgres:      generalChatDraftsMigration,
+	},
+	{
 		Version:       "20261208_e2b_runner_pool",
 		Name:          "Store E2B pool secrets, controller lease, and per-run sandbox state",
 		CheckSQLite:   sqliteTableCheck("e2b_controller_lease"),
@@ -4526,6 +4534,13 @@ END $$;
 		SQLite:        `ALTER TABLE e2b_run_state ADD COLUMN creation_id TEXT;`,
 		Postgres:      `ALTER TABLE e2b_run_state ADD COLUMN creation_id TEXT;`,
 	}}
+
+const generalChatDraftsMigration = `
+	ALTER TABLE agent_sessions ADD COLUMN draft_text TEXT NOT NULL DEFAULT '';
+	DROP INDEX IF EXISTS idx_agent_sessions_general_owner;
+	CREATE UNIQUE INDEX idx_agent_sessions_general_owner
+		ON agent_sessions(owner_user_id) WHERE session_type = 'general' AND archived_at IS NULL;
+`
 
 const noOrphanedTimeProjects = `SELECT CASE WHEN EXISTS (SELECT 1 FROM time_projects WHERE customer_id IS NULL) THEN 0 ELSE 1 END`
 

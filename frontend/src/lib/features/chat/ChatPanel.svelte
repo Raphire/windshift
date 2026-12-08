@@ -37,6 +37,7 @@
   } = $props();
 
   let inputText = $state('');
+  const composerText = $derived(chatStore.sessionType === 'general' ? chatStore.draft : inputText);
   let messagesContainer = $state(null);
   let textareaEl = $state(null);
   let previousFocusEl = null;
@@ -57,7 +58,7 @@
   const scope = $derived(`${opening}:${workspaceId}:${canUseStandard}`);
   const scopePending = $derived(syncingScope || syncedScope !== scope);
   const busy = $derived(chatStore.loading || chatStore.conversationLoading || scopePending);
-  const composerDisabled = $derived(busy || chatStore.freshGeneralPending);
+  const composerDisabled = $derived(busy || !chatStore.ready);
   const freshGeneralFailed = $derived(chatStore.freshGeneralPending && !busy);
   const conversationValue = $derived(
     chatStore.sessionType === 'standard' ? `session:${chatStore.sessionId}` : 'general'
@@ -107,8 +108,8 @@
       // An in-flight load only completes the opening it started in.
       opening += 1;
       previousFocusEl = document.activeElement;
-      void chatStore.loadConnections();
     });
+    return () => void chatStore.flushDraft();
   });
 
   $effect(() => {
@@ -135,9 +136,12 @@
     syncingScope = true;
     // A dock stays mounted while navigating. Finish the current turn before
     // loading the new workspace's sessions so its reply lands in the right chat.
-    void untrack(() => chatStore.resumeConversation(workspaceId, canUseStandard, (id) =>
-      workspacePermissions.canEdit(id)
-    )).finally(() => {
+    void untrack(() => {
+      void chatStore.loadConnections();
+      return chatStore.resumeConversation(workspaceId, canUseStandard, (id) =>
+        workspacePermissions.canEdit(id)
+      );
+    }).finally(() => {
       if (epoch !== chatStore.sessionEpoch) return;
       syncedScope = target;
       syncingScope = false;
@@ -195,11 +199,17 @@
     });
   }
 
+  function setComposerText(value) {
+    if (chatStore.sessionType === 'general') chatStore.setDraft(value);
+    else inputText = value;
+  }
+
   function send() {
-    const text = inputText.trim();
-    if (!text || composerDisabled) return;
-    inputText = '';
-    chatStore.sendMessage(text, buildContext());
+    if (!composerText.trim() || composerDisabled) return;
+    const general = chatStore.sessionType === 'general';
+    const text = general ? composerText : inputText.trim();
+    if (!general) inputText = '';
+    void chatStore.sendMessage(text, buildContext());
     // Reset textarea height
     if (textareaEl) {
       textareaEl.style.height = 'auto';
@@ -480,11 +490,16 @@
 
     <!-- Input -->
     <div class="chat-divider shrink-0 border-t px-3 py-3">
+      {#if !freshGeneralFailed && !newGeneralFailed && (chatStore.conversationError || (chatStore.sessionType === 'general' && chatStore.draftError))}
+        <p class="mb-2 text-sm text-ds-text-danger" role="alert">
+          {chatStore.conversationError || t('mobile.chat.draftSaveFailed')}
+        </p>
+      {/if}
       <div class="flex items-end gap-2">
         <Textarea
           bind:textareaRef={textareaEl}
           data-testid="chat-input"
-          bind:value={inputText}
+          bind:value={() => composerText, setComposerText}
           oninput={autoResize}
           onkeydown={handleTextareaKeydown}
           placeholder="Ask a question..."
@@ -496,7 +511,7 @@
         />
         <Button
           onclick={send}
-          disabled={composerDisabled || !inputText.trim()}
+          disabled={composerDisabled || !composerText.trim()}
           variant="primary"
           size="small"
           icon={IconSend}

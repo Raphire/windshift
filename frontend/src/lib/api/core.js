@@ -155,6 +155,7 @@ function createApiError(response, responseText) {
  * @param {RequestInit & { timeout?: number; text?: boolean }} [options]
  */
 async function performFetchAPI(base, endpoint, options = {}) {
+  const requestSessionKey = apiRequestSessionKey;
   const {
     timeout: requestedTimeout = 0,
     signal: callerSignal,
@@ -248,6 +249,8 @@ async function performFetchAPI(base, endpoint, options = {}) {
       }
       if (
         response.status === 401 &&
+        requestSessionKey === apiRequestSessionKey &&
+        !callerSignal?.aborted &&
         !endpoint.startsWith('/customer-access/') &&
         !endpoint.startsWith('/portal/') &&
         !endpoint.startsWith('/public/board/') &&
@@ -438,14 +441,16 @@ function fetchFromAPI(base, endpoint, options) {
   return trackedRequest;
 }
 
-export const get = (endpoint) => fetchAPI(endpoint);
-export const post = (endpoint, data) =>
+export const get = (endpoint, options = {}) => fetchAPI(endpoint, options);
+export const post = (endpoint, data, options = {}) =>
   fetchAPI(endpoint, {
+    ...options,
     method: 'POST',
     body: JSON.stringify(data),
   });
-export const put = (endpoint, data) =>
+export const put = (endpoint, data, options = {}) =>
   fetchAPI(endpoint, {
+    ...options,
     method: 'PUT',
     body: JSON.stringify(data),
   });
