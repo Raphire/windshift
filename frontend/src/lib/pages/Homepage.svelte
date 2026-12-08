@@ -74,6 +74,10 @@
     $permissionStore.userPermissionKeys?.has('workspace.create') || $isSystemAdmin
   );
   let accessibleWorkspaces = $derived($workspacesStore.regularWorkspaces || []);
+  let workspaceDirectoryReady = $derived($workspacesStore.loaded || $workspacesStore.loadError);
+  let onboardingReady = $derived(
+    homepageStore.layoutLoaded && (canCreateWorkspaces || workspaceDirectoryReady)
+  );
 
   // Customization sidebar category
   let customizationCategory = $state('activity');
@@ -305,6 +309,7 @@
         ondismiss={handleOnboardingDismiss}
         {canCreateWorkspaces}
         {accessibleWorkspaces}
+        ready={onboardingReady}
       />
     </div>
   {:else}
@@ -315,6 +320,7 @@
       ondismiss={handleOnboardingDismiss}
       {canCreateWorkspaces}
       {accessibleWorkspaces}
+      ready={onboardingReady}
     />
   {/if}
 

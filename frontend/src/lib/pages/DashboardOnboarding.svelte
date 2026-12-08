@@ -14,6 +14,7 @@
     userName = '',
     canCreateWorkspaces = false,
     accessibleWorkspaces = [],
+    ready = true,
     ondismiss = () => {}
   } = $props();
 
@@ -23,7 +24,7 @@
   const TOTAL_STEPS = 2;
 
   // Derived: show onboarding until both workspace and item are created, or user dismisses
-  let showOnboarding = $derived(!isDismissed && (
+  let showOnboarding = $derived(ready && !isDismissed && (
     canCreateWorkspaces
       ? !(workspaceCount > 0 && itemCount > 0)
       : true
