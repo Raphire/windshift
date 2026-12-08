@@ -710,7 +710,7 @@ export default {
     moveEpicGroupMessage_other: 'Déplacer {count} éléments de {epic} vers {target} ?',
     moveEpicGroupAction: 'Déplacer',
     moveEpicGroupIncludeEpic: 'Déplacer aussi le parent {key}',
-    moveGroupPartialWarning: 'Seuls les éléments affichés ici seront déplacés. Les éléments masqués par un filtre ou pas encore chargés restent à leur place.',
+    moveGroupPartialWarning: 'Les éléments masqués par un filtre ou pas encore chargés ne seront pas déplacés.',
     movedEpicGroup: '{count} éléments déplacés vers {target}',
     movedEpicGroup_one: '{count} élément déplacé vers {target}',
     movedEpicGroup_other: '{count} éléments déplacés vers {target}',

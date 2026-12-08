@@ -842,7 +842,7 @@ export default {
     "moveEpicGroupMessage_other": "{count} مورد از {epic} به {target} منتقل شود؟",
     "moveEpicGroupAction": "جابه‌جایی",
     "moveEpicGroupIncludeEpic": "مورد والد {key} هم منتقل شود",
-    "moveGroupPartialWarning": "فقط موارد نمایش‌داده‌شده در اینجا منتقل می‌شوند. مواردی که با فیلتر پنهان شده‌اند یا هنوز بارگیری نشده‌اند در جای خود می‌مانند.",
+    "moveGroupPartialWarning": "مواردی که با فیلتر پنهان شده‌اند یا هنوز بارگیری نشده‌اند منتقل نمی‌شوند.",
     "movedEpicGroup": "{count} مورد به {target} منتقل شد",
     "movedEpicGroup_one": "{count} مورد به {target} منتقل شد",
     "movedEpicGroup_other": "{count} مورد به {target} منتقل شد",
