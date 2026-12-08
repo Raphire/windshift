@@ -281,7 +281,7 @@
 
   /** @returns {Set<string>|null} null when the loaded data cannot prove a group is gone */
   function liveGroupCollapseKeys() {
-    if (!groupsByItemId || collectionStore.backlogHasMore || collectionStore.effectiveBacklogSubFilterQL) return null;
+    if (!groupsByItemId || search.active || collectionStore.backlogHasMore || collectionStore.effectiveBacklogSubFilterQL) return null;
     const unresolved = backlogItems.some((item) =>
       needsGroupAncestors(item, itemTypesById, grouping) && !ancestorChains.has(item.id)
     );
@@ -357,7 +357,9 @@
     if (!grouping) return;
     const generation = collectionStore.dataGeneration;
     const tokenFor = (item) => `${generation}:${item.id}:${item.parent_id}`;
-    const liveIds = new Set(backlogItems.map((item) => item.id));
+    const liveIds = new Set(
+      [...collectionStore.backlogItems, ...collectionStore.searchItems].map((item) => item.id)
+    );
     for (const id of ancestorTokens.keys()) if (!liveIds.has(id)) ancestorTokens.delete(id);
     untrack(() => {
       if ([...ancestorChains.keys()].some((id) => !liveIds.has(id))) {
@@ -400,10 +402,22 @@
       ? {
           groupsByItemId,
           groupOrder: new Map(rankedGroups.map((parent, index) => [parent.id, index])),
-          partialSectionIds: new Set(collectionStore.backlogHasMore ? ['unassigned'] : []),
+          partialSectionIds: partialGroupSectionIds(),
         }
       : null,
   ));
+
+  /**
+   * Sections whose group counts may be incomplete. Backlog paging fills the
+   * unassigned section last; search pages can cut off any section.
+   *
+   * @returns {Set<number|string>}
+   */
+  function partialGroupSectionIds() {
+    if (!search.active) return new Set(collectionStore.backlogHasMore ? ['unassigned'] : []);
+    if (!search.hasMore) return new Set();
+    return new Set([...iterationSections.map((section) => section.iteration.id), 'unassigned']);
+  }
 
   function iterationNameFor(parent) {
     if (!parent?.iteration_id) return '';
@@ -435,6 +449,8 @@
    * How a dragged group lands on a target. Another section takes the
    * group's items ('move'); another group header in the same section reorders
    * the groups ('reorder'); anything else in the same section is not a target.
+   * Groups never move or reorder during a search: the results hold only part
+   * of each group and of the group ranking.
    *
    * @param {any} data drag payload
    * @param {number|string} targetKey section id
@@ -442,7 +458,7 @@
    * @returns {'move'|'reorder'|null}
    */
   function groupDropMode(data, targetKey, targetGroupId = null) {
-    if (data?.type !== 'backlog-group') return null;
+    if (data?.type !== 'backlog-group' || search.active) return null;
     if (String(data.sectionId) !== String(targetKey)) {
       const canMove = data.itemIds.length > 0 || data.headerInSourceSection;
       return canMove && !isSectionClosed(targetKey) ? 'move' : null;
@@ -530,7 +546,11 @@
   // the user sees rather than the flat store order.
   function selectRangeTo(itemId) {
     selection.selectionMode = true;
-    const ids = virtualBacklogRows.filter((row) => row.kind === 'item').map((row) => row.item.id);
+    const ids = virtualBacklogRows.flatMap((row) => {
+      if (row.kind === 'item') return [row.item.id];
+      if (row.kind === 'group' && row.group.headerInSection) return [row.group.parent.id];
+      return [];
+    });
     const from = ids.indexOf(selection.selectionAnchorId);
     const to = ids.indexOf(itemId);
     if (from === -1 || to === -1) {
