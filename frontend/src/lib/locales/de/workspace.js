@@ -634,7 +634,7 @@ export default {
     moveEpicGroupMessage_other: '{count} Vorgänge von {epic} nach {target} verschieben?',
     moveEpicGroupAction: 'Verschieben',
     moveEpicGroupIncludeEpic: 'Übergeordneten Vorgang {key} ebenfalls verschieben',
-    moveGroupPartialWarning: 'Nur die hier angezeigten Vorgänge werden verschoben. Durch einen Filter ausgeblendete oder noch nicht geladene Vorgänge bleiben, wo sie sind.',
+    moveGroupPartialWarning: 'Durch einen Filter ausgeblendete oder noch nicht geladene Vorgänge werden nicht verschoben.',
     movedEpicGroup: '{count} Vorgänge nach {target} verschoben',
     movedEpicGroup_one: '{count} Vorgang nach {target} verschoben',
     movedEpicGroup_other: '{count} Vorgänge nach {target} verschoben',
