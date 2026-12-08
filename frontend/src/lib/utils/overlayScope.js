@@ -330,7 +330,8 @@ export function mountOverlay(scope, root, onKeydown) {
         focus(scope.trigger);
       else if (resumed) focusFallback(resumed);
       else if (!document.activeElement || document.activeElement === document.body) {
-        focus(tabStops(document.body)[0]);
+        const main = document.getElementById('app-main');
+        focus(isFocusEligible(main) ? main : tabStops(document.body)[0]);
       }
     });
   };
