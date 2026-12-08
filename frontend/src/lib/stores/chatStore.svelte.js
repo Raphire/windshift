@@ -97,6 +97,7 @@ function loadGeneralHistory(force = false) {
   historyPromise = (async () => {
     try {
       let session = await ai.getGeneralSession({ signal });
+      if (signal.aborted) return;
       let stored;
       try {
         stored = await ai.getSessionMessages(session.id, { signal });
