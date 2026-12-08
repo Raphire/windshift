@@ -667,4 +667,15 @@
     background-color: var(--ds-background-neutral-hovered);
   }
 
+  /* Exception: primary navigation buttons keep their inverse text and hover
+     instead of the inherited nav colors. */
+  :global(.themed-nav .bg-primary) {
+    color: var(--ds-text-inverse) !important;
+    background-color: var(--ds-interactive) !important;
+  }
+
+  :global(.themed-nav .bg-primary:hover) {
+    background-color: var(--ds-interactive-hovered) !important;
+  }
+
 </style>
