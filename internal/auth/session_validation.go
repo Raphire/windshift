@@ -63,6 +63,7 @@ type sessionValidator struct {
 	invalidatedEntries  atomic.Uint64
 	evictedEntries      atomic.Uint64
 	staleRejections     atomic.Uint64
+	canceledLoadRetries atomic.Uint64
 	cacheDecodeFailures atomic.Uint64
 }
 
@@ -79,6 +80,7 @@ type SessionValidationCacheStats struct {
 	InvalidatedEntries  uint64
 	EvictedEntries      uint64
 	StaleRejections     uint64
+	CanceledLoadRetries uint64
 	CacheDecodeFailures uint64
 }
 
@@ -140,6 +142,7 @@ func (sm *SessionManager) SessionValidationCacheStats() SessionValidationCacheSt
 		InvalidatedEntries:  validator.invalidatedEntries.Load(),
 		EvictedEntries:      validator.evictedEntries.Load(),
 		StaleRejections:     validator.staleRejections.Load(),
+		CanceledLoadRetries: validator.canceledLoadRetries.Load(),
 		CacheDecodeFailures: validator.cacheDecodeFailures.Load(),
 	}
 }
@@ -152,6 +155,11 @@ func (sm *SessionManager) ValidateSession(token, ipAddress string) (*Session, er
 
 // ValidateSessionContext validates a session token and returns an independent
 // session snapshot. Cache keys contain only the SHA-256 token digest.
+//
+// Concurrent cache misses share one database load. That load runs under the
+// first caller's request context, so a canceled or timed-out leader retries
+// under the joining request's own context instead of surfacing as an auth
+// failure.
 func (sm *SessionManager) ValidateSessionContext(ctx context.Context, token, ipAddress string) (*Session, error) {
 	if token == "" {
 		return nil, ErrInvalidSession
@@ -223,6 +231,10 @@ func (sm *SessionManager) ValidateSessionContext(ctx context.Context, token, ipA
 				validator.coalescedWaiters.Add(1)
 			}
 			if result.Err != nil {
+				if ctx.Err() == nil && (errors.Is(result.Err, context.Canceled) || errors.Is(result.Err, context.DeadlineExceeded)) {
+					validator.canceledLoadRetries.Add(1)
+					continue
+				}
 				return nil, result.Err
 			}
 			load, ok := result.Val.(*sessionValidationLoad)

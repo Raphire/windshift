@@ -685,6 +685,7 @@ func (h *DiagnosticsHandler) GetSessionValidationCache(w http.ResponseWriter, r 
 		"invalidated_entries":   stats.InvalidatedEntries,
 		"evicted_entries":       stats.EvictedEntries,
 		"stale_rejections":      stats.StaleRejections,
+		"canceled_load_retries": stats.CanceledLoadRetries,
 		"cache_decode_failures": stats.CacheDecodeFailures,
 	})
 }
