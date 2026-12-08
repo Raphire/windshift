@@ -919,6 +919,7 @@ export default {
     moveEpicGroupMessage_other: 'Przenieść {count} elementu z {epic} do {target}?',
     moveEpicGroupAction: 'Przenieś',
     moveEpicGroupIncludeEpic: 'Przenieś też element nadrzędny {key}',
+    moveGroupPartialWarning: 'Przeniesione zostaną tylko widoczne tutaj elementy. Elementy ukryte przez filtr lub jeszcze niewczytane pozostaną na miejscu.',
     movedEpicGroup: 'Przeniesiono {count} elementu do {target}',
     movedEpicGroup_one: 'Przeniesiono {count} element do {target}',
     movedEpicGroup_few: 'Przeniesiono {count} elementy do {target}',

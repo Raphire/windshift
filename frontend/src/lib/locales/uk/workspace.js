@@ -919,6 +919,7 @@ export default {
     moveEpicGroupMessage_other: 'Перемістити {count} елемента з {epic} до {target}?',
     moveEpicGroupAction: 'Перемістити',
     moveEpicGroupIncludeEpic: 'Також перемістити батьківський елемент {key}',
+    moveGroupPartialWarning: 'Буде переміщено лише показані тут елементи. Елементи, приховані фільтром або ще не завантажені, залишаться на місці.',
     movedEpicGroup: '{count} елемента переміщено до {target}',
     movedEpicGroup_one: '{count} елемент переміщено до {target}',
     movedEpicGroup_few: '{count} елементи переміщено до {target}',

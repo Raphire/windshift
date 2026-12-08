@@ -555,6 +555,7 @@ export default {
     moveEpicGroupMessage_other: '将 {epic} 的 {count} 个事项移动到 {target}？',
     moveEpicGroupAction: '移动',
     moveEpicGroupIncludeEpic: '同时移动父项 {key}',
+    moveGroupPartialWarning: '只会移动此处显示的项目。被筛选隐藏或尚未加载的项目将保留在原位。',
     movedEpicGroup: '已将 {count} 个事项移动到 {target}',
     movedEpicGroup_one: '已将 {count} 个事项移动到 {target}',
     movedEpicGroup_other: '已将 {count} 个事项移动到 {target}',

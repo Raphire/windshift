@@ -897,6 +897,7 @@ export default {
     moveEpicGroupMessage_other: 'Move {count} items of {epic} to {target}?',
     moveEpicGroupAction: 'Move',
     moveEpicGroupIncludeEpic: 'Also move parent {key}',
+    moveGroupPartialWarning: 'Only the items shown here will move. Items hidden by a filter or not loaded yet stay where they are.',
     movedEpicGroup: 'Moved {count} items to {target}',
     movedEpicGroup_one: 'Moved {count} item to {target}',
     movedEpicGroup_other: 'Moved {count} items to {target}',
