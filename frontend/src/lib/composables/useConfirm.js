@@ -9,6 +9,9 @@ export const confirmDialog = writable({
   cancelText: 'Cancel',
   variant: 'danger',
   icon: null,
+  checkboxLabel: null,
+  checkboxHint: null,
+  checkboxChecked: false,
   onConfirm: null,
   onCancel: null,
 });
@@ -17,16 +20,17 @@ function dismissConfirmDialog() {
   confirmDialog.update((state) => ({ ...state, show: false }));
 }
 
-// Helper function to show confirmation dialog
 /**
- * @param {string | { title?: string, message?: string, confirmText?: string, cancelText?: string, variant?: string, icon?: any }} [optionsOrTitle]
- * @param {string} [maybeMessage]
+ * @typedef {{ title?: string, message?: string, confirmText?: string, cancelText?: string, variant?: string, icon?: any }} ConfirmOptions
  */
-export function confirm(optionsOrTitle = {}, maybeMessage) {
-  const options =
-    typeof optionsOrTitle === 'string'
-      ? { title: optionsOrTitle, message: maybeMessage }
-      : optionsOrTitle;
+
+/**
+ * @template T
+ * @param {ConfirmOptions & { checkboxLabel?: string, checkboxHint?: string, checkboxChecked?: boolean }} options
+ * @param {(confirmed: boolean, checked: boolean) => T} toResult
+ * @returns {Promise<T>}
+ */
+function openConfirmDialog(options, toResult) {
   return new Promise((resolve) => {
     confirmDialog.set({
       show: true,
@@ -36,14 +40,40 @@ export function confirm(optionsOrTitle = {}, maybeMessage) {
       cancelText: options.cancelText || 'Cancel',
       variant: options.variant || 'danger',
       icon: options.icon || null,
-      onConfirm: () => {
+      checkboxLabel: options.checkboxLabel || null,
+      checkboxHint: options.checkboxHint || null,
+      checkboxChecked: options.checkboxChecked === true,
+      onConfirm: (checked = false) => {
         dismissConfirmDialog();
-        resolve(true);
+        resolve(toResult(true, checked));
       },
       onCancel: () => {
         dismissConfirmDialog();
-        resolve(false);
+        resolve(toResult(false, false));
       },
     });
   });
+}
+
+/**
+ * @param {string | ConfirmOptions} [optionsOrTitle]
+ * @param {string} [maybeMessage]
+ * @returns {Promise<boolean>}
+ */
+export function confirm(optionsOrTitle = {}, maybeMessage) {
+  const options =
+    typeof optionsOrTitle === 'string'
+      ? { title: optionsOrTitle, message: maybeMessage }
+      : optionsOrTitle;
+  return openConfirmDialog(options, (confirmed) => confirmed);
+}
+
+/**
+ * Confirmation dialog with one optional checkbox under the message.
+ *
+ * @param {ConfirmOptions & { checkboxLabel: string, checkboxHint?: string, checkboxChecked?: boolean }} options
+ * @returns {Promise<{ confirmed: boolean, checked: boolean }>}
+ */
+export function confirmWithCheckbox(options) {
+  return openConfirmDialog(options, (confirmed, checked) => ({ confirmed, checked }));
 }

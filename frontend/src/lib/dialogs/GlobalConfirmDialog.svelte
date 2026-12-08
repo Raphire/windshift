@@ -11,6 +11,9 @@
   cancelText={$confirmDialog.cancelText}
   variant={$confirmDialog.variant}
   icon={$confirmDialog.icon}
-  onconfirm={() => $confirmDialog.onConfirm?.()}
+  checkboxLabel={$confirmDialog.checkboxLabel}
+  checkboxHint={$confirmDialog.checkboxHint}
+  checkboxChecked={$confirmDialog.checkboxChecked}
+  onconfirm={(_reason, options) => $confirmDialog.onConfirm?.(options?.checked ?? false)}
   oncancel={() => $confirmDialog.onCancel?.()}
 />

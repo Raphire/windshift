@@ -20,6 +20,7 @@ import {
  * @param {(args: { source: any }) => boolean} options.canDrop
  * @param {Array<'top'|'bottom'|'left'|'right'>} [options.allowedEdges]
  * @param {() => object} [options.getDropData] - payload attached to the drop edge
+ * @param {(args: { nativeSetDragImage: any, location: any, source: any }) => void} [options.onGenerateDragPreview]
  * @param {() => void} [options.onDragStart]
  * @param {() => void} [options.onDragEnd]
  * @param {(closestEdge: string | null, source: any) => void} [options.onEnter]
@@ -35,6 +36,7 @@ export function registerReorderable({
   canDrop,
   allowedEdges = ['top', 'bottom'],
   getDropData,
+  onGenerateDragPreview,
   onDragStart,
   onDragEnd,
   onEnter,
@@ -46,6 +48,7 @@ export function registerReorderable({
     element,
     dragHandle: dragHandle || element,
     getInitialData: getDragData,
+    ...(onGenerateDragPreview ? { onGenerateDragPreview } : {}),
     onDragStart: () => {
       element.style.opacity = '0.5';
       onDragStart?.();

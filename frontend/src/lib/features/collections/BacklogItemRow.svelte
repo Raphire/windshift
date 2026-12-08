@@ -16,13 +16,15 @@
     visibleFields = [], onOpenItem, onMoveItemToBoundary, onAssignItemToIteration,
     storyPointsConfiguredForItem = null, storyPointsPendingItemIds = new Set(),
     onUpdateStoryPoints, itemDndAction = () => {}, deferred = true, virtualRow = null,
+    epicId = null, dragKey = undefined, readOnly = false, showDragHandle = !readOnly, growTitle = true, leadingExtra = null, trailingExtra = null,
   } = $props();
   const backlogSelection = useBacklogSelection();
-  const selectionMode = $derived(backlogSelection?.selection.selectionMode ?? false);
+  const selectionMode = $derived(!readOnly && (backlogSelection?.selection.selectionMode ?? false));
   const selected = $derived(backlogSelection?.selection.selectedIdSet.has(item.id) ?? false);
   const onSelect = $derived(backlogSelection?.selection.toggleSelected ?? null);
   const onShiftSelect = $derived(backlogSelection?.selectRangeTo ?? null);
   const visibleFieldSet = $derived(new Set(visibleFields));
+  const rowDragState = $derived(dragState.get(dragKey ?? item.id));
   function virtualAttachment(node) { return virtualRow?.attach(node); }
 
   // In selection mode the whole row toggles its selection; otherwise
@@ -46,16 +48,16 @@
 </script>
 
 {#snippet content()}
-  {#if dragState.get(item.id)?.closestEdge}
-    <DropIndicator edge={dragState.get(item.id)?.closestEdge} gap={backlogRowGap} />
+  {#if rowDragState?.closestEdge}
+    <DropIndicator edge={rowDragState.closestEdge} gap={backlogRowGap} />
   {/if}
   <WorkItemRow {item} {workspace} {itemTypes} {statuses} {priorities} {statusCategories}
     dataTestid={`backlog-row-${item.id}`}
-    onclick={handleRowClick}
+    onclick={handleRowClick} {growTitle}
     showStatus={visibleFieldSet.has('status')} showPriority={visibleFieldSet.has('priority')}
-    showParent={visibleFieldSet.has('parent')} showAssignee={visibleFieldSet.has('assignee')}
+    showParent={visibleFieldSet.has('parent') && (epicId == null || item.parent_id !== epicId)} showAssignee={visibleFieldSet.has('assignee')}
     showDueDate={visibleFieldSet.has('due_date')} showMilestones={visibleFieldSet.has('milestone')}
-    showStoryPoints={visibleFieldSet.has('story_points') && (storyPointsConfiguredForItem?.(item) ?? false)}
+    showStoryPoints={!readOnly && visibleFieldSet.has('story_points') && (storyPointsConfiguredForItem?.(item) ?? false)}
     storyPointsSaving={storyPointsPendingItemIds.has(item.id)}
     onStoryPointsChange={(value) => onUpdateStoryPoints?.(item, value)}
   >
@@ -82,21 +84,26 @@
             <Square class="h-4 w-4" />
           {/if}
         </button>
-      {:else}
+      {:else if showDragHandle}
         <div data-testid={`backlog-drag-${item.id}`} class="cursor-grab active:cursor-grabbing" style={styles.dragHandleStyle}>
           <GripVertical class="w-4 h-4" />
         </div>
       {/if}
+      {#if leadingExtra}{@render leadingExtra()}{/if}
     {/snippet}
     {#snippet trailing()}
-      <BacklogItemActions {item} iterations={assignableIterations}
-        disabled={pendingActionItemIds.has(item.id)}
-        onMoveToBoundary={onMoveItemToBoundary} onAssignIteration={onAssignItemToIteration} />
+      {#if trailingExtra}{@render trailingExtra()}{/if}
+      {#if !readOnly}
+        <BacklogItemActions {item} iterations={assignableIterations}
+          disabled={pendingActionItemIds.has(item.id)}
+          onMoveToBoundary={onMoveItemToBoundary} onAssignIteration={onAssignItemToIteration} />
+      {/if}
     {/snippet}
   </WorkItemRow>
 {/snippet}
 
-<div use:virtualAttachment use:itemDndAction={item.id} class="relative backlog-item"
+<div use:virtualAttachment use:itemDndAction={item.id} class="relative backlog-item" class:pl-6={epicId != null}
+  class:opacity-50={rowDragState?.isDragging === true}
   style={`padding-bottom: ${backlogRowGap}px;`}
   data-testid="backlog-item" data-item-card data-item-id={item.id} data-section-id={sectionId}
   data-selected={selected ? 'true' : 'false'}

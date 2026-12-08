@@ -383,6 +383,9 @@ type ViewSettings struct {
 	// CompletedLimit caps how many completed items a board fetches when
 	// CompletedVisibility is "limit". nil uses DefaultCompletedLimit.
 	CompletedLimit *int `json:"completed_limit,omitempty"`
+	// BacklogGroupByEpic nests backlog items under their epic within each
+	// iteration section. nil inherits the workspace default (off).
+	BacklogGroupByEpic *bool `json:"backlog_group_by_epic,omitempty"`
 }
 
 // CompletedVisibilityValues are the accepted completed-work presets. The empty
@@ -412,7 +415,7 @@ func (v *ViewSettings) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	for key := range fields {
-		if key != "enabled_views" && key != "milestone_swimlanes" && key != "completed_visibility" && key != "completed_limit" {
+		if key != "enabled_views" && key != "milestone_swimlanes" && key != "completed_visibility" && key != "completed_limit" && key != "backlog_group_by_epic" {
 			return fmt.Errorf("view_settings: unknown key %q", key)
 		}
 	}
@@ -451,6 +454,14 @@ func (v *ViewSettings) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		v.CompletedLimit = &limit
+	}
+	v.BacklogGroupByEpic = nil
+	if raw, ok := fields["backlog_group_by_epic"]; ok && string(raw) != "null" {
+		var groupByEpic bool
+		if err := json.Unmarshal(raw, &groupByEpic); err != nil {
+			return err
+		}
+		v.BacklogGroupByEpic = &groupByEpic
 	}
 	return nil
 }
@@ -491,6 +502,13 @@ func (v ViewSettings) MarshalJSON() ([]byte, error) {
 			return nil, err
 		}
 		fields["completed_limit"] = encoded
+	}
+	if v.BacklogGroupByEpic != nil {
+		encoded, err := json.Marshal(*v.BacklogGroupByEpic)
+		if err != nil {
+			return nil, err
+		}
+		fields["backlog_group_by_epic"] = encoded
 	}
 	return json.Marshal(fields)
 }
