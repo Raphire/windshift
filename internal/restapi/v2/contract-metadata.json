@@ -6261,6 +6261,15 @@
             }
           },
           {
+            "Name": "search",
+            "In": "query",
+            "Description": "Case-insensitive text search applied to item content.",
+            "Required": false,
+            "Schema": {
+              "type": "string"
+            }
+          },
+          {
             "Name": "fields",
             "In": "query",
             "Description": "Use `summary` to omit item descriptions from list rows.",

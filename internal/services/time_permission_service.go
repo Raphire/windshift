@@ -9,6 +9,7 @@ import (
 
 	"windshift/internal/database"
 	"windshift/internal/models"
+	"windshift/internal/repository"
 )
 
 // TimePermissionService handles permission checks for time tracking
@@ -599,4 +600,44 @@ func (s *TimePermissionService) RemoveProjectMember(memberID int) error {
 		return fmt.Errorf("error removing project member: %w", err)
 	}
 	return nil
+}
+
+// WorklogDetailFilter derives the worklog rows a reader scope may see. The
+// acting identity's project access always applies; a workspace grant
+// additionally limits rows to bookings linked to items in those workspaces, and
+// the repository applies the predicate before pagination, counting, and
+// aggregation.
+func (s *TimePermissionService) WorklogDetailFilter(scope ReaderScope) (repository.WorklogDetailFilter, error) {
+	projects, err := s.GetAccessibleProjects(scope.UserID)
+	if err != nil {
+		return repository.WorklogDetailFilter{}, err
+	}
+	managed, err := s.GetManagedProjects(scope.UserID)
+	if err != nil {
+		return repository.WorklogDetailFilter{}, err
+	}
+	filter := repository.WorklogDetailFilter{AccessibleProjectIDs: projects, ManagedProjectIDs: managed}
+	if scope.WorkspaceBound() {
+		filter.WorkspaceIDs = append([]int{}, scope.WorkspaceIDs...)
+		filter.OmitProjectBudget = true
+	}
+	if managed != nil {
+		filter.ViewerID = &scope.UserID
+	}
+	return filter, nil
+}
+
+// WorklogListFilter derives the caller's own-worklog filter. The workspace
+// grant and project access are applied by the repository query.
+func (s *TimePermissionService) WorklogListFilter(scope ReaderScope) (repository.WorklogListFilter, error) {
+	projects, err := s.GetAccessibleProjects(scope.UserID)
+	if err != nil {
+		return repository.WorklogListFilter{}, err
+	}
+	filter := repository.WorklogListFilter{UserID: scope.UserID, AccessibleProjectIDs: projects}
+	if scope.WorkspaceBound() {
+		filter.WorkspaceIDs = append([]int{}, scope.WorkspaceIDs...)
+		filter.OmitProjectBudget = true
+	}
+	return filter, nil
 }

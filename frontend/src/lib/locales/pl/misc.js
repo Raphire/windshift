@@ -172,6 +172,7 @@ export default {
     fieldUpdated: 'Pole zaktualizowane pomyślnie',
     fieldDeleted: 'Pole usunięte pomyślnie',
     configureFields: 'Konfiguruj pola',
+    fieldsButton: 'Pola',
     searchFields: 'Szukaj pól...',
     indexSettings: 'Ustawienia indeksu',
     // Typy pól

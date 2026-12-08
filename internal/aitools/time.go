@@ -155,12 +155,14 @@ type stopTimerOut struct {
 
 func init() {
 	Register(Default, Tool[temporalContextArgs]{
-		Name:        "get_temporal_context",
-		Group:       CapabilityTime,
-		Access:      AccessRead,
-		Risk:        RiskLow,
-		Description: "Get authoritative current local and UTC time context for relative phrases such as today or yesterday. Defaults to the acting user's IANA timezone.",
-		Scopes:      []string{auth.ScopeTimeRead},
+		Name:         "get_temporal_context",
+		Group:        CapabilityTime,
+		Access:       AccessRead,
+		Risk:         RiskLow,
+		Discoverable: true,
+		Screens:      []string{ScreenTime},
+		Description:  "Get authoritative current local and UTC time context for relative phrases such as today or yesterday. Defaults to the acting user's IANA timezone.",
+		Scopes:       []string{auth.ScopeTimeRead},
 		Run: func(_ context.Context, env *Env, args temporalContextArgs) (any, error) {
 			timezone := env.Timezone
 			if args.Timezone != "" {
@@ -241,23 +243,25 @@ func init() {
 	})
 
 	Register(Default, Tool[listWorklogsArgs]{
-		Name:        "list_worklogs",
-		Group:       CapabilityTime,
-		Access:      AccessRead,
-		Risk:        RiskLow,
-		Description: "List the current user's time tracking worklogs with optional date and project filters.",
-		Scopes:      []string{auth.ScopeTimeRead},
-		Run: func(ctx context.Context, env *Env, args listWorklogsArgs) (any, error) {
+		Name:         "list_worklogs",
+		Group:        CapabilityTime,
+		Access:       AccessRead,
+		Risk:         RiskLow,
+		Discoverable: true,
+		Screens:      []string{ScreenTime},
+		Description:  "List the current user's time tracking worklogs with optional date and project filters.",
+		Scopes:       []string{auth.ScopeTimeRead},
+		Run: func(_ context.Context, env *Env, args listWorklogsArgs) (any, error) {
 			limit := args.Limit
 			if limit <= 0 || limit > 200 {
 				limit = 50
 			}
-			projects, err := env.timePermission().GetAccessibleProjectsContext(ctx, env.UserID)
+			filter, err := env.timePermission().WorklogListFilter(env.readerScope())
 			if err != nil {
 				return nil, err
 			}
-			filter := repository.WorklogListFilter{UserID: env.UserID, ProjectID: args.ProjectID, AccessibleProjectIDs: projects,
-				Limit: limit, Offset: max(args.Offset, 0), UnlinkedOnly: args.UnlinkedOnly}
+			filter.ProjectID, filter.Limit, filter.Offset = args.ProjectID, limit, max(args.Offset, 0)
+			filter.UnlinkedOnly = args.UnlinkedOnly
 			_, loc := services.ResolveTimezoneOrUTC(env.Timezone)
 			if args.DateFrom != "" {
 				start, _, err := services.CivilDateRangeUTC(args.DateFrom, args.DateFrom, loc)
@@ -278,7 +282,7 @@ func init() {
 			if filter.DateFromUnix != nil && filter.DateToExclusiveUnix != nil && *filter.DateFromUnix >= *filter.DateToExclusiveUnix {
 				return map[string]string{"error": "date_from must be on or before date_to"}, nil
 			}
-			worklogs, total, err := repository.NewTimeWorklogRepository(env.DB).ListForUser(filter)
+			worklogs, total, err := env.timeWorklogService().ListMine(filter)
 			if err != nil {
 				return nil, err
 			}

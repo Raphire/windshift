@@ -86,6 +86,7 @@ function fetchBacklog(
     page,
     limit,
     sub_ql,
+    search,
     omit_descriptions,
     include_watermark,
     requestOptions = {},
@@ -99,6 +100,7 @@ function fetchBacklog(
   }
   if (ql) params.append('ql', ql);
   if (sub_ql) params.append('sub_ql', sub_ql);
+  if (search) params.append('search', search);
   if (omit_descriptions) params.append('fields', 'summary');
   if (include_watermark) params.append('include_watermark', 'true');
   if (page) params.append('page', String(page));

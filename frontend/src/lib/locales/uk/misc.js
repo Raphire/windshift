@@ -172,6 +172,7 @@ export default {
     fieldUpdated: 'Поле успішно оновлено',
     fieldDeleted: 'Поле успішно видалено',
     configureFields: 'Налаштувати поля',
+    fieldsButton: 'Поля',
     searchFields: 'Шукати поля...',
     indexSettings: 'Налаштування індексу',
     // Field types

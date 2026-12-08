@@ -718,6 +718,7 @@ export default {
     fieldUpdated: 'Feld erfolgreich aktualisiert',
     fieldDeleted: 'Feld erfolgreich gelöscht',
     configureFields: 'Felder konfigurieren',
+    fieldsButton: 'Felder',
     searchFields: 'Felder suchen...',
     indexSettings: 'Index-Einstellungen',
     text: 'Text',

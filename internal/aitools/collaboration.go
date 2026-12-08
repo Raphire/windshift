@@ -145,7 +145,7 @@ func reviewRange(env *Env, dates reportDates) (repository.WorklogDetailFilter, e
 func init() {
 	items := []string{auth.ScopeItemsRead}
 	timeRead := []string{auth.ScopeTimeRead}
-	registerRead("get_worklog", "Get one visible saved worklog before explaining or correcting it.", CapabilityTime, timeRead,
+	registerPersonalRead(nil, "get_worklog", "Get one visible saved worklog before explaining or correcting it.", CapabilityTime, timeRead,
 		func(_ context.Context, env *Env, a worklogRef) (any, error) {
 			log, err := a.read(env)
 			if err != nil {
@@ -153,7 +153,7 @@ func init() {
 			}
 			return map[string]any{"worklog": worklogView(env, *log), "url": worklogURL(log.ID)}, nil
 		})
-	registerRead("get_active_timer", "Read the authenticated user's active timer and linked task.", CapabilityTime, timeRead,
+	registerPersonalRead(nil, "get_active_timer", "Read the authenticated user's active timer and linked task.", CapabilityTime, timeRead,
 		func(_ context.Context, env *Env, _ struct{}) (any, error) {
 			if env.TimerService == nil {
 				return nil, errors.New("timer service is unavailable")
@@ -161,7 +161,7 @@ func init() {
 			timer, err := env.TimerService.GetActiveForUser(env.UserID)
 			return map[string]any{"active": timer != nil, "timer": timer}, err
 		})
-	registerRead("list_time_drafts", "List the caller's unbooked time drafts and the metadata still needed to book them.", CapabilityTime, timeRead,
+	registerPersonalRead(nil, "list_time_drafts", "List the caller's unbooked time drafts and the metadata still needed to book them.", CapabilityTime, timeRead,
 		func(_ context.Context, env *Env, a toolPage) (any, error) {
 			if env.TimerService == nil {
 				return nil, errors.New("timer service is unavailable")
@@ -194,28 +194,24 @@ func init() {
 		func(_ context.Context, env *Env, a struct {
 			ProjectID int `json:"project_id"`
 		}) (any, error) {
-			manager, err := env.timePermission().IsTimeProjectManager(env.UserID, a.ProjectID)
-			if err != nil {
-				return nil, err
-			}
-			if !manager {
+			budget, err := env.ReadServices.TimeProjects.Budget(env.readerScope(), a.ProjectID)
+			if errors.Is(err, services.ErrTimeProjectBudgetForbidden) {
 				return nil, errors.New("project budget is unavailable")
 			}
-			project, err := env.ReadServices.TimeProjects.Get(env.UserID, a.ProjectID)
 			if err != nil {
 				return nil, err
 			}
-			result := map[string]any{"project_id": project.ID, "name": project.Name, "booked_hours": project.TotalHours}
-			if limit, ok := project.Settings["max_hours"].(float64); ok && limit > 0 {
-				result["budget_hours"] = limit
-				if project.TotalHours != nil {
-					result["remaining_hours"] = limit - *project.TotalHours
+			result := map[string]any{"project_id": budget.ProjectID, "name": budget.Name, "booked_hours": budget.BookedHours}
+			if budget.BudgetHours > 0 {
+				result["budget_hours"] = budget.BudgetHours
+				if budget.RemainingHours != nil {
+					result["remaining_hours"] = *budget.RemainingHours
 				}
 			}
 			return result, nil
 		})
-	registerApplicationRead("get_item_dependencies", "Find open prerequisites, completed prerequisites, and downstream work blocked by this item.", CapabilityPlanningActivity, items, itemDependencies)
-	registerRead("get_item_hierarchy", "Read the visible ancestor path and the item's direct subtasks.", CapabilityPlanningActivity, items,
+	registerScreenApplicationRead([]string{ScreenItem}, "get_item_dependencies", "Find open prerequisites, completed prerequisites, and downstream work blocked by this item.", CapabilityPlanningActivity, items, itemDependencies)
+	registerScreenRead([]string{ScreenItem}, "get_item_hierarchy", "Read the visible ancestor path and the item's direct subtasks.", CapabilityPlanningActivity, items,
 		func(ctx context.Context, env *Env, a itemPageArgs) (any, error) {
 			item, err := a.read(ctx, env)
 			if err != nil {
@@ -373,7 +369,7 @@ func init() {
 			}
 			return map[string]any{"by_assignee_id": groups, "unassigned_key": 0, "total": page.Total}, nil
 		})
-	registerApplicationRead("list_my_notifications", "Read the caller's inbox. Set unread_only to page through unread notices.", CapabilityUsersApprovals, []string{auth.ScopeNotificationsRead},
+	registerPersonalApplicationRead(nil, "list_my_notifications", "Read the caller's inbox. Set unread_only to page through unread notices.", CapabilityUsersApprovals, []string{auth.ScopeNotificationsRead},
 		func(ctx context.Context, env *Env, a notificationsArgs) (any, error) {
 			limit, offset := a.bounds()
 			rows, err := env.ReadServices.Notifications(ctx, env.UserID, a.UnreadOnly, limit+1, offset)
@@ -390,7 +386,7 @@ func init() {
 			}
 			return result, nil
 		})
-	registerRead("get_item_watchers", "Show who follows a task and whether you are watching it.", CapabilityUsersApprovals, items,
+	registerScreenRead([]string{ScreenItem}, "get_item_watchers", "Show who follows a task and whether you are watching it.", CapabilityUsersApprovals, items,
 		func(ctx context.Context, env *Env, a itemPageArgs) (any, error) {
 			item, err := a.read(ctx, env)
 			if err != nil {
@@ -408,7 +404,7 @@ func init() {
 			result["caller_status"] = status
 			return result, nil
 		})
-	registerApplicationRead("list_item_request_participants", "Show the external participants already involved in a visible support request.", CapabilityUsersApprovals, items,
+	registerScreenApplicationRead([]string{ScreenItem}, "list_item_request_participants", "Show the external participants already involved in a visible support request.", CapabilityUsersApprovals, items,
 		func(ctx context.Context, env *Env, a itemPageArgs) (any, error) {
 			item, err := a.read(ctx, env)
 			if err != nil {
@@ -484,7 +480,7 @@ func init() {
 			return env.itemApplication().AggregateSupportMetrics(ctx, services.SupportMetricsQuery{UserID: env.UserID, WorkspaceIDs: []int{a.WorkspaceID},
 				From: time.Unix(*filter.DateFromUnix, 0), To: time.Unix(*filter.DateToExclusiveUnix, 0), Location: loc, Bucket: services.SupportBucketWeek, Segment: services.SupportSegmentNone})
 		})
-	registerRead("list_my_reviews", "Read your own written daily and weekly review notes for a date range.", CapabilityPlanningActivity, []string{auth.ScopeReviewsRead},
+	registerPersonalRead(nil, "list_my_reviews", "Read your own written daily and weekly review notes for a date range.", CapabilityPlanningActivity, []string{auth.ScopeReviewsRead},
 		func(ctx context.Context, env *Env, a reviewArgs) (any, error) {
 			if _, err := reviewRange(env, a.reportDates); err != nil {
 				return nil, err

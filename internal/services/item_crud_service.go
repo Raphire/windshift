@@ -617,6 +617,7 @@ type BacklogParams struct {
 	CollectionID     int    // 0 if not specified
 	QLQuery          string // Direct QL query, overrides collection
 	SubQLQuery       string // Sub-filter QL query (ANDed with collection/direct QL)
+	SearchQuery      string // Smart search over title, description and item key
 	WorkspaceIDs     []int  // Accessible workspace IDs for security filtering
 	UserID           int    // Authenticated user ID for currentUser() resolution
 	Pagination       PaginationParams
@@ -645,7 +646,8 @@ func (s *ItemCRUDService) GetBacklogItemsContext(ctx context.Context, params Bac
 	}
 
 	filters := ItemFilters{
-		StatusIDs: backlogStatusIDs,
+		StatusIDs:   backlogStatusIDs,
+		SearchQuery: params.SearchQuery,
 	}
 
 	resolvedQL, err := s.resolveItemListQLContext(ctx, params.QLQuery, params.CollectionID, params.SubQLQuery, params.UserID)

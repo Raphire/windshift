@@ -59,8 +59,13 @@ type Options struct {
 	PageDiagramService     *services.PageDiagramService
 	ItemApplication        *services.ItemApplicationService
 	TimeWorklogService     *services.TimeWorklogService
-	Registry               *aitools.Registry
-	RunTimeout             time.Duration
+	// ReadServices lets the admitted application-read tools execute. Install it
+	// with the same late wiring as the mutation services: Standard runs use the
+	// canonical aitools registry, and Resume must not start a queued run before
+	// these services exist.
+	ReadServices *aitools.ReadServices
+	Registry     *aitools.Registry
+	RunTimeout   time.Duration
 }
 
 // ProfileSnapshot freezes the execution inputs admitted with a queued run.
@@ -268,6 +273,7 @@ func (d *Dispatcher) RunPrivateTest(ctx context.Context, binding *models.Workspa
 		Timezone:               timezone,
 		Source:                 aitools.SourceStandardAgent,
 		AccessibleWorkspaceIDs: []int{workspaceID},
+		CapabilityGroups:       binding.CapabilityGroups,
 		AuditDetails: map[string]any{
 			"agent_profile_id":       binding.ID,
 			"agent_profile_version":  binding.ProfileVersion,
@@ -286,6 +292,7 @@ func (d *Dispatcher) RunPrivateTest(ctx context.Context, binding *models.Workspa
 		TimeWorklogService:     d.opts.TimeWorklogService,
 		PageApplicationService: d.opts.PageApplicationService,
 		PageDiagramService:     d.opts.PageDiagramService,
+		ReadServices:           d.opts.ReadServices,
 	}, entries)
 	if strings.TrimSpace(prompt) == "" {
 		prompt = "Confirm that you can access this workspace and briefly summarize what you can help with. Do not modify anything."
@@ -458,6 +465,7 @@ func (d *Dispatcher) execute(run *models.AgentRun) {
 		RunID:                  run.ID,
 		Grants:                 &grants,
 		AccessibleWorkspaceIDs: []int{run.WorkspaceID},
+		CapabilityGroups:       snapshot.CapabilityGroups,
 		AuditDetails: map[string]any{
 			"agent_run_id":              run.ID,
 			"agent_profile_id":          snapshot.BindingID,
@@ -481,6 +489,7 @@ func (d *Dispatcher) execute(run *models.AgentRun) {
 		TimeWorklogService:     d.opts.TimeWorklogService,
 		PageApplicationService: d.opts.PageApplicationService,
 		PageDiagramService:     d.opts.PageDiagramService,
+		ReadServices:           d.opts.ReadServices,
 	}, entries)
 
 	result, err := llm.RunAgent(ctx, client, llm.AgentConfig{

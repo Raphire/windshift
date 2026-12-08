@@ -8,6 +8,7 @@
   import { chatStore, preprocessItemKeys } from '../stores/chatStore.svelte.js';
   import { buildChatContext } from '../features/chat/chatContext.js';
   import { currentRoute, navigate } from '../router.js';
+  import { itemModalStore } from '../stores/itemModalStore.svelte.js';
   import LazyMilkdownEditor from '../editors/LazyMilkdownEditor.svelte';
   import Textarea from '../components/Textarea.svelte';
   import { t } from '../stores/i18n.svelte.js';
@@ -28,7 +29,13 @@
     if (!chatStore.draft.trim() || !ready) return;
     // Same global chatStore the desktop drives; context is derived from the
     // current route (general assistant on the mobile surface).
-    void chatStore.sendMessage(chatStore.draft, buildChatContext($currentRoute));
+    void chatStore.sendMessage(
+      chatStore.draft,
+      buildChatContext($currentRoute, window.location.search, null, {
+        itemId: itemModalStore.itemId,
+        workspaceId: itemModalStore.workspaceId,
+      })
+    );
   }
 
   function onKeydown(e) {
