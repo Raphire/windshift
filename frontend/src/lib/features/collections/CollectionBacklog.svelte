@@ -16,13 +16,14 @@
   import { useGradientStyles, loadWorkspaceGradient } from '../../stores/workspaceGradient.svelte.js';
   import List from '@lucide/svelte/icons/list';
   import Plus from '@lucide/svelte/icons/plus';
+  import SlidersHorizontal from '@lucide/svelte/icons/sliders-horizontal';
   import EmptyState from '../../components/EmptyState.svelte';
   import SearchInput from '../../components/SearchInput.svelte';
-  import Toggle from '../../components/Toggle.svelte';
   import { dropTargetForElements } from '@atlaskit/pragmatic-drag-and-drop/element/adapter';
   import { registerReorderable } from '../../composables/reorderableDrag.js';
   import ViewHeader from '../../layout/ViewHeader.svelte';
   import StaticViewBackground from '../../layout/StaticViewBackground.svelte';
+  import DropdownMenu from '../../layout/DropdownMenu.svelte';
   import SubFilterBar from './SubFilterBar.svelte';
   import CollectionViewSwitcher from './CollectionViewSwitcher.svelte';
   import BacklogIterationSection from './BacklogIterationSection.svelte';
@@ -42,7 +43,6 @@
   import CompleteIterationDialog from '../../dialogs/CompleteIterationDialog.svelte';
   import { formatItemCount } from '../../utils/itemCount.js';
   import { isSystemFieldAvailableInEffectiveConfig } from '../../utils/screenFields.js';
-  import BacklogFieldSelector from './BacklogFieldSelector.svelte';
   import BulkActionToolbar from './BulkActionToolbar.svelte';
   import Button from '../../components/Button.svelte';
   import ButtonGroup from '../../components/ButtonGroup.svelte';
@@ -52,7 +52,7 @@
   import { objectDisplayName } from '../../utils/systemLabels.js';
   import { useEventListener } from 'runed';
   import { useCollectionSearch } from '../../composables/useCollectionSearch.svelte.js';
-  import { DEFAULT_BACKLOG_FIELDS, normalizeBacklogFields } from './backlogFields.js';
+  import { BACKLOG_FIELD_OPTIONS, DEFAULT_BACKLOG_FIELDS, normalizeBacklogFields } from './backlogFields.js';
 
   let { workspaceId, collectionId = null } = $props();
   let backlogListElement = $state(null);
@@ -191,6 +191,42 @@
       visible_fields: visibleFields,
     });
   }
+
+  function toggleVisibleField(fieldId, checked) {
+    setVisibleFields(
+      checked
+        ? [...visibleFields, fieldId]
+        : visibleFields.filter((id) => id !== fieldId)
+    );
+  }
+
+  let backlogFieldMenuItems = $derived([
+    ...BACKLOG_FIELD_OPTIONS.map((field) => ({
+      id: `backlog-field-${field.id}`,
+      testid: `backlog-field-${field.id}`,
+      type: 'checkbox',
+      title: t(field.labelKey),
+      checked: visibleFields.includes(field.id),
+      closeOnSelect: false,
+      onChange: (checked) => toggleVisibleField(field.id, checked),
+    })),
+    { id: 'backlog-fields-divider', type: 'divider' },
+    {
+      id: 'backlog-show-completed-iterations',
+      testid: 'backlog-show-completed-iterations',
+      type: 'checkbox',
+      title: t('iterations.showCompletedIterations'),
+      checked: showCompletedIterations,
+      closeOnSelect: false,
+      onChange: (checked) => setShowCompletedIterations(checked),
+    },
+  ]);
+
+  let backlogFieldsActive = $derived(
+    showCompletedIterations ||
+      visibleFields.length !== DEFAULT_BACKLOG_FIELDS.length ||
+      visibleFields.some((id) => !DEFAULT_BACKLOG_FIELDS.includes(id))
+  );
 
   function persistGlobalIds() {
     collectionPreferences.patchViewState(workspaceId, collectionId, 'backlog', {
@@ -799,7 +835,7 @@
           shownCount={backlogShownCount}
         >
           {#snippet actions()}
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center justify-end gap-3">
               {#if availableGlobalIterations.length > 0}
                 <ItemPicker
                   bind:value={addIterationPickerValue}
@@ -821,6 +857,32 @@
                   {/snippet}
                 </ItemPicker>
               {/if}
+              <ButtonGroup testid="backlog-controls-group">
+                {#snippet children(segment)}
+                  <DropdownMenu
+                    items={backlogFieldMenuItems}
+                    triggerIcon={SlidersHorizontal}
+                    triggerText={t('fields.fieldsButton')}
+                    placement="bottom-end"
+                    maxWidth="max-w-xs"
+                    triggerClass={segment}
+                    triggerActive={backlogFieldsActive}
+                    triggerTestid="backlog-field-selector-trigger"
+                  />
+                  <button
+                    type="button"
+                    class={segment}
+                    data-active={selection.selectionMode}
+                    aria-pressed={selection.selectionMode}
+                    title={t('collections.selectItems')}
+                    onclick={selection.toggleSelectionMode}
+                    data-testid="backlog-select-mode-toggle"
+                  >
+                    <CheckSquare class="w-4 h-4" />
+                    {t('common.select')}
+                  </button>
+                {/snippet}
+              </ButtonGroup>
               <CollectionViewSwitcher
                 {workspaceId}
                 {collectionId}
@@ -833,42 +895,13 @@
       </div>
 
       <!-- Controls Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <div class="flex flex-wrap items-center gap-4">
-          <SearchInput
-            bind:value={search.query}
-            placeholder={t('common.search')}
-            dataTestid="backlog-search-input"
-          />
-          <SubFilterBar {workspaceId} {collectionId} showCompletionToggle={false} />
-          <Toggle
-            checked={showCompletedIterations}
-            onchange={setShowCompletedIterations}
-            label={t('iterations.showCompletedIterations')}
-            labelPosition="left"
-            size="small"
-            dataTestid="backlog-show-completed-iterations"
-          />
-        </div>
-        <div class="flex items-center gap-2">
-          <ButtonGroup testid="backlog-controls-group">
-            {#snippet children(segment)}
-              <button
-                type="button"
-                class={segment}
-                data-active={selection.selectionMode}
-                aria-pressed={selection.selectionMode}
-                title={t('collections.selectItems')}
-                onclick={selection.toggleSelectionMode}
-                data-testid="backlog-select-mode-toggle"
-              >
-                <CheckSquare class="w-4 h-4" />
-                {t('common.select')}
-              </button>
-            {/snippet}
-          </ButtonGroup>
-          <BacklogFieldSelector fields={visibleFields} onchange={setVisibleFields} />
-        </div>
+      <div class="flex flex-wrap items-center gap-4 mb-6" data-testid="backlog-controls">
+        <SearchInput
+          bind:value={search.query}
+          placeholder={t('common.search')}
+          dataTestid="backlog-search-input"
+        />
+        <SubFilterBar {workspaceId} {collectionId} showCompletionToggle={false} />
       </div>
 
       {#if search.active && (search.debouncing || collectionStore.searchLoading)}
