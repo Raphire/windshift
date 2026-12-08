@@ -1194,10 +1194,10 @@
 
         {:else if activeTab === 'backlog'}
         <!-- Backlog Tab -->
-        <div class="mt-6 flex flex-col gap-4 rounded border p-6" style="background-color: var(--ds-surface-raised); border-color: var(--ds-border);">
+        <div class="mt-6 flex flex-col gap-4 rounded border border-ds-border bg-ds-surface-raised p-6">
           <div>
-            <h3 class="text-lg font-semibold mb-2" style="color: var(--ds-text);">{t('settings.boardConfig.backlogDisplayOptions')}</h3>
-            <p class="text-sm" style="color: var(--ds-text-subtle);">{t('settings.boardConfig.backlogDisplayOptionsHint')}</p>
+            <h3 class="text-lg font-medium mb-2 text-ds-text">{t('settings.boardConfig.backlogDisplayOptions')}</h3>
+            <p class="text-sm text-ds-text-subtle">{t('settings.boardConfig.backlogDisplayOptionsHint')}</p>
           </div>
           <div>
             <div class="flex flex-wrap gap-4">
