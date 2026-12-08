@@ -416,7 +416,7 @@ func (r *ItemRepository) GetAncestorsForItemsContext(ctx context.Context, itemID
 		WITH RECURSIVE ancestors AS (
 			SELECT i.id AS start_id, i.id, i.workspace_id, i.workspace_item_number, i.item_type_id, i.title, i.description, i.is_task,
 			       i.assignee_id, i.creator_id, i.status_id, i.priority_id, i.custom_field_values, i.parent_id,
-			       i.created_at, i.updated_at,
+			       i.created_at, i.updated_at, i.iteration_id, i.frac_index,
 			       w.name as workspace_name, w.key as workspace_key, it.name as item_type_name, it.color as item_type_color, it.icon as item_type_icon,
 			       0 as level, it.hierarchy_level
 			FROM items i
@@ -428,7 +428,7 @@ func (r *ItemRepository) GetAncestorsForItemsContext(ctx context.Context, itemID
 
 			SELECT a.start_id, p.id, p.workspace_id, p.workspace_item_number, p.item_type_id, p.title, p.description, p.is_task,
 			       p.assignee_id, p.creator_id, p.status_id, p.priority_id, p.custom_field_values, p.parent_id,
-			       p.created_at, p.updated_at,
+			       p.created_at, p.updated_at, p.iteration_id, p.frac_index,
 			       w.name as workspace_name, w.key as workspace_key, it.name as item_type_name, it.color as item_type_color, it.icon as item_type_icon,
 			       a.level + 1 as level, it.hierarchy_level
 			FROM items p
@@ -440,7 +440,7 @@ func (r *ItemRepository) GetAncestorsForItemsContext(ctx context.Context, itemID
 		)
 		SELECT start_id, id, workspace_id, workspace_item_number, item_type_id, title, description, is_task,
 		       assignee_id, creator_id, status_id, priority_id, custom_field_values, parent_id,
-		       created_at, updated_at,
+		       created_at, updated_at, iteration_id, frac_index,
 		       workspace_name, workspace_key, item_type_name, item_type_color, item_type_icon, level
 		FROM ancestors
 		WHERE level > 0
@@ -464,18 +464,20 @@ func (r *ItemRepository) GetAncestorsForItemsContext(ctx context.Context, itemID
 
 // scanBatchAncestorItem reads one row of the batch ancestor SELECT column
 // list, which extends the lightweight shared projection with status_id and
-// priority_id so tree/roadmap context rows render their real status.
+// priority_id so tree/roadmap context rows render their real status, and
+// with iteration_id and frac_index so the grouped backlog can place and rank
+// epics that are not loaded as backlog rows.
 func scanBatchAncestorItem(rows *sql.Rows, item *models.Item, leading ...any) error {
-	var itemTypeID, assigneeID, creatorID, statusID, priorityID, parentID sql.NullInt64
-	var customFieldValuesJSON sql.NullString
+	var itemTypeID, assigneeID, creatorID, statusID, priorityID, parentID, iterationID sql.NullInt64
+	var customFieldValuesJSON, fracIndex sql.NullString
 	var workspaceName, workspaceKey, itemTypeName, itemTypeColor, itemTypeIcon sql.NullString
 	var level int
-	dest := make([]any, 0, len(leading)+21)
+	dest := make([]any, 0, len(leading)+23)
 	dest = append(dest, leading...)
 	dest = append(dest,
 		&item.ID, &item.WorkspaceID, &item.WorkspaceItemNumber, &itemTypeID, &item.Title, &item.Description, &item.IsTask,
 		&assigneeID, &creatorID, &statusID, &priorityID, &customFieldValuesJSON, &parentID,
-		&item.CreatedAt, &item.UpdatedAt,
+		&item.CreatedAt, &item.UpdatedAt, &iterationID, &fracIndex,
 		&workspaceName, &workspaceKey, &itemTypeName, &itemTypeColor, &itemTypeIcon, &level,
 	)
 	if err := rows.Scan(dest...); err != nil {
@@ -488,6 +490,8 @@ func scanBatchAncestorItem(rows *sql.Rows, item *models.Item, leading ...any) er
 	assignNullableInt(&item.StatusID, statusID)
 	assignNullableInt(&item.PriorityID, priorityID)
 	assignNullableInt(&item.ParentID, parentID)
+	assignNullableInt(&item.IterationID, iterationID)
+	assignNullableStringPtr(&item.FracIndex, fracIndex)
 	assignNullableString(&item.WorkspaceName, workspaceName)
 	assignNullableString(&item.WorkspaceKey, workspaceKey)
 	assignNullableString(&item.ItemTypeName, itemTypeName)

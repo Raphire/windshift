@@ -1014,6 +1014,9 @@ func mergeViewSettings(current, update *models.ViewSettings) *models.ViewSetting
 	if update.CompletedLimit != nil {
 		merged.CompletedLimit = update.CompletedLimit
 	}
+	if update.BacklogGroupByEpic != nil {
+		merged.BacklogGroupByEpic = update.BacklogGroupByEpic
+	}
 	return &merged
 }
 
@@ -1075,12 +1078,21 @@ func (s *CollectionApplicationService) applyEffectiveViewSettings(config *models
 	if resolvedCompletedLimit == nil && wsErr == nil && wsConfig.ViewSettings != nil {
 		resolvedCompletedLimit = wsConfig.ViewSettings.CompletedLimit
 	}
+	var ownBacklogGroupByEpic *bool
+	if config.ViewSettings != nil {
+		ownBacklogGroupByEpic = config.ViewSettings.BacklogGroupByEpic
+	}
+	resolvedBacklogGroupByEpic := ownBacklogGroupByEpic
+	if resolvedBacklogGroupByEpic == nil && wsErr == nil && wsConfig.ViewSettings != nil {
+		resolvedBacklogGroupByEpic = wsConfig.ViewSettings.BacklogGroupByEpic
+	}
 	settingsWith := func(views *[]string) *models.ViewSettings {
 		return &models.ViewSettings{
 			EnabledViews:        views,
 			MilestoneSwimlanes:  resolvedMilestones,
 			CompletedVisibility: resolvedCompletedVisibility,
 			CompletedLimit:      resolvedCompletedLimit,
+			BacklogGroupByEpic:  resolvedBacklogGroupByEpic,
 		}
 	}
 	allViews := func() *models.ViewSettings {
@@ -1102,6 +1114,7 @@ func (s *CollectionApplicationService) applyEffectiveViewSettings(config *models
 		config.ViewSettings.MilestoneSwimlanes = resolvedMilestones
 		config.ViewSettings.CompletedVisibility = resolvedCompletedVisibility
 		config.ViewSettings.CompletedLimit = resolvedCompletedLimit
+		config.ViewSettings.BacklogGroupByEpic = resolvedBacklogGroupByEpic
 		return nil
 	}
 	config.ViewSettingsInherited = true

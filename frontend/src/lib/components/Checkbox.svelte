@@ -40,11 +40,9 @@
       data-testid={dataTestid ? `${dataTestid}-input` : undefined}
       class="checkbox-input"
     />
-    {#if checked}
-      <svg class="checkmark {currentSize.checkmark}" viewBox="0 0 12 12" fill="none">
-        <path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    {/if}
+    <svg class="checkmark {currentSize.checkmark}" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+      <path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
   </span>
   {#if label || hint}
     <span class="checkbox-text flex flex-col gap-0.5 min-w-0">
@@ -111,6 +109,10 @@
 
   .checkmark {
     color: white;
+  }
+
+  .checkbox-box:not(.checked) .checkmark {
+    visibility: hidden;
   }
 
   .checkbox-label {

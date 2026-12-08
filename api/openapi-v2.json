@@ -7784,6 +7784,11 @@
                     "description": "The view settings value.",
                     "nullable": true,
                     "properties": {
+                      "backlog_group_by_epic": {
+                        "description": "The backlog group by epic value.",
+                        "nullable": true,
+                        "type": "boolean"
+                      },
                       "completed_limit": {
                         "description": "The completed limit value.",
                         "nullable": true,
@@ -8232,6 +8237,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
+                  "backlog_group_by_epic": {
+                    "description": "The backlog group by epic value.",
+                    "nullable": true,
+                    "type": "boolean"
+                  },
                   "completed_limit": {
                     "description": "The completed limit value.",
                     "nullable": true,
@@ -37014,6 +37024,11 @@
                     "description": "The view settings value.",
                     "nullable": true,
                     "properties": {
+                      "backlog_group_by_epic": {
+                        "description": "The backlog group by epic value.",
+                        "nullable": true,
+                        "type": "boolean"
+                      },
                       "completed_limit": {
                         "description": "The completed limit value.",
                         "nullable": true,
@@ -37462,6 +37477,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
+                  "backlog_group_by_epic": {
+                    "description": "The backlog group by epic value.",
+                    "nullable": true,
+                    "type": "boolean"
+                  },
                   "completed_limit": {
                     "description": "The completed limit value.",
                     "nullable": true,
@@ -57364,6 +57384,11 @@
             "description": "The view settings value.",
             "nullable": true,
             "properties": {
+              "backlog_group_by_epic": {
+                "description": "The backlog group by epic value.",
+                "nullable": true,
+                "type": "boolean"
+              },
               "completed_limit": {
                 "description": "The completed limit value.",
                 "nullable": true,
@@ -57619,6 +57644,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
+                  "backlog_group_by_epic": {
+                    "description": "The backlog group by epic value.",
+                    "nullable": true,
+                    "type": "boolean"
+                  },
                   "completed_limit": {
                     "description": "The completed limit value.",
                     "nullable": true,
@@ -64439,6 +64469,11 @@
             "description": "The view settings value.",
             "nullable": true,
             "properties": {
+              "backlog_group_by_epic": {
+                "description": "The backlog group by epic value.",
+                "nullable": true,
+                "type": "boolean"
+              },
               "completed_limit": {
                 "description": "The completed limit value.",
                 "nullable": true,
@@ -64694,6 +64729,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
+                  "backlog_group_by_epic": {
+                    "description": "The backlog group by epic value.",
+                    "nullable": true,
+                    "type": "boolean"
+                  },
                   "completed_limit": {
                     "description": "The completed limit value.",
                     "nullable": true,
@@ -103708,6 +103748,11 @@
             "description": "The view settings value.",
             "nullable": true,
             "properties": {
+              "backlog_group_by_epic": {
+                "description": "The backlog group by epic value.",
+                "nullable": true,
+                "type": "boolean"
+              },
               "completed_limit": {
                 "description": "The completed limit value.",
                 "nullable": true,
@@ -103967,6 +104012,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
+                  "backlog_group_by_epic": {
+                    "description": "The backlog group by epic value.",
+                    "nullable": true,
+                    "type": "boolean"
+                  },
                   "completed_limit": {
                     "description": "The completed limit value.",
                     "nullable": true,
@@ -105396,6 +105446,11 @@
             "description": "The view settings value.",
             "nullable": true,
             "properties": {
+              "backlog_group_by_epic": {
+                "description": "The backlog group by epic value.",
+                "nullable": true,
+                "type": "boolean"
+              },
               "completed_limit": {
                 "description": "The completed limit value.",
                 "nullable": true,
@@ -105655,6 +105710,11 @@
                 "description": "The view settings value.",
                 "nullable": true,
                 "properties": {
+                  "backlog_group_by_epic": {
+                    "description": "The backlog group by epic value.",
+                    "nullable": true,
+                    "type": "boolean"
+                  },
                   "completed_limit": {
                     "description": "The completed limit value.",
                     "nullable": true,

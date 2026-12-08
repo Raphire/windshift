@@ -2,6 +2,7 @@
   import AlertTriangle from '@lucide/svelte/icons/alert-triangle';
   import X from '@lucide/svelte/icons/x';
   import Button from '../components/Button.svelte';
+  import Checkbox from '../components/Checkbox.svelte';
   import Input from '../components/Input.svelte';
   import ModalBackdrop from '../components/ModalBackdrop.svelte';
   import { t } from '../stores/i18n.svelte.js';
@@ -21,6 +22,9 @@
     requireReason = false,
     reasonLabel = null,
     reasonPlaceholder = null,
+    checkboxLabel = null,
+    checkboxHint = null,
+    checkboxChecked = false,
     testIdPrefix = 'dialog',
     onconfirm = null,
     oncancel = null
@@ -50,6 +54,12 @@
     }
   });
 
+  let checked = $state(false);
+
+  $effect(() => {
+    if (show) checked = checkboxChecked;
+  });
+
   let canConfirm = $derived(!requireReason || reason.trim().length > 0);
 
   // Handle keyboard navigation for submit shortcuts
@@ -73,8 +83,11 @@
 
   function doConfirm() {
     if (!canConfirm) return;
-    if (requireReason) {
-      onconfirm?.(reason.trim());
+    const confirmedReason = requireReason ? reason.trim() : undefined;
+    if (checkboxLabel) {
+      onconfirm?.(confirmedReason, { checked });
+    } else if (requireReason) {
+      onconfirm?.(confirmedReason);
     } else {
       onconfirm?.();
     }
@@ -170,6 +183,18 @@
               bind:inputRef={reasonInputEl}
               placeholder={resolvedReasonPlaceholder}
               required
+            />
+          </div>
+        {/if}
+        {#if checkboxLabel}
+          <div>
+            <Checkbox
+              id="{instanceId}-checkbox"
+              bind:checked
+              label={checkboxLabel}
+              hint={checkboxHint}
+              size="small"
+              dataTestid="{testIdPrefix}-checkbox"
             />
           </div>
         {/if}

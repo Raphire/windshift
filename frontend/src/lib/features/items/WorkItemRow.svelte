@@ -45,6 +45,7 @@
     onStoryPointsChange = null,
     leading = null,
     trailing = null,
+    growTitle = true,
   } = $props();
 
   // Look up the item type for icon and color
@@ -132,7 +133,7 @@
       {/if}
 
       <!-- Title -->
-      <h4 class="text-sm flex-1 min-w-0 truncate" dir="auto" style="color: var(--ds-text);" title={item.title}>{item.title}</h4>
+      <h4 class="text-sm min-w-0 truncate" class:flex-1={growTitle} dir="auto" style="color: var(--ds-text);" title={item.title}>{item.title}</h4>
 
       <!-- Optional Parent -->
       {#if showParent}
